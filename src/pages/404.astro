@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const title = "Page not found | Enya One";
+const description = "This page doesn't exist or has moved. Search all Enya songs or browse her albums, videos and biography.";
+
+const schemaJson = {
+	"@context": "https://schema.org",
+	"@type": "WebPage",
+	"name": title,
+	"description": description
+};
+---
+
+<Layout {title} {description} {schemaJson} noindex>
+
+	<h1>Page not found</h1>
+
+	<p>Sorry, this page doesn't exist or has moved. Try searching for a song or album:</p>
+
+	<form action="/all-enya-songs/" method="get" role="search" class="search-container">
+		<label for="song-search" class="sr">Search for a song or album</label>
+		<input type="search" id="song-search" name="q" placeholder="Search for a song or album..." />
+	</form>
+
+	<p>Or start from one of these pages:</p>
+
+	<ul>
+		<li><a href="/enya-songs-albums/">Albums and lyrics</a></li>
+		<li><a href="/all-enya-songs/">All Enya songs</a></li>
+		<li><a href="/enya-biography/">Enya biography</a></li>
+		<li><a href="/enya-video/">Music videos and live performances</a></li>
+		<li><a href="/new-age-music/">Artists like Enya</a></li>
+		<li><a href="/">Enya One home page</a></li>
+	</ul>
+
+</Layout>

@@ -13,7 +13,7 @@
     "year": "2015",
     "type": "studio",
     "cover": "/dsi.jpg",
-    "link": "/enya-dark-sky-island",
+    "link": "/enya-dark-sky-island/",
     "description": "",
     "buyLink": "http://amzn.to/1gqSdan",
     "billboardPeak": "#8"
@@ -23,7 +23,7 @@
     "year": "2009",
     "type": "compilation",
     "cover": "/vbe.jpg",
-    "link": "/very-best-enya",
+    "link": "/very-best-enya/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B002RV01QI?tag=enylyrallenys-20",
     "billboardPeak": "#55"
@@ -33,13 +33,13 @@
     "year": "2008",
     "type": "studio",
     "cover": "/awc.jpg",
-    "link": "/and-winter-came",
+    "link": "/and-winter-came/",
     "description": "",
     "buyLink": "http://www.amazon.com/2008-Release-Enya/dp/B001EI5CA0?tag=enylyrallenys-20",
     "billboardPeak": "#8",
     "featuredSongs": [
-      { "title": "Trains and Winter Rains", "link": "/and-winter-came#TWR" },
-      { "title": "My! My! Time Flies", "link": "/and-winter-came#MMTF" }
+      { "title": "Trains and Winter Rains", "link": "/and-winter-came/#TWR" },
+      { "title": "My! My! Time Flies", "link": "/and-winter-came/#MMTF" }
     ]
   },
   {
@@ -47,13 +47,13 @@
     "year": "2005",
     "type": "studio",
     "cover": "/am.jpg",
-    "link": "/enya-amarantine",
+    "link": "/enya-amarantine/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000B8QEYC?tag=enylyrallenys-20",
     "billboardPeak": "#6",
     "featuredSongs": [
-      { "title": "Amarantine", "link": "/enya-amarantine#Amarantine" },
-      { "title": "It's In The Rain", "link": "/enya-amarantine#Its_in_the_rain" }
+      { "title": "Amarantine", "link": "/enya-amarantine/#Amarantine" },
+      { "title": "It's In The Rain", "link": "/enya-amarantine/#Its_in_the_rain" }
     ]
   },
   {
@@ -61,13 +61,13 @@
     "year": "2000",
     "type": "studio",
     "cover": "/adwr.jpg",
-    "link": "/a-day-without-rain",
+    "link": "/a-day-without-rain/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000050XEI?tag=enylyrallenys-20",
     "billboardPeak": "#2",
     "featuredSongs": [
-      { "title": "Wild Child", "link": "/a-day-without-rain#Wild_Child" },
-      { "title": "Only Time", "link": "/a-day-without-rain#Only_Time" }
+      { "title": "Wild Child", "link": "/a-day-without-rain/#Wild_Child" },
+      { "title": "Only Time", "link": "/a-day-without-rain/#Only_Time" }
     ]
   },
   {
@@ -75,12 +75,12 @@
     "year": "1997",
     "type": "compilation",
     "cover": "/ptsws.jpg",
-    "link": "/paint-the-sky-with-stars",
+    "link": "/paint-the-sky-with-stars/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000002NJH?tag=enylyrallenys-20",
     "billboardPeak": "#30",
     "featuredSongs": [
-      { "title": "Paint The Sky With Stars", "link": "/paint-the-sky-with-stars#Paint_the_Sky_with_Stars" }
+      { "title": "Paint The Sky With Stars", "link": "/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars" }
     ]
   },
   {
@@ -88,12 +88,12 @@
     "year": "1995",
     "type": "studio",
     "cover": "/tmot.jpg",
-    "link": "/the-memory-of-trees",
+    "link": "/the-memory-of-trees/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000002N3N?tag=enylyrallenys-20",
     "billboardPeak": "#9",
     "featuredSongs": [
-      { "title": "On My Way Home", "link": "/the-memory-of-trees#On_My_Way_Home" }
+      { "title": "On My Way Home", "link": "/the-memory-of-trees/#On_My_Way_Home" }
     ]
   },
   {
@@ -101,12 +101,12 @@
     "year": "1992",
     "type": "studio",
     "cover": "/tc.jpg",
-    "link": "/the-celts",
+    "link": "/the-celts/",
     "description": "Re-released version of Enya, 1987. ",
     "buyLink": "http://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "featuredSongs": [
-      { "title": "The Celts", "link": "/the-celts#The_Celts" },
-      { "title": "I Want Tomorrow", "link": "/the-celts#I_Want_Tomorrow" }
+      { "title": "The Celts", "link": "/the-celts/#The_Celts" },
+      { "title": "I Want Tomorrow", "link": "/the-celts/#I_Want_Tomorrow" }
     ]
   },
   {
@@ -114,12 +114,12 @@
     "year": "1991",
     "type": "studio",
     "cover": "/sm.jpg",
-    "link": "/shepherd-moons",
+    "link": "/shepherd-moons/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
     "billboardPeak": "#17",
     "featuredSongs": [
-      { "title": "Caribbean Blue", "link": "/shepherd-moons#Caribbean_Blue" }
+      { "title": "Caribbean Blue", "link": "/shepherd-moons/#Caribbean_Blue" }
     ]
   },
   {
@@ -127,13 +127,13 @@
     "year": "1988",
     "type": "studio",
     "cover": "/wm.jpg",
-    "link": "/watermark",
+    "link": "/watermark/",
     "description": "",
     "buyLink": "http://www.amazon.com/dp/B000002LRR?tag=enylyrallenys-20",
     "billboardPeak": "#25",
     "featuredSongs": [
-      { "title": "Storms In Africa", "link": "/watermark#Storms_In_Africa" },
-      { "title": "Orinoco Flow", "link": "/watermark#Orinoco_Flow" }
+      { "title": "Storms In Africa", "link": "/watermark/#Storms_In_Africa" },
+      { "title": "Orinoco Flow", "link": "/watermark/#Orinoco_Flow" }
     ]
   },
   {
@@ -141,7 +141,7 @@
     "year": "1987",
     "type": "studio",
     "cover": "/ea.jpg",
-    "link": "/enya-album",
+    "link": "/enya-album/",
     "description": "Debut album. Later re-released as The Celts, 1992.",
     "buyLink": ""
   },
@@ -150,11 +150,11 @@
     "year": "",
     "type": "other",
     "cover": "/other.JPG",
-    "link": "/enya-other",
+    "link": "/enya-other/",
     "description": "B-sides, soundtracks, and standalone singles.",
     "featuredSongs": [
-      { "title": "Adeste, Fideles", "link": "/enya-other#Adeste_Fideles" },
-      { "title": "May It Be", "link": "/enya-other#May_It_Be" }
+      { "title": "Adeste, Fideles", "link": "/enya-other/#Adeste_Fideles" },
+      { "title": "May It Be", "link": "/enya-other/#May_It_Be" }
     ]
   },
   {
@@ -162,7 +162,7 @@
     "year": "1985",
     "type": "soundtrack",
     "cover": "/05_A01a.jpg",
-    "link": "/enya-other#frogprince",
+    "link": "/enya-other/#frogprince",
     "description": "The film The Frog Prince (released as The French Lesson in the USA) has most soundtrack songs composed by Enya, but only two are performed by her ('The Frog Prince' and 'Dreams').",
     "buyLink": ""
   },
@@ -171,7 +171,7 @@
     "year": "1987",
     "type": "soundtrack",
     "cover": "/tcdvd.jpg",
-    "link": "/the-celts-documentary",
+    "link": "/the-celts-documentary/",
     "description": "BBC documentary series with soundtrack composed by Enya. Reissued on DVD.",
     "buyLink": "http://www.amazon.com/dp/B0000WN10E?tag=enylyrallenys-20"
   },
@@ -207,7 +207,7 @@
     "year": "2001",
     "type": "soundtrack",
     "cover": "/05_A05a.jpg",
-    "link": "/the-lord-of-the-rings",
+    "link": "/the-lord-of-the-rings/",
     "description": "Includes 'May It Be' (English/Quenya) and 'Aníron' (Sindarin).",
     "buyLink": "http://www.amazon.com/Lord-Rings-Fellowship-Ring/dp/B00005QZWI?tag=enylyrallenys-20"
   }

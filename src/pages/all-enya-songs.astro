@@ -16,7 +16,7 @@ const allSongs = allSongsData as Song[];
 
 const title = "All Enya songs: full list of Enya's albums, lyrics and downloads";
 const description = "This is a complete list of Enya songs with easy lyrics and MP3 download links. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, albums, news, videos, quotes, biography and more!";
-const canonical = "https://www.enyaone.com/all-enya-songs";
+const canonical = "https://www.enyaone.com/all-enya-songs/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "all-songs-page";
 
@@ -101,14 +101,14 @@ const schemaJson = {
 <script>
   // Aguarda o DOM carregar
   document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('song-search');
+    const searchInput = document.getElementById('song-search') as HTMLInputElement | null;
     const tableRows = document.querySelectorAll('#all-songs-table tbody tr');
 
     if (!searchInput) return;
 
-    searchInput.addEventListener('input', (e) => {
+    const filterSongs = () => {
       // Pega o valor digitado e transforma em minúsculas
-      const searchTerm = (e.target as HTMLInputElement).value.toLowerCase();
+      const searchTerm = searchInput.value.trim().toLowerCase();
 
       tableRows.forEach((row) => {
         // Pega todo o texto da linha (título da música e álbum)
@@ -121,7 +121,16 @@ const schemaJson = {
           (row as HTMLElement).style.display = 'none';
         }
       });
-    });
+    };
+
+    searchInput.addEventListener('input', filterSongs);
+
+    // Busca vinda de outra página (ex.: 404): /all-enya-songs/?q=termo
+    const query = new URLSearchParams(window.location.search).get('q');
+    if (query) {
+      searchInput.value = query;
+      filterSongs();
+    }
   });
 </script>
 
