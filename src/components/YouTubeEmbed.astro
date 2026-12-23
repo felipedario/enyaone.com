@@ -1,0 +1,104 @@
+---
+// Shows only the thumbnail; the YouTube player (over 1 MB) loads on click.
+// Without JavaScript, the link opens the video on YouTube.
+interface Props {
+	id: string;
+	title: string;
+	/** Largest thumbnail YouTube has for this video. */
+	thumb?: "maxres" | "sd" | "hq";
+}
+
+const { id, title, thumb = "maxres" } = Astro.props;
+const label = title.split(" | ")[0];
+const webp = `https://i.ytimg.com/vi_webp/${id}`;
+const src = thumb === "hq" ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `${webp}/sddefault.webp`;
+const srcset = thumb === "maxres" ? `${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w` : undefined;
+---
+
+<div class="video-embed" data-youtube-id={id} data-title={label}>
+	<a href={`https://www.youtube.com/watch?v=${id}`} aria-label={`Play video: ${label}`}>
+		<img
+			src={src}
+			srcset={srcset}
+			sizes={srcset && "(min-width: 800px) 720px, 100vw"}
+			width="1280"
+			height="720"
+			alt=""
+			fetchpriority="high"
+		/>
+		<span class="video-embed-play" aria-hidden="true"></span>
+	</a>
+</div>
+
+<style>
+	.video-embed {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		margin: 0 0 1.5rem;
+		overflow: hidden;
+		border-radius: var(--radius-md);
+		background: #000;
+	}
+
+	.video-embed a,
+	.video-embed img,
+	.video-embed :global(iframe) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
+	}
+
+	.video-embed img {
+		object-fit: cover;
+	}
+
+	.video-embed a:focus-visible {
+		outline: 3px solid var(--link-color);
+		outline-offset: -3px;
+	}
+
+	.video-embed-play {
+		position: absolute;
+		inset: 0;
+		width: 72px;
+		height: 72px;
+		margin: auto;
+		border-radius: 50%;
+		background: var(--brand-primary);
+		box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+		transition: transform 0.2s ease;
+	}
+
+	.video-embed-play::after {
+		content: "";
+		position: absolute;
+		top: 22px;
+		left: 28px;
+		border-style: solid;
+		border-width: 14px 0 14px 22px;
+		border-color: transparent transparent transparent #fff;
+	}
+
+	.video-embed a:hover .video-embed-play {
+		transform: scale(1.08);
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>(".video-embed").forEach((embed) => {
+		embed.querySelector("a")?.addEventListener("click", (event) => {
+			// Keep "open in a new tab" working
+			if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+			event.preventDefault();
+
+			const iframe = document.createElement("iframe");
+			iframe.src = `https://www.youtube-nocookie.com/embed/${embed.dataset.youtubeId}?autoplay=1`;
+			iframe.title = embed.dataset.title ?? "";
+			iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+			iframe.allowFullscreen = true;
+			embed.replaceChildren(iframe);
+			iframe.focus();
+		});
+	});
+</script>

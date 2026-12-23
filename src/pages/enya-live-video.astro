@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's \"Only Time\", \"Orinoco Flow\", \"May It Be\" live performance video";
 const description = "Enya peforming Only Time, Orinoco Flow, and May It Be Live. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
@@ -22,7 +23,7 @@ const schemaJson = {
 
 <div id="video-screen">
 
-<iframe width="1050" height="591" src="https://www.youtube-nocookie.com/embed/LOEkvRTRT_A" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<YouTubeEmbed id="LOEkvRTRT_A" {title} />
 
 </div>
 
