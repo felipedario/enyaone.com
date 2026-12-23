@@ -35,6 +35,7 @@ interface Props {
 	ogImageWidth?: number | string;
 	ogImageHeight?: number | string;
 	bodyClass?: string;
+	noindex?: boolean;
 	schemaJson?: Record<string, any> | Array<Record<string, any>>;
 }
 
@@ -46,6 +47,7 @@ const {
 	ogImageWidth,
 	ogImageHeight,
 	bodyClass = "",
+	noindex = false,
 	schemaJson
 } = Astro.props;
 
@@ -127,6 +129,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	<meta name="description" content={description} />
 
 	{canonical && <link rel="canonical" href={canonical} />}
+	{noindex && <meta name="robots" content="noindex" />}
 
 	<meta itemprop="name" content={title}>
 	<meta itemprop="description" content={description}>
