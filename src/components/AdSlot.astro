@@ -1,0 +1,26 @@
+---
+// Fixed AdSense unit with reserved height, so the ad doesn't push the content when it loads.
+// The library itself is loaded once per page by Layout.astro.
+---
+
+<div class="ad-slot">
+	<ins
+		class="adsbygoogle"
+		style="display:block"
+		data-ad-client="ca-pub-6820018585261081"
+		data-ad-slot="6987262141"
+		data-ad-format="rectangle"
+		data-full-width-responsive="false"></ins>
+</div>
+
+<script is:inline>
+	(window.adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+
+<style>
+	.ad-slot {
+		min-height: 280px;
+		margin: 1.5rem 0;
+		text-align: center;
+	}
+</style>

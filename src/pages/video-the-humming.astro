@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's The Humming music video | All Enya videos, live performances";
 const description = "Video for Enya song The Humming. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
@@ -22,7 +23,7 @@ const schemaJson = {
 
 <div id="video-screen">
 
-<iframe width="1050" height="591" src="https://www.youtube-nocookie.com/embed/FOP_PPavoLA" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<YouTubeEmbed id="FOP_PPavoLA" {title} thumb="sd" />
 
 </div>
 

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Wild Child video | All Enya music videos, live performances";
 const description = "Video for Enya song Wild Child. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
@@ -21,7 +22,7 @@ const schemaJson = {
 
 <div id="video-screen">
 
-<iframe width="1050" height="591" src="https://www.youtube-nocookie.com/embed/_wM7A6Eht7s" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<YouTubeEmbed id="_wM7A6Eht7s" {title} />
 
 </div>
 

@@ -1,26 +1,98 @@
 ---
-import asce_ad from '../assets/asce_ad.jpg';
-import awc_ad from '../assets/awc_ad.jpeg';
-import dsy_ad from '../assets/dsy_ad.jpeg';
-import tvboe_ad from '../assets/tvboe_ad.jpeg';
+import { Image } from 'astro:assets';
+import asceAd from '../assets/asce_ad.jpg';
+import awcAd from '../assets/awc_ad.jpeg';
+import dsyAd from '../assets/dsy_ad.jpeg';
+import tvboeAd from '../assets/tvboe_ad.jpeg';
 
-// 1. Extraímos a propriedade .src que contém a URL final gerada pelo Astro
-const imgAsce = asce_ad.src;
-const imgAwc = awc_ad.src;
-const imgDsy = dsy_ad.src;
-const imgTvboe = tvboe_ad.src;
+const mainTitles = [
+  "Experience the magic of the holidays with Enya",
+  "Let Enya's magic embrace your winter season",
+  "Celebrate Christmas enveloped in the magic of Enya",
+  "Immerse yourself in Enya's magic this holiday season",
+  "Surround yourself with the magic of Enya this winter",
+  "Fill your Christmas with the enchanting magic of Enya",
+  "Drift through the festive season wrapped in the magic of Enya",
+  "Warm your winter nights with the timeless magic of Enya",
+  "Bring the gentle magic of Enya into your Christmas celebrations",
+  "Step into a peaceful winter guided by Enya's magic",
+  "Savor the quiet beauty of the holidays with Enya's magic",
+  "Welcome the festive season illuminated by the magic of Enya",
+  "Unwind this holiday season with the serene magic of Enya"
+];
+
+const albums = [
+  {
+    title: "Amarantine Christmas",
+    url: "https://link.amazon/B0h576hdG", 
+    image: asceAd, 
+    phrases: [
+      "Ethereal winter magic featuring exclusive seasonal classics",
+      "Discover the festive charm of this expanded masterpiece",
+      "Let the holiday spirit surround you with celestial vocals"
+    ]
+  },
+  {
+    title: "And Winter Came...",
+    url: "https://link.amazon/B0i0Jhtk9",
+    image: awcAd,
+    phrases: [
+      "A mesmerizing soundtrack for cold and cozy winter nights.",
+      "Embark on a magical winter journey with enchanting melodies.",
+      "Warm your heart with the soundscapes of the coldest season."
+    ]
+  },
+  {
+    title: "Dark Sky Island",
+    url: "https://link.amazon/B067haxXx",
+    image: dsyAd,
+    phrases: [
+      "A breathtaking celestial journey complete with exclusive bonus tracks",
+      "Explore the winter night sky with this stunning deluxe edition",
+      "An ethereal voyage through stars and winter shadows"
+    ]
+  },
+  {
+    title: "The Very Best of Enya",
+    url: "https://link.amazon/B06Z50EO3",
+    image: tvboeAd,
+    phrases: [
+      "The ultimate holiday gift packed with timeless masterpieces",
+      "Share the gift of ethereal music spanning over two decades",
+      "The perfect present featuring her most unforgettable hits"
+    ]
+  },
+];
 ---
 
+<!-- The markup is in the HTML and the script right after it runs before the first
+     paint, so the block doesn't push the page down. Images inside <template> are
+     only downloaded in November and December, when the block is shown. -->
 <div id="holidays-ad-wrapper" class="holidays-ad-wrapper">
-  <h2 id="ad-main-title">Spend the holidays wrapped in the magic of Enya.</h2>
-  
-  <div id="ad-albums-container" class="ad-grid">
-    <!-- Álbuns injetados dinamicamente via JS -->
-  </div>
+  <template id="holidays-ad-template">
+    <h2 id="ad-main-title">{mainTitles[0]}</h2>
+
+    <div id="ad-albums-container" class="ad-grid">
+      {albums.map((album) => (
+        <a href={album.url} class="ad-item" target="_blank" rel="nofollow sponsored noopener">
+          <Image
+            src={album.image}
+            alt=""
+            widths={[160, 320]}
+            sizes="(min-width: 800px) 260px, 30vw"
+            width="320"
+            height="320"
+            loading="eager"
+          />
+          <h3>{album.title}</h3>
+          <p data-phrases={JSON.stringify(album.phrases)}>{album.phrases[0]}</p>
+        </a>
+      ))}
+    </div>
+  </template>
 </div>
 
 <style>
-  /* Mantenha todo o seu CSS exatamente como estava */
   .holidays-ad-wrapper {
     display: none;
     margin: 0 1rem 2rem;
@@ -55,7 +127,9 @@ const imgTvboe = tvboe_ad.src;
     border-radius: var(--radius-sm);
     margin-bottom: 15px;
     width: 100% !important;
-    height: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1;
+    object-fit: cover;
     box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   }
 
@@ -104,124 +178,37 @@ const imgTvboe = tvboe_ad.src;
 
 </style>
 
-<!-- 2. Passamos as variáveis geradas no frontmatter para o script cliente -->
-<script define:vars={{ imgAsce, imgAwc, imgDsy, imgTvboe }}>
-  const mainTitles = [
-    "Experience the magic of the holidays with Enya",
-    "Let Enya's magic embrace your winter season",
-    "Celebrate Christmas enveloped in the magic of Enya",
-    "Immerse yourself in Enya's magic this holiday season",
-    "Surround yourself with the magic of Enya this winter",
-    "Fill your Christmas with the enchanting magic of Enya",
-    "Drift through the festive season wrapped in the magic of Enya",
-    "Warm your winter nights with the timeless magic of Enya",
-    "Bring the gentle magic of Enya into your Christmas celebrations",
-    "Step into a peaceful winter guided by Enya's magic",
-    "Savor the quiet beauty of the holidays with Enya's magic",
-    "Welcome the festive season illuminated by the magic of Enya",
-    "Unwind this holiday season with the serene magic of Enya"
-  ];
+<script is:inline define:vars={{ mainTitles }}>
+  (function () {
+    // Novembro = 10, Dezembro = 11 (UTC); no localhost aparece sempre
+    const month = new Date().getUTCMonth();
+    const isLocalhost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    if (!isLocalhost && month !== 10 && month !== 11) return;
 
-  const albums = [
-    {
-      title: "Amarantine Christmas",
-      url: "https://link.amazon/B0h576hdG", 
-      image: imgAsce, 
-      phrases: [
-        "Ethereal winter magic featuring exclusive seasonal classics",
-        "Discover the festive charm of this expanded masterpiece",
-        "Let the holiday spirit surround you with celestial vocals"
-      ]
-    },
-    {
-      title: "And Winter Came...",
-      url: "https://link.amazon/B0i0Jhtk9",
-      image: imgAwc,
-      phrases: [
-        "A mesmerizing soundtrack for cold and cozy winter nights.",
-        "Embark on a magical winter journey with enchanting melodies.",
-        "Warm your heart with the soundscapes of the coldest season."
-      ]
-    },
-    {
-      title: "Dark Sky Island",
-      url: "https://link.amazon/B067haxXx",
-      image: imgDsy,
-      phrases: [
-        "A breathtaking celestial journey complete with exclusive bonus tracks",
-        "Explore the winter night sky with this stunning deluxe edition",
-        "An ethereal voyage through stars and winter shadows"
-      ]
-    },
-    {
-      title: "The Very Best of Enya",
-      url: "https://link.amazon/B06Z50EO3",
-      image: imgTvboe,
-      phrases: [
-        "The ultimate holiday gift packed with timeless masterpieces",
-        "Share the gift of ethereal music spanning over two decades",
-        "The perfect present featuring her most unforgettable hits"
-      ]
-    }
-  ];
+    const pick = (array) => array[Math.floor(Math.random() * array.length)];
 
-  const themeColors = {
-    titleColors: ['var(--brand-primary)', 'var(--link-color)', 'var(--text-primary)'],
-    radiuses: ['var(--radius-sm)', 'var(--radius-md)', 'var(--radius-lg)']
-  };
-
-  function getRandomItem(array) {
-    return array[Math.floor(Math.random() * array.length)];
-  }
-
-  function shuffleArray(array) {
-    const newArray = [...array];
-    for (let i = newArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
-    }
-    return newArray;
-  }
-
-  function renderHolidaysAd() {
     const wrapper = document.getElementById('holidays-ad-wrapper');
-    const titleEl = document.getElementById('ad-main-title');
-    const containerEl = document.getElementById('ad-albums-container');
-    
-    if (!wrapper || !titleEl || !containerEl) return;
+    const content = document.getElementById('holidays-ad-template').content.cloneNode(true);
+    const title = content.getElementById('ad-main-title');
+    const grid = content.getElementById('ad-albums-container');
+    const radius = pick(['var(--radius-sm)', 'var(--radius-md)', 'var(--radius-lg)']);
 
-    // Verificação de data UTC (Novembro = 10, Dezembro = 11)
-    const now = new Date();
-    const currentMonth = now.getUTCMonth();
-    
-    // Verifica se o site está a correr no localhost ou IP local
-    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
-    
-    // Se NÃO for localhost e o mês NÃO for novembro (10) ou dezembro (11), interrompe
-    if (!isLocalhost && currentMonth !== 10 && currentMonth !== 11) {
-      return; 
+    title.textContent = pick(mainTitles);
+    title.style.color = pick(['var(--brand-primary)', 'var(--link-color)', 'var(--text-primary)']);
+
+    const items = [...grid.children];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
     }
+    items.forEach((item) => {
+      const phrase = item.querySelector('p');
+      phrase.textContent = pick(JSON.parse(phrase.dataset.phrases));
+      item.querySelector('img').style.borderRadius = radius;
+      grid.append(item);
+    });
 
-    // Liberta a exibição do anúncio
+    wrapper.append(content);
     wrapper.style.display = 'block';
-
-    const randomRadius = getRandomItem(themeColors.radiuses);
-    wrapper.style.borderRadius = randomRadius;
-    titleEl.style.color = getRandomItem(themeColors.titleColors);
-    
-    titleEl.textContent = getRandomItem(mainTitles);
-
-    const shuffledAlbums = shuffleArray(albums);
-
-    containerEl.innerHTML = shuffledAlbums.map(album => `
-      <a href="${album.url}" class="ad-item" target="_blank" rel="noopener noreferrer">
-        <img src="${album.image}" alt="${album.title}" style="border-radius: ${randomRadius};" />
-        <h3>${album.title}</h3>
-        <p>${getRandomItem(album.phrases)}</p>
-      </a>
-    `).join('');
-  }
-
-  renderHolidaysAd();
-  document.addEventListener('astro:page-load', renderHolidaysAd);
+  })();
 </script>

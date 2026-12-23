@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import AdSlot from "../components/AdSlot.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Trains and Winter Rains music video | All Enya music videos";
 const description = "Video for Enya song Trains and Winter Rains. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
@@ -16,30 +18,11 @@ const schemaJson = {
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
-  <div id="content">
-
-
-    <main id="main">
       <h1>Trains and Winter Rains, 2008 <small>Dir. by Rob O'Connor</small></h1>
-
-<div class="ads-2016">
-<!-- EnyaLyrics2016 Responsivo -->
-<!-- adsbygoogle.js is already loaded (deferred) once per page from Layout.astro;
-     this push runs through the same Partytown worker instead of loading a
-     second, render-blocking copy of the library. -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-6820018585261081"
-     data-ad-slot="6987262141"
-     data-ad-format="auto"></ins>
-<script type="text/partytown">
-(adsbygoogle = window.adsbygoogle || []).push({});
-</script>
-</div>
 
 <div id="video-screen">
 
-<iframe width="1050" height="591" src="https://www.youtube-nocookie.com/embed/cuDDPF6vE6Y" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<YouTubeEmbed id="cuDDPF6vE6Y" {title} />
 
 </div>
 
@@ -51,12 +34,8 @@ const schemaJson = {
 
 <p>"Trains and Winter Rains" is a single by Irish musician Enya, the first to be taken from the album And Winter Came.... The BBC Radio 2 show Wake up to Wogan was given the world exclusive to the new song, which aired on the 29 September 2008. The song features Agnus Dei, a Christian verse commonly heard in churches. </p>
 
+<AdSlot />
+
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 
-</div>
-
-</div>
-    </main>
-
-  </div>
 </Layout>

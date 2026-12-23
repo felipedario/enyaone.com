@@ -2,15 +2,23 @@
 import enya2023Adwr from '../assets/enya-2023-adwr.jpg';
 import enya2023Tmot from '../assets/enya-2023-tmot.jpg';
 
-import '@fontsource/alegreya/400.css';
-import '@fontsource/alegreya/400-italic.css';
-import '@fontsource/alegreya/700.css';
-import '@fontsource/alegreya/700-italic.css';
+import '@fontsource/alegreya/latin-ext-400.css';
+import '@fontsource/alegreya/latin-400.css';
+import '@fontsource/alegreya/latin-ext-400-italic.css';
+import '@fontsource/alegreya/latin-400-italic.css';
+import '@fontsource/alegreya/latin-ext-700.css';
+import '@fontsource/alegreya/latin-700.css';
+import '@fontsource/alegreya/latin-ext-700-italic.css';
+import '@fontsource/alegreya/latin-700-italic.css';
 
-import '@fontsource/lato/400.css';
-import '@fontsource/lato/400-italic.css';
-import '@fontsource/lato/700.css';
-import '@fontsource/lato/700-italic.css';
+import '@fontsource/lato/latin-ext-400.css';
+import '@fontsource/lato/latin-400.css';
+import '@fontsource/lato/latin-ext-400-italic.css';
+import '@fontsource/lato/latin-400-italic.css';
+import '@fontsource/lato/latin-ext-700.css';
+import '@fontsource/lato/latin-700.css';
+import '@fontsource/lato/latin-ext-700-italic.css';
+import '@fontsource/lato/latin-700-italic.css';
 
 import alegreya400 from '@fontsource/alegreya/files/alegreya-latin-400-normal.woff2?url';
 import alegreya400Italic from '@fontsource/alegreya/files/alegreya-latin-400-italic.woff2?url';
@@ -89,8 +97,11 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
   // after the initial load, so this is safe to defer.
   function loadDeferredThirdParties() {
     var adsense = document.createElement('script');
-    adsense.type = 'text/partytown';
+    // Runs on the main thread: AdSense doesn't support Partytown and fails
+    // there when reading its own settings, such as the one below.
     adsense.async = true;
+    // Anchor ads only at the bottom, so they never push the page down
+    adsense.setAttribute('data-overlays', 'bottom');
     adsense.crossOrigin = 'anonymous';
     adsense.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820018585261081';
     document.head.appendChild(adsense);
