@@ -17,6 +17,11 @@ const canonical = "https://www.enyaone.com/enya-biography/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
+// Recalculated on every build
+const today = new Date();
+const hadBirthday = today.getMonth() > 4 || (today.getMonth() === 4 && today.getDate() >= 17);
+const age = today.getFullYear() - 1961 - (hadBirthday ? 0 : 1);
+
 const schemaJson = {
 	"@context": "https://schema.org",
 	"@type": "ProfilePage",
@@ -29,11 +34,7 @@ const schemaJson = {
 
 <h1>Who is Enya? Biography and profile</h1>
 
-<p><strong>Eithne Pádraigín Ní Bhraonáin</strong> (anglicised as <strong>Enya Patricia Brennan</strong>) was born on <strong>17 May 1961</strong>.</p> 
-
-<p>Known professionally as <strong>Enya</strong>, she is a legendary Irish singer, songwriter, record producer, and musician.</p>
-
-<p>With an estimated <strong>80 million albums sold worldwide</strong>, she ranks as the best-selling Irish solo artist in history, second only to the band <strong>U2</strong>.</p>
+<p><strong>Eithne Pádraigín Ní Bhraonáin</strong> (anglicised as Enya Patricia Brennan) was born on 17 May 1961. Known professionally as Enya, she is an Irish singer, songwriter, record producer and musician. With an estimated 80 million albums sold worldwide, she is the best-selling Irish solo artist in history and, among all Irish acts, is second only to the band U2.</p>
 
 <a class="new-amazon-album-link right-amazon-album-link" href="https://amzn.to/3SU09Xt" rel="nofollow sponsored noopener" target="_blank">
     <Image title="Audio, images and low prices at Amazon" src={enyaBio} alt="The Very Best of Enya album" width="300" height="300" /> 
@@ -41,7 +42,7 @@ const schemaJson = {
 
 <strong>Contents</strong>
 <ul>
-    <li><a href="#faq"><strong>FAQ</strong>: Frequently Asked Questions</a></li>
+    <li><a href="#faq">FAQ: Frequently Asked Questions</a></li>
     <li><a href="#Musical_upbringing_and_Clannad">Musical upbringing and Clannad</a></li>
     <li><a href="#Solo_career">Solo career</a></li>
     <li><a href="#International_Breakthrough">International Breakthrough</a></li>
@@ -53,79 +54,20 @@ const schemaJson = {
     <li><a href="#awards">Awards</a></li>
 </ul>
 
-<h2>Enya's biography</h2>
+<h2>Enya's biography at a glance</h2>
 
-<h3>Early Life and the Formation of "The Trio"</h3>
+<p>Enya grew up in a family of musicians in Gweedore, County Donegal. In 1980 she joined her siblings' folk band, <a href="/enya-clannad/">Clannad</a>, and in 1982 she left it to start a solo career with the band's manager and producer, <a href="/roma-ryan-nicky/">Nicky Ryan</a>, and his wife, the lyricist <a href="/roma-ryan-nicky/">Roma Ryan</a>. The three founded Aigle Music and worked together on all of her solo albums.</p>
 
-<p>Enya's musical journey began in <strong>Gweedore, County Donegal, Ireland</strong>.</p> 
+<p>Inspired by Phil Spector's "Wall of Sound", Nicky Ryan encouraged Enya to layer many recordings of her own voice into a choral effect. Combined with Celtic, classical and ambient influences and with Roma Ryan's lyrics, it became her signature sound.</p>
 
-<p>Born into a deeply musical family, her father Leo led an Irish showband before opening <strong>Leo's Tavern</strong>, while her mother Máire was a music teacher.</p> 
+<p>Her debut album, <a href="/enya-album/"><em>Enya</em></a> (1987), led to a contract with Warner Music that gave her full artistic freedom and no strict deadlines. <a href="/watermark/"><em>Watermark</em></a> (1988) and its single <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a> made her famous worldwide, and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000), with <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>, became the best-selling new-age album in history. Her latest studio album is <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015).</p>
 
-<p>In <strong>1980</strong>, she joined her siblings' successful folk band, <a href="/enya-clannad/">Clannad</a>, providing keyboards and backing vocals for two albums.</p> 
-
-<p>By <strong>1982</strong>, Enya felt musically restricted and decided to forge a solo path.</p> 
-
-<p>She formed an unbreakable partnership with Clannad's former manager/producer, <strong>Nicky Ryan</strong>, and his wife, lyricist <strong>Roma Ryan</strong>. Together, they formed <strong>Aigle Music</strong> and built a home recording facility.</p>
-
-<h3>Developing the Signature Sound</h3>
-
-<p>Living with the Ryans in Artane, Dublin, Enya spent years meticulously developing her signature style.</p> 
-
-<p>Inspired by Phil Spector's "Wall of Sound," Nicky Ryan encouraged Enya to layer dozens of her own vocal tracks to create a massive, sweeping choral effect.</p> 
-
-<p>This technique seamlessly blended <strong>new age, Celtic, classical, and ambient</strong> influences.</p> 
-
-<p>Coupled with Roma Ryan's poetic lyrics, Enya's music transcended borders, eventually featuring tracks recorded in ten different languages.</p>
+<p>Enya guards her privacy and has never undertaken a solo concert tour. Even so, she has 26.5 million certified album sales in the United States alone. Her awards include four Grammys, six World Music Awards and an Ivor Novello Award for International Achievement.</p>
 
 <blockquote>
     <p>For me this career and that I am privileged to do a job I love to do, means really, really much. I would never change any moment from my life. When making music I sink myself into the process as deeply as I can and forget all of the success.</p>
     <em>Enya</em>
 </blockquote>
-
-<h3>Soundtracks and Signing with Warner</h3>
-
-<p>Enya's earliest solo commissions included soundtrack work for the film <a href="/enya-other/"><em>The Frog Prince</em></a> (1984).</p> 
-
-<p>She soon secured a major project scoring the 1987 BBC documentary series <a href="/the-celts/"><em>The Celts</em></a>.</p> 
-
-<p>The documentary's music was released as her debut solo album, <a href="/the-celts/"><em>Enya</em></a> (1987), which caught the attention of Warner Music UK chairman Rob Dickins.</p> 
-
-<p>Signing with Warner granted Enya complete artistic freedom, minimal label interference, and no strict deadlines.</p> 
-
-<h3>Global Stardom</h3>
-
-<p>The critical and commercial success of <a href="/watermark/"><em>Watermark</em></a> (1988) propelled her to worldwide fame.</p> 
-
-<p>Driven by the international top-10 hit single <strong>"Orinoco Flow"</strong>, the album sold over <strong>8 million copies</strong>.</p> 
-
-<p>This success established a pattern of multi-million selling releases:</p>
-<ul>
-    <li><a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991): Won her first Grammy and sold over 10 million copies.</li>
-    <li><a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a> (1995): Won a Grammy for Best New Age Album.</li>
-    <li><a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000): Her best-selling album, moving an estimated 16 million copies globally.</li>
-</ul>
-
-<p>Sales of <em>A Day Without Rain</em> and its lead single, <strong>"Only Time"</strong>, skyrocketed in the United States following its prominent use in media coverage of the September 11 attacks.</p> 
-
-<p>Following <a href="/enya-amarantine/"><em>Amarantine</em></a> (2005) and <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008), Enya took an extended break from the studio.</p> 
-
-<p>She finally returned to music in 2012, eventually releasing <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> in 2015.</p>
-
-<h3>Record-Breaking Achievements</h3>
-
-<p><strong>Enya is known for her immense privacy and has never undertaken a solo concert tour.</strong></p> 
-
-<p>Despite this, she has sold an estimated <strong>80 million records worldwide</strong>, with 26.5 million certified albums in the United States alone.</p> 
-
-<p><a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> remains the bestselling new-age album in history.</p> 
-
-<p>Her prestigious industry accolades include:</p>
-<ul>
-    <li><strong>Four Grammy Awards</strong> for Best New Age Album.</li>
-    <li><strong>Six World Music Awards</strong>, including World's Best Selling Female Artist.</li>
-    <li>An <strong>Academy Award</strong> and <strong>Golden Globe Award</strong> nomination for "<a href="/the-lord-of-the-rings/">May It Be</a>", written for <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001).</li>
-    <li>An <strong>Ivor Novello Award</strong> for International Achievement.</li>
-</ul>
 
 <p><a rel="nofollow sponsored noopener" target="_blank" href="https://amzn.to/38qoPzQ">Download or stream Enya songs</a></p>
 
@@ -137,55 +79,42 @@ const schemaJson = {
 
 <h2>Profile</h2>
 
-<p><strong>Full name:</strong> Eithne Patricia Ní Bhraonáin</p> 
+<p><strong>Full name:</strong> Eithne Pádraigín Ní Bhraonáin</p>
+
 <p><strong>Birthday:</strong> 17 May 1961</p>
+
 <p><strong>Place of birth:</strong> Dore, Gweedore (Gaoth Dobhair), County Donegal, Ireland</p>
+
 <p><strong>Parents:</strong> Leopold "Leo" and Máire "Baba" Brennan</p>
+
 <p><strong>Siblings:</strong> Four brothers (Ciarán, Pól, Leon, Bartley) and four sisters (Máire/Moya, Deirdre, Olive, Brídín)</p>
-<p><strong>Mother language:</strong> Irish Gaelic</p>
 
-<h3 id="Musical_upbringing_and_Clannad">Musical upbringing and Clannad</h2>
+<p><strong>First language:</strong> Irish Gaelic</p>
 
-<p>Eithne Patricia Ní Bhraonáin was the fifth of nine children born into a highly artistic family.</p> 
+<h3 id="Musical_upbringing_and_Clannad">Musical upbringing and Clannad</h3>
 
-<p>Her maternal grandparents performed in a band throughout Ireland, deeply rooting her in a musical heritage.</p> 
+<p>Eithne Pádraigín Ní Bhraonáin was the sixth of nine children born into a highly artistic family. Her maternal grandparents performed in a band throughout Ireland, deeply rooting her in a musical heritage. Her father, Leo Brennan, led the Slieve Foy showband before purchasing a local pub in 1968, famously naming it Leo's Tavern.</p>
 
-<p>Her father, <strong>Leo Brennan</strong>, led the Slieve Foy showband before purchasing a local pub in 1968, famously naming it <strong>Leo's Tavern</strong>.</p> 
-
-<p>Her mother, <strong>Máire</strong>, was a former dance band musician who became a music teacher and choir director at the local comprehensive school.</p> 
-
-<p>At age 11, Enya attended <strong>Loreto College</strong>, a strict convent boarding school in Milford, paid for by her grandfather.</p> 
-
-<p>There, she developed a profound love for classical music, art, Latin, and watercolor painting.</p>
+<p>Her mother, Máire, was a former dance band musician who became a music teacher and choir director at the local comprehensive school. At age 11, Enya attended Loreto College, a strict convent boarding school in Milford, paid for by her grandfather. There, she developed a profound love for classical music, art, Latin, and watercolour painting.</p>
 
 <h3>Joining the Family Band</h3>
 
-<p>In <strong>1980</strong>, instead of pursuing a university music degree, Enya accepted an invitation to join her family's Celtic folk band, <a href="/enya-clannad/">Clannad</a>.</p> 
+<p>In 1980, instead of pursuing a university music degree, Enya accepted an invitation to join her family's Celtic folk band, <a href="/enya-clannad/">Clannad</a>. The band already featured her older siblings Máire (Moya), Pól, and Ciarán, alongside her twin uncles Noel and Pádraig Duggan. Invited by Clannad's sound engineer and manager, Nicky Ryan, Enya provided backing vocals and played the Wurlitzer electric piano and Prophet 5 synthesizer.</p>
 
-<p>The band already featured her older siblings Máire (Moya), Pól, and Ciarán, alongside her twin uncles Noel and Pádraig Duggan.</p> 
-
-<p>Invited by Clannad's sound engineer and manager, <strong>Nicky Ryan</strong>, Enya provided backing vocals and played the Wurlitzer electric piano and Prophet 5 synthesizer.</p> 
-
-<p>She contributed to two of Clannad's albums: <em>Crann Úll</em> (1980) and <em>Fuaim</em> (1981).</p> 
-
-<p>Despite touring Europe, Enya was considered a "hired hand" rather than a permanent fixture. Seeking creative independence, she left the group in <strong>1982</strong> alongside Nicky and Roma Ryan.</p>
+<p>She contributed to two of Clannad's albums: <em>Crann Úll</em> (1980) and <em>Fuaim</em> (1982). Despite touring Europe, Enya was considered a "hired hand" rather than a permanent fixture. Seeking creative independence, she left the group in 1982 alongside Nicky and Roma Ryan.</p>
 
 <blockquote>
     <p>I joined my family's band, Clannad, as a teenager in 1980 to sing harmonies and play keyboards, but it wasn't musically challenging for me; I felt like an outsider. ... My split from Clannad two years later caused a conflict of loyalty for a time, because I went off with their manager Nicky Ryan, who had asked me to join Clannad in the first place.</p>
     <em>Enya</em>
 </blockquote>
 
-<h3 id="Solo_career">Solo career</h2>
+<h3 id="Solo_career">Solo career</h3>
 
 <a class="new-amazon-album-link" href="/video-i-want-tomorrow/">
 <Image src={iwt} alt="" width="300" height="300" /> Enya in the music video for "I Want Tomorrow", from The Celts documentary.
-</div>
+</a>
 
-<p>Enya recorded two early solo instrumental tracks, "An Ghaoth Ón Ghrian" ("The Solar Wind") and <a href="/watermark/#Miss_Claire_Remembers">"Miss Clare Remembers"</a>.</p> 
-
-<p>These debuted on a 1983 demo compilation tape titled <em>Touch Travel</em>.</p> 
-
-<p>She received her first solo credit as <strong>Enya</strong> (adapting the phonetic spelling of Eithne) for her soundtrack work on the 1984 film <em>The Frog Prince</em>.</p> 
+<p>Enya recorded two early solo instrumental tracks, "An Ghaoth Ón Ghrian" ("The Solar Wind") and <a href="/watermark/#Miss_Clare_Remembers">"Miss Clare Remembers"</a>. Recorded in 1983, they came out on the 1984 compilation cassette <em>Touch Travel</em>. She received her first solo credit as Enya (adapting the phonetic spelling of Eithne) for her soundtrack work on the 1985 film <em>The Frog Prince</em>.</p>
 
 <p>In 1987, Enya provided a spoken Gaelic reading of Psalms 91:11-13 for Sinéad O'Connor's debut album, <em>The Lion and the Cobra</em>, appearing on the track "Never Get Old".</p>
 
@@ -194,17 +123,11 @@ const schemaJson = {
     <em>Enya</em>
 </blockquote>
 
-<p>Enya's major solo stepping stone came when she was commissioned to score the 1986 <a href="/the-celts-documentary/">BBC television documentary <em>The Celts</em></a>.</p> 
+<p>Enya's major solo stepping stone came when she was commissioned to score the 1987 <a href="/the-celts-documentary/">BBC television documentary <em>The Celts</em></a>. This evocative music became her first solo studio album, <a href="/enya-album/"><em>Enya</em> (1987)</a>, released by BBC Records, though it initially attracted little mainstream attention.</p>
 
-<p>This evocative music became her first solo studio album, <a href="/enya-album/"><em>Enya</em> (1987)</a>, released by BBC Records, though it initially attracted little mainstream attention.</p>
+<h3 id="International_Breakthrough">International breakthrough</h3>
 
-<h3 id="International_Breakthrough">International breakthrough</h2>
-
-<p>Enya's true international breakthrough arrived in <strong>1988</strong> after she signed with Warner Music UK.</p> 
-
-<p>She released the landmark album <a href="/watermark/"><em>Watermark</em></a>, heavily driven by the surprise hit <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a>.</p> 
-
-<p>The single unexpectedly topped the UK charts, and the album ultimately sold over <strong>8 million copies</strong>.</p>
+<p>Enya's true international breakthrough arrived in 1988 after she signed with Warner Music UK. She released the landmark album <a href="/watermark/"><em>Watermark</em></a>, heavily driven by the surprise hit <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a>. The single unexpectedly topped the UK charts, and the album ultimately sold over 8 million copies.</p>
 
 <blockquote>
     <p>The success of Watermark surprised me. I never thought of music as something commercial; it was something very personal to me... The writing of a melody is an emotional moment; success doesn't make it easy.</p>
@@ -213,13 +136,7 @@ const schemaJson = {
 
 <h3>Cementing Her Cinematic Sound</h3>
 
-<p>Three years later, she returned with the massively successful <a href="/shepherd-moons/"><em>Shepherd Moons</em> (1991)</a>.</p> 
-
-<p>The album sold over 10 million copies worldwide and earned Enya her first <strong>Grammy Award for Best New Age Album</strong>.</p> 
-
-<p>Her atmospheric sound became highly sought after by Hollywood filmmakers.</p> 
-
-<p>Key soundtrack placements during this era include:</p>
+<p>Three years later, she returned with the massively successful <a href="/shepherd-moons/"><em>Shepherd Moons</em> (1991)</a>. By July 1994 the album had sold seven million copies worldwide and earned Enya her first Grammy Award for Best New Age Album. Her atmospheric sound became highly sought after by Hollywood filmmakers. Key soundtrack placements during this era include:</p>
 <ul>
     <li><strong>L.A. Story (1991)</strong>: Featured <a href="/watermark/#On_Your_Shore">"On Your Shore"</a>, <a href="/watermark/#Exile">"Exile"</a>, and <a href="/the-celts/#Epona">"Epona"</a>.</li>
     <li><strong>Toys (1992)</strong>: Featured the rhythmic <a href="/shepherd-moons/#Ebud%E6">"Ebudae"</a>.</li>
@@ -227,80 +144,44 @@ const schemaJson = {
     <li><strong>Far and Away (1992)</strong>: Featured <a href="/enya-other/#Book_Of_Days_English_Lyric">"Book Of Days"</a>.</li>
 </ul>
 
-<p>In 1992, Warner released a digitally remastered version of her debut album, renaming it <a href="/the-celts/"><em>The Celts</em></a>.</p> 
+<p>In 1992, Warner released a digitally remastered version of her debut album, renaming it <a href="/the-celts/"><em>The Celts</em></a>. In 1995, she released her fourth studio album, <a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a>, which also won a Grammy. In 1997, Enya celebrated her first decade of success with a greatest hits collection, <a href="/paint-the-sky-with-stars/"><em>Paint The Sky With Stars: The Best of Enya</em></a>. This compilation featured two brand new tracks: <a href="/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars">"Paint the Sky With Stars"</a> and <a href="/paint-the-sky-with-stars/#Only_If...">"Only If..."</a>.</p>
 
-<p>Four years later, she released her fourth studio album, <a href="/the-memory-of-trees/"><em>The Memory of Trees</em> (1995)</a>, which also won a Grammy.</p>
+<h3 id="Return_and_A_Day_Without_Rain">Return and <em>A Day Without Rain</em></h3>
 
-<p>In 1997, Enya celebrated her first decade of success with a greatest hits collection, <a href="/paint-the-sky-with-stars/"><em>Paint The Sky With Stars: The Best of Enya</em></a>.</p> 
+<p>Following a deliberate five-year break, Enya released <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> in late 2000. Peaking at number 2 on the US Billboard 200, it remains Enya's most commercially successful album to date. The album's emotional depth resonated deeply following the 11 September 2001 attacks. Her poignant track <a href="/a-day-without-rain/#Only_Time">"Only Time"</a> became the unofficial anthem for media coverage surrounding the tragedy.</p>
 
-<p>This compilation featured two brand new tracks: <a href="/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars">"Paint the Sky With Stars"</a> and <a href="/paint-the-sky-with-stars/#Only_If...">"Only If..."</a>.</p>
+<p>Though she initially frowned upon bootlegged remixes featuring news soundbites, Enya eventually released an official charity mix of "Only Time" to raise funds for 9/11 widows and children. The sombre association with 9/11 often clashed with her other projects at the time.</p>
 
-<h3 id="Return_and_A_Day_Without_Rain">Return and <em>A Day Without Rain</em></h2>
-
-<p>Following a deliberate five-year break, Enya released <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> in late <strong>2000</strong>.</p> 
-
-<p>Peaking at <strong>#2 on the US Billboard 200</strong>, it remains Enya's most commercially successful album to date.</p> 
-
-<p>The album's emotional depth resonated deeply following the <strong>September 11, 2001 attacks</strong>.</p> 
-
-<p>Her poignant track <a href="/a-day-without-rain/#Only_Time">"Only Time"</a> became the unofficial anthem for media coverage surrounding the tragedy.</p> 
-
-<p>Though she initially frowned upon bootlegged remixes featuring news soundbites, Enya eventually released an official charity mix of "Only Time" to raise funds for 9/11 widows and children.</p>
-
-<p>The somber association with 9/11 often clashed with her other projects at the time.</p> 
-
-<p>During a 2002 CNN appearance, producers overlayed images of war while she performed "<a href="/enya-other/#May_It_Be">May It Be</a>", a song written specifically for <a href="/the-lord-of-the-rings/"><em>The Lord Of The Rings: The Fellowship Of The Ring</em></a>.</p>
+<p>During a 2002 CNN appearance, producers overlaid images of war while she performed "<a href="/enya-other/#May_It_Be">May It Be</a>", a song written specifically for <a href="/the-lord-of-the-rings/"><em>The Lord Of The Rings: The Fellowship Of The Ring</em></a>.</p>
 
 <blockquote>
     <p>There is no formula to it because writing every song, for me, is a little journey. The first note has to lift you and make you go, 'What's this?' You play C, but why is it that one day it leads to G and it didn't yesterday? I don't know. It's everything. It's the walk you take in the morning, it's the night before, the meeting with people, landscapes, the chats, all of that evolves in some way into melody, but I'm not sure how it's going to happen. I'm dealing with the unknown all the time and that is exciting.</p>
     <em>Enya</em>
 </blockquote>
 
-<p>Because she records every vocal layer manually, Enya is a self-admittedly slow worker.</p> 
+<p>Because she records every vocal layer manually, Enya is a self-admittedly slow worker. Fans often endure waits of up to five years between new studio albums. In September 2004, a new song called <a href="/enya-amarantine/#Sumiregusa_Wild_Violet">"Sumiregusa" ("Wild Violet")</a> debuted in a Japanese Panasonic commercial. Warner Music Japan mistakenly announced an upcoming November album release, which Enya's team quickly retracted via her official website.</p>
 
-<p>Fans often endure waits of up to five years between new studio albums.</p> 
+<h3 id="1998">2005–2007: Amarantine and Christmas recordings</h3>
 
-<p>In September 2004, a new song called <a href="/enya-amarantine/#Sumiregusa_Wild_Violet">"Sumiregusa" ("Wild Violet")</a> debuted in a Japanese Panasonic commercial.</p> 
+<p>Her sixth studio album, <a href="/enya-amarantine/"><em>Amarantine</em></a>, was finally released in November 2005. The album was a critical success, winning the 2007 Grammy Award for Best New Age Album. Enya followed this by releasing several Christmas-themed recordings in 2006. The EP <em>Sounds of the Season</em> was released in the United States via a partnership with NBC and Target.</p>
 
-<p>Warner Music Japan mistakenly announced an upcoming November album release, which Enya's team quickly retracted via her official website.</p>
-
-<h3 id="1998">1998–2007: A Day Without Rain and Amarantine</h2>
-
-<p>Her sixth studio album, <a href="/enya-amarantine/"><em>Amarantine</em></a>, was finally released in <strong>November 2005</strong>.</p> 
-
-<p>The album was a critical success, winning the <strong>2007 Grammy Award for Best New Age Album</strong>.</p> 
-
-<p>Enya followed this by releasing several Christmas-themed recordings in 2006.</p> 
-
-<p>The EP <em>Sounds of the Season</em> was released in the United States via a partnership with NBC and Target.</p> 
-
-<p>It featured classic carols like "Adeste Fideles" and "We Wish You a Merry Christmas," alongside two original tracks, "Christmas Secrets" and "The Magic of the Night".</p>
+<p>It featured classic carols like "Adeste Fideles" and "We Wish You a Merry Christmas", alongside two original tracks, "Christmas Secrets" and "The Magic of the Night".</p>
 
 <blockquote>
     <p>Amarantine is an ancient word, which means eternity. The poets describe an undying flower with that word, and I fell in love with that idea ... For me that word suited rhythmically to the refrain of the piece. A-ma-ran-ti-ne. In our website the fans tried to guess something super-romantic to be the album's name, but this word was obviously never guessed by anyone.</p>
     <em>Enya</em>
 </blockquote>
 
-<p>By late November 2006, special editions of <em>Amarantine</em> hit global markets.</p> 
-
-<p>North America received <a href="/enya-other/"><em>Amarantine - Special Christmas Edition</em></a>, featuring a bonus disc of holiday tracks.</p> 
-
-<p>The UK edition included postcards and a copy of Roma Ryan's companion book, <em>Water Shows the Hidden Heart</em>.</p> 
-
-<p>Canadian fans could purchase a standalone EP titled <a href="/enya-other/"><em>Christmas Secrets</em></a>.</p>
+<p>By late November 2006, special editions of <em>Amarantine</em> hit global markets. North America received <a href="/enya-other/"><em>Amarantine - Special Christmas Edition</em></a>, featuring a bonus disc of holiday tracks. The UK edition included postcards and a copy of Roma Ryan's companion book, <em>Water Shows the Hidden Heart</em>. Canadian fans could purchase a standalone EP titled <a href="/enya-other/"><em>Christmas Secrets</em></a>.</p>
 
 <div class="new-amazon-album-link">
 <Image src={grammy200705} alt="" width="300" height="300" />
 Enya in 2007 Grammy Awards
 </div>
 
-<p>By mid-2007, Enya's total worldwide sales surpassed <strong>70 million albums</strong>.</p> 
+<p>By mid-2007, Enya's total worldwide sales surpassed 70 million albums. Her incredible financial success without ever touring prompted a US businessperson to coin the term "enyanomics". In the summer of 2007, she received two major academic honours.</p>
 
-<p>Her incredible financial success without ever touring prompted a US businessperson to coin the term <strong>"enyanomics"</strong>.</p> 
-
-<p>In the summer of 2007, she received two major academic honors.</p> 
-
-<p>She was awarded an honorary <strong>Doctor of Music</strong> from the National University of Ireland, Galway on June 29, followed by an honorary <strong>Doctor of Letters</strong> from the University of Ulster on July 10.</p>
+<p>She was awarded an honorary Doctor of Music from the National University of Ireland, Galway on 29 June, followed by an honorary Doctor of Letters from the University of Ulster on 10 July.</p>
 
 <div style="clear:both"></div>
 
@@ -311,29 +192,15 @@ Enya in 2007 Grammy Awards
     Enya in a promotional photo for the Amarantine album.
 </a>
 
-<p>Enya initially planned to record an album of standard Christmas hymns for late 2007.</p> 
+<p>Enya initially planned to record an album of standard Christmas hymns for late 2007. Instead, the project evolved into a winter-themed studio album, <em>And Winter Came...</em> (2008). The album included the tribute track "My! My! Time Flies!", dedicated to the late Irish guitarist Jimmy Faulkner. This track marked the first time a prominent guitar solo was used on an Enya song since her 1987 debut.</p>
 
-<p>Instead, the project evolved into a fully-fledged winter-themed studio album, <strong><em>And Winter Came...</em> (2008)</strong>.</p> 
-
-<p>The album included the tribute track "My! My! Time Flies!", dedicated to the late Irish guitarist Jimmy Faulkner.</p> 
-
-<p>This track marked the first time a prominent guitar solo was used on an Enya song since her 1987 debut.</p> 
-
-<p><em>And Winter Came...</em> sold almost <strong>3.5 million copies worldwide</strong> by 2011.</p>
+<p><em>And Winter Came...</em> had sold more than three million copies worldwide by late 2011.</p>
 
 <h3>A Long Break and Viral Resurgence</h3>
 
-<p>Following a grueling promotional schedule, Enya took an extended hiatus.</p> 
+<p>Following a gruelling promotional schedule, Enya took an extended hiatus. She rested, visited relatives in Australia, and renovated a new property in the south of France. In November 2009, Warner released a comprehensive CD/DVD package, <em>The Very Best of Enya</em>. In 2013, her hit "Only Time" experienced a massive viral resurgence.</p>
 
-<p>She rested, visited relatives in Australia, and renovated a new property in the south of France.</p> 
-
-<p>In November 2009, Warner released a comprehensive CD/DVD package, <strong><em>The Very Best of Enya</em></strong>.</p> 
-
-<p>In <strong>2013</strong>, her hit "Only Time" experienced a massive viral resurgence.</p> 
-
-<p>Volvo Trucks used the song in an "Epic Split" advertisement featuring actor Jean-Claude Van Damme.</p> 
-
-<p>The commercial triggered a wave of YouTube parodies, pushing "Only Time" back onto the US Billboard Hot 100 at No. 43.</p>
+<p>Volvo Trucks used the song in an "Epic Split" advertisement featuring actor Jean-Claude Van Damme. The commercial triggered a wave of YouTube parodies, pushing "Only Time" back onto the US Billboard Hot 100 at No. 43.</p>
 
 <blockquote>
     <p>I felt I didn't know what to do ... I thought I needed a break, and the music needed a break ... I know it sounds like a long time, but to me, it felt like six months.</p>
@@ -342,40 +209,24 @@ Enya in 2007 Grammy Awards
 
 <h3>Return to the Dark Sky</h3>
 
-<p>Enya finally returned to Aigle Studios in 2012 to record her eighth album, <strong><em>Dark Sky Island</em></strong>.</p> 
+<p>Enya finally returned to Aigle Studios in 2012 to record her eighth album, <em>Dark Sky Island</em>. Released in November 2015, the album was inspired by Roma Ryan's poetry about the island of Sark, the world's first designated dark-sky preserve. The album's lead single, "Echoes in Rain", premiered on UK radio in October 2015. <em>Dark Sky Island</em> reached No. 4 in the UK and No. 8 in the US Billboard 200.</p>
 
-<p>Released in November 2015, the album was inspired by Roma Ryan's poetry about the island of Sark, the world's first designated dark-sky preserve.</p> 
+<p>During her promotional tour, she performed at the Universal Studios Japan Christmas show in Osaka. In December 2016, she made a rare television appearance on the RTÉ special <em>Christmas Carols from Cork</em>, her first Irish TV performance in over seven years.</p>
 
-<p>The album's lead single, <strong>"Echoes in Rain"</strong>, premiered on UK radio in October 2015.</p> 
-
-<p><em>Dark Sky Island</em> reached No. 4 in the UK and No. 8 in the US Billboard 200.</p> 
-
-<p>During her promotional tour, she performed at the Universal Studios Japan Christmas show in Osaka.</p> 
-
-<p>In December 2016, she made a rare television appearance on the RTE special <em>Christmas Carols from Cork</em>, her first Irish TV performance in over seven years.</p>
-
-<h3 id="Musical_style_and_other_projects">Musical style and other projects</h2>
+<h3 id="Musical_style_and_other_projects">Musical style and other projects</h3>
 
 <blockquote>
     <p>Anytime I hear a song, it's the whole story of the song. You actually go into the moment, into that year. It's like a diary: going back to that day, where you had written it, worked on it, the life of it, the day you finished it. What you ate that day, the earrings you wore. Every song — every song is a punch in the gut.</p>
     <em>Enya</em>
 </blockquote>
 
-<p>Enya is celebrated for seamlessly blending languages to suit the emotional resonance of her melodies.</p> 
+<p>Enya is known for choosing languages to suit the emotional resonance of her melodies. While she predominantly sings in English, a significant portion of her catalogue is recorded in Irish Gaelic and Latin. Her linguistic versatility extends to Welsh, Spanish, French, and Japanese. She has also recorded in fictional languages.</p>
 
-<p>While she predominantly sings in English, a significant portion of her catalog is recorded in <strong>Irish Gaelic</strong> and <strong>Latin</strong>.</p> 
-
-<p>Her linguistic versatility extends to Welsh, Spanish, French, and Japanese.</p> 
-
-<p>She has also recorded in fictional languages.</p> 
-
-<p>For Peter Jackson's film <a href="/the-lord-of-the-rings/"><em>The Lord of the Rings: The Fellowship of the Ring</em> (2001)</a>, Enya sang <a href="/enya-other/#May_It_Be">"May It Be"</a> in English and <strong>Quenya</strong>, and <a href="/enya-other/#An%EDron">"Aníron"</a> entirely in <strong>Sindarin</strong>—both Elvish tongues created by J.R.R. Tolkien.</p> 
-
-<p>On her 2005 album <a href="/enya-amarantine/"><em>Amarantine</em></a>, she utilized <strong>Loxian</strong>, a completely original language invented by her lyricist Roma Ryan.</p>
+<p>For Peter Jackson's film <a href="/the-lord-of-the-rings/"><em>The Lord of the Rings: The Fellowship of the Ring</em> (2001)</a>, Enya sang <a href="/enya-other/#May_It_Be">"May It Be"</a> in English and Quenya, and <a href="/enya-other/#An%EDron">"Aníron"</a> entirely in Sindarin—both Elvish tongues created by J.R.R. Tolkien. On her 2005 album <a href="/enya-amarantine/"><em>Amarantine</em></a>, she used Loxian, a completely original language invented by her lyricist Roma Ryan.</p>
 
 <p>While Enya frequently performs live on global television and award broadcasts, she has never mounted a full concert tour, though she considers the logistical hurdle a "great challenge" she might tackle one day.</p>
 
-<h3 id="Favourites">Favourites</h2>
+<h3 id="Favourites">Favourites</h3>
 
 <ul>
     <li><strong>Movies:</strong> Old black &amp; white classics, particularly Hitchcock's <em>Rebecca</em>.</li>
@@ -391,17 +242,17 @@ Enya in 2007 Grammy Awards
     <em>"I love cats, at one stage I had 12. It was just bliss. They'd all lie around in the sun and then come up and climb around my neck."</em></li>
 </ul>
 
-<h3 id="Trivia">Trivia</h2>
+<h3 id="Trivia">Trivia</h3>
 
 <ul>
-    <li>An actual asteroid floating in space, <a href="https://cfa-www.harvard.edu/cfa/ps/special/rocknroll/0006433.html" target="_blank"><strong>"6433 Enya"</strong></a>, was discovered in 1978 and named in her honor.</li>
-    <li>Enya co-owns a private recording facility named <strong>Aigle Studios</strong>. "Aigle" translates to "Eagle" in French.</li>
+    <li>An asteroid, <a href="https://cfa-www.harvard.edu/cfa/ps/special/rocknroll/0006433.html" target="_blank">"6433 Enya"</a>, was discovered in 1978 and named in her honour in 1991.</li>
+    <li>Enya co-owns a private recording facility named Aigle Studios. "Aigle" translates to "Eagle" in French.</li>
     <li>In her rare downtime, Enya's hobbies include collecting artwork, painting, reading, and watching romantic black-and-white films.</li>
 </ul>
 
-<h3 id="awards">Awards</h2>
+<h3 id="awards">Awards</h3>
 
-<p>Enya's critical acclaim is anchored by <strong>four Grammy Awards</strong>, all won in the <em>Best New Age Album</em> category:</p>
+<p>Enya's critical acclaim is anchored by four Grammy Awards, all won in the <em>Best New Age Album</em> category:</p>
 
 <ul>
     <li><strong>1993:</strong> Won for <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>.</li>
@@ -410,14 +261,10 @@ Enya in 2007 Grammy Awards
     <li><strong>2007:</strong> Won for <a href="/enya-amarantine/"><em>Amarantine</em></a>.</li>
 </ul>
 
-<p>Her cinematic work has also drawn major award attention.</p> 
-
-<p>Her song <a href="/enya-other/#May_It_Be">"May It Be"</a> for <a href="/the-lord-of-the-rings/"><em>The Lord Of The Rings - The Fellowship Of The Ring</em></a> received dual nominations for a Golden Globe and an <strong>Academy Award for Best Original Song</strong> in 2002.</p>
-
-<p>Other major industry accolades include:</p>
+<p>Her cinematic work has also drawn major award attention. Her song <a href="/enya-other/#May_It_Be">"May It Be"</a> for <a href="/the-lord-of-the-rings/"><em>The Lord Of The Rings - The Fellowship Of The Ring</em></a> received dual nominations for a Golden Globe and an Academy Award for Best Original Song in 2002. Other major industry accolades include:</p>
 <ul>
     <li><strong>IRMA Awards:</strong> Named "Best Female Irish Artist" in 1989 and 1993.</li>
-    <li><strong>World Music Awards:</strong> Captured five distinct trophies, including "Best Solo Irish Artist", "Best New Age Artist", and "Best-selling Female Artist" across the 2001, 2002, and 2006 ceremonies.</li>
+    <li><strong>World Music Awards:</strong> Six awards, including "Best Solo Irish Artist", "Best New Age Artist", and "Best-selling Female Artist" at the 2001, 2002 and 2006 ceremonies.</li>
     <li><strong>BRIT Awards:</strong> Enya holds the record as the most-nominated female Irish artist in BRIT history, with four nominations.</li>
 </ul>
 
@@ -431,13 +278,9 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Is Enya Married? Who Is Enya's Husband?</h3>
 
-<p><strong>Enya</strong> is not married and does not have a husband.</p> 
+<p>Enya is not married and does not have a husband. She has maintained an intensely private lifestyle throughout her four-decade career and has never been married or engaged. While she is frequently seen wearing rings on her left hand, these are not indicative of her marital status.</p>
 
-<p>She has maintained an intensely private lifestyle throughout her four-decade career and has never been married or engaged.</p> 
-
-<p>While she is frequently seen wearing rings on her left hand, these are not indicative of her marital status.</p> 
-
-<p>The rings hold deep sentimental value, having belonged to her late <strong>grandmother</strong>, who was a major source of emotional support during her childhood in Donegal.</p>
+<p>The rings hold deep sentimental value, having belonged to her late grandmother, who was a major source of emotional support during her childhood in Donegal.</p>
 
 <blockquote>
     <p>I have never come close to being married or engaged. I was with someone eight years ago when I questioned whether I wanted the pressure of being married or having children. I always felt that if pregnancy was to happen, it would happen; if it didn't, it didn't.</p>
@@ -447,54 +290,38 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>How Does Enya View Personal Relationships and Solitude?</h3>
 
-<p>Enya has repeatedly explained in interviews that romantic relationships clash with her intense recording schedule and creative process.</p>
-
-<p>When working in the studio, she demands absolute solitude and focus, making traditional long-term partnerships challenging to maintain.</p>
-
-<p>She considers music her primary devotion in life and feels entirely content with her independent lifestyle.</p>
+<p>Enya has repeatedly explained in interviews that romantic relationships clash with her intense recording schedule and creative process. When working in the studio, she demands absolute solitude and focus, making traditional long-term partnerships challenging to maintain. She considers music her primary devotion in life and feels entirely content with her independent lifestyle.</p>
 
 <h3>What Is Enya's Net Worth?</h3>
 
-<p>Enya's net worth was estimated at <strong>£91 million</strong> (roughly <strong>$119 million USD</strong>) according to the <strong>2016 Sunday Times Rich List</strong>.</p> 
-
-<p>This financial standing ranks her among the top 50 music millionaires in Britain and Ireland, as well as Ireland's wealthiest female performer.</p>
-
-<p>Her fortune stems entirely from her extraordinary global album sales, publishing rights, and royalty streams.</p>
+<p>Enya's net worth was estimated at £91 million (roughly US$119 million) according to the 2016 Sunday Times Rich List. This financial standing ranks her among the top 50 music millionaires in Britain and Ireland, as well as Ireland's wealthiest female performer. Her fortune stems entirely from her extraordinary global album sales, publishing rights, and royalty streams.</p>
 
 <h3>What Are the Key Facts Regarding Her Financial Success?</h3>
 
 <ul>
-    <li>She has sold an estimated <strong>80 million albums worldwide</strong>, averaging over 10,000 album sales per day over her career.</li>
-    <li>She is the most successful Irish solo artist in history and the second-highest-selling Irish music act overall, behind <strong>U2</strong>.</li>
-    <li>Her 2000 multi-platinum studio album <strong>A Day Without Rain</strong> sold over <strong>15 million copies globally</strong>, powered by the hit single <strong>"Only Time"</strong>.</li>
-    <li>Her 1988 breakthrough album <strong>Watermark</strong> reached international fame through the UK number-one hit <strong>"Orinoco Flow (Sail Away)"</strong>.</li>
-    <li>She co-owns her business entity and production company, <strong>Aigle Music</strong>, alongside her long-time recording partners.</li>
-    <li>In 2003, she donated over <strong>$461,000 in royalties</strong> from "Only Time" to the NYC Uniformed Firefighters Association's Widows' and Children's Fund following 9/11.</li>
+    <li>She has sold an estimated 80 million albums worldwide.</li>
+    <li>She is the most successful Irish solo artist in history and the second-highest-selling Irish music act overall, behind U2.</li>
+    <li>Her 2000 multi-platinum studio album A Day Without Rain sold an estimated 16 million copies globally, powered by the hit single "Only Time".</li>
+    <li>Her 1988 breakthrough album Watermark reached international fame through the UK number-one hit "Orinoco Flow (Sail Away)".</li>
+    <li>She co-owns her business entity and production company, Aigle Music, alongside her long-time recording partners.</li>
+    <li>In 2003, she donated over $461,000 in royalties from "Only Time" to the NYC Uniformed Firefighters Association's Widows' and Children's Fund following 9/11.</li>
 </ul>
 
 <h3>Where Does Enya Live? Does Enya Live Alone in a Castle with Her Cats?</h3>
 
-<p>In <strong>1997</strong>, Enya purchased a 157-year-old Victorian castellated mansion in <strong>Killiney, County Dublin</strong> for <strong>£2.5 million</strong>.</p> 
-
-<p>She acquired the property at auction, reportedly outbidding Irish dancer <strong>Michael Flatley</strong>.</p>
+<p>In 1997, Enya purchased a 157-year-old Victorian castellated mansion in Killiney, County Dublin for £2.5 million. She acquired the property at auction, reportedly outbidding Irish dancer Michael Flatley.</p>
 
 <h3>What Is the History of Manderley Castle?</h3>
 
-<p>Originally constructed in <strong>1840</strong> by Judge <strong>Robert Warren</strong>, the estate was first named <strong>Victoria Castle</strong> to honor Queen Victoria's accession.</p> 
+<p>Originally constructed in 1840 by Judge Robert Warren, the estate was first named Victoria Castle to honour Queen Victoria's accession. After an interior fire gutted the structure in 1928, it was restored by Sir Thomas Power of the whiskey distillery family and renamed Ayesha Castle.</p>
 
-<p>After an interior fire gutted the structure in 1928, it was restored by <strong>Sir Thomas Power</strong> of the whiskey distillery family and renamed <strong>Ayesha Castle</strong>.</p> 
+<p>Upon purchasing the residence, Enya renamed it Manderley Castle, inspired by the fictional estate in Daphne du Maurier's 1938 gothic novel <em>Rebecca</em>. <a href="https://en.wikipedia.org/wiki/Manderley_Castle">More in Wikipedia</a>.</p>
 
-<p>Upon purchasing the residence, Enya renamed it <strong>Manderley Castle</strong>, inspired by the fictional estate in <strong>Daphne du Maurier's</strong> 1938 gothic novel <em>Rebecca</em>. <a href="https://en.wikipedia.org/wiki/Manderley_Castle">More in Wikipedia</a>.</p>
+<h3>Are the Cat Rumours True and How Is the Castle Secured?</h3>
 
-<h3>Are the Cat Rumors True and How Is the Castle Secured?</h3>
+<p>Despite persistent media urban legends, Enya does not live inside the castle with dozens of cats. This rumour originated because her family kept 12 cats during her childhood in rural County Donegal. To protect against obsessive stalkers, Enya reinforced Manderley Castle with 2.7-metre stone walls, timber entrance gates, and a high-tech panic room.</p>
 
-<p>Despite persistent media urban legends, Enya does not live inside the castle with dozens of cats.</p>
-
-<p>This rumor originated because her family kept 12 cats during her childhood in rural County Donegal.</p>
-
-<p>To protect against obsessive stalkers, Enya reinforced Manderley Castle with <strong>2.7-meter stone walls</strong>, timber entrance gates, and a high-tech <strong>panic room</strong>.</p>
-
-<p>Following two separate security breaches in late 2005, she relies on extensive security systems and <strong>two guard dogs</strong> to safeguard her residence.</p>
+<p>Following two separate security breaches in late 2005, she relies on extensive security systems and two guard dogs to safeguard her residence.</p>
 
 <blockquote>
     <p>I live in Victorian Gothic castle in Killiney that I was so bold as to rename Manderley, because Daphne du Maurier's Rebecca is one of my favourite books. ... People have this image of me as an ethereal Lady of Shalott, floating across the battlements, but it's a very small castle as castles go — with no big ballrooms... I don't write my music in my home, only in the studio; I want as normal life as possible at home, with dinner parties and entertaining.</p>
@@ -504,49 +331,31 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Is Enya Still Alive? Where Is Enya Now?</h3>
 
-<p>Yes, Enya is alive and continues to lead a quiet, peaceful life in Ireland.</p> 
-
-<p>She resides primarily at <strong>Manderley Castle</strong> in Killiney, County Dublin, while maintaining a second home in the south of France.</p> 
-
-<p>Because she fiercely guards her privacy, real-time updates regarding her daily routine are rarely shared with the media.</p>
+<p>Yes, Enya is alive and continues to lead a quiet, peaceful life in Ireland. She resides primarily at Manderley Castle in Killiney, County Dublin, while maintaining a second home in the south of France. Because she fiercely guards her privacy, real-time updates regarding her daily routine are rarely shared with the media.</p>
 
 <h3>How Old Is Enya?</h3>
 
-<p>Enya was born on <strong>May 17, 1961</strong>.</p> 
+<p>Enya was born on 17 May 1961.</p>
 
-<p>She is currently <strong>65 years old</strong>.</p>
+<p>She is {age} years old.</p>
 
 <h3>Where Is Enya From? What Is Her Irish Heritage?</h3>
 
-<p>Enya hails from <strong>Dore, Gweedore (Gaoth Dobhair)</strong>, in County Donegal, located in north-west Ireland.</p> 
-
-<p>She was raised in a strict <strong>Gaeltacht</strong> region, meaning <strong>Irish Gaelic</strong> was her first language and primary native tongue.</p> 
-
-<p>She is the sixth of nine children born into the highly musical <strong>Brennan family</strong>.</p>
+<p>Enya hails from Dore, Gweedore (Gaoth Dobhair), in County Donegal, located in north-west Ireland. She was raised in a strict Gaeltacht region, meaning Irish Gaelic was her first language and primary native tongue. She is the sixth of nine children born into the highly musical Brennan family.</p>
 
 <h3>What Was Her Musical Upbringing in Donegal Like?</h3>
 
-<p>Her father, <strong>Leo Brennan</strong>, played accordion and saxophone in the Slieve Foy showband, while her mother, <strong>Máire "Baba" Duggan</strong>, was a music teacher and choir director.</p>
+<p>Her father, Leo Brennan, played accordion and saxophone in the Slieve Foy showband, while her mother, Máire "Baba" Duggan, was a music teacher and choir director. Her parents established the famous Leo's Tavern in Meenaleck in 1968, which became a celebrated venue for local Irish traditional music.</p>
 
-<p>Her parents established the famous <strong>Leo's Tavern</strong> in Meenaleck in 1968, which became a celebrated venue for local Irish traditional music.</p>
-
-<p>At age eleven, her grandfather <strong>Aodh Ó Dugain</strong> funded her classical music and piano studies at <strong>Loreto College</strong> boarding school in Milford.</p>
+<p>At age eleven, her grandfather Aodh Ó Dugain funded her classical music and piano studies at Loreto College boarding school in Milford.</p>
 
 <h3>What Is Enya's Musical Genre?</h3>
 
-<p>Most critics classify Enya's distinct acoustic and electronic sound as <strong>new-age music</strong>, <strong>ambient pop</strong>, or <strong>Celtic fusion</strong>.</p> 
-
-<p>She has won <strong>four Grammy Awards</strong> in the "Best New Age Album" category for <em>Shepherd Moons</em>, <em>The Memory of Trees</em>, <em>A Day Without Rain</em>, and <em>Amarantine</em>.</p> 
-
-<p>Additionally, she has won <strong>seven World Music Awards</strong>, reflecting her immense global appeal.</p>
+<p>Most critics classify Enya's distinct acoustic and electronic sound as new-age music, ambient pop, or Celtic fusion. She has won four Grammy Awards in the "Best New Age Album" category for <em>Shepherd Moons</em>, <em>The Memory of Trees</em>, <em>A Day Without Rain</em>, and <em>Amarantine</em>. Additionally, she has won six World Music Awards.</p>
 
 <h3>Why Does Enya Disavow Industry Labels?</h3>
 
-<p>Despite commercial industry categorization, Enya strongly disavows the "new-age" label, considering it a generic marketing term.</p> 
-
-<p>When reporters asked how she classifies her signature sound, Enya famously replied, <strong>"Enya"</strong>.</p>
-
-<p>Her late producer and arranger, <a href="/roma-ryan-nicky/">Nicky Ryan</a>, echoed her stance regarding genre classifications:</p>
+<p>Enya strongly rejects the "new-age" label, considering it a generic marketing term. When reporters asked how she classifies her signature sound, Enya famously replied, "Enya". Her late producer and arranger, <a href="/roma-ryan-nicky/">Nicky Ryan</a>, echoed her stance regarding genre classifications:</p>
 
 <p>"Initially it was fine, but it's really not new age. Enya plays a whole lot of instruments, not just keyboards. Her melodies are strong and she sings a lot. So I can't see a comparison."</p>
 
@@ -554,23 +363,17 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Does Enya Do Shows or Concert Tours?</h3>
 
-<p>Enya has never undertaken a solo concert tour throughout her four-decade career.</p> 
-
-<p>Her only extended touring experience occurred between 1980 and 1982 when she played keyboards and sang backing vocals for her family's folk band, <strong>Clannad</strong>.</p> 
+<p>Enya has never undertaken a solo concert tour throughout her four-decade career. Her only extended touring experience occurred between 1980 and 1982 when she played keyboards and sang backing vocals for her family's folk band, Clannad.</p>
 
 <h3>Why Doesn't Enya Tour?</h3>
 
-<p>The primary reason for avoiding concert tours is the extreme studio complexity of her arrangements.</p>
+<p>The primary reason for avoiding concert tours is the extreme studio complexity of her arrangements. Recreating her intricate, multi-layered vocal tracks—often described as a "choir of one"—live on stage would require a massive full orchestra and vocal choir, making touring technically difficult and financially prohibitive.</p>
 
-<p>Recreating her intricate, multi-layered vocal tracks—often described as a <strong>"choir of one"</strong>—live on stage would require a massive full orchestra and vocal choir, making touring technically difficult and financially prohibitive.</p>
-
-<p>Because album sales were exceptionally high following her 1988 breakthrough single <strong>"Orinoco Flow"</strong>, her record label never forced her to tour for commercial promotion.</p>
+<p>Because album sales were exceptionally high following her 1988 breakthrough single "Orinoco Flow", her record label never forced her to tour for commercial promotion.</p>
 
 <h3>Has Enya Done Television and Special Event Performances?</h3>
 
-<p>While avoiding tour stages, Enya has performed on select global television broadcasts and award ceremonies.</p> 
-
-<p>Due to the complexity of mixing her multi-layered vocals live, many promotional TV appearances utilized studio backing tracks.</p>
+<p>While avoiding tour stages, Enya has performed on select global television broadcasts and award ceremonies. Due to the complexity of mixing her multi-layered vocals live, many promotional TV appearances used studio backing tracks.</p>
 
 <ul>
     <li>"Dúlamán" - Live performance with Clannad at the Celtic Folk Festival in Utrecht (13 February 1982)</li>
@@ -593,11 +396,7 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Is Enya a Religious Person?</h3>
 
-<p>Enya defines herself as <strong>"more spiritual than religious"</strong> rather than an active churchgoer.</p>
-
-<p>Educated at Loreto College convent boarding school, her Catholic upbringing deeply influenced her classical musical training and appreciation for choral arrangements.</p> 
-
-<p>While her music frequently features spiritual themes and Latin hymns, she does not market herself as a sacred or Christian artist.</p>
+<p>Enya defines herself as "more spiritual than religious" rather than an active churchgoer. Educated at Loreto College convent boarding school, her Catholic upbringing deeply influenced her classical musical training and appreciation for choral arrangements. While her music frequently features spiritual themes and Latin hymns, she does not market herself as a sacred or Christian artist.</p>
 
 <p>Her peaceful sound appeals universally to listeners across diverse faiths and cultures worldwide.</p>
 
@@ -608,65 +407,39 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Who Is "Eithne"? How Do You Pronounce "Eithne"?</h3>
 
-<p><strong>Eithne</strong> is Enya's original Irish birth name.</p> 
-
-<p>In the Gaelic dialect of County Donegal, <strong>Eithne</strong> is pronounced phonetically as <strong>ehn-ya</strong>.</p> 
-
-<p>She adopted the phonetic spelling <strong>Enya</strong> for her solo career to prevent constant mispronunciations by international, non-Gaelic speakers.</p>
-
-<p>She was first credited under the name Enya Ni Bhraonain in the closing credits of the 1985 film <em>The Frog Prince</em>.</p>
+<p>Eithne is Enya's original Irish birth name. In the Gaelic dialect of County Donegal, Eithne is pronounced phonetically as ehn-ya. She adopted the phonetic spelling Enya for her solo career to prevent constant mispronunciations by international, non-Gaelic speakers. She was first credited under the name Enya Ni Bhraonain in the closing credits of the 1985 film <em>The Frog Prince</em>.</p>
 
 <h3>Why Do Some People Use Eithne and Not Enya?</h3>
 
-<p>Biographers and traditional fans use <strong>Eithne</strong> when referring to her personal identity as an individual woman.</p> 
+<p>Biographers and traditional fans use Eithne when referring to her personal identity as an individual woman. The trade name Enya represents the collaborative musical entity formed by the core artistic trio: Eithne Brennan, producer Nicky Ryan, and lyricist Roma Ryan.</p>
 
-<p>The trade name <strong>Enya</strong> represents the collaborative musical entity formed by the core artistic trio: Eithne Brennan, producer Nicky Ryan, and lyricist Roma Ryan.</p>
+<h3>Who Are Roma and Nicky Ryan?</h3>
 
-<h3>Who Were Roma and Nicky Ryan?</h3>
-
-<p><a href="/roma-ryan-nicky/">Nicky and Roma Ryan</a> formed the essential creative and management team behind Enya's career success.</p> 
-
-<p>Nicky Ryan (1946–2025) served as her manager, producer, and audio engineer, crafting her signature multi-layered sound walls.</p>
-
-<p>Roma Ryan serves as her primary lyricist, poet, and visual creative partner.</p>
+<p><a href="/roma-ryan-nicky/">Nicky and Roma Ryan</a> formed the essential creative and management team behind Enya's career success. Nicky Ryan (1946–2025) served as her manager, producer, and audio engineer, crafting her signature multi-layered sound walls. Roma Ryan serves as her primary lyricist, poet, and visual creative partner.</p>
 
 <p>Nicky originally managed the family folk group <a href="/enya-clannad/">Clannad</a> before departing in 1982 to launch Enya's solo career alongside Roma in Artane, Dublin.</p>
 
 <h3>Who Is Clannad and What Relationship Do They Have with Enya?</h3>
 
-<p><a href="/enya-clannad/">Clannad</a> is an internationally acclaimed Irish folk group formed in 1970 by members of Enya's family.</p> 
-
-<p>The core lineup featured her twin uncles, Pádraig and Noel Ó Dugáin, alongside her older brothers Ciarán and Pól Brennan, and sister Máire (Moya) Brennan.</p>
-
-<p>Enya spent two years with Clannad from 1980 to 1982, contributing backing vocals, Wurlitzer piano, Prophet 5 synthesizers, and saxophone on the albums <em>Crann Úll</em> and <em>Fuaim</em>.</p>
+<p><a href="/enya-clannad/">Clannad</a> is an internationally acclaimed Irish folk group formed in 1970 by members of Enya's family. The core lineup featured her twin uncles, Pádraig and Noel Ó Dugáin, alongside her older brothers Ciarán and Pól Brennan, and sister Máire (Moya) Brennan. Enya spent two years with Clannad from 1980 to 1982, contributing backing vocals, Wurlitzer piano, Prophet 5 synthesizers, and saxophone on the albums <em>Crann Úll</em> and <em>Fuaim</em>.</p>
 
 <h3>Who Is Moya Brennan and What Relationship Does She Have with Enya?</h3>
 
-<p>Moya (born Máire Ní Bhraonáin) is Enya's eldest sister.</p> 
-
-<p>Known as the "First Lady of Celtic Music," Moya was the lead vocalist and harpist for Clannad while building a successful solo career.</p>
+<p>Moya (born Máire Ní Bhraonáin) is Enya's eldest sister. Known as the "First Lady of Celtic Music", Moya was the lead vocalist and harpist for Clannad while building a successful solo career.</p>
 
 <h3>What Is Aigle?</h3>
 
-<p><strong>Aigle Music</strong> is the corporate business entity and recording company established by Enya, Nicky Ryan, and Roma Ryan in September 1983.</p> 
+<p>Aigle Music is the corporate business entity and recording company established by Enya, Nicky Ryan, and Roma Ryan in September 1983. The word <em>aigle</em> is French for "eagle." It also refers to Aigle Studio, her private home recording facility located in Killiney, County Dublin.</p>
 
-<p>The word <em>aigle</em> is French for "eagle."</p>
-
-<p>It also refers to <strong>Aigle Studio</strong>, her private home recording facility located in Killiney, County Dublin.</p>
-
-<p>Rebuilt on the grounds of the Ryans' residence in 1995, the two-story studio features a second-floor composition room with grand windows looking out over the <strong>Wicklow Mountains</strong>.</p>
+<p>Rebuilt on the grounds of the Ryans' residence in 1995, the two-storey studio features a second-floor composition room with grand windows looking out over the Wicklow Mountains.</p>
 
 <h3>What Colour Are Enya's Eyes?</h3>
 
-<p>Enya's natural eye color is a striking <strong>hazel-grey</strong>.</p> 
-
-<p>Depending on lighting, wardrobe, and professional makeup in music videos or promotional photos, her eyes frequently appear to shift between dark green, hazel, and deep grey.</p>
+<p>Enya's natural eye colour is a striking hazel-grey. Depending on lighting, wardrobe, and professional makeup in music videos or promotional photos, her eyes frequently appear to shift between dark green, hazel, and deep grey.</p>
 
 <h3>What Is Her Mailing Address?</h3>
 
-<p>Enya maintains strict privacy surrounding her personal residence at Manderley Castle.</p> 
-
-<p>Fan mail and official correspondence should be directed through her record label:</p>
+<p>Enya maintains strict privacy surrounding her personal residence at Manderley Castle. Fan mail and official correspondence should be directed through her record label:</p>
 
 <p>Enya<br />
 c/o Warner Music Ireland<br />
@@ -676,37 +449,25 @@ Ireland</p>
 
 <h3>How Does Enya Maintain Her Health and Appearance?</h3>
 
-<p>Promotional images of Enya are styled by professional makeup artists, lighting engineers, and fashion designers.</p> 
-
-<p>Regarding her lifestyle, she maintains a healthy, balanced diet consisting primarily of fresh fish and vegetables while avoiding red meat.</p>
-
-<p>She stays active through regular walking and occasionally enjoys a glass of dry white wine.</p>
+<p>Promotional images of Enya are styled by professional makeup artists, lighting engineers, and fashion designers. Regarding her lifestyle, she maintains a healthy, balanced diet consisting primarily of fresh fish and vegetables while avoiding red meat. She stays active through regular walking and occasionally enjoys a glass of dry white wine.</p>
 
 <h3>Does Enya Perform All the Instruments and Vocals Herself?</h3>
 
-<p>Yes, Enya performs the overwhelming majority of instrumental layers and sings every vocal part heard on her studio albums.</p> 
-
-<p>She composes primarily on acoustic piano and plays various synthesizers, keyboards, organ, and percussion.</p>
-
-<p>On select tracks, she has brought in guest acoustic musicians, including Arty McGlynn (electric guitar), Liam O'Flynn (uilleann pipes), and Patrick Halling (violin).</p>
+<p>Yes, Enya performs the overwhelming majority of instrumental layers and sings every vocal part heard on her studio albums. She composes primarily on acoustic piano and plays various synthesizers, keyboards, organ, and percussion. On select tracks, she has brought in guest acoustic musicians, including Arty McGlynn (electric guitar), Liam O'Flynn (uilleann pipes), and Patrick Halling (violin).</p>
 
 <h3>Is All the Music on Enya's Albums Composed Only by Her?</h3>
 
-<p>Enya composes nearly all of her original studio tracks.</p> 
-
-<p>Across her entire career, she has only recorded a small selection of traditional folk pieces and vocal arrangements:</p>
+<p>Enya composes nearly all of her original studio tracks. Across her entire career, she has only recorded a small selection of traditional folk pieces and vocal arrangements:</p>
 
 <ul>
     <li><a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a> - An arrangement from Michael William Balfe's 1843 opera <em>The Bohemian Girl</em>.</li>
-    <li><a href="/shepherd-moons/#How_Can_I_Keep_From_Singing">"How Can I Keep from Singing?"</a> - A traditional 19th-century Shaker hymn.</li>
+    <li><a href="/shepherd-moons/#How_Can_I_Keep_From_Singing">"How Can I Keep from Singing?"</a> - A 19th-century American hymn by Robert Lowry, often mistaken for a traditional Shaker song.</li>
     <li>Classic Christmas carols including <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a> (Silent Night), <a href="/enya-other/#Adeste_Fideles">"Adeste, Fideles"</a>, "We Wish You a Merry Christmas", and "O Come, O Come Emmanuel".</li>
 </ul>
 
 <h3>What Languages Does Enya Sing In?</h3>
 
-<p>Enya has recorded lead vocals in <strong>ten different languages</strong> across her discography.</p> 
-
-<p>These include natural world languages as well as constructed languages created for cinema and literature.</p>
+<p>Enya has recorded lead vocals in ten different languages across her discography. These include natural world languages as well as constructed languages created for cinema and literature.</p>
 
 <ul>
     <li><strong>Irish Gaelic</strong>: "March of the Celts", "Aldebaran", "Deireadh An Tuath", "Storms In Africa", "Oíche Chiúin", "Ebudae", "Book of Days", "Smaointe...", "Athair Ar Neamh", and "Deora Ar Mo Chroí".</li>
@@ -722,30 +483,24 @@ Ireland</p>
 
 <h3>What Is Loxian?</h3>
 
-<p><strong>Loxian</strong> is a fully constructed fictional language created by lyricist <strong>Roma Ryan</strong>.</p> 
+<p>Loxian is a fully constructed fictional language created by lyricist Roma Ryan. Roma developed Loxian for Enya's 2005 studio album <em>Amarantine</em> when English and Irish lyrics failed to fit Enya's vocal melodies. Inspired by Tolkien's Elvish tongues, Roma Ryan published a companion book titled <em>Water Shows the Hidden Heart</em> detailing the Loxian alphabet, history, and culture.</p>
 
-<p>Roma developed Loxian for Enya's 2005 studio album <em>Amarantine</em> when English and Irish lyrics failed to fit Enya's vocal melodies.</p> 
+<h3>Was That Enya I Heard? Which Songs Are Commonly Mislabelled?</h3>
 
-<p>Inspired by Tolkien's Elvish tongues, Roma Ryan published a companion book titled <em>Water Shows the Hidden Heart</em> detailing the Loxian alphabet, history, and culture.</p>
-
-<h3>Was That Enya I Heard? Which Songs Are Commonly Mislabeled?</h3>
-
-<p>Because Enya's ethereal vocal style is widely imitated, songs shared online are frequently mislabeled as her work.</p> 
-
-<p>Popular misattributed tracks include:</p>
+<p>Because Enya's ethereal vocal style is widely imitated, songs shared online are frequently mislabelled as her work. Popular misattributed tracks include:</p>
 
 <ul>
     <li><strong>"Now We Are Free"</strong> - Composed by Hans Zimmer and Lisa Gerrard for the movie <em>Gladiator</em>.</li>
-    <li><strong>"Theme from Harry's Game"</strong> - Recorded by her family's group, <strong>Clannad</strong>.</li>
-    <li><strong>"Return to Innocence"</strong> - Recorded by Michael Cretu's electronic project, <strong>Enigma</strong>.</li>
+    <li><strong>"Theme from Harry's Game"</strong> - Recorded by her family's group, Clannad.</li>
+    <li><strong>"Return to Innocence"</strong> - Recorded by Michael Cretu's electronic project, Enigma.</li>
     <li><strong>"Adiemus"</strong> - Composed by Karl Jenkins for the <em>Adiemus</em> project.</li>
 </ul>
 
 <p>Listeners should cross-reference an official <a href="/all-enya-songs/">complete list of Enya songs</a> to verify authenticity.</p>
 
-<h3>Which Hip-Hop and Pop Artists Have Sampled Enya's Catalog?</h3>
+<h3>Which Hip-Hop and Pop Artists Have Sampled Enya's Catalogue?</h3>
 
-<p>Enya's 1986 track <strong>"Boadicea"</strong> (from her debut album) features one of the most famous sampled vocal motifs in modern music history.</p>
+<p>Enya's 1987 track "Boadicea" (from her debut album) features one of the most famous sampled vocal motifs in modern music history.</p>
 
 <ul>
     <li><strong>The Fugees</strong> sampled "Boadicea" for their 1996 hit single "Ready or Not", resulting in a $3 million copyright settlement and formal album credit.</li>
@@ -753,29 +508,17 @@ Ireland</p>
     <li><strong>Metro Boomin & The Weeknd</strong> sampled the melody for "Creepin'", which won the 2024 BMI London Song of the Year award alongside Enya.</li>
 </ul>
 
-<h3>What Honors and Degrees Has Enya Received?</h3>
+<h3>What Honours and Degrees Has Enya Received?</h3>
 
-<p>Enya holds two honorary doctorates recognizing her vast contributions to global music.</p>
-
-<p>She received her first doctorate from the <strong>National University of Ireland, Galway</strong> in 2007.</p>
-
-<p>Shortly after, she was awarded a second honorary doctorate from the <strong>University of Ulster</strong>.</p>
+<p>Enya holds two honorary doctorates recognising her vast contributions to global music. She received her first doctorate from the National University of Ireland, Galway in 2007. Shortly after, she was awarded a second honorary doctorate from the University of Ulster.</p>
 
 <h3>Has Enya Had Scientific Discoveries Named After Her?</h3>
 
-<p>Yes, Enya's cultural impact has reached the scientific community.</p>
-
-<p>In 2003, a minor planet discovered by the International Astronomical Union was officially named <strong>6433 Enya</strong>.</p>
-
-<p>In 2017, a newly discovered species of fish found in the Orinoco River drainage area was named <strong>Leporinus enyae</strong> in a direct nod to her hit "Orinoco Flow".</p>
+<p>Yes, Enya's cultural impact has reached the scientific community. In 1991, a minor planet first discovered in 1978 was officially named 6433 Enya. In 2017, a newly discovered species of fish found in the Orinoco River drainage area was named Leporinus enyae in a direct nod to her hit "Orinoco Flow".</p>
 
 <h3>How Many Records Has She Sold?</h3>
 
-<p>Enya has achieved worldwide album sales exceeding <strong>80 million units</strong>.</p> 
-
-<p>Her best-selling album to date is the 2000 release <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>, which sold over <strong>15 million copies globally</strong>.</p>
-
-<p>Her 2005 studio album <em>Amarantine</em> sold over 4 million copies within its first year of release alone.</p>
+<p>Enya has achieved worldwide album sales exceeding 80 million units. Her best-selling album to date is the 2000 release <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>, which sold an estimated 16 million copies globally. Her 2005 studio album <em>Amarantine</em> sold over 4 million copies within its first year of release alone.</p>
 
 <p><strong>See also:</strong></p>
 <ul>
