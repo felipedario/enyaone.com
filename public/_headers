@@ -26,3 +26,7 @@
   Cache-Control: public, max-age=604800
 /favicon.ico
   Cache-Control: public, max-age=604800
+
+# Search index: not a page, so keep it out of search engines.
+/lyrics-words.json
+  X-Robots-Tag: noindex

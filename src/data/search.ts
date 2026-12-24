@@ -1,0 +1,41 @@
+// Itens da busca do site (pages/search.astro).
+import { albums, videos } from './navigation';
+import allSongs from './all-songs.json';
+
+export interface SearchItem {
+	title: string;
+	href: string;
+	type: 'Song' | 'Album' | 'Video' | 'Page';
+	/** Texto extra pesquisado, mas só exibido quando ajuda. */
+	info: string;
+}
+
+const articles: [string, string, string][] = [
+	['Enya biography', '/enya-biography/', 'life family age birthday parents childhood real name Eithne awards Grammy trivia favourites'],
+	['Frequently asked questions about Enya', '/enya-biography/#faq', 'FAQ married husband children net worth castle Manderley Killiney cats tour concerts alive address religion'],
+	["Clannad, Enya's family band", '/enya-clannad/', 'Moya Brennan Máire Ciarán Pól Noel Pádraig Duggan Gweedore Leo\'s Tavern'],
+	['Roma and Nicky Ryan', '/roma-ryan-nicky/', 'lyricist producer Loxian Aigle collaborators'],
+	['Quotes by and about Enya', '/enya-quotes/', 'interviews'],
+	['Artists like Enya', '/new-age-music/', 'similar New Age Celtic ambient ethereal music Yanni Vangelis Loreena McKennitt Celtic Woman Enigma'],
+	['Enya and The Lord of the Rings', '/the-lord-of-the-rings/', 'Tolkien soundtrack Elvish Quenya Sindarin Oscar Fellowship of the Ring'],
+	['The Celts documentary', '/the-celts-documentary/', 'BBC series 1987 television'],
+	['Enya songs and albums', '/enya-songs-albums/', 'discography list order'],
+	['Film and TV soundtracks', '/enya-songs-albums/#esoundtrack', 'movies Far and Away Toys Green Card L.A. Story Sweet November'],
+	['B-sides, soundtrack songs and rarities', '/enya-other/', 'other songs The Frog Prince'],
+	['Christmas songs by Enya', '/enya-other/#Christmas_Secrets', 'holiday carols Silent Night Sounds of the Season'],
+	['Enya videos', '/enya-video/', 'EnyaTube music videos'],
+	['Enya live performances', '/enya-live-video/', 'concert live'],
+	['Christmas Carols from Cork, 2016', '/enya-live-christmas/', 'live RTÉ Honan Chapel'],
+	['About this site and contact', '/sitemap/#aboutus', 'Felipe Dário contact author'],
+];
+
+export const searchItems: SearchItem[] = [
+	...articles.map(([title, href, info]): SearchItem => ({ title, href, type: 'Page', info })),
+	...albums.map((a): SearchItem => ({ title: a.title, href: a.path, type: 'Album', info: String(a.year) })),
+	...videos.map((v): SearchItem => ({ title: v.title, href: v.path, type: 'Video', info: String(v.year) })),
+	...(allSongs as { title: string; albumText: string; songLink?: string }[])
+		.filter((s) => s.songLink)
+		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText })),
+	// A lista de músicas aponta para a letra em gaélico; a versão em inglês fica em outra página.
+	{ title: 'Book Of Days (English lyrics)', href: '/enya-other/#Book_Of_Days_English_Lyric', type: 'Song', info: 'Shepherd Moons, Paint the Sky with Stars' },
+];

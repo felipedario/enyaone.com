@@ -1,6 +1,4 @@
 ---
-import enya2023Adwr from '../assets/enya-2023-adwr.jpg';
-import enya2023Tmot from '../assets/enya-2023-tmot.jpg';
 
 import '@fontsource/alegreya/latin-ext-400.css';
 import '@fontsource/alegreya/latin-400.css';
@@ -31,11 +29,12 @@ import lato700 from '@fontsource/lato/files/lato-latin-700-normal.woff2?url';
 import lato700Italic from '@fontsource/lato/files/lato-latin-700-italic.woff2?url';
 
 import '../styles/style-enya-lyrics.css';
-import { Image } from 'astro:assets';
 
 import HolidaysAd from '../components/HolidaysAd.astro';
 import PageNav from '../components/PageNav.astro';
 import PageInfo from '../components/PageInfo.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { buildToc } from '../lib/toc';
 
 interface Props {
 	title?: string;
@@ -62,6 +61,11 @@ const {
 } = Astro.props;
 
 const currentYear = new Date().getFullYear();
+
+// O índice é montado no build, sem JavaScript. A biografia já tem o seu no começo do texto.
+const { html, toc } = buildToc(await Astro.slots.render('default'));
+const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/enya-biography/';
+const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
 
 const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];
 ---
@@ -162,7 +166,13 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 		<header>
 			<div id="logo"><a href="/" title="Enya Lyrics main page">Enya One: Enya songs, albums, biography, lyrics, and more!</a></div>
 
+			<button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+
 			<nav id="menu" aria-label="Main navigation">
+				<form action="/search/" method="get" role="search" class="site-search">
+					<input type="search" name="q" placeholder="Search" aria-label="Search this site" />
+				</form>
+
 				<ul>
 					<li class="drop"><a href="/enya-songs-albums/" title="Albums and lyrics list" id="sm">Songs, Albums &amp; Lyrics</a>
 						<ul>
@@ -188,6 +198,19 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 				</ul>
 			</nav>
 
+			<noscript><style>#menu { display: block !important; }</style></noscript>
+			<script is:inline>
+				(function () {
+					var toggle = document.getElementById('menu-toggle');
+					var menu = document.getElementById('menu');
+					toggle.addEventListener('click', function () {
+						var open = menu.classList.toggle('open');
+						toggle.setAttribute('aria-expanded', String(open));
+						toggle.textContent = open ? 'Close' : 'Menu';
+					});
+				})();
+			</script>
+
 		</header>
 
 		<HolidaysAd />
@@ -196,7 +219,18 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		<main id="main">
 
-		<slot />
+		{inlineToc ? (
+			<>
+				<Fragment set:html={html.slice(0, headingEnd)} />
+				<details class="toc-inline">
+					<summary>On this page</summary>
+					<ol>
+						{toc.map((item) => <li><a href={`#${item.id}`} set:html={item.label} /></li>)}
+					</ol>
+				</details>
+				<Fragment set:html={html.slice(headingEnd)} />
+			</>
+		) : <Fragment set:html={html} />}
 
 		<PageNav />
 
@@ -204,27 +238,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		</main>
 
-		<aside id="sidebar">
-				
-				<h2>Featured albums</h2>
-
-				<h3><em><a href="/a-day-without-rain/">A Day Without Rain</a></em>, 2000</h3>
-				
-				<div><a href="/a-day-without-rain/">
-					<Image src={enya2023Adwr} alt="A Day Without Rain album picture"  width="300" height="300" /></a>
-					
-					<p>Through extensive use in various forms of media, "Only Time" became an anthem of resilience and hope after the tragic events of the September 11 attacks. </p>
-				</div>
-
-				<h3><em><a href="/the-memory-of-trees/">The Memory of Trees</a></em>, 1995</h3>
-				
-				<div><a href="/the-memory-of-trees/">
-					<Image src={enya2023Tmot} alt="The Memory of Trees album picture" width="300" height="300" /></a>
-					
-					<p>This album won Enya her second Grammy Award for Best New Age Album. &ldquo;With the destruction of the world&rsquo;s rainforests it may turn out to be that the memory of trees is nothing more than that for us&mdash;a memory.&rdquo;</p>
-				</div>
-				
-			</aside>
+		<Sidebar toc={toc} />
 
 			</section>
 
