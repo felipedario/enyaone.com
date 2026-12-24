@@ -1,0 +1,56 @@
+---
+import { albums, videos, related, type PageLink } from '../data/navigation';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const albumIndex = albums.findIndex((a) => a.path === path);
+const videoIndex = videos.findIndex((v) => v.path === path);
+
+const list = albumIndex >= 0 ? albums : videoIndex >= 0 ? videos : [];
+const index = albumIndex >= 0 ? albumIndex : videoIndex;
+const kind = albumIndex >= 0 ? 'album' : 'video';
+const prev = index > 0 ? list[index - 1] : undefined;
+const next = index >= 0 ? list[index + 1] : undefined;
+
+let links: PageLink[] = related[path] ?? [];
+if (videoIndex >= 0) {
+	const current = videos[videoIndex];
+	links = [
+		{ href: current.lyrics, label: `"${current.title}" lyrics` },
+		current.album,
+		// Os vídeos anterior e seguinte já aparecem acima
+		...videos
+			.filter((v) => v.album.href === current.album.href && ![current, prev, next].includes(v))
+			.map((v) => ({ href: v.path, label: `"${v.title}" video` })),
+	];
+}
+---
+
+{(prev || next || links.length > 0) && (
+	<div class="page-nav">
+		{(prev || next) && (
+			<nav class="prev-next" aria-label={`Previous and next ${kind}`}>
+				{prev && (
+					<a href={prev.path} rel="prev">
+						<span>&lsaquo; Previous {kind}</span>
+						<strong>{prev.title}, {prev.year}</strong>
+					</a>
+				)}
+				{next && (
+					<a href={next.path} rel="next" class="next">
+						<span>Next {kind} &rsaquo;</span>
+						<strong>{next.title}, {next.year}</strong>
+					</a>
+				)}
+			</nav>
+		)}
+		{links.length > 0 && (
+			<nav aria-labelledby="see-also">
+				<h2 id="see-also">See also</h2>
+				<ul>
+					{links.map((l) => <li><a href={l.href} set:html={l.label} /></li>)}
+				</ul>
+			</nav>
+		)}
+	</div>
+)}

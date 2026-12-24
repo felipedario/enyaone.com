@@ -34,6 +34,7 @@ import '../styles/style-enya-lyrics.css';
 import { Image } from 'astro:assets';
 
 import HolidaysAd from '../components/HolidaysAd.astro';
+import PageNav from '../components/PageNav.astro';
 
 interface Props {
 	title?: string;
@@ -207,6 +208,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		<slot />
 
+		<PageNav />
+
 		</main>
 
 		<aside id="sidebar">
@@ -249,6 +252,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 				<li><a href="/a-day-without-rain/"><em>A Day Without Rain</em><span>, 2000</span></a></li>
 				<li><a href="/enya-amarantine/"><em>Amarantine</em><span>, 2005</span></a></li>
 				<li><a href="/and-winter-came/"><em>And Winter Came...</em><span>, 2008</span></a></li>
+				<li><a href="/very-best-enya/"><em>The Very Best of Enya</em><span>, 2009</span></a></li>
 				<li><a href="/enya-dark-sky-island/"><em>Dark Sky Island</em><span>, 2015</span></a></li>
 				<li><a href="/enya-other/">Other songs<span>, including <em>Sounds of the Season/Christmas Secrets</em></span></a></li>
 				<li><a href="/all-enya-songs/">Complete list<span>: listen for free and download all Enya songs</span></a></li>
