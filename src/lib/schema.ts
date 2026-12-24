@@ -82,7 +82,8 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 		isPartOf: { '@id': `${SITE}/#website` },
 		author: { '@id': author['@id'] },
 		publisher: { '@id': publisher['@id'] },
-		...(updated && { dateModified: updated }),
+		// O Google exige data, hora e fuso no ProfilePage; só a data gera aviso.
+		...(updated && { dateModified: `${updated}T00:00:00+00:00` }),
 	};
 };
 
