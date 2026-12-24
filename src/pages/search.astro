@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { searchItems } from "../data/search";
 
 const title = "Search | Enya One";
-const description = "Search Enya songs, albums, videos and articles on Enya One.";
+const description = "Search Enya songs, lyrics, albums, videos and articles on Enya One.";
 ---
 
 <Layout {title} {description} noindex>
@@ -11,7 +11,7 @@ const description = "Search Enya songs, albums, videos and articles on Enya One.
 	<h1>Search Enya One</h1>
 
 	<form action="/search/" method="get" role="search" class="search-container" id="search-form">
-		<input type="search" name="q" id="search-input" placeholder="Song, album, video or topic" aria-label="Search this site" autocomplete="off" />
+		<input type="search" name="q" id="search-input" placeholder="Song, words from the lyrics, album or topic" aria-label="Search this site" autocomplete="off" />
 	</form>
 
 	<p id="search-status" role="status">All songs, albums, videos and pages:</p>
@@ -28,8 +28,7 @@ const description = "Search Enya songs, albums, videos and articles on Enya One.
 </Layout>
 
 <script>
-	const fold = (text: string) =>
-		text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/gi, 'ae').replace(/['’]/g, '').toLowerCase();
+	import { fold, pairCodes } from '../lib/fold';
 
 	const input = document.getElementById('search-input') as HTMLInputElement;
 	const status = document.getElementById('search-status')!;
@@ -37,16 +36,47 @@ const description = "Search Enya songs, albums, videos and articles on Enya One.
 	const items = [...list.children].map((el, order) => {
 		const li = el as HTMLElement;
 		const title = fold(li.querySelector('a')!.textContent!);
-		return { li, order, title, text: `${title} ${fold(li.querySelector('span')!.textContent!)} ${fold(li.dataset.info ?? '')}` };
+		const label = li.querySelector('span')!;
+		return { li, order, title, label, info: label.textContent!, href: li.querySelector('a')!.getAttribute('href')!, lyrics: [] as string[], pairs: new Set<string>(), text: `${title} ${fold(li.querySelector('span')!.textContent!)} ${fold(li.dataset.info ?? '')}` };
 	});
 
+	// Palavras das letras: baixadas só na primeira pesquisa. Se falhar, a busca por títulos continua valendo.
+	let lyricsState: 'idle' | 'loading' | 'done' = 'idle';
+	const loadLyrics = async () => {
+		lyricsState = 'loading';
+		try {
+			const response = await fetch('/lyrics-words.json');
+			if (response.ok) {
+				const index: Record<string, [string, string]> = await response.json();
+				items.forEach((item) => {
+					const [words, pairs] = index[item.href] ?? ['', ''];
+					item.lyrics = words.split(' ');
+					item.pairs = new Set(pairs.match(/.{3}/g));
+				});
+			}
+		} catch {}
+		lyricsState = 'done';
+		search();
+	};
+
 	const search = () => {
-		const words = fold(input.value).split(/\s+/).filter(Boolean);
+		const words = fold(input.value).match(/[\p{L}\p{N}]+/gu) ?? [];
 		const phrase = words.join(' ');
+		const pairs = pairCodes(words);
+		if (phrase && lyricsState === 'idle') loadLyrics();
+		// Nas letras a palavra tem de ser igual; só a última, que pode estar sendo digitada, vale pelo começo.
+		const inLyrics = (lyrics: string[], word: string, i: number) =>
+			i === words.length - 1 && word.length > 2 ? lyrics.some((w) => w.startsWith(word)) : lyrics.includes(word);
 		const score = (title: string) => (title === phrase ? 0 : title.startsWith(phrase) ? 1 : title.includes(phrase) ? 2 : 3);
 		const found = items
-			.filter((item) => words.every((w) => item.text.includes(w)))
-			.sort((a, b) => (phrase ? score(a.title) - score(b.title) : 0) || a.order - b.order);
+			.map((item) => {
+				const byText = words.every((w) => item.text.includes(w));
+				const byLyrics = !byText && words.every((w, i) => item.text.includes(w) || inLyrics(item.lyrics, w, i));
+				item.label.textContent = byLyrics ? `${item.info} · Words found in the lyrics` : item.info;
+				return { ...item, rank: byText ? (phrase ? score(item.title) : 0) : byLyrics ? 5 - pairs.filter((pair) => item.pairs.has(pair)).length / (pairs.length || 1) : -1 };
+			})
+			.filter((item) => item.rank >= 0)
+			.sort((a, b) => a.rank - b.rank || a.order - b.order);
 		items.forEach((item) => (item.li.hidden = true));
 		found.forEach((item) => {
 			item.li.hidden = false;
@@ -56,7 +86,9 @@ const description = "Search Enya songs, albums, videos and articles on Enya One.
 			? 'All songs, albums, videos and pages:'
 			: found.length
 				? `${found.length} ${found.length === 1 ? 'result' : 'results'} for “${input.value.trim()}”`
-				: `No results for “${input.value.trim()}”. Try a song title or an album name.`;
+				: lyricsState === 'loading'
+					? 'Searching the lyrics…'
+					: `No results for “${input.value.trim()}”. Try a song title, an album name or fewer words.`;
 	};
 
 	input.value = new URLSearchParams(location.search).get('q') ?? '';

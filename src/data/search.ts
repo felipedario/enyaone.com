@@ -36,4 +36,6 @@ export const searchItems: SearchItem[] = [
 	...(allSongs as { title: string; albumText: string; songLink?: string }[])
 		.filter((s) => s.songLink)
 		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText })),
+	// A lista de músicas aponta para a letra em gaélico; a versão em inglês fica em outra página.
+	{ title: 'Book Of Days (English lyrics)', href: '/enya-other/#Book_Of_Days_English_Lyric', type: 'Song', info: 'Shepherd Moons, Paint the Sky with Stars' },
 ];
