@@ -12,12 +12,23 @@ const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,pn
 
 type Schema = Record<string, unknown>;
 
+const author: Schema = {
+	'@type': 'Person',
+	'@id': `${SITE}/sitemap/#aboutus`,
+	name: 'Felipe Dário',
+	url: 'https://felipedario.com/',
+	jobTitle: ['Web developer', 'Advertising professional'],
+	description: 'Brazilian Enya superfan since 2001, working on Enya One since 2007.',
+};
+
 export const publisher: Schema = {
 	'@type': 'Organization',
 	'@id': `${SITE}/#publisher`,
 	name: 'Enya One',
 	url: `${SITE}/`,
 	logo: `${SITE}/apple-icon.png`,
+	foundingDate: '2007',
+	founder: author,
 };
 
 const ENYA_ID = `${SITE}/enya-biography/#enya`;
@@ -69,6 +80,7 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 		description,
 		inLanguage: 'en-GB',
 		isPartOf: { '@id': `${SITE}/#website` },
+		author: { '@id': author['@id'] },
 		publisher: { '@id': publisher['@id'] },
 		...(updated && { dateModified: updated }),
 	};
