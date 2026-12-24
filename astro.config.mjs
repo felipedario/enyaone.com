@@ -24,5 +24,13 @@ export default defineConfig({
     // bundle no longer blocks first render (~990ms per PageSpeed Insights).
     critters(),
   ],
-  adapter: cloudflare()
+  adapter: cloudflare(),
+
+  vite: {
+    build: {
+      // Keeps small font files out of the CSS (it is inlined in every page):
+      // as separate files they are cached and only downloaded when needed.
+      assetsInlineLimit: (file) => (/\.woff2?$/.test(file) ? false : undefined),
+    },
+  },
 });
