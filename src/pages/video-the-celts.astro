@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's The Celts music video | All Enya videos, live performances";
-const description = "Video for Enya song The Celts. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"The Celts\" video (1993), directed by Michael Geoghegan, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-the-celts/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-the-celts/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-the-celts/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -30,7 +26,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 1993, this is the promo video for Enya's single <a href="/the-celts/#The_Celts">"The Celts"</a>, from <a href="/the-celts/"><em>The Celts</em></a> album.</p>
 
-<p>Time: 3:05</p>
+<p>Time: 3:07</p>
 
 <p>Directed by Michael Geoghegan.</p>
 

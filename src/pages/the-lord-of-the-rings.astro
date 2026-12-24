@@ -4,19 +4,15 @@ import lr_book from '../assets/lr-book.jpg';
 import lr_movie from '../assets/lr-movie.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "The Lord of the Rings and Enya (\"May It Be\", \"Aníron\") | Enya Lyrics";
-const description = "More on The Lord of the Rings and Enya songs. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Enya recorded \"May It Be\" and \"Aníron\" for The Lord of the Rings: The Fellowship of the Ring. The story behind the songs and her favourite book.";
 const canonical = "https://www.enyaone.com/the-lord-of-the-rings/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

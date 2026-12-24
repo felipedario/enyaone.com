@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Exile music video | All Enya videos, live performances";
-const description = "Video for Enya song Exile. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Exile\" video (1991), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-exile/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-exile/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-exile/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -30,7 +26,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 1991, this is the promo video for Enya's single <a href="/watermark/#Exile">"Exile"</a>, from the album <a href="/watermark/"><em>Watermark</em></a>.</p>
 
-<p>Time: 3:40</p>
+<p>Time: 4:59</p>
 
 <p>Directed by Michael Geoghegan.</p>
 

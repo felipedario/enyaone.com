@@ -35,6 +35,7 @@ import { Image } from 'astro:assets';
 
 import HolidaysAd from '../components/HolidaysAd.astro';
 import PageNav from '../components/PageNav.astro';
+import PageInfo from '../components/PageInfo.astro';
 
 interface Props {
 	title?: string;
@@ -50,7 +51,7 @@ interface Props {
 
 const {
 	title = "Enya songs, albums, biography, lyrics, and more!",
-	description = "Enya Lyrics is a tribute to singer Enya featuring all her song lyrics, downloads, Only Time info, albums information, videos, biography and more!",
+	description = "Enya One is a fan guide to Enya: lyrics, albums, videos, biography and answers to common questions.",
 	canonical,
 	ogImage = "https://www.enyaone.com/enya-promo.jpg",
 	ogImageWidth,
@@ -62,24 +63,11 @@ const {
 
 const currentYear = new Date().getFullYear();
 
-const defaultWebsiteSchema = {
-	"@context": "https://schema.org",
-	"@type": "WebSite",
-	"name": "Enya One",
-	"url": "https://www.enyaone.com/",
-	"description": description,
-	"publisher": {
-		"@type": "Person",
-		"name": "Enya",
-		"alternateName": "Eithne Pádraigín Ní Bhraonáin"
-	}
-};
-
-const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [defaultWebsiteSchema];
+const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 	<meta charset="utf-8">
 	<script type="text/partytown">
@@ -150,6 +138,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	{ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)}>}
 	{ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)}>}
 	<meta property="og:description" content={description}>
+	<meta property="og:site_name" content="Enya One">
+	<meta property="og:type" content="website">
 	<meta property="og:title" content={title}>
 	{canonical && <meta property="og:url" content={canonical}>}
 	<meta property="og:image" content={ogImage}>
@@ -157,7 +147,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content={title}>
 	<meta name="twitter:description" content={description}>
-	<meta name="twitter:image:src" content={ogImage}>
+	<meta name="twitter:image" content={ogImage}>
 
 	<meta content="Felipe Dario (https://felipedario.com)" name="author" />
 
@@ -209,6 +199,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 		<slot />
 
 		<PageNav />
+
+		<PageInfo />
 
 		</main>
 

@@ -8,19 +8,16 @@ import tawrbCopy from '../assets/tawrb-copy.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "And Winter Came..., Enya's Christmas album (\"Trains and Winter Rains\")";
-const description = "All info, lyrics and MP3 downloads for Enya";
+const description = "And Winter Came... (2008) is Enya's winter and Christmas album. Lyrics for \"Trains and Winter Rains\", \"White Is in the Winter Night\" and all other songs.";
 const canonical = "https://www.enyaone.com/and-winter-came/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/and-winter-came/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/and-winter-came/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -49,6 +46,8 @@ const schemaJson = {
 <h2>Album Overview</h2>
 
 <p>Irish singer and composer Enya released her seventh studio album, <em>And Winter Came...</em>, in November 2008. Issued internationally by Warner Bros. Records on 7 November 2008 and by Reprise Records in the United States on 11 November 2008, the album immerses listeners in a rich seasonal ambiance.</p>
+
+<AlbumFacts />
 
 <p>Recorded between 2006 and 2008 at Aigle Studio in Killiney, County Dublin, the collection features ten original English tracks alongside traditional carols and instrumentals.</p>
 

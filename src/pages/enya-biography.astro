@@ -9,10 +9,11 @@ import iwt from '../assets/iwt.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { biographySchema } from "../lib/schema";
 import { Image } from 'astro:assets';
 
 const title = "Enya biography, net worth, husband and personal life | Enya One";
-const description = "All info on Enya";
+const description = "Who is Enya? Biography of the best-selling Irish solo artist: age, family, Clannad, solo career, awards, net worth, her castle and why she never tours.";
 const canonical = "https://www.enyaone.com/enya-biography/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
@@ -22,12 +23,7 @@ const today = new Date();
 const hadBirthday = today.getMonth() > 4 || (today.getMonth() === 4 && today.getDate() >= 17);
 const age = today.getFullYear() - 1961 - (hadBirthday ? 0 : 1);
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "ProfilePage",
-	"name": title,
-	"description": description
-};
+const schemaJson = biographySchema("/enya-biography/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -309,7 +305,7 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Where Does Enya Live? Does Enya Live Alone in a Castle with Her Cats?</h3>
 
-<p>In 1997, Enya purchased a 157-year-old Victorian castellated mansion in Killiney, County Dublin for £2.5 million. She acquired the property at auction, reportedly outbidding Irish dancer Michael Flatley.</p>
+<p>Enya lives in Killiney, County Dublin, in a Victorian castellated mansion that she renamed Manderley Castle. She bought the 157-year-old house in 1997 for £2.5 million. She acquired the property at auction, reportedly outbidding Irish dancer Michael Flatley.</p>
 
 <h3>What Is the History of Manderley Castle?</h3>
 
@@ -335,9 +331,7 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>How Old Is Enya?</h3>
 
-<p>Enya was born on 17 May 1961.</p>
-
-<p>She is {age} years old.</p>
+<p>Enya is {age} years old. She was born on 17 May 1961.</p>
 
 <h3>Where Is Enya From? What Is Her Irish Heritage?</h3>
 
@@ -425,7 +419,7 @@ Enya in her 2005 music video "Amarantine".
 
 <h3>Who Is Moya Brennan and What Relationship Does She Have with Enya?</h3>
 
-<p>Moya (born Máire Ní Bhraonáin) is Enya's eldest sister. Known as the "First Lady of Celtic Music", Moya was the lead vocalist and harpist for Clannad while building a successful solo career.</p>
+<p>Moya (born Máire Ní Bhraonáin, 1952–2026) was Enya's eldest sister. Known as the "First Lady of Celtic Music", Moya was the lead vocalist and harpist for Clannad while building a successful solo career. She died on 13 April 2026, aged 73.</p>
 
 <h3>What Is Aigle?</h3>
 

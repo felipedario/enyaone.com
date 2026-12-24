@@ -5,19 +5,16 @@ import ecs from '../assets/ecs.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "The Very Best of Enya, 2009 compilation album | Enya Lyrics";
-const description = "All info, lyrics and MP3 downloads for Enya";
+const description = "The Very Best of Enya (2009) gathers her hits from 1987 to 2008. Track lists for the CD and the deluxe CD and DVD, with links to lyrics and videos.";
 const canonical = "https://www.enyaone.com/very-best-enya/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/very-best-enya/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/very-best-enya/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -46,6 +43,8 @@ const schemaJson = {
     <Image loading="eager" fetchpriority="high"  src={vbe} alt="The Very Best of Enya (2009)"  width="300" height="300" /></a>
 
 <p>Released on <strong>23 November 2009</strong> by Warner Bros. Records, <em>The Very Best of Enya</em> is a greatest hits collection by the Irish singer, composer, and musician Enya. Arriving twelve years after her first major retrospective, <a href="/paint-the-sky-with-stars/"><em>Paint the Sky with Stars - The Best of Enya</em> (1997)</a>, this collection spans her career from 1986 to 2008.</p>
+
+<AlbumFacts />
 
 <h2>Curated Retrospective & Vision</h2>
 

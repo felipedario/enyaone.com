@@ -1,20 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import AdSlot from "../components/AdSlot.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Anywhere Is music video | All Enya videos, live performances";
-const description = "Video for Enya song Anywhere Is. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Anywhere Is\" video (1995), directed by David Scheinmann, from The Memory of Trees, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-anywhere-is/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-anywhere-is/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-anywhere-is/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -30,7 +26,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in November 1995, this is the promo video for Enya's single <a href="/the-memory-of-trees/#Anywhere_Is">"Anywhere Is"</a>, from the album <a href="/the-memory-of-trees/"><em>The Memory Of Trees</em></a>.</p>
 
-<p>Time: 3:46</p>
+<p>Time: 3:45</p>
 
 <p>Directed by David Scheinmann.</p>
 

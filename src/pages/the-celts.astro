@@ -3,19 +3,16 @@ import { Image } from 'astro:assets';
 import tc from '../assets/tc.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Enya's The Celts album (\"Boadicea\" sample) | Lyrics, downloads";
-const description = "All info, lyrics and MP3 downloads for Enya";
+const description = "The Celts (1992) is the remastered reissue of Enya's debut album. Lyrics and translations, track list, videos and the songs that sampled \"Boadicea\".";
 const canonical = "https://www.enyaone.com/the-celts/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/the-celts/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/the-celts/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -42,6 +39,8 @@ const schemaJson = {
                     <Image loading="eager" fetchpriority="high"  src={tc} alt="The Celts (1992)"  width="300" height="300" /></a>
                 
                 <p><strong><em>The Celts</em></strong>, reissued on 16 November 1992, is a remastered edition of Enya's 1987 self-titled debut studio album <em><a href="/enya-album/">Enya</a></em>. It contains music written and recorded for the soundtrack of the 1987 BBC documentary television series <a href="/the-celts-documentary/"><em>The Celts</em></a>.</p>
+
+<AlbumFacts />
 
                 <p><a href="https://amzn.to/3WeCL5y" rel="nofollow sponsored noopener" target="_blank">Stream or download Enya songs</a></p>
 

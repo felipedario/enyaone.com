@@ -7,19 +7,15 @@ import tt from '../assets/tt.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "Movie soundtracks by Enya and more (\"May It Be\", \"Aníron\")";
-const description = "Non-album Enya songs, like The Lord of The Rings soundtrack. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Enya songs outside her studio albums: \"May It Be\", \"Aníron\", Christmas songs, B-sides and The Frog Prince soundtrack, with lyrics and translations.";
 const canonical = "https://www.enyaone.com/enya-other/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/enya-other/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

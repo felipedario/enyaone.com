@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's On My Way Home music video | All Enya videos, live performances";
-const description = "Video for Enya song On My Way Home. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"On My Way Home\" video (1996), directed by Rob Dickins, from The Memory of Trees, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-on-my-way-home/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-on-my-way-home/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-on-my-way-home/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in December 1996, this is the promo video for Enya's single <a href="/the-memory-of-trees/#On_My_Way_Home">"On My Way Home"</a>, from the album <a href="/the-memory-of-trees/"><em>The Memory Of Trees</em></a>.</p>
 
-<p>Time: 4:25</p>
+<p>Time: 4:35</p>
 
 <p>Directed by Rob Dickins.</p>
 

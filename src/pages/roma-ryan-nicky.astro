@@ -6,20 +6,16 @@ import nr from '../assets/nr.webp';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 import { Image } from 'astro:assets';
 
 const title = "Roma and Nicky Ryan, Enya's lyricist and late producer biographies";
-const description = "Meet Roma and Nicky Ryan. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Lyricist Roma Ryan and the late producer Nicky Ryan created Enya's music with her. How the trio met, how they worked and how Loxian was invented.";
 const canonical = "https://www.enyaone.com/roma-ryan-nicky/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "AboutPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/roma-ryan-nicky/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

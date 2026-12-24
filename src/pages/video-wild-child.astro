@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Wild Child video | All Enya music videos, live performances";
-const description = "Video for Enya song Wild Child. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Wild Child\" video (2001), directed by Graham Fink, from A Day Without Rain, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-wild-child/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-wild-child/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-wild-child/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in March 2001, this is the promo video for Enya's single <a href="/a-day-without-rain/#Wild_Child">"Wild Child"</a>, from the album <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>.</p>
 
-<p>Time: 3:30</p>
+<p>Time: 3:44</p>
 
 <p>Directed by Graham Fink.</p>
 

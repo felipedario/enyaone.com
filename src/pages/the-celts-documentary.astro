@@ -4,19 +4,15 @@ import img250pxThecelts from '../assets/250px-TheCelts.JPG';
 import tcdvd from '../assets/tcdvd.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "\"The Celts\" documentary and the first album | Enya Lyrics, downloads";
-const description = "BBCs The Celts documentary originated Enya";
+const description = "The Celts is the 1987 BBC documentary series that launched Enya's solo career. Episodes, production and the soundtrack that became her first album.";
 const canonical = "https://www.enyaone.com/the-celts-documentary/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/the-celts-documentary/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

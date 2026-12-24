@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Only Time (Who Can Say) music video | All Enya videos, live";
-const description = "Video for Enya song Only Time (Who Can Say). Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Only Time\" video (2000), directed by Graham Fink, from A Day Without Rain, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-only-time/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-only-time/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-only-time/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 2000, this is the promo video for Enya's single <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>, from the album <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>.</p>
 
-<p>Time: 3:37</p>
+<p>Time: 3:36</p>
 
 <p>Directed by Graham Fink.</p>
 

@@ -1,0 +1,20 @@
+---
+// Resumo do álbum em formato fácil de consultar (e de citar).
+import { albums } from '../data/navigation';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const album = albums.find((a) => a.path === path)!;
+const released = new Date(album.released).toLocaleDateString('en-GB', {
+	day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+---
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime={album.released}>{released}</time></dd>
+	<dt>Type</dt><dd set:html={album.kind} />
+	<dt>Label</dt><dd>{album.label}</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Producer</dt><dd><a href="/roma-ryan-nicky/">Nicky Ryan</a></dd>
+	{album.peaks && <><dt>Chart peaks</dt><dd>{album.peaks}</dd></>}
+	{album.grammy && <><dt>Grammy</dt><dd>Best New Age Album, {album.grammy}</dd></>}
+</dl>
