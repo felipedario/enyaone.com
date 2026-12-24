@@ -807,3 +807,32 @@ th {
     margin: 0 20px 10px 0;
   }
 }
+/* Navegação no fim das páginas (components/PageNav.astro) */
+.page-nav {
+  clear: both;
+  margin-top: 2.5em;
+  padding-top: 1.5em;
+  border-top: 1px solid var(--border-color);
+}
+
+.prev-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  margin-bottom: 1.5em;
+}
+
+.prev-next a {
+  flex: 0 1 48%;
+  text-decoration: none;
+}
+
+.prev-next a span {
+  display: block;
+  font-size: 0.85em;
+}
+
+.prev-next .next {
+  margin-left: auto;
+  text-align: right;
+}

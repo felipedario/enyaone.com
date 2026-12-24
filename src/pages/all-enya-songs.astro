@@ -8,7 +8,8 @@ type Song = {
   albumText: string;
   albumLinks: { title: string; href: string; }[];
   streamLink: string;
-  songLink?: string; 
+  songLink?: string;
+  videoLink?: string;
 };
 
 // 2. Avisamos ao TypeScript que nosso JSON segue essa estrutura
@@ -54,9 +55,6 @@ const schemaJson = {
   <input type="text" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" />
 </div>
 
-<!-- Tabela sem atributo obsoleto e com Fragmentos limpos -->
-<div class="table-wrapper" tabindex="0" role="region" aria-label="All Enya songs list">
-
       <!-- Tabela sem atributo obsoleto e com Fragmentos limpos -->
 <div class="table-wrapper" tabindex="0" role="region" aria-label="All Enya songs list">
 <table class="wikitable sortable" id="all-songs-table">
@@ -82,6 +80,12 @@ const schemaJson = {
             ))
           ) : (
             <span>{song.albumText}</span>
+          )}
+          {song.videoLink && (
+            <>
+              {' · '}
+              <a href={song.videoLink}>Video</a>
+            </>
           )}
           {song.streamLink && (
             <>

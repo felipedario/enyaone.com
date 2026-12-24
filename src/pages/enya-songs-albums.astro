@@ -28,7 +28,7 @@ const popularSongs = [
   { title: "Aníron", link: "/enya-other/#Aniron" },
   { title: "Trains and Winter Rains", link: "/and-winter-came/#TWR" },
   { title: "Amarantine", link: "/enya-amarantine/#Amarantine" },
-  { title: "Boadicea (Instrumental)", link: "/the-celts/" },
+  { title: "Boadicea (Instrumental)", link: "/the-celts/#Boadicea" },
   { title: "The Humming", link: "/enya-dark-sky-island/#The_Humming" },
   { title: "So I Could Find My Way", link: "/enya-dark-sky-island/#So_I_Could_Find_My_Way" },
   { title: "One by One", link: "/a-day-without-rain/#One_By_One" },
@@ -138,7 +138,7 @@ const schemaJson = {
 
   <div class="album-grid">
     {soundtrackAlbums.map((album) => (
-      <article class="album-card">
+      <article class="album-card" id={album.id}>
         <div class="album-cover">
           {album.link ? (
             <a href={album.link}>
@@ -171,14 +171,14 @@ const schemaJson = {
 
   <h3>Other films, TV shows and documentaries that used Enya songs</h3>
   <ul>
-    <li><strong>1989: <em>Portrait of Ireland</em></strong> — Songs used: "Triad", "Na Laetha Geal M'Óige", "Evening Falls...", "The Sun In The Stream", "Boadicea", "Cursum Perficio" and "Deireadh An Tuath".</li>
-    <li><strong>1990: <em>The Memory of Earth</em></strong> — Songs used: "Deireadh An Tuath", "Boadicea", "Dan y Dŵr", "Aldebaran", "Epona", "Portrait", "I Want Tomorrow", "The Sun In The Stream" and "To Go Beyond II".</li>
-    <li><strong>1990: <em>Green Card</em></strong> — Songs used: "River", "Storms in Africa" and "Watermark".</li>
-    <li><strong>1991: <em>L.A. Story</em></strong> — Songs used: "Epona", "Exile" and "On Your Shore".</li>
-    <li><strong>1992: <em>Sleepwalkers</em></strong> — Song used: "Boadicea".</li>
-    <li><strong>1993: <em>Age of Innocence</em></strong> — Song used: "Marble Halls".</li>
-    <li><strong>1995: <em>Cry the Beloved Country</em></strong> — Song used: "Exile".</li>
-    <li><strong>2001: <em>Sweet November</em></strong> — Song used: "Only Time".</li>
+    <li><strong>1989: <em>Portrait of Ireland</em></strong> — Songs used: <a href="/the-celts/#Triad_St._Patrick">"Triad"</a>, <a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a>, <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/watermark/#Cursum_Perficio">"Cursum Perficio"</a> and <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>.</li>
+    <li><strong>1990: <em>The Memory of Earth</em></strong> — Songs used: <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/the-celts/#Dan_Y_Dwr">"Dan y Dŵr"</a>, <a href="/the-celts/#Aldebaran">"Aldebaran"</a>, <a href="/the-celts/#Epona">"Epona"</a>, <a href="/the-celts/#Portrait">"Portrait"</a>, <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a> and <a href="/the-celts/#To_Go_Beyond_II">"To Go Beyond II"</a>.</li>
+    <li><strong>1990: <em>Green Card</em></strong> — Songs used: <a href="/watermark/#River">"River"</a>, <a href="/watermark/#Storms_In_Africa">"Storms in Africa"</a> and <a href="/watermark/#Watermark">"Watermark"</a>.</li>
+    <li><strong>1991: <em>L.A. Story</em></strong> — Songs used: <a href="/the-celts/#Epona">"Epona"</a>, <a href="/watermark/#Exile">"Exile"</a> and <a href="/watermark/#On_Your_Shore">"On Your Shore"</a>.</li>
+    <li><strong>1992: <em>Sleepwalkers</em></strong> — Song used: <a href="/the-celts/#Boadicea">"Boadicea"</a>.</li>
+    <li><strong>1993: <em>Age of Innocence</em></strong> — Song used: <a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a>.</li>
+    <li><strong>1995: <em>Cry the Beloved Country</em></strong> — Song used: <a href="/watermark/#Exile">"Exile"</a>.</li>
+    <li><strong>2001: <em>Sweet November</em></strong> — Song used: <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>.</li>
   </ul>
 
   <h3 id="eotherwork">Early work and other appearances by Enya</h3>

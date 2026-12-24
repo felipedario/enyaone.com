@@ -8,7 +8,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#A_Day_Without_Rain"
   },
   {
     "title": "A Moment Lost",
@@ -19,13 +20,15 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/enya-amarantine/#A_moment_lost"
   },
   {
     "title": "Adeste Fideles",
     "albumText": "Christmas Secrets, It's In The Rain, Amarantine (Christmas edition)",
     "albumLinks": [],
-    "streamLink": "https://amzn.to/2rHPt0G"
+    "streamLink": "https://amzn.to/2rHPt0G",
+    "songLink": "/enya-other/#Adeste_Fideles"
   },
   {
     "title": "Afer Ventus",
@@ -36,7 +39,8 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Afer_Ventus"
   },
   {
     "title": "Aldebaran",
@@ -47,7 +51,9 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Aldebaran",
+    "videoLink": "/video-aldebaran/"
   },
   {
     "title": "Amarantine",
@@ -58,13 +64,16 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Amarantine",
+    "videoLink": "/video-amarantine/"
   },
   {
     "title": "Amarantine (Single Version)",
     "albumText": "Amarantine Pt 2",
     "albumLinks": [],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Amarantine"
   },
   {
     "title": "Amid The Falling Snow",
@@ -75,7 +84,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Amid_the_falling_snow"
   },
   {
     "title": "An Ghaoth Ón Ghrian",
@@ -92,7 +102,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#And_Winter_Came..."
   },
   {
     "title": "Angeles",
@@ -103,13 +114,15 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Angeles"
   },
   {
-    "title": "Aníron (Theme For Aragon And Arwen)",
+    "title": "Aníron (Theme for Aragorn and Arwen)",
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
     "albumLinks": [],
-    "streamLink": "https://amzn.to/2R1SirL"
+    "streamLink": "https://amzn.to/2R1SirL",
+    "songLink": "/enya-other/#Aniron"
   },
   {
     "title": "Anywhere Is",
@@ -124,7 +137,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Anywhere_Is",
+    "videoLink": "/video-anywhere-is/"
   },
   {
     "title": "As Baile",
@@ -138,10 +153,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Astra_et_Luna"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Astra_et_Luna"
   },
   {
     "title": "Athair Ar Neamh",
@@ -152,7 +168,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Athair_Ar_Neamh"
   },
   {
     "title": "Bard Dance",
@@ -163,7 +180,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Bard_Dance"
   },
   {
     "title": "Boadicea",
@@ -178,7 +196,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Boadicea"
   },
   {
     "title": "Book Of Days",
@@ -193,7 +212,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Book_Of_Days",
+    "videoLink": "/video-book-of-days/"
   },
   {
     "title": "Caribbean Blue",
@@ -208,7 +229,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Caribbean_Blue",
+    "videoLink": "/video-caribbean-blue/"
   },
   {
     "title": "Celts [The Celts]",
@@ -223,7 +246,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#The_Celts",
+    "videoLink": "/video-the-celts/"
   },
   {
     "title": "China Roses",
@@ -238,13 +263,15 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#China_Roses"
   },
   {
     "title": "Christmas Secrets",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
-    "streamLink": "https://amzn.to/2rHPt0G"
+    "streamLink": "https://amzn.to/2rHPt0G",
+    "songLink": "/enya-other/#Christmas_Secrets"
   },
   {
     "title": "Comb of the Winds",
@@ -253,7 +280,7 @@
     "streamLink": ""
   },
   {
-    "title": "Cursum Perticio",
+    "title": "Cursum Perficio",
     "albumText": "Watermark",
     "albumLinks": [
       {
@@ -261,7 +288,8 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Cursum_Perficio"
   },
   {
     "title": "Dan Y Dwr",
@@ -272,7 +300,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Dan_Y_Dwr"
   },
   {
     "title": "Dark Sky Island",
@@ -280,10 +309,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Dark_Sky_Island"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Dark_Sky_Island"
   },
   {
     "title": "Deireadh An Tuath",
@@ -294,7 +324,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Deireadh_An_Tuath"
   },
   {
     "title": "Deora Ar Mo Chroí",
@@ -305,7 +336,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Deora_Ar_Mo_Chroí"
   },
   {
     "title": "Diamonds On The Water",
@@ -313,16 +345,18 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Diamonds_on_the_Water"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Diamonds_on_the_Water"
   },
   {
     "title": "Dreams",
     "albumText": "The Frog Prince: Original Movie Soundtrack",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#Dreams"
   },
   {
     "title": "Dreams Are More Precious",
@@ -333,7 +367,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#DAMP"
   },
   {
     "title": "Drifting",
@@ -344,7 +379,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Drifting"
   },
   {
     "title": "Ebudae",
@@ -359,7 +395,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Ebudæ"
   },
   {
     "title": "Echoes In Rain",
@@ -367,16 +404,19 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Echoes_In_Rain"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Echoes_In_Rain",
+    "videoLink": "/video-echoes-rain/"
   },
   {
     "title": "Eclipse",
     "albumText": "On My Way Home",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#eclipse"
   },
   {
     "title": "Epona",
@@ -387,7 +427,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Epona"
   },
   {
     "title": "Evacuee",
@@ -398,7 +439,8 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Evacuee"
   },
   {
     "title": "Even In The Shadows",
@@ -406,10 +448,12 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Even_In_The_Shadows"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Even_In_The_Shadows",
+    "videoLink": "/video-even-in-the-shadows/"
   },
   {
     "title": "Evening Falls",
@@ -420,7 +464,9 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Evening_Falls...",
+    "videoLink": "/video-evening-falls/"
   },
   {
     "title": "Exile",
@@ -431,7 +477,9 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Exile",
+    "videoLink": "/video-exile/"
   },
   {
     "title": "Fairytale",
@@ -442,7 +490,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Fairy_Tale"
   },
   {
     "title": "Fallen Embers",
@@ -453,13 +502,15 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Fallen_Embers"
   },
   {
     "title": "First of Autumn [The First of Autumn]",
     "albumText": "May It Be, Only Time",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/a-day-without-rain/#The_First_Of_Autumn"
   },
   {
     "title": "Flora's Secret",
@@ -470,7 +521,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Floras_Secret"
   },
   {
     "title": "From Where I Am",
@@ -481,7 +533,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#From_Where_I_Am"
   },
   {
     "title": "Hope Has A Place",
@@ -492,7 +545,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Hope_Has_A_Place"
   },
   {
     "title": "How Can I Keep From Singing",
@@ -503,7 +557,9 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#How_Can_I_Keep_From_Singing",
+    "videoLink": "/video-how-can-i-keep-from-singing/"
   },
   {
     "title": "I Could Never Say Goodbye",
@@ -511,16 +567,18 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#I_Could_Never_Say_Goodbye"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#I_Could_Never_Say_Goodbye"
   },
   {
     "title": "I May Not Awaken",
     "albumText": "On My Way Home",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#I_May_Not_Awaken"
   },
   {
     "title": "I Want Tomorrow",
@@ -531,7 +589,9 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#I_Want_Tomorrow",
+    "videoLink": "/video-i-want-tomorrow/"
   },
   {
     "title": "If I Could Be Where You Are",
@@ -542,13 +602,15 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#If_I_could_be_where_you_are"
   },
   {
     "title": "Isobella",
     "albumText": "May It Be, A Day Without Rain",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/a-day-without-rain/#Isobella"
   },
   {
     "title": "It's In The Rain",
@@ -559,7 +621,9 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Its_in_the_rain",
+    "videoLink": "/video-its-in-the-rain/"
   },
   {
     "title": "Journey of the Angels",
@@ -570,7 +634,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#JOTF"
   },
   {
     "title": "La Soñadora",
@@ -581,7 +646,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#La_Soñadora"
   },
   {
     "title": "Last Time by Moonlight",
@@ -592,7 +658,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#LABM"
   },
   {
     "title": "Lazy Days",
@@ -603,7 +670,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Lazy_Days"
   },
   {
     "title": "Less Than a Pearl",
@@ -614,7 +682,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Less_than_a_pearl"
   },
   {
     "title": "Long Long Journey",
@@ -625,7 +694,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Long_long_journey"
   },
   {
     "title": "Lothlórien",
@@ -636,7 +706,8 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Lothlorien"
   },
   {
     "title": "Marble Halls",
@@ -651,7 +722,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Marble_Halls"
   },
   {
     "title": "March of the Celts",
@@ -662,19 +734,23 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#March_Of_The_Celts"
   },
   {
     "title": "May It Be",
     "albumText": "May It Be",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#May_It_Be",
+    "videoLink": "/video-may-it-be/"
   },
   {
     "title": "May It Be (LOTR Soundtrack Version)",
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
     "albumLinks": [],
-    "streamLink": "https://amzn.to/2R1SirL"
+    "streamLink": "https://amzn.to/2R1SirL",
+    "songLink": "/enya-other/#May_It_Be"
   },
   {
     "title": "Midnight Blue",
@@ -691,7 +767,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#M"
   },
   {
     "title": "Miss Clare Remembers",
@@ -702,7 +779,8 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Miss_Clare_Remembers"
   },
   {
     "title": "Morning Glory",
@@ -719,7 +797,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#MMTF"
   },
   {
     "title": "Na Laetha Geal M'Óige",
@@ -730,7 +809,8 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Na_Laetha_Geal_MÓige"
   },
   {
     "title": "No Holly For Miss Quinn",
@@ -741,7 +821,8 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#No_Holly_For_Miss_Quinn"
   },
   {
     "title": "O Come O Come Emmanuel",
@@ -752,16 +833,18 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#OCOCE"
   },
   {
-    "title": "Óíche Chiúin [Silent Night]",
-    "albumText": "Christmas EP, Only Time/Óíche Chiúin, 6 Tracks",
+    "title": "Oíche Chiúin [Silent Night]",
+    "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#Oiche_Chiun"
   },
   {
-    "title": "Óíche Chiúin (Chorale)",
+    "title": "Oíche Chiúin (Chorale)",
     "albumText": "And Winter Came...",
     "albumLinks": [
       {
@@ -769,7 +852,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#OCC"
   },
   {
     "title": "On My Way Home",
@@ -784,7 +868,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#On_My_Way_Home",
+    "videoLink": "/video-on-my-way-home/"
   },
   {
     "title": "On Your Shore",
@@ -795,7 +881,8 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#On_Your_Shore"
   },
   {
     "title": "Once You Had Gold",
@@ -806,7 +893,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Once_You_Had_Gold"
   },
   {
     "title": "One By One",
@@ -817,7 +905,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#One_By_One"
   },
   {
     "title": "One Toy Soldier",
@@ -828,7 +917,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#OTS"
   },
   {
     "title": "Only If",
@@ -839,7 +929,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBaN0o"
+    "streamLink": "https://amzn.to/2EBaN0o",
+    "songLink": "/paint-the-sky-with-stars/#Only_If...",
+    "videoLink": "/video-only-if/"
   },
   {
     "title": "Only If You Want To...",
@@ -856,17 +948,20 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Only_Time",
+    "videoLink": "/video-only-time/"
   },
   {
     "title": "Only Time (Remix)",
-    "albumText": "Only Time/Óíche Chiúin",
+    "albumText": "Only Time/Oíche Chiúin",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/a-day-without-rain/#Only_Time"
   },
   {
     "title": "Oriel Window",
-    "albumText": "Book of Days/Óíche Chiúin",
+    "albumText": "Book of Days/Oíche Chiúin",
     "albumLinks": [],
     "streamLink": ""
   },
@@ -883,7 +978,9 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Orinoco_Flow",
+    "videoLink": "/video-orinoco-flow-sail-away/"
   },
   {
     "title": "Out of the Blue [Portrait]",
@@ -894,7 +991,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Portrait"
   },
   {
     "title": "Paint The Sky With Stars",
@@ -905,7 +1003,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBaN0o"
+    "streamLink": "https://amzn.to/2EBaN0o",
+    "songLink": "/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars"
   },
   {
     "title": "Pale Grass Blue",
@@ -913,10 +1012,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island (Deluxe Edition)",
-        "href": "/enya-dark-sky-island/#Pale_Grass_Blue"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Pale_Grass_Blue"
   },
   {
     "title": "Pax Deorum",
@@ -927,7 +1027,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Pax_Deorum"
   },
   {
     "title": "Pilgrim",
@@ -938,7 +1039,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Pilgrim"
   },
   {
     "title": "Portrait [Out of the Blue]",
@@ -949,7 +1051,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Portrait"
   },
   {
     "title": "Remember Your Smile",
@@ -957,10 +1060,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island (Deluxe Edition)",
-        "href": "/enya-dark-sky-island/#Remember_Your_Smile"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Remember_Your_Smile"
   },
   {
     "title": "River",
@@ -971,13 +1075,15 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#River"
   },
   {
     "title": "'S Fagaim Mo Bhaile",
     "albumText": "Christmas Ep, Book of Days",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#S_Fagaim_Mo_Bhaile"
   },
   {
     "title": "Sancta Maria",
@@ -985,10 +1091,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#Sancta_Maria"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Sancta_Maria"
   },
   {
     "title": "Shepherd Moons",
@@ -1003,13 +1110,15 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Shepherd_Moons"
   },
   {
-    "title": "Silent Night [Óíche Chiúin]",
-    "albumText": "Christmas EP, Only Time/Óíche Chiúin, 6 Tracks",
+    "title": "Silent Night [Oíche Chiúin]",
+    "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#Oiche_Chiun"
   },
   {
     "title": "Silver Inches",
@@ -1020,7 +1129,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Silver_Inches"
   },
   {
     "title": "Smaointe...",
@@ -1031,7 +1141,8 @@
         "href": "/shepherd-moons/"
       }
     ],
-    "streamLink": "https://amzn.to/2S9g2HJ"
+    "streamLink": "https://amzn.to/2S9g2HJ",
+    "songLink": "/shepherd-moons/#Smaointe..."
   },
   {
     "title": "Someone Said Goodbye",
@@ -1042,13 +1153,15 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Someone_said_goodbye"
   },
   {
     "title": "Song Of The Sandman",
     "albumText": "Wild Child",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#SOTS"
   },
   {
     "title": "Spaghetti Western Theme from the Celts",
@@ -1062,10 +1175,12 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#So_I_Could_Find_My_Way"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#So_I_Could_Find_My_Way",
+    "videoLink": "/video-so-i-could-find-my-way/"
   },
   {
     "title": "Solace",
@@ -1073,10 +1188,11 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island (Deluxe Edition)",
-        "href": "/enya-dark-sky-island/#Diamonds_on_the_Water"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#Solace"
   },
   {
     "title": "Spirit of Christmas Past",
@@ -1087,7 +1203,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#TSOCP"
   },
   {
     "title": "Stars and Midnight Blue",
@@ -1098,7 +1215,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#SAMB"
   },
   {
     "title": "Storms In Africa (I)",
@@ -1113,7 +1231,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/watermark/#Storms_In_Africa"
   },
   {
     "title": "Storms In Africa (II)",
@@ -1124,7 +1243,9 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/enya-other/#Storms_In_Africa_Part_II",
+    "videoLink": "/video-storms-in-africa-english/"
   },
   {
     "title": "Sumiregusa",
@@ -1135,7 +1256,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Sumiregusa_Wild_Violet"
   },
   {
     "title": "Tea-House Moon",
@@ -1146,7 +1268,8 @@
         "href": "/the-memory-of-trees/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#Tea-House_Moon"
   },
   {
     "title": "Tempus Vernum",
@@ -1157,7 +1280,8 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Tempus_Vernum"
   },
   {
     "title": "The Celts",
@@ -1172,13 +1296,16 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#The_Celts",
+    "videoLink": "/video-the-celts/"
   },
   {
     "title": "The First of Autumn [First of Autumn]",
     "albumText": "May It Be, Only Time",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/a-day-without-rain/#The_First_Of_Autumn"
   },
   {
     "title": "The Forge Of The Angels",
@@ -1186,16 +1313,18 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#The_Forge_of_Angels"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#The_Forge_of_Angels"
   },
   {
     "title": "The Frog Prince",
     "albumText": "The Frog Prince: Original Movie Soundtrack",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#The_Frog_Prince"
   },
   {
     "title": "The Humming",
@@ -1203,10 +1332,12 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#The_Humming"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#The_Humming",
+    "videoLink": "/video-the-humming/"
   },
   {
     "title": "The Long Ships",
@@ -1217,7 +1348,8 @@
         "href": "/watermark/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#The_Longships"
   },
   {
     "title": "The Loxian Gates",
@@ -1225,16 +1357,18 @@
     "albumLinks": [
       {
         "title": "Dark Sky Island",
-        "href": "/enya-dark-sky-island/#The_Loxian_Gates"
+        "href": "/enya-dark-sky-island/"
       }
     ],
-    "streamLink": "https://amzn.to/2Bvgadk"
+    "streamLink": "https://amzn.to/2Bvgadk",
+    "songLink": "/enya-dark-sky-island/#The_Loxian_Gates"
   },
   {
     "title": "The Magic Of The Night",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#The_Magic_Of_The_Night"
   },
   {
     "title": "The Memory of Trees",
@@ -1249,7 +1383,8 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2CkxDa5"
+    "streamLink": "https://amzn.to/2CkxDa5",
+    "songLink": "/the-memory-of-trees/#The_Memory_Of_Trees"
   },
   {
     "title": "The Promise",
@@ -1266,7 +1401,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#The_River_Sings"
   },
   {
     "title": "The Sun In The Stream",
@@ -1277,7 +1413,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#The_Sun_In_The_Stream"
   },
   {
     "title": "To Go Beyond (I)",
@@ -1288,7 +1425,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#To_Go_Beyond_I"
   },
   {
     "title": "To Go Beyond (II)",
@@ -1299,7 +1437,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#To_Go_Beyond_II"
   },
   {
     "title": "Trains and Winter Rains",
@@ -1310,7 +1449,9 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#TWR",
+    "videoLink": "/video-trains-and-winter-rains/"
   },
   {
     "title": "Triad",
@@ -1321,7 +1462,8 @@
         "href": "/the-celts/"
       }
     ],
-    "streamLink": "https://amzn.to/2EBbc2R"
+    "streamLink": "https://amzn.to/2EBbc2R",
+    "songLink": "/the-celts/#Triad_St._Patrick"
   },
   {
     "title": "Water Shows The Hidden Heart",
@@ -1332,7 +1474,8 @@
         "href": "/enya-amarantine/"
       }
     ],
-    "streamLink": "https://amzn.to/38tsQBm"
+    "streamLink": "https://amzn.to/38tsQBm",
+    "songLink": "/enya-amarantine/#Water_shows_the_hidden_heart"
   },
   {
     "title": "Watermark",
@@ -1347,13 +1490,15 @@
         "href": "/paint-the-sky-with-stars/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECklZ5"
+    "streamLink": "https://amzn.to/2ECklZ5",
+    "songLink": "/watermark/#Watermark"
   },
   {
     "title": "We Wish You A Merry Christmas",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#We_Wish_You_A_Merry_Christmas"
   },
   {
     "title": "White is in the Winter Night",
@@ -1364,7 +1509,8 @@
         "href": "/and-winter-came/"
       }
     ],
-    "streamLink": "https://amzn.to/2ECHE4N"
+    "streamLink": "https://amzn.to/2ECHE4N",
+    "songLink": "/and-winter-came/#WIITWN"
   },
   {
     "title": "Wild Child",
@@ -1375,17 +1521,20 @@
         "href": "/a-day-without-rain/"
       }
     ],
-    "streamLink": "https://amzn.to/35c2GB5"
+    "streamLink": "https://amzn.to/35c2GB5",
+    "songLink": "/a-day-without-rain/#Wild_Child",
+    "videoLink": "/video-wild-child/"
   },
   {
     "title": "Wild Child (Radio Edit)",
     "albumText": "Wild Child",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/a-day-without-rain/#Wild_Child"
   },
   {
     "title": "Willows on the Water",
-    "albumText": "Only Time/Óíche Chiúin",
+    "albumText": "Only Time/Oíche Chiúin",
     "albumLinks": [],
     "streamLink": ""
   }
