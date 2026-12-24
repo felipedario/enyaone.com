@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's I Want Tomorrow music video | All Enya videos";
-const description = "Video for Enya song I Want Tomorrow. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"I Want Tomorrow\" video (1987), directed by David Richardson for the BBC series The Celts, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-i-want-tomorrow/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-i-want-tomorrow/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 1987, this is the video of Enya song <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a>, from the BBC's <a href="/the-celts-documentary/"><em>The Celts</em> documentary</a>.</p>
 
-<p>Time: 3:54</p>
+<p>Time: 3:50</p>
 
 <p>Directed by David Richardson, produced by BBC.</p>
 

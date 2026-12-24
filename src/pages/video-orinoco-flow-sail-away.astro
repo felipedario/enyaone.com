@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Orinoco Flow (Sail Away) music video | All Enya videos";
-const description = "Video for Enya song Orinoco Flow (Sail Away). Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Orinoco Flow\" video (1988), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-orinoco-flow-sail-away/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-orinoco-flow-sail-away/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-orinoco-flow-sail-away/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

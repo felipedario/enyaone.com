@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's May It Be music video | All Enya videos, live performances";
-const description = "Video for Enya song May It Be. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch the official lyric video for Enya's \"May It Be\", from The Lord of the Rings, with the story of the song, its Oscar nomination and a link to the lyrics.";
 const canonical = "https://www.enyaone.com/video-may-it-be/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-may-it-be/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-may-it-be/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

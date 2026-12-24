@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's It's In The Rain music video | All Enya videos";
-const description = "Video for Enya song It";
+const description = "Watch Enya's \"It's in the Rain\" video (2006), directed by Tim Royes, from the album Amarantine, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-its-in-the-rain/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-its-in-the-rain/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-its-in-the-rain/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in April 2006, this is the promo video for Enya's single <a href="/enya-amarantine/#Its_in_the_rain">"It's In The Rain"</a>, from the album <a href="/enya-amarantine/"><em>Amarantine</em></a>.</p>
 
-<p>Time: 3:45</p>
+<p>Time: 3:59</p>
 
 <p>Directed by Tim Royes, produced by Academy Productions Ltd.</p>
 

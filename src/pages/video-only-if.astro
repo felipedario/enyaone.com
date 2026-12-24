@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Only If... music video | All Enya videos, live performances";
-const description = "Video for Enya song Only If... Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Only If...\" video (1997), directed by Dan Nathan, from Paint the Sky with Stars, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-only-if/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-only-if/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-only-if/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in December 1997, this is the promo video for Enya's single <a href="/paint-the-sky-with-stars/#Only_If...">"Only If..."</a>, from the album <a href="/paint-the-sky-with-stars/"><em>Paint The Sky With Stars</em></a>.</p>
 
-<p>Time: 3:15</p>
+<p>Time: 3:27</p>
 
 <p>Directed by Dan Nathan.</p>
 

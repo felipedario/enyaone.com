@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Echoes In Rain music video | All Enya videos, live performances";
-const description = "Video for Enya song Echoes In Rain. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Echoes in Rain\" lyric video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-echoes-rain/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-echoes-rain/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-echoes-rain/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -30,7 +26,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in October 2015, this is the lyric video for Enya single <a href="/enya-dark-sky-island/#Echoes_In_Rain">"Echoes In Rain "</a>, from the album <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>.</p>
 
-<p>Time: 3:35</p>
+<p>Time: 3:36</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 

@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Aldebaran music video | All Enya videos, live performances";
-const description = "Video for Enya song Aldebaran. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Aldebaran\" video (1987), directed by David Richardson for the BBC series The Celts, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-aldebaran/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-aldebaran/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-aldebaran/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 1987, this is the video of Enya song <a href="/the-celts/#Aldebaran">"Aldebaran"</a>, from the BBC's <a href="/the-celts-documentary/"><em>The Celts</em> documentary</a>. It also appears on her albums <a href="/enya-album/"><em>Enya</em></a> and <a href="/the-celts/"><em>The Celts</em></a>.</p>
 
-<p>Time: 3:06</p>
+<p>Time: 3:24</p>
 
 <p>Directed by David Richardson, produced by BBC.</p>
 

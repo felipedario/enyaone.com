@@ -1,18 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "GNU Free Documentation License | Enya Lyrics";
-const description = "Full GNU Free Documentation License. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Enya One's original content is available under the GNU Free Documentation License. Read the terms and the full text of the licence.";
 const canonical = "https://www.enyaone.com/gnu-free-documentation-license/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/gnu-free-documentation-license/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

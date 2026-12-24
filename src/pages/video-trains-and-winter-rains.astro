@@ -1,20 +1,16 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import AdSlot from "../components/AdSlot.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Trains and Winter Rains music video | All Enya music videos";
-const description = "Video for Enya song Trains and Winter Rains. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Trains and Winter Rains\" video (2008), directed by Rob O'Connor, from And Winter Came..., with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-trains-and-winter-rains/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-trains-and-winter-rains/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in 2008, this is the video of Enya song <a href="/and-winter-came/#TWR">"Trains and Winter Rains"</a>, from the <a href="/and-winter-came/"><em>And Winter Came...</em></a> album.</p>
 
-<p>Time: 3:18</p>
+<p>Time: 3:33</p>
 
 <p>Directed by Rob O'Connor</p>
 

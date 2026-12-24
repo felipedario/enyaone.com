@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's Evening Falls music video | All Enya videos, live performances";
-const description = "Video for Enya song Evening Falls. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"Evening Falls...\" video (1988), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-evening-falls/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-evening-falls/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-evening-falls/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in December 1988, this is the promo video for Enya's single <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, from the album <a href="/watermark/"><em>Watermark</em></a>.</p>
 
-<p>Time: 3:47</p>
+<p>Time: 3:49</p>
 
 <p>Directed by Michael Geoghegan.</p>
 

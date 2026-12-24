@@ -5,20 +5,17 @@ import tmot from '../assets/tmot.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
 const title = "Enya's The Memory Of Trees album (\"Anywhere Is\", \"China Roses\" lyrics)";
-const description = "All info, song lyrics and MP3 downloads for Enya";
+const description = "The Memory of Trees (1995) won Enya her second Grammy. Lyrics and translations for \"Anywhere Is\", \"China Roses\" and more, with liner notes and videos.";
 const canonical = "https://www.enyaone.com/the-memory-of-trees/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/the-memory-of-trees/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/the-memory-of-trees/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -45,6 +42,8 @@ const schemaJson = {
 </a>
 
 <p><strong><em>The Memory Of Trees</em></strong> is the fourth studio album by Irish singer and composer Enya, released on 20 November 1995 by WEA Records in the United Kingdom and 5 December 1995 by Reprise Records in the United States. The album won Enya her second Grammy Award for Best New Age Album in 1997.</p>
+
+<AlbumFacts />
 
 <p><a href="https://amzn.to/499iOEx" rel="nofollow sponsored noopener" target="_blank">Stream or download Enya songs</a></p>
 

@@ -1,18 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "Sitemap: more about Enya and site information";
-const description = "Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "All sections of Enya One: albums, lyrics, videos, biography and articles. Also find out who runs this fan site and how to contact us.";
 const canonical = "https://www.enyaone.com/sitemap/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/sitemap/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -41,6 +37,8 @@ const schemaJson = {
 </ul>
 
 <h3 id="aboutus">About this site</h3>
+
+<p>I'm <a href="https://felipedario.com/" rel="author noopener">Felipe Dário</a>, a Brazilian Enya superfan since 2001. I'm a web developer and advertising professional, and I've been working on this site since 2007.</p>
 
 <p><strong><a href="/">Enya One</a> is a fan site and a tribute to a great artist.</strong> We are sponsored
 by Google AdSense and by Amazon.com Associates. Profit isn't our goal. We just use that small amount of money to cover running costs, and nothing more. If you have anything to say about our ads, please <a href="#contact">contact us</a>.</p>

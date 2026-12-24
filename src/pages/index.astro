@@ -3,21 +3,16 @@ import enyaHome from "../assets/enya_home.jpg";
 import celticWoman from "../assets/cw_home.jpg";
 
 import Layout from "../layouts/Layout.astro";
+import { homeSchema } from "../lib/schema";
 import { Image } from "astro:assets";
 
 const title = "Enya songs, albums, biography, lyrics, and more!";
-const description =
-	"Enya Lyrics is a tribute to singer Enya featuring all her song lyrics, downloads, Only Time info, albums information, videos, biography and more!";
+const description = "Enya One is a fan guide to Enya: lyrics and translations, every album and video, a full biography and answers to common questions about the Irish singer.";
 const canonical = "https://www.enyaone.com/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	name: title,
-	description: description,
-};
+const schemaJson = homeSchema(title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -71,7 +66,7 @@ const schemaJson = {
 		<li>
 			<a href="/enya-clannad/"
 				><strong>Family Ties</strong> Clannad, the renowned band formed by Enya's
-				family, including her sister Moya Brennan, shaped her early career.</a>
+				family, including her late sister Moya Brennan, shaped her early career.</a>
 		</li>
 		<li>
 			<a href="/enya-video/"><strong>Multimedia</strong> Watch music videos and live performances.</a

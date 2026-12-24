@@ -1,18 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "The best and most beautiful Enya quotes | Enya Lyrics, biography";
-const description = "Enya";
+const description = "Enya in her own words: quotes from interviews on music, fame, solitude and life at home, plus what others have said about her.";
 const canonical = "https://www.enyaone.com/enya-quotes/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/enya-quotes/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

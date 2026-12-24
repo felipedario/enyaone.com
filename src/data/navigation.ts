@@ -10,6 +10,13 @@ export interface Album {
 	path: string;
 	title: string;
 	year: number;
+	released: string; // AAAA-MM-DD
+	kind: string;
+	compilation?: boolean;
+	label: string;
+	peaks?: string;
+	/** Ano do Grammy de Best New Age Album. */
+	grammy?: number;
 }
 
 export interface Video {
@@ -22,17 +29,39 @@ export interface Video {
 
 /** Em ordem de lançamento. */
 export const albums: Album[] = [
-	{ path: '/enya-album/', title: 'Enya', year: 1987 },
-	{ path: '/watermark/', title: 'Watermark', year: 1988 },
-	{ path: '/shepherd-moons/', title: 'Shepherd Moons', year: 1991 },
-	{ path: '/the-celts/', title: 'The Celts', year: 1992 },
-	{ path: '/the-memory-of-trees/', title: 'The Memory of Trees', year: 1995 },
-	{ path: '/paint-the-sky-with-stars/', title: 'Paint the Sky with Stars', year: 1997 },
-	{ path: '/a-day-without-rain/', title: 'A Day Without Rain', year: 2000 },
-	{ path: '/enya-amarantine/', title: 'Amarantine', year: 2005 },
-	{ path: '/and-winter-came/', title: 'And Winter Came...', year: 2008 },
-	{ path: '/very-best-enya/', title: 'The Very Best of Enya', year: 2009 },
-	{ path: '/enya-dark-sky-island/', title: 'Dark Sky Island', year: 2015 },
+	{ path: '/enya-album/', title: 'Enya', year: 1987,
+		released: '1987-02-09', kind: 'Studio album',
+		label: 'BBC Records (UK), Atlantic Records (US)', peaks: 'No. 69 in the UK' },
+	{ path: '/watermark/', title: 'Watermark', year: 1988,
+		released: '1988-09-19', kind: 'Studio album',
+		label: 'WEA (Europe), Geffen Records (US)', peaks: 'No. 5 in the UK, No. 25 in the US' },
+	{ path: '/shepherd-moons/', title: 'Shepherd Moons', year: 1991,
+		released: '1991-11-04', kind: 'Studio album',
+		label: 'WEA (Europe), Reprise Records (US)', peaks: 'No. 1 in the UK, No. 17 in the US', grammy: 1993 },
+	{ path: '/the-celts/', title: 'The Celts', year: 1992,
+		released: '1992-11-16', kind: 'Reissue of the 1987 studio album <em>Enya</em>',
+		label: 'WEA', peaks: 'No. 10 in the UK' },
+	{ path: '/the-memory-of-trees/', title: 'The Memory of Trees', year: 1995,
+		released: '1995-11-20', kind: 'Studio album',
+		label: 'WEA (Europe), Reprise Records (US)', peaks: 'No. 5 in the UK, No. 9 in the US', grammy: 1997 },
+	{ path: '/paint-the-sky-with-stars/', title: 'Paint the Sky with Stars', year: 1997,
+		released: '1997-11-03', kind: 'Compilation album', compilation: true,
+		label: 'WEA (Europe), Reprise Records (US)', peaks: 'No. 4 in the UK, No. 30 in the US' },
+	{ path: '/a-day-without-rain/', title: 'A Day Without Rain', year: 2000,
+		released: '2000-11-20', kind: 'Studio album',
+		label: 'WEA (Europe), Reprise Records (US)', peaks: 'No. 6 in the UK, No. 2 in the US', grammy: 2002 },
+	{ path: '/enya-amarantine/', title: 'Amarantine', year: 2005,
+		released: '2005-11-21', kind: 'Studio album',
+		label: 'Warner Bros. Records (Europe), Reprise Records (US)', peaks: 'No. 8 in the UK, No. 6 in the US', grammy: 2007 },
+	{ path: '/and-winter-came/', title: 'And Winter Came...', year: 2008,
+		released: '2008-11-07', kind: 'Studio album',
+		label: 'Warner Bros. Records (Europe), Reprise Records (US)', peaks: 'No. 6 in the UK, No. 8 in the US' },
+	{ path: '/very-best-enya/', title: 'The Very Best of Enya', year: 2009,
+		released: '2009-11-23', kind: 'Compilation album', compilation: true,
+		label: 'Warner Bros. Records', peaks: 'No. 32 in the UK, No. 55 in the US' },
+	{ path: '/enya-dark-sky-island/', title: 'Dark Sky Island', year: 2015,
+		released: '2015-11-20', kind: 'Studio album',
+		label: 'Warner Bros. Records', peaks: 'No. 4 in the UK, No. 8 in the US' },
 ];
 
 const album = (path: string): PageLink => {

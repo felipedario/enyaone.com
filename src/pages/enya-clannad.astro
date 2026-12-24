@@ -7,19 +7,15 @@ import ecs from '../assets/ecs.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "Clannad, Enya's family band | Enya Lyrics, MP3 downloads";
-const description = "Get to know Enya";
+const description = "Clannad is the Grammy-winning Irish band formed by Enya's family in 1970. Its history, members, Enya's two years in the group and Moya Brennan's career.";
 const canonical = "https://www.enyaone.com/enya-clannad/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/enya-clannad/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>

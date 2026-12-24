@@ -6,19 +6,16 @@ import ecs from '../assets/ecs.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Dark Sky Island, Enya's latest album (\"Echoes in Rain\", \"The Humming\" lyrics)";
-const description = "With lyrics for";
+const description = "Dark Sky Island (2015) is Enya's latest studio album. Lyrics and translations for \"Echoes in Rain\", \"The Humming\" and all songs, plus videos.";
 const canonical = "https://www.enyaone.com/enya-dark-sky-island/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/enya-dark-sky-island/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/enya-dark-sky-island/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -47,6 +44,8 @@ const schemaJson = {
 <h2>Album Announcement and Release</h2>
 
 <p>Irish singer and composer <a href="/enya-biography/">Enya</a> returned with her eighth studio album, Dark Sky Island. It was released on 20 November 2015, through Warner Bros. Records. Enya first announced new music on her official website in September 2015. On 7 October 2015, she revealed the title, the lead single, and the full track listing.</p>
+
+<AlbumFacts />
 
 <p><a href="https://amzn.to/4bxE48s" rel="nofollow sponsored noopener" target="_blank">Stream or download Enya songs</a></p>
 

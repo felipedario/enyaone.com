@@ -6,19 +6,16 @@ import sm from '../assets/sm.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Enya's Shepherd Moons album (\"Book of Days\", \"Caribbean Blue\" lyrics)";
-const description = "All info, song lyrics and MP3 downloads for Enya";
+const description = "Shepherd Moons (1991) won Enya her first Grammy. Lyrics and translations for \"Caribbean Blue\", \"Book of Days\" and more, plus track list and videos.";
 const canonical = "https://www.enyaone.com/shepherd-moons/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/shepherd-moons/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/shepherd-moons/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -47,6 +44,8 @@ const schemaJson = {
 <h2>Album Overview and Commercial Success</h2>
 
 <p>Enya's third studio album, <em>Shepherd Moons</em>, was officially released on 4 November 1991 in Europe by WEA and on 19 November 1991 in the United States by Reprise Records. Serving as the direct follow-up to her 1988 breakthrough release <em>Watermark</em>, the album secured the Grammy Award for Best New Age Album in 1993.</p>
+
+<AlbumFacts />
 
 <p>The album had sold seven million copies worldwide by July 1994. It topped the UK Albums Chart and reached number 17 on the US Billboard 200.</p>
 

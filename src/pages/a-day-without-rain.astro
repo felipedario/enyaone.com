@@ -5,20 +5,17 @@ import ecs from '../assets/ecs.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
 const title = "Enya's A Day Without Rain album (\"Only Time/Who Can Say\", \"Wild Child\" lyrics)";
-const description = "All info, lyrics and MP3 downloads for Enya";
+const description = "A Day Without Rain (2000) is the best-selling New Age album ever. Lyrics for \"Only Time\" and \"Wild Child\", track list, videos, charts and awards.";
 const canonical = "https://www.enyaone.com/a-day-without-rain/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/a-day-without-rain/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/a-day-without-rain/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -46,6 +43,8 @@ const schemaJson = {
 </a>
 
 <p><strong>A Day Without Rain</strong> is the fifth studio album by Irish singer and composer Enya. The album debuted on 20 November 2000 under WEA in Europe and 21 November 2000 under Reprise Records in the United States. It stands as the best-selling new age album in history, with over 16 million copies sold worldwide.</p>
+
+<AlbumFacts />
 
 <h3>Impact of "Only Time"</h3>
 <p>The album achieved monumental success following the release of its lead single, "Only Time", on 6 November 2000. In the aftermath of the September 11 attacks in 2001, "Only Time" became an international anthem of resilience and hope through extensive news coverage. Driven by single airplay, the album climbed to No. 2 on the Billboard 200, while "Only Time" reached No. 10 on the Billboard Hot 100.</p>

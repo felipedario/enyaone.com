@@ -1,18 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { pageSchema } from "../lib/schema";
 
 const title = "New Age, Celtic, ambient and ethereal music: artists like Enya | Enya One";
-const description = "Meet artists like Enya! Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Looking for artists like Enya? A guide to New Age, Celtic, ambient and ethereal music, from Clannad and Loreena McKennitt to Yanni and Vangelis.";
 const canonical = "https://www.enyaone.com/new-age-music/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = pageSchema("/new-age-music/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -127,7 +123,7 @@ const schemaJson = {
   <li id="vangelis"><a href="https://amzn.to/4jtUfaY" target="_blank" rel="nofollow sponsored noopener">Vangelis</a>: The visionary Greek electronic composer celebrated for his iconic film scores to <em>Chariots of Fire</em> and <em>Blade Runner</em>.</li>
   <li><a href="https://amzn.to/4jkLqjH" target="_blank" rel="nofollow sponsored noopener">Sissel Kyrkjebø</a>: Known as "the voice of Norway", this renowned soprano possesses a crystal-clear vocal delivery spanning classical crossover and traditional folk.</li>
   <li><a href="https://amzn.to/4g4MQMl" target="_blank" rel="nofollow sponsored noopener">Sarah McLachlan</a>: An acclaimed Canadian singer-songwriter famous for her soaring vocals, piano ballads, and founding the Lilith Fair music festival.</li>
-  <li><a href="https://amzn.to/3PJVSDN" target="_blank" rel="nofollow sponsored noopener">Moya Brennan</a>: Enya's elder sister and the lead vocalist of Clannad. Often called the "First Lady of Celtic Music", her solo albums feature breathy soprano vocals and deeply spiritual Celtic soundscapes.</li>
+  <li><a href="https://amzn.to/3PJVSDN" target="_blank" rel="nofollow sponsored noopener">Moya Brennan</a>: Enya's late sister (1952–2026) and the lead vocalist of Clannad. Often called the "First Lady of Celtic Music", she made solo albums that feature breathy soprano vocals and deeply spiritual Celtic soundscapes.</li>
   <li><a href="https://amzn.to/3CsMhxS" target="_blank" rel="nofollow sponsored noopener">Lisa Gerrard</a>: The Australian vocalist and co-founder of Dead Can Dance, known for her expressive, wordless contralto singing style and film scores like <em>Gladiator</em>.</li>
   <li><a href="https://amzn.to/40sjoKf" target="_blank" rel="nofollow sponsored noopener">Enigma</a>: A highly influential musical project created by producer Michael Cretu, famous for blending electronic synth pads, Gregorian chants, and mysterious atmospheric themes.</li>
 </ul>

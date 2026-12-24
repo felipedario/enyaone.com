@@ -836,3 +836,27 @@ th {
   margin-left: auto;
   text-align: right;
 }
+
+/* Autoria, data e fontes (components/PageInfo.astro) */
+.page-info {
+  clear: both;
+  margin-top: 2em;
+  font-size: 0.85em;
+}
+
+/* Resumo do álbum (components/AlbumFacts.astro) */
+.album-facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.35em 1em;
+  overflow: hidden;
+  margin: 0 0 1.5em;
+}
+
+.album-facts dt {
+  font-weight: 700;
+}
+
+.album-facts dd {
+  margin: 0;
+}

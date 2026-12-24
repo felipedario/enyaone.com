@@ -5,6 +5,7 @@ import enyaLiveXmas from '../assets/enya-live-xmas.jpg';
 import enyaLive from '../assets/enya-live.jpg';
 import mqdefault from '../assets/mqdefault.jpg';
 import sicfmwthumb from '../assets/sicfmwthumb.jpg';
+import tawrthumb from '../assets/tawr_thumb.jpg';
 import ththumb from '../assets/ththumb.jpg';
 import vai from '../assets/vai.jpg';
 import vald from '../assets/vald.jpg';
@@ -26,19 +27,15 @@ import vtc from '../assets/vtc.jpg';
 import vwch from '../assets/vwch.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { videoListSchema } from "../lib/schema";
 
 const title = "Enya music videos, live performances | Enya Lyrics, MP3 downloads";
-const description = "EnyaTube is your Enya videos resource. Watch her official music videos collection and live performances!";
+const description = "Watch all of Enya's music videos, from \"I Want Tomorrow\" (1987) to \"The Humming\" (2015), plus live performances, with directors and album details.";
 const canonical = "https://www.enyaone.com/enya-video/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "video-home";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoListSchema("/enya-video/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -121,7 +118,24 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-echoes-rain/">Echoes In Rain (Lyric Video), 2015</a></p>
 <p class="vdirect"></p>
-<p class="vtemp">3:35</p>
+<p class="vtemp">3:36</p>
+</td>
+</tr>
+
+<tr>
+<td colspan="2" rowspan="1">
+<h3><a href="/and-winter-came/">And Winter Came...</a>, 2008</h3>
+</td>
+</tr>
+
+<tr>
+<td class="shot">
+<a href="/video-trains-and-winter-rains/"><Image style="width: 150px; height: 100px;" alt="" src={tawrthumb}  width="150" height="150" /></a>
+</td>
+<td class="desc">
+<p class="vtitle"><a href="/video-trains-and-winter-rains/">Trains and Winter Rains, 2008</a></p>
+<p class="vdirect">Directed by Rob O'Connor</p>
+<p class="vtemp">3:33</p>
 </td>
 </tr>
 
@@ -138,7 +152,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-its-in-the-rain/">It's In The Rain, 2006</a></p>
 <p class="vdirect">Directed by Tim Royes</p>
-<p class="vtemp">3:45</p>
+<p class="vtemp">3:59</p>
 </td>
 </tr>
 
@@ -149,7 +163,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-amarantine/">Amarantine, 2005</a></p>
 <p class="vdirect">Directed by Tim Royes</p>
-<p class="vtemp">3:05</p>
+<p class="vtemp">3:06</p>
 </td>
 </tr>
 
@@ -165,7 +179,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-may-it-be/">May It Be, 2002</a></p>
 <p class="vdirect">Directed by Peter Nydrle</p>
-<p class="vtemp">3:32</p>
+<p class="vtemp">3:34</p>
 </td>
 </tr>
 <tr>
@@ -181,7 +195,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-wild-child/">Wild Child, 2001</a></p>
 <p class="vdirect">Directed by Graham Fink</p>
-<p class="vtemp">3:30</p>
+<p class="vtemp">3:44</p>
 </td>
 </tr>
 <tr>
@@ -191,7 +205,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-only-time/">Only Time, 2000</a></p>
 <p class="vdirect">Directed by Graham Fink</p>
-<p class="vtemp">3:37</p>
+<p class="vtemp">3:36</p>
 </td>
 </tr>
 
@@ -208,7 +222,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-only-if/">Only If..., 1997</a></p>
 <p class="vdirect">Directed by Dan Nathan</p>
-<p class="vtemp">3:15</p>
+<p class="vtemp">3:27</p>
 </td>
 </tr>
 
@@ -225,7 +239,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-on-my-way-home/">On My Way Home,  1996</a></p>
 <p class="vdirect">Directed by Rob Dickins</p>
-<p class="vtemp">4:25</p>
+<p class="vtemp">4:35</p>
 </td>
 </tr>
 
@@ -236,7 +250,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-anywhere-is/">Anywhere Is, 1995</a></p>
 <p class="vdirect">Directed by David Scheinmann</p>
-<p class="vtemp">3:46</p>
+<p class="vtemp">3:45</p>
 </td>
 </tr>
 
@@ -253,7 +267,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-the-celts/">The Celts, 1993</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:05</p>
+<p class="vtemp">3:07</p>
 </td>
 </tr>
 
@@ -270,7 +284,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-book-of-days/">Book Of Days, 1992</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">2:52</p>
+<p class="vtemp">2:56</p>
 </td>
 </tr>
 
@@ -282,7 +296,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-how-can-i-keep-from-singing/">How Can I Keep From Singing?, 1991</a></p>
 <p class="vdirect">Produced by Entertainment Productions</p>
-<p class="vtemp">3:06</p>
+<p class="vtemp">3:19</p>
 </td>
 </tr>
 <tr>
@@ -293,7 +307,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-caribbean-blue/">Caribbean Blue, 1991</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:01</p>
+<p class="vtemp">3:38</p>
 </td>
 </tr>
 
@@ -311,7 +325,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-exile/">Exile, 1991</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:40</p>
+<p class="vtemp">4:59</p>
 </td>
 </tr>
 
@@ -322,7 +336,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-storms-in-africa-english/">Storms In Africa, 1989</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:01</p>
+<p class="vtemp">3:05</p>
 </td>
 </tr>
 
@@ -333,7 +347,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-evening-falls/">Evening Falls..., 1988</a></p>
 <p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:47</p>
+<p class="vtemp">3:49</p>
 </td>
 </tr>
 
@@ -361,7 +375,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-i-want-tomorrow/">I Want Tomorrow, 1987</a></p>
 <p class="vdirect">Directed by David Richardson</p>
-<p class="vtemp">3:54</p>
+<p class="vtemp">3:50</p>
 </td>
 </tr>
 
@@ -372,7 +386,7 @@ const schemaJson = {
 <td class="desc">
 <p class="vtitle"><a href="/video-aldebaran/">Aldebaran, 1987</a></p>
 <p class="vdirect">Directed by David Richardson</p>
-<p class="vtemp">3:05</p>
+<p class="vtemp">3:24</p>
 </td>
 </tr>
 

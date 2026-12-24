@@ -1,19 +1,15 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Enya's How Can I Keep From Singing? music video | All Enya videos";
-const description = "Video for Enya song How Can I Keep From Singing?. Enya Lyrics is a tribute to the New Age singer Enya featuring all her song lyrics, MP3 downloads, Only Time info, discography, news, videos, quotes, biography and more!";
+const description = "Watch Enya's \"How Can I Keep from Singing?\" video (1991), from the album Shepherd Moons, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-how-can-i-keep-from-singing/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = videoThumbnail("/video-how-can-i-keep-from-singing/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "VideoObject",
-	"name": title,
-	"description": description
-};
+const schemaJson = videoSchema("/video-how-can-i-keep-from-singing/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -29,7 +25,7 @@ const schemaJson = {
 <h3>About</h3>
 <p>Released in November 1991, this is the promo video for Enya's single <a href="/shepherd-moons/#How_Can_I_Keep_From_Singing">"How Can I Keep From Singing?"</a>, from the album <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>.</p>
 
-<p>Time: 3:06</p>
+<p>Time: 3:19</p>
 
 <p>Produced by Entertainment Productions.</p>
 

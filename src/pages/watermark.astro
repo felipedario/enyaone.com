@@ -5,20 +5,17 @@ import vbe from '../assets/vbe.jpg';
 import wm from '../assets/wm.jpg';
 
 import Layout from "../layouts/Layout.astro";
+import { albumSchema, albumCover } from "../lib/schema";
+import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
 const title = "Enya's Watermark album (\"Orinoco Flow/Sail Away\", \"Evening Falls...\" lyrics)";
-const description = "All info, lyrics and MP3 downloads for Enya";
+const description = "Watermark (1988) is the album that made Enya famous with \"Orinoco Flow\". Lyrics and translations, track list, videos and the story of the recording.";
 const canonical = "https://www.enyaone.com/watermark/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = albumCover("/watermark/");
 const bodyClass = "";
 
-const schemaJson = {
-	"@context": "https://schema.org",
-	"@type": "WebPage",
-	"name": title,
-	"description": description
-};
+const schemaJson = albumSchema("/watermark/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -48,6 +45,8 @@ const schemaJson = {
 					<h2>Commercial Breakthrough and Release</h2>
 				
 				<p><em>Watermark</em> was released on 19 September 1988 by WEA Records as the landmark second studio album by Irish singer and composer Enya. The album marked her global commercial breakthrough, reaching number 5 on the UK Albums Chart and number 25 on the US Billboard 200 while selling over eight million copies worldwide.</p>
+
+<AlbumFacts />
 
 <h3>Genre and Recording Process</h3>
 
