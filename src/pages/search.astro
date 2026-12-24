@@ -1,0 +1,71 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { searchItems } from "../data/search";
+
+const title = "Search | Enya One";
+const description = "Search Enya songs, albums, videos and articles on Enya One.";
+---
+
+<Layout {title} {description} noindex>
+
+	<h1>Search Enya One</h1>
+
+	<form action="/search/" method="get" role="search" class="search-container" id="search-form">
+		<input type="search" name="q" id="search-input" placeholder="Song, album, video or topic" aria-label="Search this site" autocomplete="off" />
+	</form>
+
+	<p id="search-status" role="status">All songs, albums, videos and pages:</p>
+
+	<ul class="search-results" id="search-results">
+		{searchItems.map((item) => (
+			<li data-info={item.info}>
+				<a href={item.href}>{item.title}</a>
+				<span>{item.type === 'Page' ? 'Article' : `${item.type} · ${item.info}`}</span>
+			</li>
+		))}
+	</ul>
+
+</Layout>
+
+<script>
+	const fold = (text: string) =>
+		text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/æ/gi, 'ae').replace(/['’]/g, '').toLowerCase();
+
+	const input = document.getElementById('search-input') as HTMLInputElement;
+	const status = document.getElementById('search-status')!;
+	const list = document.getElementById('search-results')!;
+	const items = [...list.children].map((el, order) => {
+		const li = el as HTMLElement;
+		const title = fold(li.querySelector('a')!.textContent!);
+		return { li, order, title, text: `${title} ${fold(li.querySelector('span')!.textContent!)} ${fold(li.dataset.info ?? '')}` };
+	});
+
+	const search = () => {
+		const words = fold(input.value).split(/\s+/).filter(Boolean);
+		const phrase = words.join(' ');
+		const score = (title: string) => (title === phrase ? 0 : title.startsWith(phrase) ? 1 : title.includes(phrase) ? 2 : 3);
+		const found = items
+			.filter((item) => words.every((w) => item.text.includes(w)))
+			.sort((a, b) => (phrase ? score(a.title) - score(b.title) : 0) || a.order - b.order);
+		items.forEach((item) => (item.li.hidden = true));
+		found.forEach((item) => {
+			item.li.hidden = false;
+			list.append(item.li);
+		});
+		status.textContent = !phrase
+			? 'All songs, albums, videos and pages:'
+			: found.length
+				? `${found.length} ${found.length === 1 ? 'result' : 'results'} for “${input.value.trim()}”`
+				: `No results for “${input.value.trim()}”. Try a song title or an album name.`;
+	};
+
+	input.value = new URLSearchParams(location.search).get('q') ?? '';
+	search();
+	input.addEventListener('input', search);
+	document.getElementById('search-form')!.addEventListener('submit', (event) => {
+		event.preventDefault();
+		const query = input.value.trim();
+		history.replaceState(null, '', query ? `?q=${encodeURIComponent(query)}` : location.pathname);
+		search();
+	});
+</script>

@@ -1,0 +1,108 @@
+---
+// Barra lateral: índice da página (quando longa) e álbuns relacionados.
+import { Image } from 'astro:assets';
+import enya2023Adwr from '../assets/enya-2023-adwr.jpg';
+import enya2023Tmot from '../assets/enya-2023-tmot.jpg';
+import albumsData from '../data/albums.json';
+import { albums, videos, type Album } from '../data/navigation';
+import type { TocItem } from '../lib/toc';
+
+interface Props {
+	toc: TocItem[];
+}
+
+const { toc } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,png}', { eager: true });
+const cover = (album: Album) => {
+	const file = albumsData.find((a) => a.link === album.path)!.cover.replace(/^\//, '');
+	return covers[`../assets/${file}`].default;
+};
+
+const index = albums.findIndex((a) => a.path === path);
+const video = videos.find((v) => v.path === path);
+const find = (p: string) => albums.find((a) => a.path === p)!;
+const featured = [find('/a-day-without-rain/'), find('/the-memory-of-trees/')];
+
+let heading = 'Featured albums';
+let list: Album[] = featured;
+if (index >= 0) {
+	heading = 'More albums';
+	list = [albums[index - 1], albums[index + 1]].filter(Boolean);
+} else if (video) {
+	const own = albums.find((a) => a.path === video.album.href);
+	if (own) {
+		heading = 'From the album';
+		list = [own];
+	}
+}
+// As fotos grandes ficam nas páginas gerais e curtas
+const large = list === featured && toc.length === 0;
+---
+
+<aside id="sidebar" aria-label="Page contents and albums">
+	{toc.length > 0 && (
+		<nav class="toc" aria-labelledby="toc-title">
+			<h2 id="toc-title">On this page</h2>
+			<ol>
+				{toc.map((item) => <li><a href={`#${item.id}`} set:html={item.label} /></li>)}
+			</ol>
+		</nav>
+	)}
+
+	<h2>{heading}</h2>
+
+	{large ? (
+		<>
+			<h3><em><a href="/a-day-without-rain/">A Day Without Rain</a></em>, 2000</h3>
+			<div>
+				<a href="/a-day-without-rain/"><Image src={enya2023Adwr} alt="A Day Without Rain album picture" width="300" height="300" /></a>
+				<p>Through extensive use in various forms of media, "Only Time" became an anthem of resilience and hope after the tragic events of the September 11 attacks.</p>
+			</div>
+
+			<h3><em><a href="/the-memory-of-trees/">The Memory of Trees</a></em>, 1995</h3>
+			<div>
+				<a href="/the-memory-of-trees/"><Image src={enya2023Tmot} alt="The Memory of Trees album picture" width="300" height="300" /></a>
+				<p>This album won Enya her second Grammy Award for Best New Age Album. &ldquo;With the destruction of the world&rsquo;s rainforests it may turn out to be that the memory of trees is nothing more than that for us&mdash;a memory.&rdquo;</p>
+			</div>
+		</>
+	) : (
+		<ul class="side-albums">
+			{list.map((album) => (
+				<li>
+					<a href={album.path}>
+						<Image src={cover(album)} alt="" width="160" height="160" />
+						<span><em>{album.title}</em>, {album.year}</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	)}
+</aside>
+
+<script>
+	// Destaca no índice a seção que está na tela
+	const links = new Map(
+		[...document.querySelectorAll<HTMLAnchorElement>('#sidebar .toc a')].map((a) => [
+			decodeURIComponent(a.hash.slice(1)),
+			a,
+		]),
+	);
+	const headings = [...links.keys()]
+		.map((id) => document.getElementById(id))
+		.filter((el): el is HTMLElement => el !== null);
+
+	const observer = new IntersectionObserver(
+		() => {
+			const passed = headings.filter((h) => h.getBoundingClientRect().top < window.innerHeight * 0.3);
+			const current = passed[passed.length - 1];
+			links.forEach((a, id) => {
+				if (id === current?.id) a.setAttribute('aria-current', 'true');
+				else a.removeAttribute('aria-current');
+			});
+		},
+		{ rootMargin: '0px 0px -70% 0px' },
+	);
+	headings.forEach((h) => observer.observe(h));
+</script>

@@ -70,7 +70,7 @@ const albums = [
      only downloaded in November and December, when the block is shown. -->
 <div id="holidays-ad-wrapper" class="holidays-ad-wrapper">
   <template id="holidays-ad-template">
-    <h2 id="ad-main-title">{mainTitles[0]}</h2>
+    <p id="ad-main-title" class="ad-title">{mainTitles[0]}</p>
 
     <div id="ad-albums-container" class="ad-grid">
       {albums.map((album) => (
@@ -78,14 +78,14 @@ const albums = [
           <Image
             src={album.image}
             alt=""
-            widths={[160, 320]}
-            sizes="(min-width: 800px) 260px, 30vw"
-            width="320"
-            height="320"
+            widths={[80, 160]}
+            sizes="72px"
+            width="160"
+            height="160"
             loading="eager"
           />
-          <h3>{album.title}</h3>
-          <p data-phrases={JSON.stringify(album.phrases)}>{album.phrases[0]}</p>
+          <strong>{album.title}</strong>
+          <span data-phrases={JSON.stringify(album.phrases)}>{album.phrases[0]}</span>
         </a>
       ))}
     </div>
@@ -95,87 +95,83 @@ const albums = [
 <style>
   .holidays-ad-wrapper {
     display: none;
-    margin: 0 1rem 2rem;
-    text-align: center;
+    margin: 0 15px 1.25rem;
   }
-  
-  .holidays-ad-wrapper h2 {
-    font-weight: 600;
-    margin-top: 0;
-    margin-bottom: 2rem;
-    font-size: 2em;
-    letter-spacing: 0;
-    text-transform: none;
+
+  .ad-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--font-heading);
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.2;
     color: var(--brand-primary);
   }
 
   .ad-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.6rem 1rem;
   }
 
-  :global(.ad-item) {
-    display: flex;
-    flex-direction: column;
+  .ad-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 0.65rem;
     align-items: center;
-    text-align: center;
-    text-decoration: none !important;
+    line-height: 1.25;
   }
 
-  :global(.ad-item img) {
-    border-radius: var(--radius-sm);
-    margin-bottom: 15px;
-    width: 100% !important;
-    height: auto !important;
+  .ad-item img {
+    width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    border-radius: var(--radius-sm);
   }
 
-  :global(.ad-item h3) {
-    font-size: 1.2em;
-    margin: .25rem 0 .5rem;
+  .ad-item strong {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 0.95em;
     color: var(--text-primary);
   }
 
-  :global(.ad-item p) {
-    font-size: 0.9em;
-    line-height: 1.5;
-    color: var(--text-muted);
-    margin: 0;
+  .ad-item span {
+    display: none;
   }
 
   @media screen and (min-width: 800px) {
     .holidays-ad-wrapper {
-    margin: 0 0 2.5rem;
-  }
+      margin: 0 0 1.75rem;
+    }
+
     .ad-grid {
       grid-template-columns: repeat(4, 1fr);
-      gap: 4rem;
+      gap: 1.5rem;
+    }
+
+    .ad-item {
+      grid-template-columns: 72px 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+    }
+
+    .ad-item img {
+      grid-row: 1 / 3;
+    }
+
+    .ad-item strong {
+      align-self: end;
+      font-size: 1.05em;
+    }
+
+    .ad-item span {
+      display: block;
+      align-self: start;
+      margin-top: 0.2rem;
+      font-size: 0.8em;
+      color: var(--text-muted);
     }
   }
-
-  @media screen and (max-width: 500px) {
-
-    .holidays-ad-wrapper h2 {
-    margin-bottom: 1rem;
-    font-size: 1.25em;
-    color: var(--brand-primary);
-  }
-
-    :global(.ad-item h3) {
-    font-size: 1em;
-    margin: 0 0 .5rem;
-  }
-
- :global(.ad-item p),
- :global(.ad-item):nth-of-type(4) {
-    display: none;
-  }
-
-  }
-
 </style>
 
 <script is:inline define:vars={{ mainTitles }}>
@@ -191,10 +187,8 @@ const albums = [
     const content = document.getElementById('holidays-ad-template').content.cloneNode(true);
     const title = content.getElementById('ad-main-title');
     const grid = content.getElementById('ad-albums-container');
-    const radius = pick(['var(--radius-sm)', 'var(--radius-md)', 'var(--radius-lg)']);
 
     title.textContent = pick(mainTitles);
-    title.style.color = pick(['var(--brand-primary)', 'var(--link-color)', 'var(--text-primary)']);
 
     const items = [...grid.children];
     for (let i = items.length - 1; i > 0; i--) {
@@ -202,9 +196,8 @@ const albums = [
       [items[i], items[j]] = [items[j], items[i]];
     }
     items.forEach((item) => {
-      const phrase = item.querySelector('p');
+      const phrase = item.querySelector('[data-phrases]');
       phrase.textContent = pick(JSON.parse(phrase.dataset.phrases));
-      item.querySelector('img').style.borderRadius = radius;
       grid.append(item);
     });
 

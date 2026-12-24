@@ -6,7 +6,7 @@ export const prerender = true;
 const SITE = 'https://www.enyaone.com';
 
 // Every .astro page is listed automatically; add here the ones that must stay out.
-const EXCLUDED = ['404'];
+const EXCLUDED = ['404', 'search'];
 
 export const GET: APIRoute = () => {
   const urls = Object.keys(import.meta.glob('./*.astro'))
