@@ -20,25 +20,13 @@
 </section>
 
 <script>
+	import { analyticsLoaded, loadAnalytics } from '../lib/analytics';
 	import { clearCookies, getRegion, readChoice, saveChoice, type Region } from '../lib/consent';
 
 	const banner = document.getElementById('cookie-consent')!;
 	let region: Region = 'consent';
-	let analyticsLoaded = false;
 	let adsLoaded = false;
 
-	const loadAnalytics = () => {
-		if (analyticsLoaded) return;
-		analyticsLoaded = true;
-		const script = document.createElement('script');
-		script.type = 'text/partytown';
-		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DGJ1308PT5';
-		document.head.append(script);
-		// Avisa o Partytown de que há um script novo.
-		window.dispatchEvent(new CustomEvent('ptupdate'));
-	};
-
-	// Na thread principal: o AdSense não funciona no Partytown.
 	const loadAds = () => {
 		if (adsLoaded) return;
 		adsLoaded = true;
@@ -88,7 +76,7 @@
 		}
 		clearCookies(ads);
 		// Só recarregar interrompe o que já está rodando.
-		if (analyticsLoaded || (ads && adsLoaded)) location.reload();
+		if (analyticsLoaded() || (ads && adsLoaded)) location.reload();
 	});
 
 	document.getElementById('cookie-settings')?.addEventListener('click', () => {

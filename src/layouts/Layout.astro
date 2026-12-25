@@ -65,9 +65,10 @@ const {
 
 const currentYear = new Date().getFullYear();
 
-// O índice é montado no build, sem JavaScript. A biografia já tem o seu no começo do texto.
+// O índice é montado no build, sem JavaScript. Na biografia ele já está no começo do texto;
+// na lista de músicas, a busca vem primeiro.
 const { html, toc } = buildToc(await Astro.slots.render('default'));
-const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/enya-biography/';
+const inlineToc = toc.length > 0 && !['/enya-biography/', '/all-enya-songs/'].includes(Astro.url.pathname.replace(/\/?$/, '/'));
 const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
 
 const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];
@@ -79,7 +80,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	<meta charset="utf-8">
 	<style is:inline set:html={fallbackFonts}></style>
 	{/* Só prepara a fila: nada é enviado e nenhum cookie é criado até o gtag.js carregar. */}
-	<script type="text/partytown">
+	<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){window.dataLayer.push(arguments);}
   window.gtag = gtag;

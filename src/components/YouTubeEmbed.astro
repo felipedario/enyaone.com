@@ -102,6 +102,7 @@ const srcset = thumb === "maxres" ? `${webp}/sddefault.webp 640w, ${webp}/maxres
 			iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
 			iframe.allowFullscreen = true;
 			embed.replaceChildren(iframe);
+			document.dispatchEvent(new CustomEvent("track", { detail: ["video_play", { video: iframe.title }] }));
 			iframe.focus();
 		});
 	});

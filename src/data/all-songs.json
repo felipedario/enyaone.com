@@ -9,7 +9,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#A_Day_Without_Rain"
+    "songLink": "/a-day-without-rain/#A_Day_Without_Rain",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "A Moment Lost",
@@ -21,14 +24,22 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#A_moment_lost"
+    "songLink": "/enya-amarantine/#A_moment_lost",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Adeste Fideles",
     "albumText": "Christmas Secrets, It's In The Rain, Amarantine (Christmas edition)",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B0198LIG4I?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#Adeste_Fideles"
+    "songLink": "/enya-other/#Adeste_Fideles",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ],
+    "aka": "O Come All Ye Faithful"
   },
   {
     "title": "Afer Ventus",
@@ -40,7 +51,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Afer_Ventus"
+    "songLink": "/shepherd-moons/#Afer_Ventus",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Aldebaran",
@@ -53,7 +67,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "songLink": "/the-celts/#Aldebaran",
-    "videoLink": "/video-aldebaran/"
+    "videoLink": "/video-aldebaran/",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Amarantine",
@@ -66,14 +84,20 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
     "songLink": "/enya-amarantine/#Amarantine",
-    "videoLink": "/video-amarantine/"
+    "videoLink": "/video-amarantine/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Amarantine (Single Version)",
     "albumText": "Amarantine Pt 2",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Amarantine"
+    "songLink": "/enya-amarantine/#Amarantine",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Amid The Falling Snow",
@@ -85,14 +109,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Amid_the_falling_snow"
+    "songLink": "/enya-amarantine/#Amid_the_falling_snow",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "An Ghaoth Ón Ghrian",
     "albumText": "Touch Travel",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#touch_travel"
+    "songLink": "/enya-other/#touch_travel",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "And Winter Came",
@@ -104,7 +135,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#And_Winter_Came..."
+    "songLink": "/and-winter-came/#And_Winter_Came...",
+    "tags": [
+      "instrumental",
+      "christmas"
+    ]
   },
   {
     "title": "Angeles",
@@ -116,14 +151,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Angeles"
+    "songLink": "/shepherd-moons/#Angeles",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Aníron (Theme for Aragorn and Arwen)",
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B002UTKSBK?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#Aniron"
+    "songLink": "/enya-other/#Aniron",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Anywhere Is",
@@ -140,14 +181,18 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
     "songLink": "/the-memory-of-trees/#Anywhere_Is",
-    "videoLink": "/video-anywhere-is/"
+    "videoLink": "/video-anywhere-is/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "As Baile",
     "albumText": "Christmas EP, Book of Days",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": []
   },
   {
     "title": "Astra Et Luna",
@@ -159,7 +204,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Astra_et_Luna"
+    "songLink": "/enya-dark-sky-island/#Astra_et_Luna",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Athair Ar Neamh",
@@ -171,7 +219,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#Athair_Ar_Neamh"
+    "songLink": "/the-memory-of-trees/#Athair_Ar_Neamh",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Bard Dance",
@@ -183,7 +235,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Bard_Dance"
+    "songLink": "/the-celts/#Bard_Dance",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Boadicea",
@@ -199,7 +254,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Boadicea"
+    "songLink": "/the-celts/#Boadicea",
+    "tags": [
+      "instrumental"
+    ],
+    "videoLink": "/video-boadicea/"
   },
   {
     "title": "Book Of Days",
@@ -216,7 +275,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
     "songLink": "/shepherd-moons/#Book_Of_Days",
-    "videoLink": "/video-book-of-days/"
+    "videoLink": "/video-book-of-days/",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Caribbean Blue",
@@ -233,7 +296,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
     "songLink": "/shepherd-moons/#Caribbean_Blue",
-    "videoLink": "/video-caribbean-blue/"
+    "videoLink": "/video-caribbean-blue/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Celts [The Celts]",
@@ -250,7 +316,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "songLink": "/the-celts/#The_Celts",
-    "videoLink": "/video-the-celts/"
+    "videoLink": "/video-the-celts/",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "China Roses",
@@ -266,21 +336,31 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#China_Roses"
+    "songLink": "/the-memory-of-trees/#China_Roses",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Christmas Secrets",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B0198LIG4I?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#Christmas_Secrets"
+    "songLink": "/enya-other/#Christmas_Secrets",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Comb of the Winds",
     "albumText": "Amarantine Pt 2",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Cursum Perficio",
@@ -292,7 +372,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#Cursum_Perficio"
+    "songLink": "/watermark/#Cursum_Perficio",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Dan Y Dwr",
@@ -304,7 +387,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Dan_Y_Dwr"
+    "songLink": "/the-celts/#Dan_Y_Dwr",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Dark Sky Island",
@@ -316,7 +402,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Dark_Sky_Island"
+    "songLink": "/enya-dark-sky-island/#Dark_Sky_Island",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Deireadh An Tuath",
@@ -328,7 +417,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Deireadh_An_Tuath"
+    "songLink": "/the-celts/#Deireadh_An_Tuath",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Deora Ar Mo Chroí",
@@ -340,7 +433,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Deora_Ar_Mo_Chroí"
+    "songLink": "/a-day-without-rain/#Deora_Ar_Mo_Chroí",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Diamonds On The Water",
@@ -352,14 +449,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Diamonds_on_the_Water"
+    "songLink": "/enya-dark-sky-island/#Diamonds_on_the_Water",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Dreams",
     "albumText": "The Frog Prince: Original Movie Soundtrack",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#Dreams"
+    "songLink": "/enya-other/#Dreams",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Dreams Are More Precious",
@@ -371,7 +474,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#DAMP"
+    "songLink": "/and-winter-came/#DAMP",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Drifting",
@@ -383,7 +490,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Drifting"
+    "songLink": "/enya-amarantine/#Drifting",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Ebudae",
@@ -399,7 +509,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Ebudæ"
+    "songLink": "/shepherd-moons/#Ebudæ",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Echoes In Rain",
@@ -412,14 +526,20 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
     "songLink": "/enya-dark-sky-island/#Echoes_In_Rain",
-    "videoLink": "/video-echoes-rain/"
+    "videoLink": "/video-echoes-rain/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Eclipse",
     "albumText": "On My Way Home",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#eclipse"
+    "songLink": "/enya-other/#eclipse",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Epona",
@@ -431,7 +551,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Epona"
+    "songLink": "/the-celts/#Epona",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Evacuee",
@@ -443,7 +566,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Evacuee"
+    "songLink": "/shepherd-moons/#Evacuee",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Even In The Shadows",
@@ -456,7 +582,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
     "songLink": "/enya-dark-sky-island/#Even_In_The_Shadows",
-    "videoLink": "/video-even-in-the-shadows/"
+    "videoLink": "/video-even-in-the-shadows/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Evening Falls",
@@ -469,7 +598,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
     "songLink": "/watermark/#Evening_Falls...",
-    "videoLink": "/video-evening-falls/"
+    "videoLink": "/video-evening-falls/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Exile",
@@ -482,7 +614,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
     "songLink": "/watermark/#Exile",
-    "videoLink": "/video-exile/"
+    "videoLink": "/video-exile/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Fairytale",
@@ -494,7 +629,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Fairy_Tale"
+    "songLink": "/the-celts/#Fairy_Tale",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Fallen Embers",
@@ -506,14 +644,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Fallen_Embers"
+    "songLink": "/a-day-without-rain/#Fallen_Embers",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "First of Autumn [The First of Autumn]",
     "albumText": "May It Be, Only Time",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/a-day-without-rain/#The_First_Of_Autumn"
+    "songLink": "/a-day-without-rain/#The_First_Of_Autumn",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Flora's Secret",
@@ -525,7 +669,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Floras_Secret"
+    "songLink": "/a-day-without-rain/#Floras_Secret",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "From Where I Am",
@@ -537,7 +684,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#From_Where_I_Am"
+    "songLink": "/the-memory-of-trees/#From_Where_I_Am",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Hope Has A Place",
@@ -549,7 +699,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#Hope_Has_A_Place"
+    "songLink": "/the-memory-of-trees/#Hope_Has_A_Place",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "How Can I Keep From Singing",
@@ -562,7 +715,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
     "songLink": "/shepherd-moons/#How_Can_I_Keep_From_Singing",
-    "videoLink": "/video-how-can-i-keep-from-singing/"
+    "videoLink": "/video-how-can-i-keep-from-singing/",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "My Life Flows On in Endless Song"
   },
   {
     "title": "I Could Never Say Goodbye",
@@ -574,14 +731,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#I_Could_Never_Say_Goodbye"
+    "songLink": "/enya-dark-sky-island/#I_Could_Never_Say_Goodbye",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "I May Not Awaken",
     "albumText": "On My Way Home",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#I_May_Not_Awaken"
+    "songLink": "/enya-other/#I_May_Not_Awaken",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "I Want Tomorrow",
@@ -594,7 +757,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "songLink": "/the-celts/#I_Want_Tomorrow",
-    "videoLink": "/video-i-want-tomorrow/"
+    "videoLink": "/video-i-want-tomorrow/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "If I Could Be Where You Are",
@@ -606,14 +772,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#If_I_could_be_where_you_are"
+    "songLink": "/enya-amarantine/#If_I_could_be_where_you_are",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Isobella",
     "albumText": "May It Be, A Day Without Rain",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/a-day-without-rain/#Isobella"
+    "songLink": "/a-day-without-rain/#Isobella",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "It's In The Rain",
@@ -626,7 +799,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
     "songLink": "/enya-amarantine/#Its_in_the_rain",
-    "videoLink": "/video-its-in-the-rain/"
+    "videoLink": "/video-its-in-the-rain/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Journey of the Angels",
@@ -638,7 +814,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#JOTF"
+    "songLink": "/and-winter-came/#JOTF",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "La Soñadora",
@@ -650,7 +830,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#La_Soñadora"
+    "songLink": "/the-memory-of-trees/#La_Soñadora",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Last Time by Moonlight",
@@ -662,7 +845,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#LABM"
+    "songLink": "/and-winter-came/#LABM",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Lazy Days",
@@ -674,7 +861,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Lazy_Days"
+    "songLink": "/a-day-without-rain/#Lazy_Days",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Less Than a Pearl",
@@ -686,7 +876,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Less_than_a_pearl"
+    "songLink": "/enya-amarantine/#Less_than_a_pearl",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Long Long Journey",
@@ -698,7 +891,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Long_long_journey"
+    "songLink": "/enya-amarantine/#Long_long_journey",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Lothlórien",
@@ -710,7 +906,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Lothlorien"
+    "songLink": "/shepherd-moons/#Lothlorien",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Marble Halls",
@@ -726,7 +925,12 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Marble_Halls"
+    "songLink": "/shepherd-moons/#Marble_Halls",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "I Dreamt I Dwelt in Marble Halls",
+    "videoLink": "/video-marble-halls/"
   },
   {
     "title": "March of the Celts",
@@ -738,7 +942,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#March_Of_The_Celts"
+    "songLink": "/the-celts/#March_Of_The_Celts",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "May It Be",
@@ -746,21 +954,31 @@
     "albumLinks": [],
     "streamLink": "",
     "songLink": "/enya-other/#May_It_Be",
-    "videoLink": "/video-may-it-be/"
+    "videoLink": "/video-may-it-be/",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "The Lord of the Rings"
   },
   {
     "title": "May It Be (LOTR Soundtrack Version)",
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B002UTKSBK?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#May_It_Be"
+    "songLink": "/enya-other/#May_It_Be",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Midnight Blue",
     "albumText": "Wild Child",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Miraculum",
@@ -772,7 +990,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#M"
+    "songLink": "/and-winter-came/#M",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Miss Clare Remembers",
@@ -784,14 +1005,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#Miss_Clare_Remembers"
+    "songLink": "/watermark/#Miss_Clare_Remembers",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Morning Glory",
     "albumText": "6 Tracks",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "My! My! Time Flies!",
@@ -803,7 +1030,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#MMTF"
+    "songLink": "/and-winter-came/#MMTF",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Na Laetha Geal M'Óige",
@@ -815,7 +1045,12 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#Na_Laetha_Geal_MÓige"
+    "songLink": "/watermark/#Na_Laetha_Geal_MÓige",
+    "tags": [
+      "lyrics",
+      "irish"
+    ],
+    "videoLink": "/video-na-laetha-geal-moige/"
   },
   {
     "title": "No Holly For Miss Quinn",
@@ -827,7 +1062,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#No_Holly_For_Miss_Quinn"
+    "songLink": "/shepherd-moons/#No_Holly_For_Miss_Quinn",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "O Come O Come Emmanuel",
@@ -839,7 +1077,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#OCOCE"
+    "songLink": "/and-winter-came/#OCOCE",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Oíche Chiúin (Chorale)",
@@ -851,14 +1093,26 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#OCC"
+    "songLink": "/and-winter-came/#OCC",
+    "tags": [
+      "lyrics",
+      "irish",
+      "christmas"
+    ],
+    "aka": "Silent Night"
   },
   {
     "title": "Oíche Chiúin [Silent Night]",
     "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#Oiche_Chiun"
+    "songLink": "/enya-other/#Oiche_Chiun",
+    "tags": [
+      "lyrics",
+      "irish",
+      "christmas"
+    ],
+    "videoLink": "/video-oiche-chiuin/"
   },
   {
     "title": "On My Way Home",
@@ -875,7 +1129,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
     "songLink": "/the-memory-of-trees/#On_My_Way_Home",
-    "videoLink": "/video-on-my-way-home/"
+    "videoLink": "/video-on-my-way-home/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "On Your Shore",
@@ -887,7 +1144,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#On_Your_Shore"
+    "songLink": "/watermark/#On_Your_Shore",
+    "tags": [
+      "lyrics"
+    ],
+    "videoLink": "/video-on-your-shore/"
   },
   {
     "title": "Once You Had Gold",
@@ -899,7 +1160,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#Once_You_Had_Gold"
+    "songLink": "/the-memory-of-trees/#Once_You_Had_Gold",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "One By One",
@@ -911,7 +1175,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#One_By_One"
+    "songLink": "/a-day-without-rain/#One_By_One",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "One Toy Soldier",
@@ -923,7 +1190,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#OTS"
+    "songLink": "/and-winter-came/#OTS",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Only If",
@@ -936,14 +1207,18 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000024V8E?tag=enylyrallenys-20",
     "songLink": "/paint-the-sky-with-stars/#Only_If...",
-    "videoLink": "/video-only-if/"
+    "videoLink": "/video-only-if/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Only If You Want To...",
     "albumText": "Best of... (promo)",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": []
   },
   {
     "title": "Only Time",
@@ -956,21 +1231,32 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
     "songLink": "/a-day-without-rain/#Only_Time",
-    "videoLink": "/video-only-time/"
+    "videoLink": "/video-only-time/",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "Who Can Say"
   },
   {
     "title": "Only Time (Remix)",
     "albumText": "Only Time/Oíche Chiúin",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/a-day-without-rain/#Only_Time"
+    "songLink": "/a-day-without-rain/#Only_Time",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "Who Can Say"
   },
   {
     "title": "Oriel Window",
     "albumText": "Book of Days/Oíche Chiúin",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Orinoco Flow",
@@ -987,7 +1273,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
     "songLink": "/watermark/#Orinoco_Flow",
-    "videoLink": "/video-orinoco-flow-sail-away/"
+    "videoLink": "/video-orinoco-flow-sail-away/",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "Sail Away"
   },
   {
     "title": "Out of the Blue [Portrait]",
@@ -999,7 +1289,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Portrait"
+    "songLink": "/the-celts/#Portrait",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Paint The Sky With Stars",
@@ -1011,7 +1304,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000024V8E?tag=enylyrallenys-20",
-    "songLink": "/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars"
+    "songLink": "/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Pale Grass Blue",
@@ -1023,7 +1319,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Pale_Grass_Blue"
+    "songLink": "/enya-dark-sky-island/#Pale_Grass_Blue",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Pax Deorum",
@@ -1035,7 +1334,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#Pax_Deorum"
+    "songLink": "/the-memory-of-trees/#Pax_Deorum",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Pilgrim",
@@ -1047,7 +1349,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Pilgrim"
+    "songLink": "/a-day-without-rain/#Pilgrim",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Portrait [Out of the Blue]",
@@ -1059,7 +1364,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Portrait"
+    "songLink": "/the-celts/#Portrait",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Remember Your Smile",
@@ -1071,7 +1379,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Remember_Your_Smile"
+    "songLink": "/enya-dark-sky-island/#Remember_Your_Smile",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "River",
@@ -1083,14 +1394,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#River"
+    "songLink": "/watermark/#River",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "'S Fagaim Mo Bhaile",
     "albumText": "Christmas EP, Book of Days",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#S_Fagaim_Mo_Bhaile"
+    "songLink": "/enya-other/#S_Fagaim_Mo_Bhaile",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Sancta Maria",
@@ -1102,7 +1420,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Sancta_Maria"
+    "songLink": "/enya-dark-sky-island/#Sancta_Maria",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Shepherd Moons",
@@ -1118,14 +1439,23 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Shepherd_Moons"
+    "songLink": "/shepherd-moons/#Shepherd_Moons",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Silent Night [Oíche Chiúin]",
     "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#Oiche_Chiun"
+    "songLink": "/enya-other/#Oiche_Chiun",
+    "tags": [
+      "lyrics",
+      "irish",
+      "christmas"
+    ],
+    "videoLink": "/video-oiche-chiuin/"
   },
   {
     "title": "Silver Inches",
@@ -1137,7 +1467,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Silver_Inches"
+    "songLink": "/a-day-without-rain/#Silver_Inches",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Smaointe...",
@@ -1149,7 +1482,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "songLink": "/shepherd-moons/#Smaointe..."
+    "songLink": "/shepherd-moons/#Smaointe...",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Someone Said Goodbye",
@@ -1161,14 +1498,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Someone_said_goodbye"
+    "songLink": "/enya-amarantine/#Someone_said_goodbye",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Song Of The Sandman",
     "albumText": "Wild Child",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#SOTS"
+    "songLink": "/enya-other/#SOTS",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "Lullaby"
   },
   {
     "title": "So I Could Find My Way",
@@ -1181,7 +1525,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
     "songLink": "/enya-dark-sky-island/#So_I_Could_Find_My_Way",
-    "videoLink": "/video-so-i-could-find-my-way/"
+    "videoLink": "/video-so-i-could-find-my-way/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Solace",
@@ -1193,14 +1540,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#Solace"
+    "songLink": "/enya-dark-sky-island/#Solace",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Spaghetti Western Theme from the Celts",
     "albumText": "Amarantine Pt 2",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Spirit of Christmas Past",
@@ -1212,7 +1565,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#TSOCP"
+    "songLink": "/and-winter-came/#TSOCP",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Stars and Midnight Blue",
@@ -1224,7 +1581,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#SAMB"
+    "songLink": "/and-winter-came/#SAMB",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Storms In Africa (I)",
@@ -1240,7 +1601,12 @@
       }
     ],
     "streamLink": "",
-    "songLink": "/watermark/#Storms_In_Africa"
+    "songLink": "/watermark/#Storms_In_Africa",
+    "tags": [
+      "lyrics",
+      "irish"
+    ],
+    "videoLink": "/video-storms-in-africa-irish/"
   },
   {
     "title": "Storms In Africa (II)",
@@ -1253,7 +1619,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
     "songLink": "/enya-other/#Storms_In_Africa_Part_II",
-    "videoLink": "/video-storms-in-africa-english/"
+    "videoLink": "/video-storms-in-africa-english/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Sumiregusa",
@@ -1265,7 +1634,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Sumiregusa_Wild_Violet"
+    "songLink": "/enya-amarantine/#Sumiregusa_Wild_Violet",
+    "tags": [
+      "lyrics"
+    ],
+    "aka": "Wild Violet"
   },
   {
     "title": "Tea-House Moon",
@@ -1277,7 +1650,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#Tea-House_Moon"
+    "songLink": "/the-memory-of-trees/#Tea-House_Moon",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Tempus Vernum",
@@ -1289,7 +1665,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
-    "songLink": "/a-day-without-rain/#Tempus_Vernum"
+    "songLink": "/a-day-without-rain/#Tempus_Vernum",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Celts",
@@ -1306,14 +1685,21 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "songLink": "/the-celts/#The_Celts",
-    "videoLink": "/video-the-celts/"
+    "videoLink": "/video-the-celts/",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "The First of Autumn [First of Autumn]",
     "albumText": "May It Be, Only Time",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/a-day-without-rain/#The_First_Of_Autumn"
+    "songLink": "/a-day-without-rain/#The_First_Of_Autumn",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "The Forge Of The Angels",
@@ -1325,14 +1711,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#The_Forge_of_Angels"
+    "songLink": "/enya-dark-sky-island/#The_Forge_of_Angels",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Frog Prince",
     "albumText": "The Frog Prince: Original Movie Soundtrack",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#The_Frog_Prince"
+    "songLink": "/enya-other/#The_Frog_Prince",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Humming",
@@ -1345,7 +1737,10 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
     "songLink": "/enya-dark-sky-island/#The_Humming",
-    "videoLink": "/video-the-humming/"
+    "videoLink": "/video-the-humming/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Long Ships",
@@ -1357,7 +1752,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#The_Longships"
+    "songLink": "/watermark/#The_Longships",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "The Loxian Gates",
@@ -1369,14 +1768,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20",
-    "songLink": "/enya-dark-sky-island/#The_Loxian_Gates"
+    "songLink": "/enya-dark-sky-island/#The_Loxian_Gates",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Magic Of The Night",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#The_Magic_Of_The_Night"
+    "songLink": "/enya-other/#The_Magic_Of_The_Night",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "The Memory of Trees",
@@ -1392,14 +1798,20 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122OCJ0?tag=enylyrallenys-20",
-    "songLink": "/the-memory-of-trees/#The_Memory_Of_Trees"
+    "songLink": "/the-memory-of-trees/#The_Memory_Of_Trees",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "The Promise",
     "albumText": "Only Time",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "The River Sings",
@@ -1411,7 +1823,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#The_River_Sings"
+    "songLink": "/enya-amarantine/#The_River_Sings",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "The Sun In The Stream",
@@ -1423,7 +1838,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#The_Sun_In_The_Stream"
+    "songLink": "/the-celts/#The_Sun_In_The_Stream",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "To Go Beyond (I)",
@@ -1435,7 +1853,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#To_Go_Beyond_I"
+    "songLink": "/the-celts/#To_Go_Beyond_I",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "To Go Beyond (II)",
@@ -1447,7 +1868,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#To_Go_Beyond_II"
+    "songLink": "/the-celts/#To_Go_Beyond_II",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "Trains and Winter Rains",
@@ -1460,7 +1884,11 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
     "songLink": "/and-winter-came/#TWR",
-    "videoLink": "/video-trains-and-winter-rains/"
+    "videoLink": "/video-trains-and-winter-rains/",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Triad",
@@ -1472,7 +1900,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
-    "songLink": "/the-celts/#Triad_St._Patrick"
+    "songLink": "/the-celts/#Triad_St._Patrick",
+    "tags": [
+      "lyrics",
+      "irish"
+    ]
   },
   {
     "title": "Water Shows The Hidden Heart",
@@ -1484,7 +1916,10 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00122FTQA?tag=enylyrallenys-20",
-    "songLink": "/enya-amarantine/#Water_shows_the_hidden_heart"
+    "songLink": "/enya-amarantine/#Water_shows_the_hidden_heart",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Watermark",
@@ -1500,14 +1935,21 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B00124BP1G?tag=enylyrallenys-20",
-    "songLink": "/watermark/#Watermark"
+    "songLink": "/watermark/#Watermark",
+    "tags": [
+      "instrumental"
+    ]
   },
   {
     "title": "We Wish You A Merry Christmas",
     "albumText": "Christmas Secrets",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#We_Wish_You_A_Merry_Christmas"
+    "songLink": "/enya-other/#We_Wish_You_A_Merry_Christmas",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "White is in the Winter Night",
@@ -1519,7 +1961,11 @@
       }
     ],
     "streamLink": "https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20",
-    "songLink": "/and-winter-came/#WIITWN"
+    "songLink": "/and-winter-came/#WIITWN",
+    "tags": [
+      "lyrics",
+      "christmas"
+    ]
   },
   {
     "title": "Wild Child",
@@ -1532,20 +1978,29 @@
     ],
     "streamLink": "https://www.amazon.com/dp/B002N8TJ18?tag=enylyrallenys-20",
     "songLink": "/a-day-without-rain/#Wild_Child",
-    "videoLink": "/video-wild-child/"
+    "videoLink": "/video-wild-child/",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Wild Child (Radio Edit)",
     "albumText": "Wild Child",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/a-day-without-rain/#Wild_Child"
+    "songLink": "/a-day-without-rain/#Wild_Child",
+    "tags": [
+      "lyrics"
+    ]
   },
   {
     "title": "Willows on the Water",
     "albumText": "Only Time/Oíche Chiúin",
     "albumLinks": [],
     "streamLink": "",
-    "songLink": "/enya-other/#b_sides"
+    "songLink": "/enya-other/#b_sides",
+    "tags": [
+      "instrumental"
+    ]
   }
 ]
