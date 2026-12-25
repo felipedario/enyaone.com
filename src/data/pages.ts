@@ -36,12 +36,12 @@ const current = (...sources: Source[]): PageMeta => ({ updated: CURRENT, sources
 export const pages: Record<string, PageMeta> = {
 	'/': latest(),
 	'/enya-biography/': current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
-	'/enya-clannad/': page(wiki('Clannad'), wiki('Moya Brennan')),
+	'/enya-clannad/': current(wiki('Clannad'), wiki('Moya Brennan'), wiki('Fuaim'), wiki("Theme from Harry's Game"), sk('enya/quotes', 'Quotes about Enya'), { name: 'Donegal Daily: Freedom of Donegal', href: 'https://www.donegaldaily.com/2024/05/17/clannad-thank-family-for-musical-and-artistic-playground-as-they-received-freedom-of-donegal' }),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),
 	'/new-age-music/': latest(wiki('New-age music'), wiki('Celtic music'), wiki('Ambient music'), wiki('Ethereal wave'), wiki('Clannad'), wiki('Altan (band)'), wiki('Grammy Award for Best New Age, Ambient or Chant Album'), wiki('Titanic: Music from the Motion Picture')),
-	'/the-lord-of-the-rings/': page(wiki('The Lord of the Rings'), wiki('May It Be')),
-	'/the-celts-documentary/': page(wiki('Enya (album)')),
-	'/enya-album/': page(wiki('Enya (album)')),
+	'/the-lord-of-the-rings/': current(wiki('May It Be'), enya, wiki('The Lord of the Rings: The Fellowship of the Ring (soundtrack)'), wiki('The Lord of the Rings'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), sk('enya/performances', 'Performances')),
+	'/the-celts-documentary/': current(wiki('The Celts (1987 TV series)'), wiki('Enya (album)'), enya, wiki('Frank Delaney'), sk('music/enya-the-celts', 'ENYA/The Celts')),
+	'/enya-album/': current(wiki('Enya (album)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
 	'/watermark/': latest(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ')),
 	'/shepherd-moons/': current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes')),
 	'/the-celts/': current(wiki('Enya (album)'), wiki('The Celts (song)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
@@ -50,7 +50,7 @@ export const pages: Record<string, PageMeta> = {
 	'/a-day-without-rain/': current(wiki('A Day Without Rain'), wiki('Only Time'), sk('music/day-without-rain', 'A Day Without Rain')),
 	'/enya-amarantine/': current(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds')),
 	'/and-winter-came/': current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum')),
-	'/very-best-enya/': page(wiki('The Very Best of Enya')),
+	'/very-best-enya/': current(wiki('The Very Best of Enya'), sk('music/the-very-best-of-enya', 'The Very Best of Enya'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), fandom('The Very Best Of Enya')),
 	'/enya-dark-sky-island/': current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island')),
 	'/enya-other/': current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
 	'/enya-songs-albums/': latest(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
@@ -59,9 +59,9 @@ export const pages: Record<string, PageMeta> = {
 	'/enya-video/': latest(sk('music/videos', 'Videos')),
 	'/pp/': latest(),
 	'/sitemap/': current(),
-	'/enya-quotes/': page(),
-	'/enya-live-video/': page(),
-	'/enya-live-christmas/': page(),
+	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
+	'/enya-live-video/': current(sk('enya/performances', 'Performances'), enya),
+	'/enya-live-christmas/': current(sk('2017/01/christmas-carols-cork', 'Christmas Carols from Cork'), { name: 'Irish Examiner: Enya in the Honan Chapel', href: 'https://www.irishexaminer.com/ireland/hark-the-herald-enya-sings-in-historic-cork-chapel-431919.html' }),
 };
 
 export const updatedOf = (path: string): string | undefined =>

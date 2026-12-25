@@ -6,8 +6,8 @@ import lr_movie from '../assets/lr-movie.jpg';
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
 
-const title = "The Lord of the Rings and Enya (\"May It Be\", \"Aníron\") | Enya Lyrics";
-const description = "Enya recorded \"May It Be\" and \"Aníron\" for The Lord of the Rings: The Fellowship of the Ring. The story behind the songs and her favourite book.";
+const title = "Enya and The Lord of the Rings: \"May It Be\" | Enya One";
+const description = "Enya recorded \"May It Be\" and \"Aníron\" for The Lord of the Rings: The Fellowship of the Ring. How the songs were made, awards and lyrics.";
 const canonical = "https://www.enyaone.com/the-lord-of-the-rings/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
@@ -17,64 +17,69 @@ const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-<h1>The Lord of the Rings</h1>
+<h1>Enya and <em>The Lord of the Rings</em></h1>
+
+<a href="https://www.amazon.com/dp/B08KQBYM1Y?tag=enylyrallenys-20" rel="nofollow sponsored noopener" target="_blank" class="new-amazon-album-link">
+<Image src={lr_movie} alt="" widths={[380, 763]} sizes="(min-width: 800px) 240px, 100vw" loading="eager" fetchpriority="high" />
+<em>The Lord of the Rings</em> film trilogy on Blu-ray.
+</a>
+
+<p>Enya wrote and sang two songs for <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001), the first film of Peter Jackson's trilogy: <a href="/enya-other/#May_It_Be">"May It Be"</a> and <a href="/enya-other/#Aniron">"Aníron"</a>. "May It Be" was nominated for an Oscar, a Golden Globe and a Grammy.</p>
+
+<p>She already knew the story well. She read J. R. R. Tolkien's novel as a teenager, it is one of her favourite books, and the character she likes best is Frodo.</p>
+
+<h2>How Enya joined the film</h2>
+
+<p>The composer of the score, Howard Shore, imagined Enya's voice while he was writing, and suggested her to Peter Jackson. It was an exception: he rarely includes other artists in his soundtracks.</p>
+
+<p>Enya, <a href="/roma-ryan-nicky/">Nicky Ryan and Roma Ryan</a> flew for 23 hours to New Zealand to see the unfinished film. The secrecy was such, she wrote later, that the three of them watched it alone, behind locked doors, in a full-sized cinema. They also visited the Weta workshops, where the armour and the creatures were made.</p>
+
+<p>Back in Ireland, Enya composed the songs, Roma wrote the words and Nicky produced the vocals at Aigle Studio. Shore then wrote the orchestral part around her voice and recorded it in London with the London Philharmonic Orchestra and the London Voices. "She wrote and I orchestrated, so it's a seamless sound", he said.</p>
+
+<h2>"May It Be"</h2>
+
+<p>The song is heard in the end credits. It is in English, with two lines in Quenya, one of Tolkien's Elvish languages: <em>Mornië utúlië</em> ("Darkness has come") and <em>Mornië alantië</em> ("Darkness has fallen"). See the <a href="/enya-other/#May_It_Be">complete lyrics</a>.</p>
+
+<p>The single came out in Europe on 10 December 2001 and in the UK on 21 January 2002. It went straight to number 1 in Germany, as "Only Time" had done. The <a href="/video-may-it-be/">video</a>, directed by Peter Nydrle, mixes Enya with scenes from the film.</p>
+
+<h3>Awards and live performances</h3>
+
+<ul>
+<li><strong>Won:</strong> Best Song at the Critics' Choice Awards and from the Las Vegas Film Critics Society.</li>
+<li><strong>Nominated:</strong> Academy Award and Golden Globe for Best Original Song, and Grammy for Best Song Written for Visual Media. The Oscar went to Randy Newman's "If I Didn't Have You", from <em>Monsters, Inc.</em></li>
+</ul>
+
+<p>Enya sang it with an orchestra at the Academy Awards on 24 March 2002, a night that she remembers as a highlight of her career. She had also sung it live for Jay Leno, for Larry King and at the World Music Awards. Watch a <a href="/enya-live-video/">compilation of her live performances</a>.</p>
+
+<h2>"Aníron"</h2>
+
+<p>"Aníron" is the theme for Aragorn and Arwen, and plays in their scene in Rivendell. The lyrics are entirely in Sindarin, the other great Elvish language of the books, and the title means "I desire".</p>
+
+<p>On the soundtrack it is part of the track "The Council of Elrond", not a track of its own. Enya's longer version waited until 2009, when it came out on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a>. See the <a href="/enya-other/#Aniron">lyrics</a>.</p>
+
+<h2>Is Enya in the other films?</h2>
+
+<p>No, only in <em>The Fellowship of the Ring</em>. The song at the end of <em>The Return of the King</em> (2003), "Into the West", is often taken for one of hers, but the singer is Annie Lennox. The voice in "Gollum's Song", from <em>The Two Towers</em> (2002), is Emilíana Torrini.</p>
+
+<h2>Tolkien in Enya's music</h2>
+
+<h3>"Lothlórien" (1991)</h3>
+
+<p>Ten years before the film, Enya named an instrumental on <a href="/shepherd-moons/#Lothlorien"><em>Shepherd Moons</em></a> after Lothlórien, the golden forest of the Elves ruled by Galadriel and Celeborn.</p>
+
+<h3>From Elvish to Loxian</h3>
+
+<p>Roma Ryan had to study Quenya and Sindarin to write the two songs. The experience led her to create a language of her own, <a href="/roma-ryan-nicky/#Loxian">Loxian</a>, for Enya's next album, <a href="/enya-amarantine/"><em>Amarantine</em></a> (2005). It returned on <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015).</p>
+
+<h2>About the book</h2>
 
 <a href="https://www.amazon.com/s?k=lord+of+the+rings+book&amp;tag=enylyrallenys-20" rel="nofollow sponsored noopener" target="_blank" class="new-amazon-album-link">
-<Image src={lr_book} alt="" widths={[318, 636]} sizes="(min-width: 800px) 240px, 100vw" loading="eager" fetchpriority="high" />
-
-Cover of The Lord Of The Rings book trilogy.
+<Image src={lr_book} alt="" widths={[318, 636]} sizes="(min-width: 800px) 240px, 100vw" />
+<em>The Lord of the Rings</em>, the book.
 </a>
 
-<p><strong><em>The Lord of the Rings</em></strong> is an epic fantasy novel written by the English academic J. R. R. Tolkien. It remains one of the most popular works in 20th-century literature and holds a special place as Enya's favourite book.</p>
+<p><em>The Lord of the Rings</em> was written by the English academic J. R. R. Tolkien and published in three volumes in 1954 and 1955. It takes place in the Third Age of Middle-earth, a land of Hobbits, Elves, Dwarves, Men and Orcs.</p>
 
+<p>The story follows Frodo Baggins, a hobbit from the Shire who inherits the One Ring, made by the Dark Lord Sauron to rule all the others. To destroy it, he must take it to the place where it was forged. Tolkien, a professor of language, invented the Elvish tongues first, and the stories grew around them.</p>
 
-
-<h2>A Journey Through Middle-earth</h2>
-
-<p>The story of <em>The Lord of the Rings</em> takes place in the imaginary Third Age of Middle-earth. These lands are populated by Men (humans) alongside several other humanoid races and fantastical creatures:</p>
-
-<ul>
-<li><strong>Hobbits</strong></li>
-<li><strong>Elves</strong></li>
-<li><strong>Dwarves</strong></li>
-<li><strong>Orcs</strong></li>
-</ul>
-
-<p>The epic narrative centres on the corrupting Ring of Power, forged by the Dark Lord Sauron. Starting from quiet beginnings in the Shire, the story ranges across Middle-earth and follows the War of the Ring. These sprawling events are mostly witnessed through the eyes of the central protagonist, Frodo Baggins.</p>
-
-<h2>A Lasting Cultural Legacy</h2>
-
-<p>The immense and enduring popularity of <em>The Lord of the Rings</em> has led to numerous references across popular culture. It continues to inspire artwork, music, video games, and subsequent literature. Adaptations of the novels have been successfully translated for radio, theatre, and film.</p>
-
-<a class="new-amazon-album-link" href="https://www.amazon.com/dp/B08KQBYM1Y?tag=enylyrallenys-20" rel="nofollow sponsored noopener" target="_blank">
-<Image src={lr_movie} alt="" widths={[380, 763]} sizes="(min-width: 800px) 240px, 100vw" />
-LotR movie trilogy Blu-ray.
-</a>
-
-<h3>The Acclaimed Film Trilogy</h3>
-
-<p>The film releases between 2001 and 2003 prompted a massive new surge of interest in Tolkien's works. Director Peter Jackson helmed this widely acclaimed <em>Lord of the Rings</em> film trilogy, introducing Middle-earth to a global audience.</p>
-
-<h2>Tolkien's Influence on Enya</h2>
-
-<p>A number of rock, classical, and New Age music artists have been deeply influenced by Tolkien's world building. A long-time fan of the author, Enya wrote an instrumental piece titled "Lothlórien" in 1991 for her album <em><a href="/shepherd-moons/">Shepherd Moons</a></em>. The track pays homage to one of the beautiful Elvish kingdoms featured in the novels.</p>
-
-<h3>Joining The Fellowship</h3>
-
-<p>In 2001, Peter Jackson personally asked Enya to compose music for <em>The Lord of the Rings: The Fellowship of the Ring</em>. Film composer Howard Shore specifically imagined her voice for the score, making a rare exception to feature an outside artist. Enya travelled to New Zealand to watch a rough cut of the film before returning to Aigle Studio in Dublin to record.</p>
-
-<h3>The Original Songs</h3>
-
-<p>Working alongside producer Nicky Ryan and lyricist Roma Ryan, she composed two distinct tracks for the film's soundtrack:</p>
-
-<ul>
-<li><a href="/enya-other/#Aniron">"Aníron"</a>: Written as the theme for Aragorn and Arwen, featuring lyrics in Tolkien's fictional Sindarin language.</li>
-<li><a href="/enya-other/#May_It_Be">"May It Be"</a>: A compositionally simple piece sung in both English and the Elvish tongue of Quenya.</li>
-</ul>
-
-<p>Shore seamlessly orchestrated these tracks with the London Philharmonic Orchestra and London Voices.</p>
-
-<h3>Awards and Linguistic Inspiration</h3>
-
-<p>The success of "May It Be" earned Enya prestigious nominations for an Academy Award and a Golden Globe for Best Original Song. She famously performed the track live at the 74th Academy Awards in March 2002. The experience of studying Elvish for these songs profoundly impacted lyricist Roma Ryan. It directly inspired her to invent Loxian, a brand-new fictional language introduced on Enya's 2005 album, <em>Amarantine</em>.</p>
 </Layout>
