@@ -1107,11 +1107,11 @@ th {
   }
 }
 
-/* Aviso de cookies. Fica no topo porque os anúncios fixos aparecem embaixo,
-   e abaixo da mensagem de consentimento do Google (z-index máximo). */
+/* Aviso de cookies. Fica embaixo, para não cobrir o título da página,
+   e atrás da mensagem de consentimento do Google (z-index máximo). */
 .cookie-consent {
   position: fixed;
-  top: 0.75rem;
+  bottom: 0.75rem;
   left: 0.75rem;
   right: 0.75rem;
   z-index: 2147483646;
@@ -1126,6 +1126,12 @@ th {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-menu);
+}
+
+/* Os anúncios fixos aparecem embaixo e cobririam os botões. */
+.cookie-consent.above-ads {
+  top: 0.75rem;
+  bottom: auto;
 }
 
 .cookie-consent[hidden] {
