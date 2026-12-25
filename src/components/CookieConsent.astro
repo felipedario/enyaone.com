@@ -1,0 +1,100 @@
+---
+// Aviso de cookies: bloqueia o Google Analytics e o AdSense até o aceite, só onde a lei exige.
+// Na Europa e no Reino Unido, a mensagem do próprio AdSense cuida dos anúncios.
+// Os países e as regras ficam em src/lib/consent.ts.
+---
+
+<section id="cookie-consent" class="cookie-consent" aria-labelledby="cookie-consent-title" tabindex="-1" hidden>
+	<div>
+		<p id="cookie-consent-title"><strong>May we use <span data-ads>advertising and </span>analytics cookies?</strong></p>
+		<p><span data-ads>Google ads help to pay for this site. </span>Google Analytics shows us which pages people read, so we can improve them. We only turn <span data-ads>these services</span><span data-no-ads>it</span> on if you accept. You can change your mind at any time in "Cookie settings", at the end of every page. <a href="/pp/#cookies">Privacy policy</a></p>
+	</div>
+	<div class="cookie-consent-buttons">
+		<button type="button" data-consent="denied">Reject</button>
+		<button type="button" data-consent="granted">Accept</button>
+	</div>
+</section>
+
+<script>
+	import { clearCookies, getRegion, readChoice, saveChoice, type Region } from '../lib/consent';
+
+	const banner = document.getElementById('cookie-consent')!;
+	let region: Region = 'consent';
+	let analyticsLoaded = false;
+	let adsLoaded = false;
+
+	const loadAnalytics = () => {
+		if (analyticsLoaded) return;
+		analyticsLoaded = true;
+		const script = document.createElement('script');
+		script.type = 'text/partytown';
+		script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DGJ1308PT5';
+		document.head.append(script);
+		// Avisa o Partytown de que há um script novo.
+		window.dispatchEvent(new CustomEvent('ptupdate'));
+	};
+
+	// Na thread principal: o AdSense não funciona no Partytown.
+	const loadAds = () => {
+		if (adsLoaded) return;
+		adsLoaded = true;
+		const script = document.createElement('script');
+		script.async = true;
+		// Anúncios fixos só embaixo, para não empurrar a página.
+		script.setAttribute('data-overlays', 'bottom');
+		script.crossOrigin = 'anonymous';
+		script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6820018585261081';
+		document.head.append(script);
+	};
+
+	const showBanner = () => {
+		const asksAds = region === 'consent';
+		banner.querySelectorAll<HTMLElement>('[data-ads]').forEach((el) => (el.hidden = !asksAds));
+		banner.querySelectorAll<HTMLElement>('[data-no-ads]').forEach((el) => (el.hidden = asksAds));
+		banner.hidden = false;
+	};
+
+	const start = async () => {
+		const before = readChoice();
+		// Quem já aceitou tudo não precisa esperar a consulta do país.
+		if (!(before?.granted && before.ads)) region = await getRegion();
+		// Lida de novo: a pessoa pode ter escolhido pelo rodapé enquanto esperávamos.
+		const choice = readChoice();
+		// Global Privacy Control: o navegador já diz "não" pelo visitante.
+		const gpc = Boolean((navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl);
+
+		if (choice ? choice.granted : region === 'free' && !gpc) loadAnalytics();
+		if (region !== 'consent' || (choice?.ads && choice.granted)) loadAds();
+
+		const answered = choice && (choice.ads || region === 'google');
+		if (region !== 'free' && !answered && !gpc) showBanner();
+	};
+
+	banner.addEventListener('click', (event) => {
+		const answer = (event.target as HTMLElement).dataset.consent;
+		if (!answer) return;
+		const granted = answer === 'granted';
+		const ads = region === 'consent';
+		saveChoice({ granted, ads });
+		banner.hidden = true;
+		if (granted) {
+			loadAnalytics();
+			if (ads) loadAds();
+			return;
+		}
+		clearCookies(ads);
+		// Só recarregar interrompe o que já está rodando.
+		if (analyticsLoaded || (ads && adsLoaded)) location.reload();
+	});
+
+	document.getElementById('cookie-settings')?.addEventListener('click', () => {
+		showBanner();
+		banner.focus();
+	});
+
+	// Espera a página carregar, para não disputar a rede com o conteúdo.
+	const whenIdle = () =>
+		'requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 4000 }) : setTimeout(start, 1000);
+	if (document.readyState === 'complete') whenIdle();
+	else window.addEventListener('load', whenIdle);
+</script>

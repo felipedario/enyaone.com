@@ -2,130 +2,157 @@
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
 
-const title = "New Age, Celtic, ambient and ethereal music: artists like Enya | Enya One";
-const description = "Looking for artists like Enya? A guide to New Age, Celtic, ambient and ethereal music, from Clannad and Loreena McKennitt to Yanni and Vangelis.";
+const title = "Artists like Enya: Celtic, New Age and ambient | Enya One";
+const description = "Looking for artists like Enya? Try Clannad, Loreena McKennitt, Secret Garden or Vangelis: where to start with each, and what New Age music really is.";
 const canonical = "https://www.enyaone.com/new-age-music/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
 const schemaJson = pageSchema("/new-age-music/", title, description);
+
+interface Artist {
+	id?: string;
+	name: string;
+	/** Link de afiliado da Amazon. */
+	buy?: string;
+	why: string; // HTML permitido
+	start: string; // HTML permitido
+}
+
+const groups: { id: string; title: string; intro: string; artists: Artist[] }[] = [
+	{
+		id: "celtic-artists",
+		title: "Celtic voices",
+		intro: "The closest to Enya's roots: Irish and Scottish Gaelic songs, harps and vocal harmonies.",
+		artists: [
+			{ name: "Clannad", buy: "https://amzn.to/4hrI5gY", why: "Enya's <a href=\"/enya-clannad/\">family band</a>, which she was part of from 1980 to 1982. Layered harmonies in Irish and English, with folk, jazz and synthesizers.", start: "\"Theme from <em>Harry's Game</em>\" (1982)" },
+			{ name: "Moya Brennan", buy: "https://amzn.to/3PJVSDN", why: "Enya's late sister (1952&ndash;2026), harpist and lead singer of Clannad. Often called the \"First Lady of Celtic Music\".", start: "<em>Máire</em> (1992)" },
+			{ id: "loreena-mckennitt", name: "Loreena McKennitt", why: "A Canadian soprano, harpist and composer who mixes Celtic music with Middle Eastern influences.", start: "\"The Mummers' Dance\", from <em>The Book of Secrets</em> (1997)" },
+			{ id: "celtic-woman", name: "Celtic Woman", why: "An all-female Irish ensemble, first staged in Dublin in 2004. They sing traditional songs, hymns and covers.", start: "Their version of Enya's <a href=\"/watermark/#Orinoco_Flow\">\"Orinoco Flow\"</a>" },
+			{ name: "Altan", why: "Traditional music and Irish-language songs from Enya's own County Donegal. In the early 1980s, she played with the group's founders in a short-lived band called Ragairne.", start: "Their songs in Irish, sung by Mairéad Ní Mhaonaigh" },
+			{ name: "Capercaillie", why: "A Scottish band who set traditional Gaelic songs to modern production, with the voice of Karen Matheson.", start: "\"Coisich a Rùin\", the first Scottish Gaelic single in the UK Top 40" },
+		],
+	},
+	{
+		id: "new-age-artists",
+		title: "New Age and choral pop",
+		intro: "For the big choruses, the invented languages and the calmer, instrumental side of Enya.",
+		artists: [
+			{ name: "Secret Garden", why: "Irish violinist Fionnuala Sherry and Norwegian composer Rolf Løvland. They won the 1995 Eurovision Song Contest and wrote \"You Raise Me Up\".", start: "\"Nocturne\" (1995)" },
+			{ name: "Adiemus", why: "A project by Welsh composer Karl Jenkins. The words are invented, so the voices work as instruments. Often mistaken for Enya.", start: "\"Adiemus\", from <em>Songs of Sanctuary</em> (1995)" },
+			{ name: "Era", why: "Eric Lévi's French project blends rock, electronic music and choirs, singing in an imaginary language similar to Latin.", start: "\"Ameno\" (1996)" },
+			{ name: "Enigma", buy: "https://amzn.to/40sjoKf", why: "Michael Cretu's project mixes Gregorian chant, atmospheric keyboards and dance beats. Darker and more rhythmic than Enya.", start: "\"Sadeness (Part I)\" (1990)" },
+			{ id: "yanni", name: "Yanni", buy: "https://amzn.to/3CkIvXm", why: "A Greek composer and keyboardist known for mostly instrumental music and concerts with an orchestra at historic monuments.", start: "<em>Live at the Acropolis</em> (1994)" },
+			{ name: "Kitarō", buy: "https://amzn.to/40qM3Q4", why: "A Japanese pioneer of electronic New Age music. He won a Grammy in 2001, the year before Enya's third.", start: "His music for the TV series <em>The Silk Road</em> (1980)" },
+			{ name: "George Winston", buy: "https://amzn.to/3PKZnK0", why: "An American pianist (1949&ndash;2023) whose solo recordings suit fans of Enya's piano instrumentals, such as <a href=\"/watermark/\">\"Watermark\"</a>.", start: "<em>December</em> (1982)" },
+		],
+	},
+	{
+		id: "film-artists",
+		title: "Film music and expressive voices",
+		intro: "For listeners who came to Enya through <a href=\"/the-lord-of-the-rings/\"><em>The Lord of the Rings</em></a> and other <a href=\"/enya-songs-albums/#esoundtrack\">soundtracks</a>.",
+		artists: [
+			{ id: "vangelis", name: "Vangelis", buy: "https://amzn.to/4jtUfaY", why: "The Greek composer (1943&ndash;2022) who made synthesizers sound like an orchestra. He won an Oscar for <em>Chariots of Fire</em>.", start: "<em>Chariots of Fire</em> (1981) and <em>Blade Runner</em> (1982)" },
+			{ name: "Sissel Kyrkjebø", buy: "https://amzn.to/4jkLqjH", why: "A Norwegian soprano who sings pop, folk and classical music. Hers is the wordless voice in the film <em>Titanic</em>.", start: "The <em>Titanic</em> soundtrack (1997)" },
+			{ name: "Lisa Gerrard", buy: "https://amzn.to/3CsMhxS", why: "The Australian contralto who co-founded Dead Can Dance. She often sings without words from any known language.", start: "<em>Gladiator</em> (2000), with Hans Zimmer" },
+			{ name: "Sarah McLachlan", buy: "https://amzn.to/4g4MQMl", why: "A Canadian singer-songwriter and founder of the Lilith Fair festival. More piano pop than New Age, but with the same intimacy.", start: "\"Angel\", from <em>Surfacing</em> (1997)" },
+		],
+	},
+];
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-    <h1>New Age, Celtic, ambient and ethereal music: artists like Enya</h1>
+    <h1>Artists like Enya: Celtic, New Age, ambient and ethereal music</h1>
 
-<p><strong>New Age music</strong> emerged during the late 1960s and 1970s across Europe and the United States. It functions as a broad umbrella style designed to encourage relaxation, optimism, and artistic inspiration. While often associated with spiritual movements or environmentalism, many famous artists reject these labels entirely. Enya identifies as Roman Catholic and maintains her music has no connection to New Age spirituality.</p>
+<p><strong>If you like Enya, start with Clannad, Loreena McKennitt, Secret Garden and Vangelis.</strong> No one sounds exactly like her, but each of them shares something: Clannad the Donegal harmonies, McKennitt the Celtic storytelling, Secret Garden the gentle melodies and Vangelis the grand synthesizers.</p>
 
-<p>The music industry eventually formalised the genre's status. The Grammy Awards established strict criteria for the category, requiring albums to contain at least 51% newly recorded instrumental or vocal material.</p>
+<p>Below you will find 17 artists similar to Enya, with a suggestion of where to start for each one. After that, there is a short guide to the genres she is usually filed under, including the one she rejects: New Age.</p>
 
-<h2>New Age Origins and Evolution</h2>
+<h2 id="artists">Artists similar to Enya and where to start</h2>
 
-<p>Early pioneers laid the groundwork by combining acoustic instruments with non-traditional recording techniques. Tony Scott's 1964 album <em>Music for Zen Meditation</em> and Steven Halpern's 1975 release <em>Spectrum Suite</em> are foundational recordings.</p>
+{groups.map((group) => (
+	<h3 id={group.id}>{group.title}</h3>
+	<p set:html={group.intro} />
+	<div class="table-wrapper artists" tabindex="0" role="region" aria-labelledby={group.id}>
+		<table>
+			<thead><tr><th scope="col">Artist</th><th scope="col">Why you may like them</th><th scope="col">Start with</th></tr></thead>
+			<tbody>
+				{group.artists.map((artist) => (
+					<tr id={artist.id}>
+						<td>{artist.buy
+							? <strong><a href={artist.buy} target="_blank" rel="nofollow sponsored noopener">{artist.name}</a></strong>
+							: <strong>{artist.name}</strong>}</td>
+						<td set:html={artist.why} />
+						<td set:html={artist.start} />
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+))}
 
-<p>In 1969, Irv Teibel released his <em>Environments</em> series, which pioneered the use of psychoacoustic natural soundscapes. These early experiments blended seamlessly into the electronic synthesizer movements of the 1980s.</p>
+<h2>Songs often mistaken for Enya</h2>
 
-<h3>Characteristics</h3>
+<p>Some of the best-known "Enya songs" on the internet aren't hers. "Adiemus" is by Karl Jenkins, "Ameno" is by Era and "Bonny Portmore", heard in <em>Highlander</em>, is sung by Loreena McKennitt.</p>
+
+<p>If you are looking for a song you can't find on her albums, check our list of <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>. The ones she really recorded are in the <a href="/all-enya-songs/">complete list of Enya songs</a>.</p>
+
+<h2>Is Enya New Age?</h2>
+
+<p><strong>The music industry says yes; Enya says no.</strong> Critics often classify her albums as New Age, and she has <a href="/enya-biography/#awards">four Grammy Awards</a> for Best New Age Album. But she doesn't consider her music part of the genre. Asked to describe it, she has simply called it "Enya music".</p>
+
+<p>Her producer, <a href="/roma-ryan-nicky/">Nicky Ryan</a>, agreed. He pointed out that her melodies are strong, that she sings a lot and that she plays many instruments, not just keyboards. Her songs also draw on Irish traditional music, church music and classical music.</p>
+
+<h3>What makes Enya's sound different</h3>
 
 <ul>
-  <li><strong>Therapeutic atmosphere:</strong> Evokes serenity for yoga, massage, and meditation, focusing on stress management rather than a hypnotic trance state.</li>
-  <li><strong>Diverse instrumentation:</strong> Blends acoustic flutes, harp, and piano with sustained synth pads and long sequencer runs.</li>
-  <li><strong>Sonic fusion:</strong> Journalist Steven Rea described the genre as an acoustic and electronic mix incorporating jazz, folk, classical, and Eastern influences.</li>
-  <li><strong>Natural elements:</strong> Frequently incorporates field recordings of falling rain, ocean waves, or animal calls directly into the musical arrangement.</li>
+  <li><strong>A choir of one:</strong> the choir is Enya herself. She records her own voice again and again, one layer at a time, instead of using samples or backing singers.</li>
+  <li><strong>Three authors:</strong> Enya writes and performs the music, <a href="/roma-ryan-nicky/">Roma Ryan</a> writes the lyrics and Nicky Ryan, who died in 2025, produced the records.</li>
+  <li><strong>Many languages:</strong> she has sung in <a href="/enya-biography/#languages">Irish, English, Latin, Welsh, Spanish, French and Japanese</a>, in Tolkien's Quenya and Sindarin, and in Loxian, a language created by Roma Ryan.</li>
 </ul>
 
-<h3>Key New Age Artists</h3>
+<p>New to her music? <a href="/watermark/"><em>Watermark</em></a> (1988) and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000) are good places to begin, or see <a href="https://amzn.to/3WvA96l" target="_blank" rel="nofollow sponsored noopener">Enya's albums on Amazon</a>.</p>
 
-<p>A broad spectrum of pioneering soloists and composers define the movement across different eras:</p>
+<h2>What is New Age music?</h2>
+
+<p><strong>New Age is a broad label for calm, mostly melodic music meant to relax or inspire</strong>, often used for meditation, yoga, massage or reading. It may be acoustic or electronic, and it is sometimes, but not always, linked to New Age spirituality.</p>
+
+<p>Journalist Steven Rea described a mix of acoustic, electronic, jazz and folk music with classical and pop elements, Eastern and Latin influences, unusual instruments and sounds from nature.</p>
+
+<h3>A short history</h3>
 
 <ul>
-  <li><a href="https://amzn.to/3WvA96l" target="_blank" rel="nofollow sponsored noopener">Enya</a>: The iconic Irish solo artist who popularised multi-layered vocal tracks and Celtic-infused synthesizer arrangements.</li>
-  <li id="yanni"><a href="https://amzn.to/3CkIvXm" target="_blank" rel="nofollow sponsored noopener">Yanni</a>: A Greek composer and pianist famous for incorporating keyboards and full orchestral arrangements into massive live performances.</li>
-  <li><a href="https://amzn.to/3PKZnK0" target="_blank" rel="nofollow sponsored noopener">George Winston</a>: A celebrated solo pianist known for his minimalist, melodic acoustic piano recordings.</li>
-  <li><a href="https://amzn.to/40qM3Q4" target="_blank" rel="nofollow sponsored noopener">Kitaro</a>: A Grammy-winning Japanese multi-instrumentalist who expertly blends acoustic world instruments with rich electronic synthesizers.</li>
+  <li><strong>1964:</strong> jazz clarinettist Tony Scott releases <em>Music for Zen Meditation</em>, recorded with Japanese musicians and often considered the first New Age album.</li>
+  <li><strong>1969:</strong> Irv Teibel starts <em>Environments</em>, a series of recordings of natural sounds such as waves and thunderstorms.</li>
+  <li><strong>1975:</strong> Steven Halpern's <em>Spectrum Suite</em> helps to launch the genre as music for healing and meditation.</li>
+  <li><strong>1987:</strong> the Grammys create a New Age category. The first winner is Swiss harpist Andreas Vollenweider.</li>
+  <li><strong>2001:</strong> <a href="/video-only-time/">"Only Time"</a> reaches the US top ten, and Enya is the year's number one New Age artist in the United States.</li>
 </ul>
 
-<h2>Celtic Music Traditions</h2>
+<p>Since 2023, the Grammy category has been called Best New Age, Ambient or Chant Album. Clannad won it in 1999, for <em>Landmarks</em>.</p>
 
-<p>Celtic music encompasses the traditional folk music and modern hybrid styles originating from the modern Celtic nations. This includes the musical traditions of Ireland, Scotland, Wales, Brittany, Cornwall, and the Isle of Man.</p>
+<h2>What is Celtic music?</h2>
 
-<p>Historians often divide these musical nationalities by linguistic heritage into Q-Celtic (Gaelic) and P-Celtic (Brythonic) branches. These ancient musical frameworks heavily shaped American genres like bluegrass and country music.</p>
+<p><strong>Celtic music is the traditional music of the Celtic nations and the modern styles that grew out of it.</strong> The term usually covers Ireland, Scotland, Wales, Cornwall, the Isle of Man and Brittany. Galicia, in Spain, is often included too.</p>
 
-<h3>Traditional Roots</h3>
+<p>Typical instruments are the harp, fiddle, tin whistle, bodhrán, uilleann pipes and Highland bagpipes. Emigrants took these tunes to North America, where they helped to shape bluegrass and country music.</p>
 
-<ul>
-  <li><strong>Preserving heritage:</strong> Musicians maintain traditional performance techniques using historic instruments like the uilleann pipes, Great Highland bagpipe, fiddle, and bodhrán.</li>
-  <li><strong>Melodic scale:</strong> Gaelic music often features extended pentatonic scales spanning over two octaves, alongside distinct dance rhythms like Scottish reels or jigs.</li>
-</ul>
+<h3 id="clannad">Clannad and modern Celtic music</h3>
 
-<h3 id="clannad">Celtic Fusion and Clannad</h3>
+<p>Clannad, from Gweedore in County Donegal, began by rearranging traditional songs in Irish. They later added keyboards, rock and jazz, and layered vocals. "Theme from <em>Harry's Game</em>" (1982) introduced that sound to a wide audience, shortly after Enya had left the band. Read more about <a href="/enya-clannad/">Enya and Clannad</a>.</p>
 
-<p>Contemporary bands began fusing traditional Celtic melodies with modern pop, rock, and electronic dance beats in the late 20th century. This birthed subgenres like Celtic rock, Celtic punk, and Celtic metal. The Irish family band <a href="https://amzn.to/4hrI5gY" target="_blank" rel="nofollow sponsored noopener">Clannad</a>, formed in Gweedore, revolutionised this fusion (read more about <a href="/enya-clannad/">Enya and Clannad</a>). By adding smooth jazz, synthesizers, and ethereal harmonies to traditional Irish songs, they helped to define contemporary Celtic music.</p>
+<h3>Enya, <em>Titanic</em> and the Celtic sound in films</h3>
 
-<p>Clannad's "otherworldly" sound heavily influenced Hollywood film scores. Composer James Horner famously imitated their distinct atmospheric style when composing the blockbuster soundtrack for <em>Titanic</em>.</p>
+<p>Director James Cameron wanted Enya to write the music for <em>Titanic</em> and even used her songs in a rough cut of the film. She declined, and James Horner composed the score with her style in mind, with Sissel Kyrkjebø as the wordless voice. You can hear the real Enya in <a href="/enya-songs-albums/#esoundtrack">several other films</a>.</p>
 
-<h2>Enya: The Queen of Ambient Celtic Pop</h2>
+<h2>Ambient and ethereal music: what's the difference?</h2>
 
-<p>Born Eithne Pádraigín Ní Bhraonáin in the Irish-speaking region of County Donegal, Enya is the best-selling Irish solo artist in history. She has sold over 80 million albums worldwide. She began her career playing keyboards and singing in her family's band, Clannad. In 1982, she left the group to forge a solo path, partnering with <a href="/roma-ryan-nicky/">producer Nicky Ryan and lyricist Roma Ryan</a> to form Aigle Music.</p>
-
-<h3>The "Choir of One" Recording Technique</h3>
-
-<p>Enya does not use a traditional backing choir on her albums. Instead, she creates her signature "wall of sound" by layering her own voice hundreds of times. She refuses to use digital vocal samples for this effect. Every single vocal layer is recorded separately in the studio, a painstaking process developed alongside producer Nicky Ryan.</p>
-
-<p>Her compositions typically start on the piano before being augmented with synthesizers, string arrangements, and light percussion. Notable early instruments include the Roland Juno-60 synthesizer and the Roland D-50.</p>
-
-<h3>Commercial Breakthroughs</h3>
+<p><strong>Ambient music can stay in the background; ethereal music is all about the voice and the mood.</strong> Enya is often described with both words, although her songs have clearer melodies than most ambient music.</p>
 
 <ul>
-  <li><strong><a href="/watermark/">Watermark (1988)</a>:</strong> Propelled Enya to global fame, driven by the massive international success of the pizzicato-heavy single "Orinoco Flow".</li>
-  <li><strong><a href="/a-day-without-rain/">A Day Without Rain (2000)</a>:</strong> Achieved historic sales in the United States after the lead single "Only Time" became the unofficial healing anthem following the September 11 attacks.</li>
-  <li><strong><a href="/and-winter-came/">And Winter Came... (2008)</a>:</strong> A highly successful winter and holiday-themed album featuring the single "Trains and Winter Rains".</li>
-</ul>
-
-<h3>Linguistic Diversity and Fictional Languages</h3>
-
-<p>Beyond her native Irish and English, Enya has recorded vocals in Latin, Welsh, French, and Spanish. She also heavily incorporates fictional languages into her mythic soundscapes.</p>
-
-<ul>
-  <li><strong>Quenya and Sindarin:</strong> She sang in J.R.R. Tolkien's fictional Elvish languages for <em>The Lord of the Rings: The Fellowship of the Ring</em>, earning an Academy Award nomination for <a href="/enya-other/#May_It_Be">"May It Be"</a>.</li>
-  <li><strong>Loxian:</strong> A completely original fictional language created by lyricist Roma Ryan, used prominently on the albums <a href="/enya-amarantine/"><em>Amarantine</em></a> and <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> to explore futuristic and intergalactic themes.</li>
-</ul>
-
-<h2>Ethereal and Ambient Music</h2>
-
-<p>Both ethereal and ambient music focus on constructing immersive, atmospheric audio landscapes, though each genre uses distinct vocal styles and compositional goals.</p>
-
-<h3>Ethereal Music</h3>
-
-<ul>
-  <li><strong>Dreamy, otherworldly mood:</strong> Transports the listener through airy, spacious soundscapes designed to evoke wonder and mystery.</li>
-  <li><strong>Heavy studio production:</strong> Relies heavily on studio effects like reverb, pitch modulation, and stereo delay to create expansive audio depth.</li>
-  <li><strong>Angelic vocal layering:</strong> Features heavily processed, multi-tracked vocal harmonies, soaring soprano melodies, or wordless vocalisations.</li>
-  <li><strong>Examples:</strong> <a href="https://amzn.to/4apTGuF" target="_blank" rel="nofollow sponsored noopener">Cocteau Twins</a>, <a href="https://amzn.to/4hl6JAh" target="_blank" rel="nofollow sponsored noopener">Dead Can Dance</a>, and <a href="https://amzn.to/40qiMoC" target="_blank" rel="nofollow sponsored noopener">Sigur Rós</a>.</li>
-</ul>
-
-<h3>Ambient Music</h3>
-
-<ul>
-  <li><strong>Environmentally focused:</strong> Designed to subtly enhance or alter the atmosphere of a physical room without distracting the listener.</li>
-  <li><strong>Minimalism and subtlety:</strong> Built around long synthesizer drones, gradual sonic transitions, and understated melodic phrases.</li>
-  <li><strong>Unobtrusive listening:</strong> Operates effectively as background audio without demanding direct, undivided attention.</li>
-  <li><strong>Examples:</strong> Electronic pioneer <a href="https://amzn.to/4jlewzn" target="_blank" rel="nofollow sponsored noopener">Brian Eno</a>, <a href="https://amzn.to/3E6UXus" target="_blank" rel="nofollow sponsored noopener">Aphex Twin</a>, and sound artist <a href="https://amzn.to/4h5Qg2H" target="_blank" rel="nofollow sponsored noopener">Tim Hecker</a>.</li>
-</ul>
-
-<h2>Even More Artists Like Enya</h2>
-
-<p>Listeners who appreciate Enya's multi-layered vocal harmonies, rich synthesizer textures, and cinematic melodies will find much to discover across these related performers:</p>
-
-<ul>
-  <li id="celtic-woman">Celtic Woman: An all-female Irish ensemble, first staged in Dublin in 2004, that performs traditional Irish songs, hymns and covers, including Enya's "Orinoco Flow".</li>
-  <li id="loreena-mckennitt">Loreena McKennitt: A Canadian singer, harpist and composer who blends Celtic music with Middle Eastern influences. Her singles include "The Mummers' Dance".</li>
-  <li id="vangelis"><a href="https://amzn.to/4jtUfaY" target="_blank" rel="nofollow sponsored noopener">Vangelis</a>: The visionary Greek electronic composer celebrated for his iconic film scores to <em>Chariots of Fire</em> and <em>Blade Runner</em>.</li>
-  <li><a href="https://amzn.to/4jkLqjH" target="_blank" rel="nofollow sponsored noopener">Sissel Kyrkjebø</a>: Known as "the voice of Norway", this renowned soprano possesses a crystal-clear vocal delivery spanning classical crossover and traditional folk.</li>
-  <li><a href="https://amzn.to/4g4MQMl" target="_blank" rel="nofollow sponsored noopener">Sarah McLachlan</a>: An acclaimed Canadian singer-songwriter famous for her soaring vocals, piano ballads, and founding the Lilith Fair music festival.</li>
-  <li><a href="https://amzn.to/3PJVSDN" target="_blank" rel="nofollow sponsored noopener">Moya Brennan</a>: Enya's late sister (1952–2026) and the lead vocalist of Clannad. Often called the "First Lady of Celtic Music", she made solo albums that feature breathy soprano vocals and deeply spiritual Celtic soundscapes.</li>
-  <li><a href="https://amzn.to/3CsMhxS" target="_blank" rel="nofollow sponsored noopener">Lisa Gerrard</a>: The Australian vocalist and co-founder of Dead Can Dance, known for her expressive, wordless contralto singing style and film scores like <em>Gladiator</em>.</li>
-  <li><a href="https://amzn.to/40sjoKf" target="_blank" rel="nofollow sponsored noopener">Enigma</a>: A highly influential musical project created by producer Michael Cretu, famous for blending electronic synth pads, Gregorian chants, and mysterious atmospheric themes.</li>
+  <li><strong>Ambient:</strong> atmosphere matters more than rhythm or melody. Brian Eno, who gave the genre its name, wrote that it must be "as ignorable as it is interesting". Try <a href="https://amzn.to/4jlewzn" target="_blank" rel="nofollow sponsored noopener">Brian Eno</a>, <a href="https://amzn.to/3E6UXus" target="_blank" rel="nofollow sponsored noopener">Aphex Twin</a> and <a href="https://amzn.to/4h5Qg2H" target="_blank" rel="nofollow sponsored noopener">Tim Hecker</a>.</li>
+  <li><strong>Ethereal:</strong> airy voices, echo and dreamy guitars. The style known as ethereal wave came out of British gothic rock in the early 1980s. Try <a href="https://amzn.to/4apTGuF" target="_blank" rel="nofollow sponsored noopener">Cocteau Twins</a> and <a href="https://amzn.to/4hl6JAh" target="_blank" rel="nofollow sponsored noopener">Dead Can Dance</a>, or the later, Icelandic <a href="https://amzn.to/40qiMoC" target="_blank" rel="nofollow sponsored noopener">Sigur Rós</a>.</li>
 </ul>
 
 </Layout>

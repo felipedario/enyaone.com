@@ -28,6 +28,8 @@ import vwch from '../assets/vwch.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { videoListSchema } from "../lib/schema";
+import { videos } from "../data/navigation";
+import videoMeta from "../data/video-meta.json";
 
 const title = "Enya music videos and live performances | Enya One";
 const description = "Watch all of Enya's music videos, from \"I Want Tomorrow\" (1987) to \"The Humming\" (2015), plus live performances, with directors and album details.";
@@ -36,362 +38,130 @@ const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "video-home";
 
 const schemaJson = videoListSchema("/enya-video/", title, description);
+
+const geoghegan = "Directed by Michael Geoghegan";
+
+/** Dados que só aparecem aqui; título, ano e duração vêm de src/data. */
+const details: Record<string, { thumb: ImageMetadata; credit?: string; note?: string }> = {
+	"/video-the-humming/": { thumb: ththumb, note: "Lyric video" },
+	"/video-even-in-the-shadows/": { thumb: eitsthumb },
+	"/video-so-i-could-find-my-way/": { thumb: sicfmwthumb, note: "Performance with choir and strings" },
+	"/video-echoes-rain/": { thumb: mqdefault, note: "Lyric video" },
+	"/video-trains-and-winter-rains/": { thumb: tawrthumb, credit: "Directed by Rob O'Connor" },
+	"/video-its-in-the-rain/": { thumb: vrain, credit: "Directed by Tim Royes", note: "Animation by Filipe Alçada" },
+	"/video-amarantine/": { thumb: vamarantine, credit: "Directed by Tim Royes", note: "The whole forest was painted digitally, by Charles Darby" },
+	"/video-may-it-be/": { thumb: vmib, credit: "Directed by Peter Nydrle", note: "Our page shows the official lyric video, released in 2020" },
+	"/video-wild-child/": { thumb: vwch, credit: "Directed by Graham Fink", note: "The outdoor scenes were filmed on a set" },
+	"/video-only-time/": { thumb: vot, credit: "Directed by Graham Fink" },
+	"/video-only-if/": { thumb: voi, credit: "Directed by Dan Nathan", note: "Filmed at Mentmore Towers, England" },
+	"/video-on-my-way-home/": { thumb: vomwh, credit: "Directed by Rob Dickins" },
+	"/video-anywhere-is/": { thumb: vai, credit: "Directed by David Scheinmann" },
+	"/video-the-celts/": { thumb: vtc, credit: geoghegan, note: "Filmed at Bodiam Castle, England" },
+	"/video-book-of-days/": { thumb: vbod, credit: geoghegan, note: "English version, with scenes from the film <em>Far and Away</em>" },
+	"/video-how-can-i-keep-from-singing/": { thumb: vhcikfs, credit: "Produced by Entertainment Productions", note: "Filmed in the Poison Glen, County Donegal" },
+	"/video-caribbean-blue/": { thumb: vcb, credit: geoghegan },
+	"/video-exile/": { thumb: ve, credit: geoghegan },
+	"/video-storms-in-africa-english/": { thumb: vsia, credit: geoghegan, note: "Version with English lyrics" },
+	"/video-evening-falls/": { thumb: vef, credit: geoghegan, note: "In black and white" },
+	"/video-orinoco-flow-sail-away/": { thumb: vof, credit: geoghegan },
+	"/video-i-want-tomorrow/": { thumb: viwt, credit: "Directed by David Richardson" },
+	"/video-aldebaran/": { thumb: vald, credit: "Directed by David Richardson" },
+};
+
+const duration = (path: string) => {
+	const { seconds } = (videoMeta as Record<string, { seconds: number }>)[path];
+	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+};
+
+/** Do mais novo para o mais antigo, agrupados por álbum. */
+const groups: { href: string; label: string; items: typeof videos }[] = [];
+for (const video of [...videos].reverse()) {
+	// Os dois vídeos de 1987 são do álbum original, não da reedição de 1992.
+	const album = video.year === 1987 ? { href: "/enya-album/", label: "<em>Enya</em>, 1987" } : video.album;
+	const last = groups.at(-1);
+	if (last?.href === album.href) last.items.push(video);
+	else groups.push({ ...album, items: [video] });
+}
+
+const live = [
+	{ path: "/enya-live-christmas/", title: "<em>Christmas Carols from Cork</em>, 2016", thumb: enyaLiveXmas, text: "Three songs and a short interview, for the Irish broadcaster RTÉ" },
+	{ path: "/enya-live-video/", title: "Live vocal performances", thumb: enyaLive, text: "A compilation with \"Only Time\", \"Orinoco Flow\" and \"May It Be\"" },
+];
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Enya Videos</h1>
+      <h1>Enya videos</h1>
 
-<h2>Live performances</h2>
+<p><strong>This page gathers {videos.length} official Enya videos, from "I Want Tomorrow" and "Aldebaran" (1987) to the four made for <em>Dark Sky Island</em> (2015).</strong> The best known are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, <a href="/video-caribbean-blue/">"Caribbean Blue"</a> and <a href="/video-only-time/">"Only Time"</a>.</p>
 
-<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya videos list">
-<table class="entry" cellspacing="0">
-<tbody>
-<tr>
-<td class="shot">
-<a href="/enya-live-christmas/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={enyaLiveXmas}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/enya-live-christmas/">Christmas Carols from Cork (December 2016)</a></p>
-</td>
-</tr>
-<tr>
-<td class="shot">
-<a href="/enya-live-video/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={enyaLive}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/enya-live-video/">All Enya live performances</a></p>
-</td>
-</tr>
-</tbody></table>
-</div>
+<p>Choose a video to watch it and learn about the song. They are listed by album, from the newest to the oldest. You can also go straight to her <a href="#live">live performances</a> or read <a href="#making">how the videos were made</a>.</p>
 
-<h2 id="music_videos">Music videos</h2>
+<h2 id="music_videos">Music videos by album</h2>
 
-<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya videos list">
-<table class="entry" cellspacing="0">
-<tbody>
+{groups.map((group) => (
+	<h3><a href={group.href} set:html={group.label} /></h3>
+	<ul class="video-list">
+		{group.items.map((video) => {
+			const { thumb, credit, note } = details[video.path];
+			return (
+				<li>
+					<a href={video.path} tabindex="-1" aria-hidden="true"><Image src={thumb} alt="" width={Math.min(thumb.width, 300)} /></a>
+					<div>
+						<p><a href={video.path}>{video.title}</a>, {video.year}</p>
+						{credit && <p>{credit}</p>}
+						{note && <p class="video-note" set:html={note} />}
+						<p class="video-note">{duration(video.path)}</p>
+					</div>
+				</li>
+			);
+		})}
+	</ul>
+))}
 
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/enya-dark-sky-island/">Dark Sky Island</a>, 2015</h3>
-</td>
-</tr>
+<h2 id="live">Live performances</h2>
 
-<tr>
-<td class="shot">
-<a href="/video-the-humming/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={ththumb}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-the-humming/">The Humming (Lyric Video), 2015</a></p>
-<p class="vdirect"></p>
-<p class="vtemp">3:45</p>
-</td>
-</tr>
+<p>Enya has never given a full solo concert, but she has often performed on television and at award ceremonies.</p>
 
-<tr>
-<td class="shot">
-<a href="/video-even-in-the-shadows/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={eitsthumb}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-even-in-the-shadows/">Even In The Shadows, 2015</a></p>
-<p class="vdirect"></p>
-<p class="vtemp">4:14</p>
-</td>
-</tr>
+<ul class="video-list">
+	{live.map((item) => (
+		<li>
+			<a href={item.path} tabindex="-1" aria-hidden="true"><Image src={item.thumb} alt="" width={Math.min(item.thumb.width, 300)} /></a>
+			<div>
+				<p><a href={item.path} set:html={item.title} /></p>
+				<p class="video-note">{item.text}</p>
+			</div>
+		</li>
+	))}
+</ul>
 
-<tr>
-<td class="shot">
-<a href="/video-so-i-could-find-my-way/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={sicfmwthumb}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-so-i-could-find-my-way/">So I Could Find My Way, 2015</a></p>
-<p class="vdirect"></p>
-<p class="vtemp">4:26</p>
-</td>
-</tr>
+<h2 id="making">How Enya's videos were made</h2>
 
-<tr>
-<td class="shot">
-<a href="/video-echoes-rain/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={mqdefault}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-echoes-rain/">Echoes In Rain (Lyric Video), 2015</a></p>
-<p class="vdirect"></p>
-<p class="vtemp">3:36</p>
-</td>
-</tr>
+<h3>Locations</h3>
 
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/and-winter-came/">And Winter Came...</a>, 2008</h3>
-</td>
-</tr>
+<p>Most of Enya's videos were filmed in studios, even when they seem to be outdoors. The forest in <a href="/video-amarantine/">"Amarantine"</a> is a digital painting and the exteriors of <a href="/video-wild-child/">"Wild Child"</a> were a large set.</p>
 
-<tr>
-<td class="shot">
-<a href="/video-trains-and-winter-rains/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={tawrthumb}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-trains-and-winter-rains/">Trains and Winter Rains, 2008</a></p>
-<p class="vdirect">Directed by Rob O'Connor</p>
-<p class="vtemp">3:33</p>
-</td>
-</tr>
+<p>There are exceptions. <a href="/video-the-celts/">"The Celts"</a> was filmed at Bodiam Castle and <a href="/video-only-if/">"Only If..."</a> at Mentmore Towers, both in England. For <a href="/video-how-can-i-keep-from-singing/">"How Can I Keep from Singing?"</a>, the location was the Poison Glen, in her native County Donegal.</p>
 
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/enya-amarantine/">Amarantine</a>, 2005</h3>
-</td>
-</tr>
+<h3>Inspired by paintings</h3>
 
-<tr>
-<td class="shot">
-<a href="/video-its-in-the-rain/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vrain}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-its-in-the-rain/">It's In The Rain, 2006</a></p>
-<p class="vdirect">Directed by Tim Royes</p>
-<p class="vtemp">3:59</p>
-</td>
-</tr>
+<ul>
+  <li><a href="/video-caribbean-blue/">"Caribbean Blue"</a> and <a href="/video-anywhere-is/">"Anywhere Is"</a>: the American painter Maxfield Parrish.</li>
+  <li><a href="/video-the-celts/">"The Celts"</a>: <em>The Lady of Shalott</em>, by John William Waterhouse.</li>
+  <li><a href="/video-on-my-way-home/">"On My Way Home"</a>: <em>Carnation, Lily, Lily, Rose</em>, by John Singer Sargent.</li>
+</ul>
 
-<tr>
-<td class="shot">
-<a href="/video-amarantine/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vamarantine}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-amarantine/">Amarantine, 2005</a></p>
-<p class="vdirect">Directed by Tim Royes</p>
-<p class="vtemp">3:06</p>
-</td>
-</tr>
+<h3>Alternative versions</h3>
 
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/enya-other/">The Lord of the Rings Soundtrack</a>, 2001</h3>
-</td>
-</tr>
-<tr>
-<td class="shot">
-<a href="/video-may-it-be/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vmib}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-may-it-be/">May It Be, 2002</a></p>
-<p class="vdirect">Directed by Peter Nydrle</p>
-<p class="vtemp">3:34</p>
-</td>
-</tr>
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/a-day-without-rain/">A Day Without Rain</a>, 2000</h3>
-</td>
-</tr>
+<ul>
+  <li><strong>"Only Time":</strong> with scenes from the film <em>Sweet November</em>.</li>
+  <li><strong>"Wild Child":</strong> with scenes from the Japanese film <em>Calmi Cuori Appassionati</em>.</li>
+  <li><strong>"Evening Falls...":</strong> an early studio version in colour.</li>
+  <li><strong>"Storms in Africa":</strong> an early studio version, sung in Irish.</li>
+</ul>
 
-<tr>
-<td class="shot">
-<a href="/video-wild-child/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vwch}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-wild-child/">Wild Child, 2001</a></p>
-<p class="vdirect">Directed by Graham Fink</p>
-<p class="vtemp">3:44</p>
-</td>
-</tr>
-<tr>
-<td class="shot">
-<a href="/video-only-time/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vot}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-only-time/">Only Time, 2000</a></p>
-<p class="vdirect">Directed by Graham Fink</p>
-<p class="vtemp">3:36</p>
-</td>
-</tr>
+<h3>Enya's videos on DVD</h3>
 
-<tr>
-<td colspan="2" rowspan="1">
-<h3 id="below-ad-one"><a href="/paint-the-sky-with-stars/">Paint The Sky With Stars</a>, 1997</h3>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-only-if/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={voi}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-only-if/">Only If..., 1997</a></p>
-<p class="vdirect">Directed by Dan Nathan</p>
-<p class="vtemp">3:27</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/the-memory-of-trees/">The Memory Of Trees</a>, 1995</h3>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-on-my-way-home/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vomwh}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-on-my-way-home/">On My Way Home,  1996</a></p>
-<p class="vdirect">Directed by Rob Dickins</p>
-<p class="vtemp">4:35</p>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-anywhere-is/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vai}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-anywhere-is/">Anywhere Is, 1995</a></p>
-<p class="vdirect">Directed by David Scheinmann</p>
-<p class="vtemp">3:45</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/the-celts/">The Celts</a>, 1992</h3>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-the-celts/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vtc}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-the-celts/">The Celts, 1993</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:07</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/shepherd-moons/">Shepherd Moons</a>, 1991</h3>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-book-of-days/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vbod}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-book-of-days/">Book Of Days, 1992</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">2:56</p>
-</td>
-</tr>
-
-<tr>
-
-<td class="shot">
-<a href="/video-how-can-i-keep-from-singing/" tabindex="-1" aria-hidden="true"><Image src={vhcikfs} alt="" style="width: 150px; height: 100px;" width="150" height="100" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-how-can-i-keep-from-singing/">How Can I Keep From Singing?, 1991</a></p>
-<p class="vdirect">Produced by Entertainment Productions</p>
-<p class="vtemp">3:19</p>
-</td>
-</tr>
-<tr>
-
-<td class="shot">
-<a href="/video-caribbean-blue/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vcb}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-caribbean-blue/">Caribbean Blue, 1991</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:38</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">
-<h3 id="below-ad-two"><a href="/watermark/">Watermark</a>, 1988</h3>
-</td>
-</tr>
-<tr>
-
-<td class="shot">
-<a href="/video-exile/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={ve}  width="150" height="150" /></a>
-</td>
-
-<td class="desc">
-<p class="vtitle"><a href="/video-exile/">Exile, 1991</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">4:59</p>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-storms-in-africa-english/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vsia}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-storms-in-africa-english/">Storms In Africa, 1989</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:05</p>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-evening-falls/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={vef}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-evening-falls/">Evening Falls..., 1988</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:49</p>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-orinoco-flow-sail-away/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vof}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-orinoco-flow-sail-away/">Orinoco Flow (Sail Away), 1988</a></p>
-<p class="vdirect">Directed by Michael Geoghegan</p>
-<p class="vtemp">3:43</p>
-</td>
-</tr>
-
-<tr>
-<td colspan="2" rowspan="1">
-<h3><a href="/enya-album/">Enya</a>, 1987</h3>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-i-want-tomorrow/" tabindex="-1" aria-hidden="true"><Image style="border: 0px solid ; width: 150px; height: 100px;" alt="" src={viwt}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-i-want-tomorrow/">I Want Tomorrow, 1987</a></p>
-<p class="vdirect">Directed by David Richardson</p>
-<p class="vtemp">3:50</p>
-</td>
-</tr>
-
-<tr>
-<td class="shot">
-<a href="/video-aldebaran/" tabindex="-1" aria-hidden="true"><Image style="width: 150px; height: 100px;" alt="" src={vald}  width="150" height="150" /></a>
-</td>
-<td class="desc">
-<p class="vtitle"><a href="/video-aldebaran/">Aldebaran, 1987</a></p>
-<p class="vdirect">Directed by David Richardson</p>
-<p class="vtemp">3:24</p>
-</td>
-</tr>
-
-</tbody>
-</table>
-</div>
+<p>Two official releases gather her videos: <em>The Video Collection</em> (2001) and the CD and DVD edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
 
 </Layout>
