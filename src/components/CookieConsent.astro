@@ -43,6 +43,7 @@
 		const asksAds = region === 'consent';
 		banner.querySelectorAll<HTMLElement>('[data-ads]').forEach((el) => (el.hidden = !asksAds));
 		banner.querySelectorAll<HTMLElement>('[data-no-ads]').forEach((el) => (el.hidden = asksAds));
+		banner.classList.toggle('above-ads', adsLoaded);
 		banner.hidden = false;
 	};
 

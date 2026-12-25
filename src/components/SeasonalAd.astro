@@ -7,6 +7,7 @@ import am from '../assets/am.jpg';
 import asce from '../assets/asce_ad.jpg';
 import awc from '../assets/awc_ad.jpeg';
 import dsi from '../assets/dsy_ad.jpeg';
+import ecs from '../assets/ecs.jpg';
 import ptsws from '../assets/ptsws.jpg';
 import sm from '../assets/sm.jpg';
 import tc from '../assets/tc.jpg';
@@ -25,6 +26,7 @@ const albums = [
   { id: 'asce', title: "Amarantine Christmas", url: amazon('B000JJSJYQ'), image: asce },
   { id: 'awc', title: "And Winter Came...", url: amazon('B001GQ2TGA'), image: awc },
   { id: 'dsi', title: "Dark Sky Island", url: amazon('B0168KQSYM'), image: dsi },
+  { id: 'ecs', title: "Christmas Secrets", url: amazon('B081VPSK29'), image: ecs },
   { id: 'ptsws', title: "Paint the Sky with Stars", url: amazon('B000002NJH'), image: ptsws },
   { id: 'sm', title: "Shepherd Moons", url: amazon('B000002LRT'), image: sm },
   { id: 'tc', title: "The Celts", url: amazon('B000002MSM'), image: tc },
@@ -38,7 +40,7 @@ interface Season {
   short: string;
   /** Títulos do computador: um deles é sorteado. */
   titles: string[];
-  /** Quatro álbuns, pelo id; uma das frases é sorteada. */
+  /** Quatro álbuns, pelo id: ligados à data, mais vendidos e algum menos óbvio. Uma das frases é sorteada. */
   albums: Record<string, string[]>;
 }
 
@@ -52,10 +54,10 @@ const seasons: Record<string, Season> = {
       "Welcome the New Year with the timeless music of Enya",
     ],
     albums: {
+      awc: ["Includes \"My! My! Time Flies!\", for the turn of the year"],
       adwr: ["\"Only Time\" and a calm start to the year", "Her best-selling album, for a fresh start"],
-      awc: ["Winter songs that last beyond Christmas", "Quiet music for the first days of the year"],
-      dsi: ["Songs of journeys, for the year ahead", "Look up at the stars and start again"],
-      vbe: ["Two decades of hits to begin the year", "New to Enya this year? Start here"],
+      dsi: ["Songs of journeys, for the year ahead"],
+      vbe: ["New to Enya this year? Start here", "Two decades of hits to begin the year"],
     },
   },
   winter: {
@@ -66,10 +68,36 @@ const seasons: Record<string, Season> = {
       "Let Enya's magic embrace your winter days",
     ],
     albums: {
-      adwr: ["Her best-selling album, for brighter winter days", "\"Only Time\", \"Wild Child\" and hope on a grey day"],
       awc: ["A mesmerising soundtrack for cold and cosy winter nights", "Embark on a magical winter journey with enchanting melodies"],
-      dsi: ["Explore the winter night sky with the deluxe edition", "An ethereal voyage through stars and winter shadows"],
-      vbe: ["Her most unforgettable hits for quiet evenings", "Two decades of music for the long nights"],
+      am: ["Includes \"Amid the Falling Snow\""],
+      dsi: ["Explore the winter night sky with the deluxe edition"],
+      sm: ["Moonlit songs from one of her best sellers"],
+    },
+  },
+  valentine: {
+    short: "Enya for Valentine's Day",
+    titles: [
+      "Say it with the music of Enya this Valentine's Day",
+      "A quiet, romantic Valentine's Day with Enya",
+    ],
+    albums: {
+      am: ["Named after a flower that never fades"],
+      tmot: ["Includes \"Hope Has a Place\", a song about first love"],
+      sm: ["Includes \"Marble Halls\", a love song from an opera"],
+      adwr: ["Her best-selling album, with \"Only Time\""],
+    },
+  },
+  stpatrick: {
+    short: "Enya for St Patrick's Day",
+    titles: [
+      "Celebrate St Patrick's Day with the music of Ireland's Enya",
+      "Songs in Irish for St Patrick's Day, by Enya",
+    ],
+    albums: {
+      tc: ["Music for the BBC series about the Celts"],
+      wm: ["Includes \"Na Laetha Geal M'Óige\", sung in Irish"],
+      sm: ["Includes \"Smaointe...\", sung in Irish"],
+      tmot: ["Includes \"Athair Ar Neamh\", sung in Irish"],
     },
   },
   spring: {
@@ -90,10 +118,36 @@ const seasons: Record<string, Season> = {
       "Flowers and the music of Enya for Mother's Day",
     ],
     albums: {
+      dsi: ["Includes \"So I Could Find My Way\", dedicated to a mother"],
       am: ["Named after a flower that never fades"],
       adwr: ["Her best-selling album, with \"Only Time\""],
-      sm: ["Gentle songs, from \"Caribbean Blue\" to \"Marble Halls\""],
       vbe: ["Her biggest hits on one album: an easy gift to choose"],
+    },
+  },
+  birthday: {
+    short: "Happy birthday, Enya!",
+    titles: [
+      "Celebrate Enya's birthday, 17 May, with her music",
+      "Happy birthday, Enya! Four albums to celebrate 17 May",
+    ],
+    albums: {
+      tc: ["Where it all began: her first album, reissued"],
+      wm: ["The album that made her famous, with \"Orinoco Flow\""],
+      sm: ["The album that won her first Grammy"],
+      adwr: ["Her best-selling album, with \"Only Time\""],
+    },
+  },
+  fathersday: {
+    short: "Enya for Father's Day",
+    titles: [
+      "Give him the music of Enya this Father's Day",
+      "A calm Father's Day with the music of Enya",
+    ],
+    albums: {
+      wm: ["\"Orinoco Flow\", \"The Longships\" and the call of the sea"],
+      tc: ["Music for the BBC series about the Celts"],
+      ptsws: ["Sixteen songs from her first ten years"],
+      dsi: ["Songs of sea and stars, with three bonus tracks"],
     },
   },
   summer: {
@@ -116,6 +170,19 @@ const seasons: Record<string, Season> = {
       ptsws: ["Sixteen songs from her first ten years"],
     },
   },
+  halloween: {
+    short: "Enya for Halloween",
+    titles: [
+      "From Samhain to Halloween with the music of Enya",
+      "A gentler Halloween, with the music of Enya",
+    ],
+    albums: {
+      wm: ["Includes \"Evening Falls...\", a ghost story"],
+      tc: ["Music for the BBC series about the Celts, who gave us Samhain"],
+      tmot: ["Includes \"Pax Deorum\", dark and sung in Latin"],
+      dsi: ["Songs for a night under the stars"],
+    },
+  },
   thanksgiving: {
     short: "Thanksgiving and Christmas",
     titles: [
@@ -126,8 +193,21 @@ const seasons: Record<string, Season> = {
     albums: {
       asce: ["Get ready for Christmas with four seasonal songs", "The album and a bonus disc of Christmas songs"],
       awc: ["Winter songs and carols for the weeks ahead"],
-      dsi: ["The deluxe edition, with three bonus tracks", "Music for long journeys home"],
+      adwr: ["Her best-selling album, for the journey home"],
       vbe: ["Her greatest hits for the whole family", "A soundtrack for the Thanksgiving table"],
+    },
+  },
+  blackfriday: {
+    short: "Enya for Black Friday",
+    titles: [
+      "Black Friday to Cyber Monday: gifts for Enya fans",
+      "Start your Christmas shopping with the music of Enya",
+    ],
+    albums: {
+      adwr: ["Her best seller: over 16 million copies sold"],
+      sm: ["A Grammy winner and one of her best sellers"],
+      ptsws: ["Sixteen songs from her first ten years"],
+      vbe: ["Her biggest hits on one album: an easy gift to choose"],
     },
   },
   christmas: {
@@ -141,7 +221,7 @@ const seasons: Record<string, Season> = {
     albums: {
       asce: ["Ethereal winter magic featuring exclusive seasonal classics", "Let the Christmas spirit surround you with celestial vocals"],
       awc: ["Winter songs and two carols for Christmas Eve", "Warm your heart with the soundscapes of the coldest season"],
-      dsi: ["A gift for stargazers: the deluxe edition", "An ethereal voyage through stars and winter shadows"],
+      ecs: ["Twelve Christmas and winter songs, in digital format"],
       vbe: ["The perfect present featuring her most unforgettable hits", "Share the gift of ethereal music spanning over two decades"],
     },
   },
@@ -302,7 +382,8 @@ const seasons: Record<string, Season> = {
     // O país vem do fuso horário: sem consulta à rede e sem dado pessoal enviado.
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
     const country =
-      /^Europe\/(London|Belfast|Dublin|Jersey|Guernsey|Isle_of_Man)$/.test(zone) ? 'uk'
+      /^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man)$/.test(zone) ? 'uk'
+      : zone === 'Europe/Dublin' ? 'ie'
       : /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson))/.test(zone) ? 'ca'
       : /^(US\/|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/.test(zone) ? 'us'
       : '';
@@ -321,16 +402,30 @@ const seasons: Record<string, Season> = {
       return new Date(year, Math.floor(n / 31) - 1, (n % 31) + 1 + offset);
     };
 
-    /** Das três semanas anteriores até o próprio dia. */
-    const before = (day) => today <= day && today >= new Date(year, day.getMonth(), day.getDate() - 21);
+    /** Dos `days` dias anteriores até o próprio dia. */
+    const before = (day, days = 21) => today <= day && today >= new Date(year, day.getMonth(), day.getDate() - days);
 
     const at = (today.getMonth() + 1) * 100 + today.getDate();
+    const between = (start, end) => at >= start && at <= end;
+    const thanksgiving = nth(4, 4, 10);
+    const cyberMonday = new Date(year, 10, thanksgiving.getDate() + 4);
+
+    // Vale a primeira que servir: datas comerciais antes das estações.
     let name =
+      between(201, 214) ? 'valentine'
+      // Na Irlanda, vem antes do Dia das Mães; no Reino Unido, depois.
+      : country === 'ie' && between(308, 317) ? 'stpatrick'
       // Reino Unido e Irlanda: três semanas antes da Páscoa; demais países: segundo domingo de maio
-      before(country === 'uk' ? easter(-21) : nth(2, 0, 4)) ? 'mothersday'
+      : before(country === 'uk' || country === 'ie' ? easter(-21) : nth(2, 0, 4)) ? 'mothersday'
+      : between(308, 317) ? 'stpatrick'
+      : between(515, 521) ? 'birthday'
+      // Terceiro domingo de junho; em outros países, como o Brasil, a data é outra.
+      : country && before(nth(3, 0, 5), 14) ? 'fathersday'
       // Canadá: segunda segunda-feira de outubro; EUA: de 1º de novembro à quarta quinta-feira do mês
       : country === 'ca' && before(nth(2, 1, 9)) ? 'thanksgiving'
-      : country === 'us' && at >= 1101 && today <= nth(4, 4, 10) ? 'thanksgiving'
+      : between(1020, 1031) ? 'halloween'
+      : today > thanksgiving && today <= cyberMonday ? 'blackfriday'
+      : country === 'us' && at >= 1101 && today <= thanksgiving ? 'thanksgiving'
       : at <= 106 || at > 1225 ? 'newyear'
       : at < 301 ? 'winter'
       : at < 601 ? 'spring'
