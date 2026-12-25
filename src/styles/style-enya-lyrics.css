@@ -19,9 +19,9 @@
   --btn-border: #1565c0;
   --btn-border-hover: #c80612;
 
-  /* Typography */
-  --font-body: 'Lato', sans-serif;
-  --font-heading: 'Alegreya', serif;
+  /* Typography. As fontes "Fallback" estão em src/lib/fallback-fonts.ts. */
+  --font-body: 'Lato', 'Lato Fallback', 'Lato Fallback Android', sans-serif;
+  --font-heading: 'Alegreya', 'Alegreya Fallback', 'Alegreya Fallback Android', serif;
 
   /* Shadows & Radius */
   --shadow-main: 0 1px 3px rgba(85, 76, 51, 0.12);
@@ -550,6 +550,15 @@ tr:last-of-type td {
 
 th {
   background-color: var(--bg-color);
+}
+
+/* Colunas fixas: a largura não muda quando as fontes carregam. */
+.fixed-columns table {
+  table-layout: fixed;
+}
+
+.fixed-columns th:first-child {
+  width: 40%;
 }
 
 /* =========================================
@@ -1141,7 +1150,7 @@ th {
 }
 
 .cookie-consent p {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.35rem;
 }
 
 .cookie-consent a {

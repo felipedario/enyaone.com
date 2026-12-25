@@ -167,6 +167,9 @@ const albums = [
     .ad-item span {
       display: block;
       align-self: start;
+      /* Sempre três linhas: a frase muda de página para página e não empurra o conteúdo. */
+      height: 3lh;
+      overflow: hidden;
       margin-top: 0.2rem;
       font-size: 0.8em;
       color: var(--text-muted);

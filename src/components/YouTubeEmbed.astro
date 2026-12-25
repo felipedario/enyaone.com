@@ -12,6 +12,7 @@ const { id, title, thumb = "maxres" } = Astro.props;
 const label = title.split(" | ")[0];
 const webp = `https://i.ytimg.com/vi_webp/${id}`;
 const src = thumb === "hq" ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `${webp}/sddefault.webp`;
+// No celular, "50vw" no sizes faz telas de alta densidade usarem a miniatura de 640px, com menos da metade do peso.
 const srcset = thumb === "maxres" ? `${webp}/sddefault.webp 640w, ${webp}/maxresdefault.webp 1280w` : undefined;
 ---
 
@@ -20,7 +21,7 @@ const srcset = thumb === "maxres" ? `${webp}/sddefault.webp 640w, ${webp}/maxres
 		<img
 			src={src}
 			srcset={srcset}
-			sizes={srcset && "(min-width: 800px) 720px, 100vw"}
+			sizes={srcset && "(min-width: 800px) 720px, 50vw"}
 			width="1280"
 			height="720"
 			alt=""

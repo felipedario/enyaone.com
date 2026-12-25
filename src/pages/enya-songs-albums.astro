@@ -59,7 +59,7 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
 
   <h2 id="in_order">Enya's studio albums in order of release</h2>
 
-  <div class="table-wrapper" tabindex="0" role="region" aria-label="Enya's studio albums in order of release">
+  <div class="table-wrapper fixed-columns" tabindex="0" role="region" aria-label="Enya's studio albums in order of release">
     <table>
       <thead>
         <tr><th scope="col">Album</th><th scope="col">Year</th><th scope="col">UK peak</th><th scope="col">US peak</th></tr>
@@ -126,10 +126,10 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
         <div class="album-cover">
           {album.link ? (
             <a href={album.link}>
-              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" height="300" />
+              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" />
             </a>
           ) : (
-            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" height="300" />
+            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" />
           )}
         </div>
         <div class="album-details">
@@ -175,10 +175,10 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
         <div class="album-cover">
           {album.link ? (
             <a href={album.link}>
-              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" height="300" />
+              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" />
             </a>
           ) : (
-            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" height="300" />
+            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" />
           )}
         </div>
         <div class="album-details">
