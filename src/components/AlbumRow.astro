@@ -1,0 +1,86 @@
+---
+// Linha das listas de álbuns: capa, dados, músicas conhecidas e links. Dados de data/albums.json e data/navigation.ts.
+import { Image } from 'astro:assets';
+import type albumsData from '../data/albums.json';
+import { albums } from '../data/navigation';
+
+interface Props {
+	album: (typeof albumsData)[number];
+	/** Texto do link principal. */
+	open?: string;
+}
+
+const { album, open = 'Songs and lyrics' } = Astro.props;
+const { title, year, cover, link, description, buyLink, buyText, featuredSongs = [], id } = album;
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
+const image = covers[`../assets/${cover.replace(/^\//, '')}`].default;
+
+const info = albums.find((a) => a.path === link);
+const facts = [info?.peaks, info?.grammy && `Grammy ${info.grammy}`].filter(Boolean).join(' · ');
+---
+
+<li id={id}>
+	<Image src={image} alt="" width={Math.min(240, image.width)} />
+	<div>
+		<h3>{link ? <a href={link}>{title}</a> : title}{year && `, ${year}`}</h3>
+		{facts && <p class="facts">{facts}</p>}
+		{description && <p set:html={description} />}
+		{featuredSongs.length > 0 && (
+			<p>Best known for {featuredSongs.map((song, i) => <>{i > 0 && (i === featuredSongs.length - 1 ? ' and ' : ', ')}<a href={song.link} data-song-action="lyrics" data-song={song.title} data-source="albums">"{song.title}"</a></>)}.</p>
+		)}
+		{(link || buyLink) && (
+			<div class="chips">
+				{link && <a href={link} aria-label={`${open}: ${title}`}>{open}</a>}
+				{buyLink && <a href={buyLink} data-song={title} target="_blank" rel="nofollow sponsored noopener" aria-label={buyText ? `${title}: ${buyText}` : `Listen to ${title} on Amazon`}>{buyText ?? 'Listen'}</a>}
+			</div>
+		)}
+	</div>
+</li>
+
+<style>
+	:global(#content) li {
+		display: grid;
+		grid-template-columns: 96px 1fr;
+		gap: 1rem;
+		align-items: start;
+		margin: 0;
+		padding: 1rem 0;
+		border-bottom: 1px solid var(--border-color);
+		scroll-margin-top: 1rem;
+	}
+
+	li img {
+		width: 100%;
+		height: auto;
+		border-radius: var(--radius-sm);
+	}
+
+	li h3 {
+		margin: 0 0 0.25rem;
+	}
+
+	li p {
+		margin: 0 0 0.35rem;
+		line-height: 1.5;
+	}
+
+	.facts {
+		font-size: 0.9em;
+		color: var(--text-muted);
+	}
+
+	.chips {
+		margin: 0.6rem 0 0;
+	}
+
+	:global(#main) .chips a {
+		text-decoration: none;
+	}
+
+	@media screen and (min-width: 700px) {
+		:global(#content) li {
+			grid-template-columns: 120px 1fr;
+			gap: 1.5rem;
+		}
+	}
+</style>
