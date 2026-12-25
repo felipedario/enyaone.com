@@ -1,3 +1,0 @@
-Sitemap: http://www.enyaone.com/sitemap.xml
-User-agent:*
-Disallow:

@@ -1,16 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "enyaone-astro",
-  "main": "dist/_worker.js/index.js",
+  "name": "enyaone-com",
   "compatibility_date": "2026-08-28",
-  "compatibility_flags": [
-    "global_fetch_strictly_public"
-  ],
-  "observability": {
-    "enabled": true
-  },
   "assets": {
-    "binding": "ASSETS",
     "directory": "dist",
     "not_found_handling": "404-page"
   }

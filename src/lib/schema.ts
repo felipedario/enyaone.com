@@ -88,8 +88,8 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 };
 
 /** Página comum sobre a Enya. */
-export const pageSchema = (path: string, name: string, description: string, type?: string) =>
-	graph({ ...webPage(path, name, description, type), about: enyaRef }, publisher);
+export const pageSchema = (path: string, name: string, description: string, type?: string, crumbs?: [string, string][]) =>
+	graph({ ...webPage(path, name, description, type), about: enyaRef, ...(crumbs && { breadcrumb: breadcrumb(...crumbs) }) }, publisher);
 
 export const homeSchema = (name: string, description: string) =>
 	graph(

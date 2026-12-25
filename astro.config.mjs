@@ -2,13 +2,11 @@ import { defineConfig } from 'astro/config';
 
 import partytown from '@astrojs/partytown';
 
-import cloudflare from "@astrojs/cloudflare";
-
 import critters from 'astro-critters';
 
-export default defineConfig({
-  output: "hybrid",
+import publicWebp from './src/integrations/public-webp.mjs';
 
+export default defineConfig({
   build: {
     format: 'directory'
   },
@@ -23,8 +21,13 @@ export default defineConfig({
     // stylesheet to load asynchronously (preload + swap), so the CSS
     // bundle no longer blocks first render (~990ms per PageSpeed Insights).
     critters(),
+    // Depois do critters, para alcançar também o CSS embutido nas páginas.
+    publicWebp(),
   ],
-  adapter: cloudflare(),
+
+  image: {
+    service: { entrypoint: './src/lib/image-service.ts' },
+  },
 
   vite: {
     build: {

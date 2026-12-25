@@ -1,9 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
-import allSongsData from "../data/all-songs.json"; // Renomeei a importação direta aqui
+import allSongsData from "../data/all-songs.json";
 
-// 1. Criamos a tipagem definindo que songLink é opcional (tem o ?)
 type Song = {
   title: string;
   albumText: string;
@@ -13,7 +12,6 @@ type Song = {
   videoLink?: string;
 };
 
-// 2. Avisamos ao TypeScript que nosso JSON segue essa estrutura
 const allSongs = allSongsData as Song[];
 
 const title = "All Enya songs: full A to Z list with albums and lyrics";
@@ -22,7 +20,7 @@ const canonical = "https://www.enyaone.com/all-enya-songs/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "all-songs-page";
 
-const schemaJson = pageSchema("/all-enya-songs/", title, description);
+const schemaJson = pageSchema("/all-enya-songs/", title, description, "CollectionPage", [["Home", "/"], ["Enya songs and albums", "/enya-songs-albums/"], ["All Enya songs", "/all-enya-songs/"]]);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
@@ -34,22 +32,23 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description);
     </ol></nav>
 
 
-      <h1>All Enya songs: full list of Enya's albums</h1>
+      <h1>All Enya songs, A to Z</h1>
 
-      <p>This is a list of all songs recorded by Irish singer Enya, including her studio albums, compilations, B-sides, and soundtrack appearances.</p>
+      <p>Every song released by <a href="/enya-biography/">Enya</a>, from "A Day Without Rain" to "Willows on the Water": studio albums, compilations, B-sides, remixes and soundtracks. Choose a title to read its lyrics or its story, or an album to see its track list.</p>
 
-<!-- Novo campo de busca -->
+      <p>Prefer to browse by album? See <a href="/enya-songs-albums/">Enya's albums in order</a>. Looking for a rarity? Go to <a href="/enya-other/">B-sides, soundtrack songs and rarities</a>, or check the <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</p>
+
 <div class="search-container">
-  <input type="text" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" />
+  <input type="search" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" aria-controls="all-songs-table" autocomplete="off" />
+  <p id="song-count" role="status"></p>
 </div>
 
-      <!-- Tabela sem atributo obsoleto e com Fragmentos limpos -->
 <div class="table-wrapper" tabindex="0" role="region" aria-label="All Enya songs list">
 <table class="wikitable sortable" id="all-songs-table">
   <thead>
     <tr>
-      <th>Song title</th>
-      <th>Found on...</th>
+      <th scope="col">Song title</th>
+      <th scope="col">Found on...</th>
     </tr>
   </thead>
   <tbody>
@@ -72,14 +71,14 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description);
           {song.videoLink && (
             <>
               {' · '}
-              <a href={song.videoLink}>Video</a>
+              <a href={song.videoLink} aria-label={`Video of ${song.title}`}>Video</a>
             </>
           )}
           {song.streamLink && (
             <>
               {' · '}
-              <a href={song.streamLink} target="_blank" rel="nofollow sponsored noopener">
-                Stream or download song
+              <a href={song.streamLink} target="_blank" rel="nofollow sponsored noopener" aria-label={`Stream or download ${song.title}`}>
+                Stream or download
               </a>
             </>
           )}
@@ -90,40 +89,83 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description);
 </table>
 </div>
 
+<h2>Enya's biggest hit singles</h2>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya's biggest hit singles">
+<table>
+  <thead>
+    <tr><th scope="col">Song</th><th scope="col">Year</th><th scope="col">Best-known chart positions</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><a href="/watermark/#Orinoco_Flow">Orinoco Flow</a></td><td>1988</td><td>No. 1 in the UK for three weeks, No. 24 in the US</td></tr>
+    <tr><td><a href="/watermark/#Evening_Falls...">Evening Falls...</a></td><td>1988</td><td>No. 3 in Ireland, No. 20 in the UK</td></tr>
+    <tr><td><a href="/shepherd-moons/#Caribbean_Blue">Caribbean Blue</a></td><td>1991</td><td>No. 13 in the UK</td></tr>
+    <tr><td><a href="/enya-other/#Book_Of_Days_English_Lyric">Book of Days</a></td><td>1992</td><td>No. 10 in the UK</td></tr>
+    <tr><td><a href="/the-memory-of-trees/#Anywhere_Is">Anywhere Is</a></td><td>1995</td><td>No. 7 in the UK</td></tr>
+    <tr><td><a href="/a-day-without-rain/#Only_Time">Only Time</a></td><td>2000</td><td>No. 1 in Germany, No. 10 in the US</td></tr>
+    <tr><td><a href="/enya-other/#May_It_Be">May It Be</a></td><td>2002</td><td>No. 1 in Germany</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Who writes Enya's songs?</h2>
+
+<p>Enya composes the music and <a href="/roma-ryan-nicky/">Roma Ryan</a> writes the lyrics. Nicky Ryan produced the recordings and arranged them with Enya. One exception is <a href="/enya-other/#Dreams">"Dreams"</a> (1985), with words by Charlie McGettigan. Carols and older pieces, such as <a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a> and <a href="/shepherd-moons/#How_Can_I_Keep_From_Singing">"How Can I Keep from Singing?"</a>, were arranged by Enya and Nicky Ryan.</p>
+
+<h2 id="by_language">Enya songs by language</h2>
+
+<p>Most of the songs are in English. These are the best-known ones in other languages (more about <a href="/enya-biography/#languages">the languages Enya sings in</a>). Many of the titles without lyrics are instrumentals.</p>
+
+<ul>
+  <li><strong>Irish:</strong> <a href="/the-celts/#Aldebaran">"Aldebaran"</a>, <a href="/watermark/#Storms_In_Africa">"Storms in Africa"</a>, <a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a>, <a href="/shepherd-moons/#Ebudæ">"Ebudæ"</a>, <a href="/shepherd-moons/#Smaointe...">"Smaointe..."</a>, <a href="/the-memory-of-trees/#Athair_Ar_Neamh">"Athair Ar Neamh"</a>, <a href="/a-day-without-rain/#Deora_Ar_Mo_Chroí">"Deora Ar Mo Chroí"</a> and <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a></li>
+  <li><strong>Latin:</strong> <a href="/watermark/#Cursum_Perficio">"Cursum Perficio"</a>, <a href="/shepherd-moons/#Afer_Ventus">"Afer Ventus"</a>, <a href="/the-memory-of-trees/#Pax_Deorum">"Pax Deorum"</a>, <a href="/a-day-without-rain/#Tempus_Vernum">"Tempus Vernum"</a>, <a href="/enya-other/#Adeste_Fideles">"Adeste, Fideles"</a>, <a href="/and-winter-came/#M">"Miraculum"</a> and <a href="/enya-dark-sky-island/#Astra_et_Luna">"Astra et Luna"</a></li>
+  <li><strong>Loxian:</strong> <a href="/enya-amarantine/#Less_than_a_pearl">"Less Than a Pearl"</a>, <a href="/enya-amarantine/#The_River_Sings">"The River Sings"</a>, <a href="/enya-amarantine/#Water_shows_the_hidden_heart">"Water Shows the Hidden Heart"</a>, <a href="/enya-dark-sky-island/#The_Forge_of_Angels">"The Forge of the Angels"</a> and <a href="/enya-dark-sky-island/#The_Loxian_Gates">"The Loxian Gates"</a></li>
+  <li><strong>Welsh:</strong> <a href="/the-celts/#Dan_Y_Dwr">"Dan y Dŵr"</a></li>
+  <li><strong>Spanish:</strong> <a href="/the-memory-of-trees/#La_Soñadora">"La Soñadora"</a></li>
+  <li><strong>Japanese:</strong> <a href="/enya-amarantine/#Sumiregusa_Wild_Violet">"Sumiregusa"</a></li>
+  <li><strong>French:</strong> part of <a href="/paint-the-sky-with-stars/#Only_If...">"Only If..."</a></li>
+  <li><strong>Sindarin (Elvish):</strong> <a href="/enya-other/#Aniron">"Aníron"</a></li>
+  <li><strong>Quenya (Elvish):</strong> part of <a href="/enya-other/#May_It_Be">"May It Be"</a></li>
+</ul>
+
+<h2 id="dedications">Songs dedicated to someone</h2>
+
+<ul>
+  <li><a href="/the-celts/#Aldebaran">"Aldebaran"</a>: the film director Ridley Scott, because Roma Ryan loves <em>Blade Runner</em></li>
+  <li><a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a> and <a href="/shepherd-moons/#Smaointe...">"Smaointe..."</a>: Enya's grandparents</li>
+  <li><a href="/and-winter-came/#JOTF">"Journey of the Angels"</a>: Tim Royes, who directed two of her videos</li>
+  <li><a href="/and-winter-came/#MMTF">"My! My! Time Flies!"</a>: the Irish guitarist Jimmy Faulkner</li>
+  <li><a href="/enya-dark-sky-island/#So_I_Could_Find_My_Way">"So I Could Find My Way"</a>: Mona Ryan, Nicky Ryan's mother</li>
+</ul>
+
 <script>
-  // Aguarda o DOM carregar
-  document.addEventListener('DOMContentLoaded', () => {
-    const searchInput = document.getElementById('song-search') as HTMLInputElement | null;
-    const tableRows = document.querySelectorAll('#all-songs-table tbody tr');
+  import { fold } from '../lib/fold';
 
-    if (!searchInput) return;
+  const searchInput = document.querySelector<HTMLInputElement>('#song-search');
+  const count = document.querySelector<HTMLElement>('#song-count');
+  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#all-songs-table tbody tr')]
+    .map((row) => ({ row, text: fold(row.textContent ?? '') }));
 
+  if (searchInput && count) {
     const filterSongs = () => {
-      // Pega o valor digitado e transforma em minúsculas
-      const searchTerm = searchInput.value.trim().toLowerCase();
-
-      tableRows.forEach((row) => {
-        // Pega todo o texto da linha (título da música e álbum)
-        const rowText = row.textContent?.toLowerCase() || '';
-
-        // Se o texto da linha contiver o termo de busca, mostra a linha. Se não, oculta.
-        if (rowText.includes(searchTerm)) {
-          (row as HTMLElement).style.display = '';
-        } else {
-          (row as HTMLElement).style.display = 'none';
-        }
-      });
+      const term = fold(searchInput.value.trim());
+      let shown = 0;
+      for (const { row, text } of rows) {
+        row.hidden = !text.includes(term);
+        if (!row.hidden) shown++;
+      }
+      count.textContent = !term ? '' : shown ? `${shown} ${shown === 1 ? 'title' : 'titles'} found` : 'No titles found. Try part of the name.';
     };
 
     searchInput.addEventListener('input', filterSongs);
 
-    // Busca vinda de outra página (ex.: 404): /all-enya-songs/?q=termo
+    // Busca vinda de outra página: /all-enya-songs/?q=termo
     const query = new URLSearchParams(window.location.search).get('q');
     if (query) {
       searchInput.value = query;
       filterSongs();
     }
-  });
+  }
 </script>
 
 </Layout>
