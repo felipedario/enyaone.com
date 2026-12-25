@@ -10,6 +10,12 @@ const bodyClass = "";
 
 const schemaJson = pageSchema("/new-age-music/", title, description);
 
+// Links de afiliado: código da Amazon + tag.
+const TAG = "tag=enylyrallenys-20";
+const artistUrl = (id: string) => `https://www.amazon.com/music/player/artists/${id}?${TAG}`;
+const buy = (asin: string, label: string) =>
+	`<a href="https://www.amazon.com/dp/${asin}?${TAG}" target="_blank" rel="nofollow sponsored noopener">${label}</a>`;
+
 interface Artist {
 	id?: string;
 	name: string;
@@ -25,12 +31,12 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
 		title: "Celtic voices",
 		intro: "The closest to Enya's roots: Irish and Scottish Gaelic songs, harps and vocal harmonies.",
 		artists: [
-			{ name: "Clannad", buy: "https://amzn.to/4hrI5gY", why: "Enya's <a href=\"/enya-clannad/\">family band</a>, which she was part of from 1980 to 1982. Layered harmonies in Irish and English, with folk, jazz and synthesizers.", start: "\"Theme from <em>Harry's Game</em>\" (1982)" },
-			{ name: "Moya Brennan", buy: "https://amzn.to/3PJVSDN", why: "Enya's late sister (1952&ndash;2026), harpist and lead singer of Clannad. Often called the \"First Lady of Celtic Music\".", start: "<em>Máire</em> (1992)" },
-			{ id: "loreena-mckennitt", name: "Loreena McKennitt", why: "A Canadian soprano, harpist and composer who mixes Celtic music with Middle Eastern influences.", start: "\"The Mummers' Dance\", from <em>The Book of Secrets</em> (1997)" },
-			{ id: "celtic-woman", name: "Celtic Woman", why: "An all-female Irish ensemble, first staged in Dublin in 2004. They sing traditional songs, hymns and covers.", start: "Their version of Enya's <a href=\"/watermark/#Orinoco_Flow\">\"Orinoco Flow\"</a>" },
-			{ name: "Altan", why: "Traditional music and Irish-language songs from Enya's own County Donegal. In the early 1980s, she played with the group's founders in a short-lived band called Ragairne.", start: "Their songs in Irish, sung by Mairéad Ní Mhaonaigh" },
-			{ name: "Capercaillie", why: "A Scottish band who set traditional Gaelic songs to modern production, with the voice of Karen Matheson.", start: "\"Coisich a Rùin\", the first Scottish Gaelic single in the UK Top 40" },
+			{ name: "Clannad", buy: artistUrl("B000QKFF4U/clannad"), why: "Enya's <a href=\"/enya-clannad/\">family band</a>, which she was part of from 1980 to 1982. Layered harmonies in Irish and English, with folk, jazz and synthesizers.", start: `${buy("B0DZVQFCVY", "\"Theme from <em>Harry's Game</em>\"")} (1982)` },
+			{ name: "Moya Brennan", buy: artistUrl("B000QJNTE4/maire-brennan"), why: "Enya's late sister (1952&ndash;2026), harpist and lead singer of Clannad. Often called the \"First Lady of Celtic Music\".", start: `${buy("B000002IU8", "<em>Máire</em>")} (1992)` },
+			{ id: "loreena-mckennitt", name: "Loreena McKennitt", buy: artistUrl("B000QJO29K/loreena-mckennitt"), why: "A Canadian soprano, harpist and composer who mixes Celtic music with Middle Eastern influences.", start: `${buy("B00IK3WAYI", "\"The Mummers' Dance\"")}, from ${buy("B000002NHN", "<em>The Book of Secrets</em>")} (1997)` },
+			{ id: "celtic-woman", name: "Celtic Woman", buy: artistUrl("B000SYYJGO/celtic-woman"), why: "An all-female Irish ensemble, first staged in Dublin in 2004. They sing traditional songs, hymns and covers.", start: `Their version of Enya's <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a>, on ${buy("B0007GAEGC", "<em>Celtic Woman</em>")} (2005)` },
+			{ name: "Altan", buy: artistUrl("B000QK630U/altan"), why: "Traditional music and Irish-language songs from Enya's own County Donegal. In the early 1980s, she played with the group's founders in a short-lived band called Ragairne.", start: `${buy("B000005CP2", "<em>Island Angel</em>")} (1993), sung by Mairéad Ní Mhaonaigh` },
+			{ name: "Capercaillie", buy: artistUrl("B000QK7YJ4/capercaillie"), why: "A Scottish band who set traditional Gaelic songs to modern production, with the voice of Karen Matheson.", start: `"Coisich a Rùin", the first Scottish Gaelic single in the UK Top 40, on ${buy("B000068R2W", "<em>Delirium</em>")} (1991)` },
 		],
 	},
 	{
@@ -38,13 +44,13 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
 		title: "New Age and choral pop",
 		intro: "For the big choruses, the invented languages and the calmer, instrumental side of Enya.",
 		artists: [
-			{ name: "Secret Garden", why: "Irish violinist Fionnuala Sherry and Norwegian composer Rolf Løvland. They won the 1995 Eurovision Song Contest and wrote \"You Raise Me Up\".", start: "\"Nocturne\" (1995)" },
-			{ name: "Adiemus", why: "A project by Welsh composer Karl Jenkins. The words are invented, so the voices work as instruments. Often mistaken for Enya.", start: "\"Adiemus\", from <em>Songs of Sanctuary</em> (1995)" },
-			{ name: "Era", why: "Eric Lévi's French project blends rock, electronic music and choirs, singing in an imaginary language similar to Latin.", start: "\"Ameno\" (1996)" },
-			{ name: "Enigma", buy: "https://amzn.to/40sjoKf", why: "Michael Cretu's project mixes Gregorian chant, atmospheric keyboards and dance beats. Darker and more rhythmic than Enya.", start: "\"Sadeness (Part I)\" (1990)" },
-			{ id: "yanni", name: "Yanni", buy: "https://amzn.to/3CkIvXm", why: "A Greek composer and keyboardist known for mostly instrumental music and concerts with an orchestra at historic monuments.", start: "<em>Live at the Acropolis</em> (1994)" },
-			{ name: "Kitarō", buy: "https://amzn.to/40qM3Q4", why: "A Japanese pioneer of electronic New Age music. He won a Grammy in 2001, the year before Enya's third.", start: "His music for the TV series <em>The Silk Road</em> (1980)" },
-			{ name: "George Winston", buy: "https://amzn.to/3PKZnK0", why: "An American pianist (1949&ndash;2023) whose solo recordings suit fans of Enya's piano instrumentals, such as <a href=\"/watermark/\">\"Watermark\"</a>.", start: "<em>December</em> (1982)" },
+			{ name: "Secret Garden", buy: artistUrl("B000V6KYHC/secret-garden"), why: "Irish violinist Fionnuala Sherry and Norwegian composer Rolf Løvland. They won the 1995 Eurovision Song Contest and wrote \"You Raise Me Up\".", start: `"Nocturne" (1995), on ${buy("B000001GBJ", "<em>Songs from a Secret Garden</em>")}` },
+			{ name: "Adiemus", buy: artistUrl("B000TDS1DQ/adiemus"), why: "A project by Welsh composer Karl Jenkins. The words are invented, so the voices work as instruments. Often mistaken for Enya.", start: `${buy("B07M9LZT8D", "\"Adiemus\"")}, from <em>Songs of Sanctuary</em> (1995)` },
+			{ name: "Era", buy: artistUrl("B000QKMH0A/era"), why: "Eric Lévi's French project blends rock, electronic music and choirs, singing in an imaginary language similar to Latin.", start: `${buy("B07BTMXL3H", "\"Ameno\"")} (1996)` },
+			{ name: "Enigma", buy: artistUrl("B000S2DPPM/enigma"), why: "Michael Cretu's project mixes Gregorian chant, atmospheric keyboards and dance beats. Darker and more rhythmic than Enya.", start: `"Sadeness (Part I)", from ${buy("B000002URV", "<em>MCMXC a.D.</em>")} (1990)` },
+			{ id: "yanni", name: "Yanni", buy: artistUrl("B000QKCRBY/yanni"), why: "A Greek composer and keyboardist known for mostly instrumental music and concerts with an orchestra at historic monuments.", start: `${buy("B0000000LI", "<em>Live at the Acropolis</em>")} (1994)` },
+			{ name: "Kitarō", buy: artistUrl("B000PIGEUW/kitaro"), why: "A Japanese pioneer of electronic New Age music. He won a Grammy in 2001, the year before Enya's third.", start: `${buy("B000008HDF", "<em>Silk Road</em>")}, his music for the TV series <em>The Silk Road</em> (1980)` },
+			{ name: "George Winston", buy: artistUrl("B000QKPQAI/george-winston"), why: "An American pianist (1949&ndash;2023) whose solo recordings suit fans of Enya's piano instrumentals, such as <a href=\"/watermark/\">\"Watermark\"</a>.", start: `${buy("B000000NFI", "<em>December</em>")} (1982)` },
 		],
 	},
 	{
@@ -52,10 +58,10 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
 		title: "Film music and expressive voices",
 		intro: "For listeners who came to Enya through <a href=\"/the-lord-of-the-rings/\"><em>The Lord of the Rings</em></a> and other <a href=\"/enya-songs-albums/#esoundtrack\">soundtracks</a>.",
 		artists: [
-			{ id: "vangelis", name: "Vangelis", buy: "https://amzn.to/4jtUfaY", why: "The Greek composer (1943&ndash;2022) who made synthesizers sound like an orchestra. He won an Oscar for <em>Chariots of Fire</em>.", start: "<em>Chariots of Fire</em> (1981) and <em>Blade Runner</em> (1982)" },
-			{ name: "Sissel Kyrkjebø", buy: "https://amzn.to/4jkLqjH", why: "A Norwegian soprano who sings pop, folk and classical music. Hers is the wordless voice in the film <em>Titanic</em>.", start: "The <em>Titanic</em> soundtrack (1997)" },
-			{ name: "Lisa Gerrard", buy: "https://amzn.to/3CsMhxS", why: "The Australian contralto who co-founded Dead Can Dance. She often sings without words from any known language.", start: "<em>Gladiator</em> (2000), with Hans Zimmer" },
-			{ name: "Sarah McLachlan", buy: "https://amzn.to/4g4MQMl", why: "A Canadian singer-songwriter and founder of the Lilith Fair festival. More piano pop than New Age, but with the same intimacy.", start: "\"Angel\", from <em>Surfacing</em> (1997)" },
+			{ id: "vangelis", name: "Vangelis", buy: artistUrl("B000QJPBO0/vangelis"), why: "The Greek composer (1943&ndash;2022) who made synthesizers sound like an orchestra. He won an Oscar for <em>Chariots of Fire</em>.", start: `${buy("B000001F28", "<em>Chariots of Fire</em>")} (1981) and ${buy("B000002IZM", "<em>Blade Runner</em>")} (1982)` },
+			{ name: "Sissel Kyrkjebø", buy: artistUrl("B000V6KI7S/sissel"), why: "A Norwegian soprano who sings pop, folk and classical music. Hers is the wordless voice in the film <em>Titanic</em>.", start: `The ${buy("B007IJEMAA", "<em>Titanic</em> soundtrack")} (1997)` },
+			{ name: "Lisa Gerrard", buy: artistUrl("B000QJNPHA/lisa-gerrard"), why: "The Australian contralto who co-founded Dead Can Dance. She often sings without words from any known language.", start: `${buy("B00004STPT", "<em>Gladiator</em>")} (2000), with Hans Zimmer` },
+			{ name: "Sarah McLachlan", buy: artistUrl("B000QJO0J2/sarah-mclachlan"), why: "A Canadian singer-songwriter and founder of the Lilith Fair festival. More piano pop than New Age, but with the same intimacy.", start: `"Angel", from ${buy("B000026FXZ", "<em>Surfacing</em>")} (1997)` },
 		],
 	},
 ];
@@ -112,7 +118,7 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
   <li><strong>Many languages:</strong> she has sung in <a href="/enya-biography/#languages">Irish, English, Latin, Welsh, Spanish, French and Japanese</a>, in Tolkien's Quenya and Sindarin, and in Loxian, a language created by Roma Ryan.</li>
 </ul>
 
-<p>New to her music? <a href="/watermark/"><em>Watermark</em></a> (1988) and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000) are good places to begin, or see <a href="https://amzn.to/3WvA96l" target="_blank" rel="nofollow sponsored noopener">Enya's albums on Amazon</a>.</p>
+<p>New to her music? <a href="/watermark/"><em>Watermark</em></a> (1988) and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000) are good places to begin, or see <a href="https://www.amazon.com/music/player/artists/B000QJP7J4?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Enya's albums on Amazon</a>.</p>
 
 <h2>What is New Age music?</h2>
 
@@ -151,8 +157,8 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
 <p><strong>Ambient music can stay in the background; ethereal music is all about the voice and the mood.</strong> Enya is often described with both words, although her songs have clearer melodies than most ambient music.</p>
 
 <ul>
-  <li><strong>Ambient:</strong> atmosphere matters more than rhythm or melody. Brian Eno, who gave the genre its name, wrote that it must be "as ignorable as it is interesting". Try <a href="https://amzn.to/4jlewzn" target="_blank" rel="nofollow sponsored noopener">Brian Eno</a>, <a href="https://amzn.to/3E6UXus" target="_blank" rel="nofollow sponsored noopener">Aphex Twin</a> and <a href="https://amzn.to/4h5Qg2H" target="_blank" rel="nofollow sponsored noopener">Tim Hecker</a>.</li>
-  <li><strong>Ethereal:</strong> airy voices, echo and dreamy guitars. The style known as ethereal wave came out of British gothic rock in the early 1980s. Try <a href="https://amzn.to/4apTGuF" target="_blank" rel="nofollow sponsored noopener">Cocteau Twins</a> and <a href="https://amzn.to/4hl6JAh" target="_blank" rel="nofollow sponsored noopener">Dead Can Dance</a>, or the later, Icelandic <a href="https://amzn.to/40qiMoC" target="_blank" rel="nofollow sponsored noopener">Sigur Rós</a>.</li>
+  <li><strong>Ambient:</strong> atmosphere matters more than rhythm or melody. Brian Eno, who gave the genre its name, wrote that it must be "as ignorable as it is interesting". Try <a href="https://www.amazon.com/s?k=Brian+Eno&i=digital-music&tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Brian Eno</a>, <a href="https://www.amazon.com/music/player/artists/B000RHQ8RK/aphex-twin?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Aphex Twin</a> and <a href="https://www.amazon.com/music/player/artists/B000QJT1PK/tim-hecker?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Tim Hecker</a>.</li>
+  <li><strong>Ethereal:</strong> airy voices, echo and dreamy guitars. The style known as ethereal wave came out of British gothic rock in the early 1980s. Try <a href="https://www.amazon.com/music/player/artists/B000RHN7T2/cocteau-twins?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Cocteau Twins</a> and <a href="https://www.amazon.com/music/player/artists/B000S2B63K/dead-can-dance?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Dead Can Dance</a>, or the later, Icelandic <a href="https://www.amazon.com/music/player/artists/B000RHO8M2/sigur-r%C3%B3s?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Sigur Rós</a>.</li>
 </ul>
 
 </Layout>
