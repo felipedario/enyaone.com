@@ -53,7 +53,7 @@ export const pages: Record<string, PageMeta> = {
 	'/very-best-enya/': current(wiki('The Very Best of Enya'), sk('music/the-very-best-of-enya', 'The Very Best of Enya'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), fandom('The Very Best Of Enya')),
 	'/enya-dark-sky-island/': current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island')),
 	'/enya-other/': current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
-	'/enya-songs-albums/': latest(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
+	'/enya-songs-albums/': current(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
 	'/all-enya-songs/': current(wiki('Enya discography'), enya, sk('faq', 'FAQ')),
 	'/video-only-time/': latest(wiki('Only Time'), wiki('A Day Without Rain'), sk('enya/performances', 'Performances'), sk('discography', 'Discography'), fandom('Only Time')),
 	'/enya-interviews/': current({ name: "Enya's YouTube channel", href: 'https://www.youtube.com/@enyatv' }, sk("2012/07/collecting-enya-video-documentaries", "Video documentaries"), sk("video-locations", "Video locations"), sk("music/videos", "Videos")),

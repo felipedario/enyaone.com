@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import Layout from "../layouts/Layout.astro";
 import { discographySchema } from "../lib/schema";
+import AlbumRow from "../components/AlbumRow.astro";
 import albumsData from "../data/albums.json";
-import { albums } from "../data/navigation";
 
-const images = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
 
 const title = "Enya albums in order: full discography list | Enya One";
 const description = "All Enya albums in order, from Enya (1987) to Dark Sky Island (2015), plus compilations, film soundtracks and guest appearances, with links to lyrics.";
@@ -13,12 +13,18 @@ const canonical = "https://www.enyaone.com/enya-songs-albums/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "discography-page";
 
-const mainAlbums = albumsData.filter((a) => a.type === "studio" || a.type === "compilation" || a.type === "other");
-const soundtrackAlbums = albumsData.filter((a) => a.type === "soundtrack");
+const ofType = (...types: string[]) => albumsData.filter((a) => types.includes(a.type));
 
-// Só álbuns de estúdio originais: The Celts é a reedição do primeiro.
-const studioAlbums = albums.filter((a) => a.kind === "Studio album");
-const peak = (peaks: string | undefined, country: string) => peaks?.match(new RegExp(`No\\. (\\d+) in the ${country}`))?.[1] ?? "–";
+// O JSON vai do mais novo ao mais antigo.
+const studioAlbums = ofType("studio").reverse();
+const otherAlbums = ofType("compilation", "reissue").reverse().concat(ofType("other"));
+const soundtrackAlbums = ofType("soundtrack");
+
+const start = [
+  ["The Very Best of Enya", "The hits"],
+  ["A Day Without Rain", "Her best-seller"],
+  ["Watermark", "The classic"],
+].map(([title, reason]) => ({ ...albumsData.find((a) => a.title === title)!, reason }));
 
 const popularSongs = [
   { title: "Only Time", link: "/a-day-without-rain/#Only_Time" },
@@ -49,48 +55,62 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
     </ol>
   </nav>
 
-      
-
   <h1>Enya albums in order: discography and soundtracks</h1>
 
   <p>
-    Enya has released <strong>{studioAlbums.length} studio albums</strong>, from <a href="/enya-album/"><em>Enya</em></a> (1987) to <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015). Her best-selling album is <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000). To find a single track, use the <a href="/all-enya-songs/">A to Z list of all Enya songs</a>.
+    Enya has released <strong>{studioAlbums.length} studio albums</strong>, from <a href="/enya-album/"><em>Enya</em></a> (1987) to <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015). Looking for one song? See <a href="/all-enya-songs/">all Enya songs from A to Z</a>.
   </p>
+
+  <h2 id="start">New to Enya? Start here</h2>
+
+  <ul class="start">
+    {start.map((album) => (
+      <li>
+        <a href={album.link}>
+          <Image src={covers[`../assets/${album.cover.replace(/^\//, "")}`].default} alt="" width="300" loading="eager" />
+          <strong>{album.reason}</strong>
+          <span><em>{album.title}</em>, {album.year}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
 
   <h2 id="in_order">Enya's studio albums in order of release</h2>
 
-  <div class="table-wrapper fixed-columns" tabindex="0" role="region" aria-label="Enya's studio albums in order of release">
-    <table>
-      <thead>
-        <tr><th scope="col">Album</th><th scope="col">Year</th><th scope="col">UK peak</th><th scope="col">US peak</th></tr>
-      </thead>
-      <tbody>
-        {studioAlbums.map((a) => (
-          <tr>
-            <td><a href={a.path}><em>{a.title}</em></a></td>
-            <td>{a.year}</td>
-            <td>{peak(a.peaks, "UK")}</td>
-            <td>{peak(a.peaks, "US")}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+  <ol class="albums">
+    {studioAlbums.map((album) => <AlbumRow album={album} />)}
+  </ol>
+
+  <p class="note">"Listen" opens Amazon. As an Amazon Associate I earn from qualifying purchases.</p>
+
+  <h2 id="compilations">Compilations, a reissue and other songs</h2>
+
+  <ul class="albums">
+    {otherAlbums.map((album) => <AlbumRow album={album} />)}
+  </ul>
+
+  <h2 id="popular">Enya's most popular songs</h2>
+
+  <div class="chips">
+    {popularSongs.map((song) => <a href={song.link} data-song-action="lyrics" data-song={song.title} data-source="popular-albums">{song.title}</a>)}
   </div>
 
-  <p><a href="/the-celts/"><em>The Celts</em></a> (1992) is a reissue of the first album, <em>Enya</em>.</p>
+  <h2 id="esoundtrack">Enya on TV and film soundtracks</h2>
 
-  <p>
-    See also her music for <a href="#esoundtrack">TV and movie soundtracks</a>, and her <a href="#eotherwork">early works and guest appearances</a>.
-  </p>
+  <ul class="albums">
+    {soundtrackAlbums.map((album) => <AlbumRow album={album} open="More about it" />)}
+  </ul>
 
-  <h2 id="sales">How many albums has Enya sold?</h2>
-
-  <p>Enya has sold an estimated 80 million albums worldwide, 26.5 million of them in the United States. Estimated worldwide sales of some of them:</p>
+  <h3>Other films, TV shows and documentaries that used Enya songs</h3>
   <ul>
-    <li><a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000): 16 million, the best-selling new-age album in history</li>
-    <li><a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991): 13 million</li>
-    <li><a href="/watermark/"><em>Watermark</em></a> (1988): 8 million</li>
-    <li><a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008): more than 3 million</li>
+    <li><strong>1989: <em>Portrait of Ireland</em></strong> — Songs used: <a href="/the-celts/#Triad_St._Patrick">"Triad"</a>, <a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a>, <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/watermark/#Cursum_Perficio">"Cursum Perficio"</a> and <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>.</li>
+    <li><strong>1990: <em>The Memory of Earth</em></strong> — Songs used: <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/the-celts/#Dan_Y_Dwr">"Dan y Dŵr"</a>, <a href="/the-celts/#Aldebaran">"Aldebaran"</a>, <a href="/the-celts/#Epona">"Epona"</a>, <a href="/the-celts/#Portrait">"Portrait"</a>, <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a> and <a href="/the-celts/#To_Go_Beyond_II">"To Go Beyond II"</a>.</li>
+    <li><strong>1990: <em>Green Card</em></strong> — Songs used: <a href="/watermark/#River">"River"</a>, <a href="/watermark/#Storms_In_Africa">"Storms in Africa"</a> and <a href="/watermark/#Watermark">"Watermark"</a>.</li>
+    <li><strong>1991: <em>L.A. Story</em></strong> — Songs used: <a href="/the-celts/#Epona">"Epona"</a>, <a href="/watermark/#Exile">"Exile"</a> and <a href="/watermark/#On_Your_Shore">"On Your Shore"</a>.</li>
+    <li><strong>1992: <em>Sleepwalkers</em></strong> — Song used: <a href="/the-celts/#Boadicea">"Boadicea"</a>.</li>
+    <li><strong>1993: <em>The Age of Innocence</em></strong> — Song used: <a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a>.</li>
+    <li><strong>1995: <em>Cry, the Beloved Country</em></strong> — Song used: <a href="/watermark/#Exile">"Exile"</a>.</li>
+    <li><strong>2001: <em>Sweet November</em></strong> — Song used: <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>.</li>
   </ul>
 
   <h2 id="box_sets">EPs, box sets and home video</h2>
@@ -109,112 +129,17 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
 
   <p>In March 2009, her first four albums were reissued in Japan on Super High Material CD, with bonus tracks.</p>
 
-  <h2>Enya's most popular songs</h2>
-  <ol class="popular-songs-list">
-    {popularSongs.map((song) => (
-      <li>
-        <a href={song.link}>"{song.title}"</a>
-      </li>
-    ))}
-  </ol>
+  <h2 id="sales">How many albums has Enya sold?</h2>
 
-  <h2>Album covers and highlights, newest first</h2>
-
-  <div class="album-grid">
-    {mainAlbums.map((album) => (
-      <article class="album-card">
-        <div class="album-cover">
-          {album.link ? (
-            <a href={album.link}>
-              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" />
-            </a>
-          ) : (
-            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} album cover`} width="300" />
-          )}
-        </div>
-        <div class="album-details">
-          <h3>
-            {album.link ? (
-              <a href={album.link}><strong>{album.title}</strong>{album.year ? `, ${album.year}` : ''}</a>
-            ) : (
-              <span><strong>{album.title}</strong>{album.year ? `, ${album.year}` : ''}</span>
-            )}
-          </h3>
-          {album.description && <p>{album.description}</p> }
-          {album.billboardPeak && (
-            <p class="billboard-peak">Peak position on Billboard 200: <strong>{album.billboardPeak}</strong></p>
-          )}
-          {album.featuredSongs && album.featuredSongs.length > 0 && (
-            <p class="featured-songs">
-              Featured songs:{' '}
-              {album.featuredSongs.map((song, idx) => (
-                <>
-                  <a href={song.link}>"{song.title}"</a>
-                  {idx < album.featuredSongs.length - 1 ? ', ' : ''}
-                </>
-              ))}
-            </p>
-          )}
-          {album.buyLink && (
-            <p>
-              <a href={album.buyLink} target="_blank" rel="nofollow sponsored noopener" class="buy-btn">
-                Listen on Amazon
-              </a>
-            </p>
-          )}
-        </div>
-      </article>
-    ))}
-  </div>
-
-  <h2 id="esoundtrack">Enya on TV and film soundtracks</h2>
-
-  <div class="album-grid">
-    {soundtrackAlbums.map((album) => (
-      <article class="album-card" id={album.id}>
-        <div class="album-cover">
-          {album.link ? (
-            <a href={album.link}>
-              <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" />
-            </a>
-          ) : (
-            <Image src={images['../assets/' + album.cover.replace(/^\//, '')].default} alt={`${album.title} cover`} width="300" />
-          )}
-        </div>
-        <div class="album-details">
-          <h3>
-            {album.link ? (
-              <a href={album.link}><strong>{album.title}</strong>{album.year ? `, ${album.year}` : ''}</a>
-            ) : (
-              <span><strong>{album.title}</strong>{album.year ? `, ${album.year}` : ''}</span>
-            )}
-          </h3>
-          {album.description && <p>{album.description}</p> }
-          {album.buyLink && (
-            <p>
-              <a href={album.buyLink} target="_blank" rel="nofollow sponsored noopener" class="buy-btn">
-                Available on Amazon
-              </a>
-            </p>
-          )}
-        </div>
-      </article>
-    ))}
-  </div>
-
-  <h3>Other films, TV shows and documentaries that used Enya songs</h3>
+  <p>Enya has sold an estimated 80 million albums worldwide, 26.5 million of them in the United States. Estimated worldwide sales of some of them:</p>
   <ul>
-    <li><strong>1989: <em>Portrait of Ireland</em></strong> — Songs used: <a href="/the-celts/#Triad_St._Patrick">"Triad"</a>, <a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a>, <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/watermark/#Cursum_Perficio">"Cursum Perficio"</a> and <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>.</li>
-    <li><strong>1990: <em>The Memory of Earth</em></strong> — Songs used: <a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a>, <a href="/the-celts/#Boadicea">"Boadicea"</a>, <a href="/the-celts/#Dan_Y_Dwr">"Dan y Dŵr"</a>, <a href="/the-celts/#Aldebaran">"Aldebaran"</a>, <a href="/the-celts/#Epona">"Epona"</a>, <a href="/the-celts/#Portrait">"Portrait"</a>, <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a>, <a href="/the-celts/#The_Sun_In_The_Stream">"The Sun In The Stream"</a> and <a href="/the-celts/#To_Go_Beyond_II">"To Go Beyond II"</a>.</li>
-    <li><strong>1990: <em>Green Card</em></strong> — Songs used: <a href="/watermark/#River">"River"</a>, <a href="/watermark/#Storms_In_Africa">"Storms in Africa"</a> and <a href="/watermark/#Watermark">"Watermark"</a>.</li>
-    <li><strong>1991: <em>L.A. Story</em></strong> — Songs used: <a href="/the-celts/#Epona">"Epona"</a>, <a href="/watermark/#Exile">"Exile"</a> and <a href="/watermark/#On_Your_Shore">"On Your Shore"</a>.</li>
-    <li><strong>1992: <em>Sleepwalkers</em></strong> — Song used: <a href="/the-celts/#Boadicea">"Boadicea"</a>.</li>
-    <li><strong>1993: <em>The Age of Innocence</em></strong> — Song used: <a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a>.</li>
-    <li><strong>1995: <em>Cry, the Beloved Country</em></strong> — Song used: <a href="/watermark/#Exile">"Exile"</a>.</li>
-    <li><strong>2001: <em>Sweet November</em></strong> — Song used: <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>.</li>
+    <li><a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000): 16 million, the best-selling new-age album in history</li>
+    <li><a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991): 13 million</li>
+    <li><a href="/watermark/"><em>Watermark</em></a> (1988): 8 million</li>
+    <li><a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008): more than 3 million</li>
   </ul>
 
-  <h3 id="eotherwork">Early work and other appearances by Enya</h3>
+  <h2 id="eotherwork">Early work and guest appearances</h2>
   <p>Enya's musical journey began with her family band, <a href="/enya-clannad/">Clannad</a>. Beyond her solo career, she also lent her voice and talents to other artists:</p>
   <ul>
     <li><strong>1983: <em>Ceol Aduaidh</em> album by Mairéad Ní Mhaonaigh and Frankie Kennedy</strong> — Synthesizer on "An Clár Bog Déil".</li>
@@ -225,3 +150,56 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
     <li><strong>1996: <em>Celtic Folk Festival</em> album by various artists</strong> — Includes unreleased Clannad tracks "Horo Gheallaid" and "Dúlamán".</li>
   </ul>
 </Layout>
+
+<style>
+  :global(#content) .albums,
+  :global(#content) .start {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  :global(#content) .start {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  :global(#content) .start li {
+    margin: 0;
+  }
+
+  :global(#content) .start a {
+    display: block;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+
+  .start img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 0.4rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .start strong,
+  .start span {
+    display: block;
+  }
+
+  .start span {
+    font-size: 0.9em;
+  }
+
+  .note {
+    font-size: 0.9em;
+    color: var(--text-muted);
+  }
+
+  @media screen and (min-width: 700px) {
+    :global(#content) .start {
+      grid-template-columns: repeat(3, 180px);
+      gap: 1.5rem;
+    }
+  }
+</style>

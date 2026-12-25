@@ -5,7 +5,7 @@
     "type": "compilation",
     "cover": "/ecs.jpg",
     "link": "/enya-other/#Holiday_Releases",
-    "description": "Streaming-only compilation of Christmas and winter songs",
+    "description": "Christmas and winter songs, for streaming only.",
     "buyLink": "https://www.amazon.com/dp/B081VPSK29?tag=enylyrallenys-20"
   },
   {
@@ -16,7 +16,16 @@
     "link": "/enya-dark-sky-island/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B0168KQT3C?tag=enylyrallenys-20",
-    "billboardPeak": "#8"
+    "featuredSongs": [
+      {
+        "title": "Echoes in Rain",
+        "link": "/enya-dark-sky-island/#Echoes_In_Rain"
+      },
+      {
+        "title": "So I Could Find My Way",
+        "link": "/enya-dark-sky-island/#So_I_Could_Find_My_Way"
+      }
+    ]
   },
   {
     "title": "The Very Best of Enya",
@@ -24,9 +33,8 @@
     "type": "compilation",
     "cover": "/vbe.jpg",
     "link": "/very-best-enya/",
-    "description": "",
-    "buyLink": "https://www.amazon.com/dp/B002RV01QI?tag=enylyrallenys-20",
-    "billboardPeak": "#55"
+    "description": "Greatest hits from 1987 to 2008.",
+    "buyLink": "https://www.amazon.com/dp/B002RV01QI?tag=enylyrallenys-20"
   },
   {
     "title": "And Winter Came...",
@@ -36,14 +44,13 @@
     "link": "/and-winter-came/",
     "description": "",
     "buyLink": "https://www.amazon.com/2008-Release-Enya/dp/B001EI5CA0?tag=enylyrallenys-20",
-    "billboardPeak": "#8",
     "featuredSongs": [
       {
         "title": "Trains and Winter Rains",
         "link": "/and-winter-came/#TWR"
       },
       {
-        "title": "My! My! Time Flies",
+        "title": "My! My! Time Flies!",
         "link": "/and-winter-came/#MMTF"
       }
     ]
@@ -56,14 +63,13 @@
     "link": "/enya-amarantine/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B000B8QEYC?tag=enylyrallenys-20",
-    "billboardPeak": "#6",
     "featuredSongs": [
       {
         "title": "Amarantine",
         "link": "/enya-amarantine/#Amarantine"
       },
       {
-        "title": "It's In The Rain",
+        "title": "It's in the Rain",
         "link": "/enya-amarantine/#Its_in_the_rain"
       }
     ]
@@ -76,30 +82,32 @@
     "link": "/a-day-without-rain/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B000050XEI?tag=enylyrallenys-20",
-    "billboardPeak": "#2",
     "featuredSongs": [
-      {
-        "title": "Wild Child",
-        "link": "/a-day-without-rain/#Wild_Child"
-      },
       {
         "title": "Only Time",
         "link": "/a-day-without-rain/#Only_Time"
+      },
+      {
+        "title": "Wild Child",
+        "link": "/a-day-without-rain/#Wild_Child"
       }
     ]
   },
   {
-    "title": "Paint The Sky With Stars",
+    "title": "Paint the Sky with Stars",
     "year": "1997",
     "type": "compilation",
     "cover": "/ptsws.jpg",
     "link": "/paint-the-sky-with-stars/",
-    "description": "",
+    "description": "Her first greatest-hits album, with two new songs.",
     "buyLink": "https://www.amazon.com/dp/B000002NJH?tag=enylyrallenys-20",
-    "billboardPeak": "#30",
     "featuredSongs": [
       {
-        "title": "Paint The Sky With Stars",
+        "title": "Only If...",
+        "link": "/paint-the-sky-with-stars/#Only_If..."
+      },
+      {
+        "title": "Paint the Sky with Stars",
         "link": "/paint-the-sky-with-stars/#Paint_the_Sky_with_Stars"
       }
     ]
@@ -112,8 +120,11 @@
     "link": "/the-memory-of-trees/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B000002N3N?tag=enylyrallenys-20",
-    "billboardPeak": "#9",
     "featuredSongs": [
+      {
+        "title": "Anywhere Is",
+        "link": "/the-memory-of-trees/#Anywhere_Is"
+      },
       {
         "title": "On My Way Home",
         "link": "/the-memory-of-trees/#On_My_Way_Home"
@@ -123,10 +134,10 @@
   {
     "title": "The Celts",
     "year": "1992",
-    "type": "studio",
+    "type": "reissue",
     "cover": "/tc.jpg",
     "link": "/the-celts/",
-    "description": "Re-released version of Enya, 1987. ",
+    "description": "Remastered reissue of her first album, <em>Enya</em>.",
     "buyLink": "https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20",
     "featuredSongs": [
       {
@@ -147,11 +158,14 @@
     "link": "/shepherd-moons/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20",
-    "billboardPeak": "#17",
     "featuredSongs": [
       {
         "title": "Caribbean Blue",
         "link": "/shepherd-moons/#Caribbean_Blue"
+      },
+      {
+        "title": "Book of Days",
+        "link": "/shepherd-moons/#Book_Of_Days"
       }
     ]
   },
@@ -163,15 +177,14 @@
     "link": "/watermark/",
     "description": "",
     "buyLink": "https://www.amazon.com/dp/B000002LRR?tag=enylyrallenys-20",
-    "billboardPeak": "#25",
     "featuredSongs": [
-      {
-        "title": "Storms In Africa",
-        "link": "/watermark/#Storms_In_Africa"
-      },
       {
         "title": "Orinoco Flow",
         "link": "/watermark/#Orinoco_Flow"
+      },
+      {
+        "title": "Storms in Africa",
+        "link": "/watermark/#Storms_In_Africa"
       }
     ]
   },
@@ -181,16 +194,26 @@
     "type": "studio",
     "cover": "/ea.jpg",
     "link": "/enya-album/",
-    "description": "Debut album. Later re-released as The Celts, 1992.",
-    "buyLink": ""
+    "description": "Her first album, reissued in 1992 as <em>The Celts</em>.",
+    "buyLink": "",
+    "featuredSongs": [
+      {
+        "title": "I Want Tomorrow",
+        "link": "/the-celts/#I_Want_Tomorrow"
+      },
+      {
+        "title": "Boadicea",
+        "link": "/the-celts/#Boadicea"
+      }
+    ]
   },
   {
-    "title": "Other songs & singles",
+    "title": "Other songs and singles",
     "year": "",
     "type": "other",
     "cover": "/other.JPG",
     "link": "/enya-other/",
-    "description": "B-sides, soundtracks, and standalone singles.",
+    "description": "B-sides, soundtrack songs and singles.",
     "featuredSongs": [
       {
         "title": "Adeste, Fideles",
@@ -208,7 +231,7 @@
     "type": "soundtrack",
     "cover": "/05_A01a.jpg",
     "link": "/enya-other/#frogprince",
-    "description": "Enya composed most of the music for this film, known as French Lesson in the USA, and sings two songs on the soundtrack album: 'The Frog Prince' and 'Dreams'.",
+    "description": "Enya composed most of the music for this film, known as <em>French Lesson</em> in the USA, and sings two songs on the soundtrack album: \"The Frog Prince\" and \"Dreams\".",
     "buyLink": "",
     "id": "frogprince"
   },
@@ -219,7 +242,8 @@
     "cover": "/tcdvd.jpg",
     "link": "/the-celts-documentary/",
     "description": "BBC documentary series with soundtrack composed by Enya. Reissued on DVD.",
-    "buyLink": "https://www.amazon.com/dp/B0000WN10E?tag=enylyrallenys-20"
+    "buyLink": "https://www.amazon.com/dp/B0000WN10E?tag=enylyrallenys-20",
+    "buyText": "DVD on Amazon"
   },
   {
     "title": "Far And Away",
@@ -227,7 +251,7 @@
     "type": "soundtrack",
     "cover": "/05_A02a.jpg",
     "link": "",
-    "description": "Features 'Book of Days' rewritten with English-Gaelic lyrics for the film credits.",
+    "description": "Features \"Book of Days\" rewritten with English-Gaelic lyrics for the film credits.",
     "buyLink": "https://www.amazon.com/Far-Away-Original-Picture-Soundtrack/dp/B000002OL9?tag=enylyrallenys-20",
     "id": "farandaway"
   },
@@ -237,7 +261,7 @@
     "type": "soundtrack",
     "cover": "/05_A03a.jpg",
     "link": "",
-    "description": "Features a special remix of 'Ebudæ' (slightly shorter with distinctive percussion and bells).",
+    "description": "Features a special remix of \"Ebudæ\" (slightly shorter with distinctive percussion and bells).",
     "buyLink": "https://www.amazon.com/Toys-Original-Motion-Picture-Soundtrack/dp/B000000OT8?tag=enylyrallenys-20",
     "id": "toys"
   },
@@ -247,7 +271,7 @@
     "type": "soundtrack",
     "cover": "/05_A04a.jpg",
     "link": "",
-    "description": "Japanese film soundtrack featuring 14 Enya songs. 'Wild Child' is used in full during closing credits.",
+    "description": "Japanese film soundtrack featuring 14 Enya songs. \"Wild Child\" is used in full during closing credits.",
     "buyLink": ""
   },
   {
@@ -256,7 +280,7 @@
     "type": "soundtrack",
     "cover": "/05_A05a.jpg",
     "link": "/the-lord-of-the-rings/",
-    "description": "Includes 'May It Be' (English/Quenya) and 'Aníron' (Sindarin).",
+    "description": "Includes \"May It Be\" (English/Quenya) and \"Aníron\" (Sindarin).",
     "buyLink": "https://www.amazon.com/Lord-Rings-Fellowship-Ring/dp/B00005QZWI?tag=enylyrallenys-20"
   }
 ]
