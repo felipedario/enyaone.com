@@ -1206,3 +1206,55 @@ th {
   color: var(--link-hover);
   border-color: var(--link-hover);
 }
+
+/* Páginas de álbum: capa e lista de músicas no começo */
+#lyrics,
+#tracks {
+  clear: both;
+}
+
+#content .song-list {
+  margin: 0 0 1rem;
+  padding-left: 1.75rem;
+}
+
+#content ul.song-list {
+  padding-left: 0;
+  list-style: none;
+}
+
+#content .song-list li {
+  margin: 0;
+  padding: 0.45rem 0;
+  break-inside: avoid;
+}
+
+#content .song-list .song-video {
+  display: inline-block;
+  margin-left: 0.35rem;
+  padding: 0 0.7rem;
+  font-size: 0.85rem;
+  line-height: 1.75rem;
+  text-decoration: none;
+  border: 1px solid var(--link-color);
+  border-radius: 50px;
+}
+
+#content .song-list .song-video:hover {
+  border-color: var(--link-hover);
+}
+
+@media screen and (max-width: 799px) {
+  .album-top {
+    float: right;
+    width: 38%;
+    margin: 0.4rem 0 0.5rem 1rem;
+  }
+}
+
+@media screen and (min-width: 800px) {
+  #content .song-list {
+    columns: 2;
+    column-gap: 3rem;
+  }
+}

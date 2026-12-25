@@ -1,0 +1,370 @@
+---
+// Anúncio de álbuns na Amazon, o ano todo: muda a cada estação e nas datas comerciais dos EUA, Canadá e Reino Unido.
+// No localhost, ?season=christmas (ou outra chave de `seasons`) mostra a época pedida.
+import { Image } from 'astro:assets';
+import adwr from '../assets/adwr.jpg';
+import am from '../assets/am.jpg';
+import asce from '../assets/asce_ad.jpg';
+import awc from '../assets/awc_ad.jpeg';
+import dsi from '../assets/dsy_ad.jpeg';
+import ptsws from '../assets/ptsws.jpg';
+import sm from '../assets/sm.jpg';
+import tc from '../assets/tc.jpg';
+import tmot from '../assets/tmot.jpg';
+import vbe from '../assets/tvboe_ad.jpeg';
+import wm from '../assets/wm.jpg';
+
+// Com <a> direto dentro de <template>, o compilador do Astro repete a tag fora do laço e o build falha.
+const Link = 'a';
+
+const amazon = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=enylyrallenys-20`;
+
+const albums = [
+  { id: 'adwr', title: "A Day Without Rain", url: amazon('B000050XEI'), image: adwr },
+  { id: 'am', title: "Amarantine", url: amazon('B000B8QEYC'), image: am },
+  { id: 'asce', title: "Amarantine Christmas", url: amazon('B000JJSJYQ'), image: asce },
+  { id: 'awc', title: "And Winter Came...", url: amazon('B001GQ2TGA'), image: awc },
+  { id: 'dsi', title: "Dark Sky Island", url: amazon('B0168KQSYM'), image: dsi },
+  { id: 'ptsws', title: "Paint the Sky with Stars", url: amazon('B000002NJH'), image: ptsws },
+  { id: 'sm', title: "Shepherd Moons", url: amazon('B000002LRT'), image: sm },
+  { id: 'tc', title: "The Celts", url: amazon('B000002MSM'), image: tc },
+  { id: 'tmot', title: "The Memory of Trees", url: amazon('B000002N3N'), image: tmot },
+  { id: 'vbe', title: "The Very Best of Enya", url: amazon('B002RV01QI'), image: vbe },
+  { id: 'wm', title: "Watermark", url: amazon('B000002LRR'), image: wm },
+];
+
+interface Season {
+  /** Título do celular, em uma linha. */
+  short: string;
+  /** Títulos do computador: um deles é sorteado. */
+  titles: string[];
+  /** Quatro álbuns, pelo id; uma das frases é sorteada. */
+  albums: Record<string, string[]>;
+}
+
+// As datas de cada época estão no script.
+const seasons: Record<string, Season> = {
+  newyear: {
+    short: "Enya for the New Year",
+    titles: [
+      "Begin the New Year with the magic of Enya",
+      "A peaceful start to the New Year, with Enya",
+      "Welcome the New Year with the timeless music of Enya",
+    ],
+    albums: {
+      adwr: ["\"Only Time\" and a calm start to the year", "Her best-selling album, for a fresh start"],
+      awc: ["Winter songs that last beyond Christmas", "Quiet music for the first days of the year"],
+      dsi: ["Songs of journeys, for the year ahead", "Look up at the stars and start again"],
+      vbe: ["Two decades of hits to begin the year", "New to Enya this year? Start here"],
+    },
+  },
+  winter: {
+    short: "Enya for winter days",
+    titles: [
+      "Warm your winter nights with the timeless magic of Enya",
+      "Step into a peaceful winter guided by Enya's magic",
+      "Let Enya's magic embrace your winter days",
+    ],
+    albums: {
+      adwr: ["Her best-selling album, for brighter winter days", "\"Only Time\", \"Wild Child\" and hope on a grey day"],
+      awc: ["A mesmerising soundtrack for cold and cosy winter nights", "Embark on a magical winter journey with enchanting melodies"],
+      dsi: ["Explore the winter night sky with the deluxe edition", "An ethereal voyage through stars and winter shadows"],
+      vbe: ["Her most unforgettable hits for quiet evenings", "Two decades of music for the long nights"],
+    },
+  },
+  spring: {
+    short: "Enya for spring days",
+    titles: ["Let spring in with the music of Enya", "Fresh air, longer days and the music of Enya"],
+    albums: {
+      tmot: ["The Grammy winner with \"Anywhere Is\""],
+      adwr: ["\"Wild Child\" and \"Flora's Secret\", for sunny days"],
+      am: ["Includes \"Sumiregusa\", a song about a wild violet"],
+      ptsws: ["Her first ten years of hits on one album"],
+    },
+  },
+  mothersday: {
+    short: "Enya for Mother's Day",
+    titles: [
+      "Give her the music of Enya this Mother's Day",
+      "A Mother's Day gift that lasts: the music of Enya",
+      "Flowers and the music of Enya for Mother's Day",
+    ],
+    albums: {
+      am: ["Named after a flower that never fades"],
+      adwr: ["Her best-selling album, with \"Only Time\""],
+      sm: ["Gentle songs, from \"Caribbean Blue\" to \"Marble Halls\""],
+      vbe: ["Her biggest hits on one album: an easy gift to choose"],
+    },
+  },
+  summer: {
+    short: "Enya for summer days",
+    titles: ["Sail away this summer with the music of Enya", "Slow summer days with the music of Enya"],
+    albums: {
+      wm: ["Sail away with \"Orinoco Flow\""],
+      sm: ["Drift off with \"Caribbean Blue\""],
+      dsi: ["Songs for a warm night under the stars"],
+      vbe: ["Her most unforgettable hits, for the road"],
+    },
+  },
+  autumn: {
+    short: "Enya for autumn days",
+    titles: ["Autumn evenings with the music of Enya", "As the leaves turn, the music of Enya"],
+    albums: {
+      tmot: ["Walk in the woods with \"Anywhere Is\""],
+      adwr: ["\"Only Time\", for the change of season"],
+      tc: ["Ancient legends, for darker evenings"],
+      ptsws: ["Sixteen songs from her first ten years"],
+    },
+  },
+  thanksgiving: {
+    short: "Thanksgiving and Christmas",
+    titles: [
+      "From Thanksgiving to Christmas with the music of Enya",
+      "Give thanks, gather round and let Enya play",
+      "Bring the gentle magic of Enya to your Thanksgiving table",
+    ],
+    albums: {
+      asce: ["Get ready for Christmas with four seasonal songs", "The album and a bonus disc of Christmas songs"],
+      awc: ["Winter songs and carols for the weeks ahead"],
+      dsi: ["The deluxe edition, with three bonus tracks", "Music for long journeys home"],
+      vbe: ["Her greatest hits for the whole family", "A soundtrack for the Thanksgiving table"],
+    },
+  },
+  christmas: {
+    short: "Enya for Christmas",
+    titles: [
+      "Celebrate Christmas enveloped in the magic of Enya",
+      "Fill your Christmas with the enchanting magic of Enya",
+      "Bring the gentle magic of Enya into your Christmas celebrations",
+      "Savour the quiet beauty of Christmas with Enya's magic",
+    ],
+    albums: {
+      asce: ["Ethereal winter magic featuring exclusive seasonal classics", "Let the Christmas spirit surround you with celestial vocals"],
+      awc: ["Winter songs and two carols for Christmas Eve", "Warm your heart with the soundscapes of the coldest season"],
+      dsi: ["A gift for stargazers: the deluxe edition", "An ethereal voyage through stars and winter shadows"],
+      vbe: ["The perfect present featuring her most unforgettable hits", "Share the gift of ethereal music spanning over two decades"],
+    },
+  },
+};
+---
+
+<!-- The markup is in the HTML and the script right after it runs before the first
+     paint, so the block doesn't push the page down. Images inside <template> are
+     only downloaded for the four albums of the season. -->
+<div id="seasonal-ad" class="seasonal-ad">
+  <template>
+    <p class="ad-title"><span class="short"></span><span class="long"></span> <span class="ad-label">Ad · Amazon links</span></p>
+
+    <div class="ad-grid">
+      {albums.map((album) => (
+        <Link href={album.url} class="ad-item" target="_blank" rel="nofollow sponsored noopener" data-album={album.id} data-song={album.title} data-source="banner">
+          <Image
+            src={album.image}
+            alt=""
+            widths={[80, 160]}
+            sizes="72px"
+            width="160"
+            height="160"
+            loading="eager"
+          />
+          <span class="ad-name">{album.title}</span>
+          <span class="ad-phrase"></span>
+        </Link>
+      ))}
+    </div>
+  </template>
+</div>
+
+<style>
+  .seasonal-ad {
+    display: none;
+    margin: 0 15px 0.9rem;
+  }
+
+  .ad-title .long {
+    display: none;
+  }
+
+  .ad-title {
+    margin: 0 0 0.35rem;
+    font-family: var(--font-heading);
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--brand-primary);
+  }
+
+  .ad-title .ad-label {
+    margin-left: 0.4rem;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 400;
+    white-space: nowrap;
+    color: var(--text-muted);
+  }
+
+  .ad-grid {
+    /* No celular, uma linha que rola para o lado, para não empurrar o título da página. */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 160px;
+    gap: 1rem;
+    margin-right: -15px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .ad-item {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    column-gap: 0.65rem;
+    align-items: center;
+    line-height: 1.25;
+  }
+
+  .ad-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+  }
+
+  .ad-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 0.95em;
+    color: var(--text-primary);
+  }
+
+  .ad-phrase {
+    display: none;
+  }
+
+  @media screen and (min-width: 800px) {
+    .seasonal-ad {
+      margin: 0 0 1.75rem;
+    }
+
+    .ad-title {
+      margin-bottom: 0.6rem;
+    }
+
+    .ad-title .short {
+      display: none;
+    }
+
+    .ad-title .long {
+      display: inline;
+    }
+
+    .ad-grid {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-right: 0;
+    }
+
+    .ad-item {
+      grid-template-columns: 72px 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+    }
+
+    .ad-item img {
+      grid-row: 1 / 3;
+    }
+
+    .ad-name {
+      align-self: end;
+      font-size: 1.05em;
+    }
+
+    .ad-phrase {
+      display: block;
+      align-self: start;
+      /* Sempre três linhas: a frase muda de página para página e não empurra o conteúdo. */
+      height: 3lh;
+      overflow: hidden;
+      margin-top: 0.2rem;
+      font-size: 0.8em;
+      color: var(--text-muted);
+    }
+  }
+</style>
+
+<script is:inline define:vars={{ seasons }}>
+  (function () {
+    const today = new Date();
+    const year = today.getFullYear();
+    today.setHours(0, 0, 0, 0);
+
+    // O país vem do fuso horário: sem consulta à rede e sem dado pessoal enviado.
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const country =
+      /^Europe\/(London|Belfast|Dublin|Jersey|Guernsey|Isle_of_Man)$/.test(zone) ? 'uk'
+      : /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson))/.test(zone) ? 'ca'
+      : /^(US\/|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/.test(zone) ? 'us'
+      : '';
+
+    /** Enésimo dia da semana do mês; month começa em 0, weekday 0 é domingo. */
+    const nth = (n, weekday, month) =>
+      new Date(year, month, 1 + ((7 + weekday - new Date(year, month, 1).getDay()) % 7) + (n - 1) * 7);
+
+    /** Domingo de Páscoa (calendário gregoriano), mais `offset` dias. */
+    const easter = (offset) => {
+      const a = year % 19, b = Math.floor(year / 100), c = year % 100;
+      const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+      const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+      const m = Math.floor((a + 11 * h + 22 * l) / 451);
+      const n = h + l - 7 * m + 114;
+      return new Date(year, Math.floor(n / 31) - 1, (n % 31) + 1 + offset);
+    };
+
+    /** Das três semanas anteriores até o próprio dia. */
+    const before = (day) => today <= day && today >= new Date(year, day.getMonth(), day.getDate() - 21);
+
+    const at = (today.getMonth() + 1) * 100 + today.getDate();
+    let name =
+      // Reino Unido e Irlanda: três semanas antes da Páscoa; demais países: segundo domingo de maio
+      before(country === 'uk' ? easter(-21) : nth(2, 0, 4)) ? 'mothersday'
+      // Canadá: segunda segunda-feira de outubro; EUA: de 1º de novembro à quarta quinta-feira do mês
+      : country === 'ca' && before(nth(2, 1, 9)) ? 'thanksgiving'
+      : country === 'us' && at >= 1101 && today <= nth(4, 4, 10) ? 'thanksgiving'
+      : at <= 106 || at > 1225 ? 'newyear'
+      : at < 301 ? 'winter'
+      : at < 601 ? 'spring'
+      : at < 901 ? 'summer'
+      : at < 1101 ? 'autumn'
+      : 'christmas';
+    if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+      const asked = new URLSearchParams(location.search).get('season');
+      if (seasons[asked]) name = asked;
+    }
+    const season = seasons[name];
+
+    const pick = (array) => array[Math.floor(Math.random() * array.length)];
+
+    const wrapper = document.getElementById('seasonal-ad');
+    const content = wrapper.querySelector('template').content.cloneNode(true);
+    const grid = content.querySelector('.ad-grid');
+
+    content.querySelector('.short').textContent = season.short;
+    content.querySelector('.long').textContent = pick(season.titles);
+
+    const items = [...grid.children];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    items.forEach((item) => {
+      const phrases = season.albums[item.dataset.album];
+      if (!phrases) return item.remove();
+      item.querySelector('.ad-phrase').textContent = pick(phrases);
+      grid.append(item);
+    });
+
+    wrapper.append(content);
+    wrapper.style.display = 'block';
+  })();
+</script>

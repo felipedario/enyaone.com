@@ -42,7 +42,7 @@ export const pages: Record<string, PageMeta> = {
 	'/the-lord-of-the-rings/': current(wiki('May It Be'), enya, wiki('The Lord of the Rings: The Fellowship of the Ring (soundtrack)'), wiki('The Lord of the Rings'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), sk('enya/performances', 'Performances')),
 	'/the-celts-documentary/': current(wiki('The Celts (1987 TV series)'), wiki('Enya (album)'), enya, wiki('Frank Delaney'), sk('music/enya-the-celts', 'ENYA/The Celts')),
 	'/enya-album/': current(wiki('Enya (album)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
-	'/watermark/': latest(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ')),
+	'/watermark/': current(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ')),
 	'/shepherd-moons/': current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes')),
 	'/the-celts/': current(wiki('Enya (album)'), wiki('The Celts (song)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
 	'/the-memory-of-trees/': current(wiki('The Memory of Trees'), wiki('On My Way Home (song)'), sk('music/the-memory-of-trees', 'The Memory of Trees'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes')),
