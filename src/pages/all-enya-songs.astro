@@ -261,37 +261,6 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     display: none !important;
   }
 
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-    margin-bottom: 0.75rem;
-  }
-
-  .chips a,
-  .chips button,
-  .song-actions a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 36px;
-    padding: 0 0.8rem;
-    font: 400 0.95rem var(--font-body);
-    color: var(--link-color);
-    text-decoration: none;
-    background: var(--bg-color-alt);
-    border: 1px solid var(--link-color);
-    border-radius: 50px;
-    cursor: pointer;
-  }
-
-  .chips a:hover,
-  .chips button:hover,
-  .song-actions a:hover {
-    color: var(--link-hover);
-    border-color: var(--link-hover);
-  }
-
   .chips button[aria-pressed="true"] {
     color: #fff;
     background: var(--btn-border);
