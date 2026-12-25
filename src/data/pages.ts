@@ -14,6 +14,7 @@ export interface PageMeta {
 
 const REVIEW = '2026-12-23';
 const LATEST = '2026-12-24';
+const CURRENT = '2026-12-25';
 
 const wiki = (article: string, name = article): Source => ({
 	name: `Wikipedia: ${name}`,
@@ -30,10 +31,11 @@ const fandom = (article: string): Source => ({
 const enya = wiki('Enya');
 const page = (...sources: Source[]): PageMeta => ({ updated: REVIEW, sources });
 const latest = (...sources: Source[]): PageMeta => ({ updated: LATEST, sources });
+const current = (...sources: Source[]): PageMeta => ({ updated: CURRENT, sources });
 
 export const pages: Record<string, PageMeta> = {
 	'/': latest(),
-	'/enya-biography/': latest(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
+	'/enya-biography/': current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
 	'/enya-clannad/': page(wiki('Clannad'), wiki('Moya Brennan')),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),
 	'/new-age-music/': latest(wiki('New-age music'), wiki('Celtic music'), wiki('Ambient music'), wiki('Ethereal wave'), wiki('Clannad'), wiki('Altan (band)'), wiki('Grammy Award for Best New Age, Ambient or Chant Album'), wiki('Titanic: Music from the Motion Picture')),
@@ -41,22 +43,22 @@ export const pages: Record<string, PageMeta> = {
 	'/the-celts-documentary/': page(wiki('Enya (album)')),
 	'/enya-album/': page(wiki('Enya (album)')),
 	'/watermark/': latest(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ')),
-	'/shepherd-moons/': latest(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes')),
+	'/shepherd-moons/': current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes')),
 	'/the-celts/': page(wiki('Enya (album)')),
 	'/the-memory-of-trees/': page(wiki('The Memory of Trees')),
 	'/paint-the-sky-with-stars/': page(wiki('Paint the Sky with Stars')),
-	'/a-day-without-rain/': latest(wiki('A Day Without Rain'), wiki('Only Time'), sk('music/day-without-rain', 'A Day Without Rain')),
-	'/enya-amarantine/': latest(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds')),
-	'/and-winter-came/': latest(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum')),
+	'/a-day-without-rain/': current(wiki('A Day Without Rain'), wiki('Only Time'), sk('music/day-without-rain', 'A Day Without Rain')),
+	'/enya-amarantine/': current(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds')),
+	'/and-winter-came/': current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum')),
 	'/very-best-enya/': page(wiki('The Very Best of Enya')),
-	'/enya-dark-sky-island/': latest(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island')),
-	'/enya-other/': latest(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
+	'/enya-dark-sky-island/': current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island')),
+	'/enya-other/': current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
 	'/enya-songs-albums/': latest(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
-	'/all-enya-songs/': latest(wiki('Enya discography'), enya, sk('faq', 'FAQ')),
+	'/all-enya-songs/': current(wiki('Enya discography'), enya, sk('faq', 'FAQ')),
 	'/video-only-time/': latest(wiki('Only Time'), wiki('A Day Without Rain'), sk('enya/performances', 'Performances'), sk('discography', 'Discography'), fandom('Only Time')),
 	'/enya-video/': latest(sk('music/videos', 'Videos')),
 	'/pp/': latest(),
-	'/sitemap/': latest(),
+	'/sitemap/': current(),
 	'/enya-quotes/': page(),
 	'/enya-live-video/': page(),
 	'/enya-live-christmas/': page(),
