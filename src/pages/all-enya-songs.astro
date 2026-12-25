@@ -229,7 +229,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
       const term = fold(input.value.trim()).slice(0, 100);
       if (term.length < 2 || term === lastTerm) return;
       lastTerm = term;
-      track('search', { search_term: term, results, source: 'songs' });
+      track('search', { search_term: term, results, placement: 'songs' });
     }, 1500);
   });
 

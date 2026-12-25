@@ -108,7 +108,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 			return;
 		}
 		lastTerm = term;
-		document.dispatchEvent(new CustomEvent('track', { detail: ['search', { search_term: term, results, source: 'search' }] }));
+		document.dispatchEvent(new CustomEvent('track', { detail: ['search', { search_term: term, results, placement: 'search' }] }));
 	};
 	/** Só conta quando a pessoa para de digitar. */
 	const recordSoon = () => {
