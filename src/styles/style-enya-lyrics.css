@@ -499,6 +499,11 @@ footer {
 
 /* Kept for legacy HTML compatibility */
 
+/* Palavras maiores que a tela, como em "Pax Deorum", quebram em vez de alargar a página */
+main {
+  overflow-wrap: break-word;
+}
+
 main div {
   max-width: 100% !important;
 }

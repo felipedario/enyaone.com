@@ -1,0 +1,138 @@
+// Servidor de dist/ e Chrome sem janela, só com o que o Node já traz (usado por browser.test.js).
+import { spawn } from 'node:child_process';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
+import { extname, join } from 'node:path';
+
+const TYPES = {
+	'.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json',
+	'.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
+};
+
+/** O país é o que a Cloudflare informaria em /cdn-cgi/trace: country.code pode mudar durante o teste. */
+export const serve = async (country) => {
+	const server = createServer(async (request, response) => {
+		const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+		if (path === '/cdn-cgi/trace') return response.end(`loc=${country.code}\n`);
+		try {
+			const file = join('dist', path.endsWith('/') ? `${path}index.html` : path);
+			const body = await readFile(file);
+			response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
+		} catch {
+			response.writeHead(404).end();
+		}
+	});
+	await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+	return { url: `http://127.0.0.1:${server.address().port}`, close: () => { server.closeAllConnections(); server.close(); } };
+};
+
+const CHROME = [
+	process.env.CHROME_PATH,
+	'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+	'/usr/bin/google-chrome',
+	'/usr/bin/chromium',
+].find((path) => path && existsSync(path));
+
+export const launch = async () => {
+	if (!CHROME) throw new Error('Chrome não encontrado. Indique o caminho na variável CHROME_PATH.');
+	const profile = mkdtempSync(join(tmpdir(), 'enyaone-test-'));
+	const chrome = spawn(CHROME, [
+		'--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+		// Nada sai do computador: sem YouTube, anúncios ou Analytics
+		'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
+		// Nas máquinas do GitHub, a sandbox do Chrome nem sempre está disponível. Só abrimos as nossas páginas.
+		...(process.env.CI ? ['--no-sandbox'] : []),
+		'about:blank',
+	], { stdio: ['ignore', 'ignore', 'pipe'] });
+	const exited = new Promise((resolve) => chrome.once('exit', resolve));
+	// Se o teste parar no meio, o Chrome não fica aberto
+	process.once('exit', () => chrome.kill());
+
+	const endpoint = await new Promise((resolve, reject) => {
+		let log = '';
+		const timer = setTimeout(() => { chrome.kill(); reject(new Error(`O Chrome não abriu:\n${log}`)); }, 20000);
+		chrome.stderr.on('data', (chunk) => {
+			log += chunk;
+			const found = log.match(/DevTools listening on (ws:\S+)/);
+			if (found) { clearTimeout(timer); resolve(found[1]); }
+		});
+	});
+	const socket = new WebSocket(endpoint);
+	await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+
+	let id = 0;
+	const pending = new Map();
+	const listeners = new Set();
+	socket.onmessage = ({ data }) => {
+		const message = JSON.parse(data);
+		if (!message.id) return listeners.forEach((listener) => listener(message));
+		const { resolve, reject } = pending.get(message.id);
+		pending.delete(message.id);
+		if (message.error) reject(new Error(message.error.message));
+		else resolve(message.result);
+	};
+	const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
+		pending.set(++id, { resolve, reject });
+		socket.send(JSON.stringify({ id, method, params, sessionId }));
+	});
+
+	/** Uma aba com cookies próprios. `errors` guarda os erros de JavaScript da página aberta. */
+	const newTab = async () => {
+		const { browserContextId } = await send('Target.createBrowserContext');
+		const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
+		const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+		const command = (method, params) => send(method, params, sessionId);
+		const tab = {
+			errors: [],
+			resize: (width) => command('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 800 }),
+			async open(url) {
+				tab.errors = [];
+				let listener;
+				const loaded = new Promise((resolve, reject) => {
+					const timer = setTimeout(() => reject(new Error(`${url} não terminou de carregar`)), 15000);
+					listener = (m) => {
+						if (m.sessionId === sessionId && m.method === 'Page.loadEventFired') { clearTimeout(timer); resolve(); }
+					};
+					listeners.add(listener);
+				});
+				try {
+					await command('Page.navigate', { url });
+					await loaded;
+				} finally {
+					listeners.delete(listener);
+				}
+			},
+			async run(expression) {
+				const { result, exceptionDetails } = await command('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+				if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
+				return result.value;
+			},
+			/** Espera a condição valer, por até 5 segundos. */
+			async until(expression) {
+				for (let i = 0; i < 50; i++) {
+					if (await tab.run(`Boolean(${expression})`)) return true;
+					await new Promise((resolve) => setTimeout(resolve, 100));
+				}
+				return false;
+			},
+		};
+		listeners.add((m) => {
+			if (m.sessionId === sessionId && m.method === 'Runtime.exceptionThrown') {
+				const { exceptionDetails: e } = m.params;
+				tab.errors.push(e.exception?.description ?? e.text);
+			}
+		});
+		await command('Page.enable');
+		await command('Runtime.enable');
+		return tab;
+	};
+
+	const close = async () => {
+		await send('Browser.close').catch(() => {});
+		await exited;
+		rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+	};
+	return { newTab, close };
+};
