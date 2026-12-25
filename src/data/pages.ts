@@ -34,7 +34,7 @@ const latest = (...sources: Source[]): PageMeta => ({ updated: LATEST, sources }
 const current = (...sources: Source[]): PageMeta => ({ updated: CURRENT, sources });
 
 export const pages: Record<string, PageMeta> = {
-	'/': latest(),
+	'/': current(),
 	'/enya-biography/': current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
 	'/enya-clannad/': current(wiki('Clannad'), wiki('Moya Brennan'), wiki('Fuaim'), wiki("Theme from Harry's Game"), sk('enya/quotes', 'Quotes about Enya'), { name: 'Donegal Daily: Freedom of Donegal', href: 'https://www.donegaldaily.com/2024/05/17/clannad-thank-family-for-musical-and-artistic-playground-as-they-received-freedom-of-donegal' }),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),

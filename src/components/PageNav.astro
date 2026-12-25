@@ -1,5 +1,5 @@
 ---
-import { albums, videos, related, type PageLink } from '../data/navigation';
+import { albums, allVideos, videos, related, type PageLink } from '../data/navigation';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 
@@ -22,6 +22,8 @@ if (videoIndex >= 0) {
 		...videos
 			.filter((v) => v.album.href === current.album.href && ![current, prev, next].includes(v))
 			.map((v) => ({ href: v.path, label: `"${v.title}" video` })),
+		...links,
+		allVideos,
 	];
 }
 ---

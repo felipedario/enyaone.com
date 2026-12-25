@@ -331,8 +331,7 @@ header {
 }
 
 .site-search input,
-#song-search,
-#search-input {
+.search-container input {
   width: 100%;
   min-height: 44px;
   padding: 0 15px;

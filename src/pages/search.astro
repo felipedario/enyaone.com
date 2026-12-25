@@ -18,7 +18,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 
 	<ul class="search-results" id="search-results">
 		{searchItems.map((item) => (
-			<li data-info={item.info}>
+			<li data-info={`${item.info} ${item.aka ?? ''}`}>
 				<a href={item.href}>{item.title}</a>
 				<span>{item.type === 'Page' ? 'Article' : `${item.type} · ${item.info}`}</span>
 			</li>
@@ -60,7 +60,9 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 	};
 
 	const search = () => {
-		const words = fold(input.value).match(/[\p{L}\p{N}]+/gu) ?? [];
+		const typed: string[] = fold(input.value).match(/[\p{L}\p{N}]+/gu) ?? [];
+		// "enya only time": o nome dela não está nos títulos nem nas letras.
+		const words = typed.some((w) => w !== 'enya') ? typed.filter((w) => w !== 'enya') : typed;
 		const phrase = words.join(' ');
 		const pairs = pairCodes(words);
 		if (phrase && lyricsState === 'idle') loadLyrics();
