@@ -3,30 +3,93 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Orinoco Flow (Sail Away) video | Enya One";
-const description = "Watch Enya's \"Orinoco Flow\" video (1988), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
+const title = "Orinoco Flow (Sail Away): meaning, places, video | Enya One";
+const description = "What is Enya's \"Orinoco Flow\" about? The meaning of \"Sail Away\", every place named in the lyrics, who Rob Dickins and Ross are, and the official video.";
+const videoTitle = "Orinoco Flow by Enya (official music video, 1988)";
 const canonical = "https://www.enyaone.com/video-orinoco-flow-sail-away/";
 const ogImage = videoThumbnail("/video-orinoco-flow-sail-away/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-orinoco-flow-sail-away/", title, description);
+const schemaJson = videoSchema("/video-orinoco-flow-sail-away/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Orinoco Flow music video, 1988 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Orinoco Flow (Sail Away): meaning, places and video <small>Enya, 1988</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="LTrk4X9ACtw" {title} />
+<YouTubeEmbed id="LTrk4X9ACtw" title={videoTitle} />
 
 </div>
 
+<h2>What does "Orinoco Flow" mean?</h2>
+
+<p>It is an imaginary voyage around the world, and also a private joke about the people who made the record. <strong>Orinoco</strong> is a great river in South America, but it was also the name of Orinoco Studios, in London, where most of the album <a href="/watermark/"><em>Watermark</em></a> was recorded.</p>
+
+<p>Rob Dickins, the head of Enya's record company, is named in the lyrics "at the wheel". "I think they saw me as the captain of the ship", he told <em>The Guardian</em> in 2008. "The whole thing was a metaphor for a journey for all of us."</p>
+
+<p>Roma Ryan, who wrote the words, remembers the making of the album as a time of discovery. The song, she says, "reflects the feeling of that time for us – adventure!"</p>
+
+<p>Read the <a href="/watermark/#Orinoco_Flow" data-song-action="lyrics" data-song="Orinoco Flow" data-source="song"><strong>complete lyrics of "Orinoco Flow"</strong></a>. The song is often called "Sail Away", after its chorus. Enya recalls that Dickins went to the record shops, heard people asking for it by that name and had "Sail Away" added in brackets on the cover of the single.</p>
+
+<h2 id="places">The places in "Orinoco Flow"</h2>
+
+<p>The lyrics name more than fifteen places. Most are real, but not all of them are on Earth.</p>
+
+<h3>Americas</h3>
+<ul>
+	<li><strong>Orinoco:</strong> one of the longest rivers in South America. It runs through Venezuela and along the border with Colombia to the Atlantic.</li>
+	<li><strong>Peru:</strong> the country on the Pacific coast of South America.</li>
+	<li><strong>Cali:</strong> a city in the south-west of Colombia.</li>
+</ul>
+
+<h3>Africa and the Middle East</h3>
+<ul>
+	<li><strong>Tripoli:</strong> the capital of Libya, on the Mediterranean. Lebanon has a coastal city of the same name.</li>
+	<li><strong>Bissau:</strong> the capital of Guinea-Bissau, in West Africa.</li>
+	<li><strong>Khartoum:</strong> the capital of Sudan, where the Blue Nile meets the White Nile.</li>
+	<li><strong>Babylon:</strong> the ancient city on the Euphrates, in today's Iraq.</li>
+</ul>
+
+<h3>Asia and the Pacific</h3>
+<ul>
+	<li><strong>Yellow Sea:</strong> between China and Korea.</li>
+	<li><strong>Cebu:</strong> an island and city in the Philippines.</li>
+	<li><strong>Bali:</strong> an island in Indonesia.</li>
+	<li><strong>Palau:</strong> a country of islands in the western Pacific.</li>
+	<li><strong>Fiji:</strong> a country of islands in the South Pacific.</li>
+	<li><strong>Coral Sea:</strong> off the north-east coast of Australia.</li>
+</ul>
+
+<h3>Scotland</h3>
+<ul>
+	<li><strong>Tiree:</strong> an island of the Inner Hebrides.</li>
+	<li><strong>Ebudæ:</strong> the old Latin name of the Hebrides. Enya later gave it to <a href="/shepherd-moons/">a song on <em>Shepherd Moons</em></a>.</li>
+</ul>
+
+<h3>Legend, the Moon and Antarctica</h3>
+<ul>
+	<li><strong>Avalon:</strong> the island where King Arthur was taken after his last battle.</li>
+	<li><strong>Isles of Ebony:</strong> we haven't found them on any map. Ebony is also the name of one of <a href="/roma-ryan-nicky/">Roma Ryan's daughters</a>, but we don't know whether there is a link.</li>
+	<li><strong>Sea of Clouds:</strong> <em>Mare Nubium</em>, a dark plain on the Moon.</li>
+	<li><strong>Island of the moon:</strong> the fan site Enya.sk takes it to be Madagascar.</li>
+	<li><strong>Ross and his dependencies:</strong> a pun on the Ross Dependency, the part of Antarctica claimed by New Zealand.</li>
+</ul>
+
+<h2>Who are Rob Dickins and Ross?</h2>
+
+<p><strong>Rob Dickins</strong> was the chairman of Warner Music UK, who signed Enya and was executive producer of <em>Watermark</em>. He noticed the line only when the lyrics were printed. <strong>Ross</strong> is Ross Cullum, the co-producer of the album.</p>
+
+<h2>How the song was made</h2>
+
+<p>It was the last song finished for <em>Watermark</em>, after being put aside several times. Nicky Ryan, the producer, had asked Dickins not to push for singles, so "Where's the single?" was only a joke. A week later, Ryan rang to say that they had one.</p>
+
+<p>The plucked chords that open the song sound like strings, but they come from a Roland D-50 synthesiser. The single spent three weeks at number one in the UK.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a>, also known as "Sail Away", the song that made Enya famous. It came from her second album, <a href="/watermark/"><em>Watermark</em></a>.</p>
-
-<p>Michael Geoghegan placed Enya in front of images of rivers, flowers and nature, treated to look like a moving painting. The version above was remastered in 4K.</p>
+<p>Michael Geoghegan placed Enya in front of images of rivers, flowers and nature, treated to look like a moving painting. The idea came from the cover of <em>Watermark</em>, a photograph with layers of hand painting. The version above was remastered in 4K.</p>
 
 <dl class="album-facts">
 	<dt>Released</dt><dd><time datetime="1988-10-03">3 October 1988</time></dd>
@@ -36,22 +99,16 @@ const schemaJson = videoSchema("/video-orinoco-flow-sail-away/", title, descript
 	<dt>Chart peaks</dt><dd>No. 1 in the UK (three weeks), Ireland, Belgium, the Netherlands and Switzerland; No. 24 in the US</dd>
 </dl>
 
-<h2>The story of "Orinoco Flow"</h2>
-
-<p>It was the last song written for <em>Watermark</em>. The title joins the river in South America and Orinoco Studios, in London, where most of the album was recorded.</p>
-
-<p>The lyrics hide two more jokes about the people behind the record. "Rob Dickins at the wheel" is the head of the record company, and "Ross and his dependencies" is Ross Cullum, the co-producer. The other names are a journey around the world: see <a href="/watermark/">the places in the song</a>.</p>
-
-<p>Enya has never grown bored with it. "I never tire of it", she has said.</p>
-
 <h2>Awards and legacy</h2>
 
 <ul>
-	<li>Two Grammy nominations: Best Music Video and Best New Age Performance.</li>
-	<li>A remix for its tenth anniversary, in 1998.</li>
-	<li>No. 77 in <em>The Guardian</em>'s list of the greatest British number ones (2020).</li>
-	<li>A place on <em>Pure Moods</em> (1994), the hit New Age compilation, and in an episode of <em>South Park</em>.</li>
+	<li><strong>Grammy Awards:</strong> two nominations, for Best Music Video and Best New Age Performance.</li>
+	<li><strong><em>Pure Moods</em> (1994):</strong> it was on the hit New Age compilation.</li>
+	<li><strong>Films and TV:</strong> <em>South Park</em> made fun of it in 1997, <em>The Girl with the Dragon Tattoo</em> (2011) used it in a torture scene, and <em>Eighth Grade</em> (2018) took it seriously, after the director wrote to Enya.</li>
+	<li><strong>A fish:</strong> in 2017, a new species from the Orinoco basin was named <em>Leporinus enyae</em>, in honour of Enya and this song.</li>
+	<li><strong><em>The Guardian</em> (2020):</strong> No. 77 in its list of the greatest British number ones.</li>
 </ul>
 
+<p>Enya has never grown bored with it. People say "sail away" to her or whistle it, she once said. "I think it's wonderful. I never tire of it."</p>
 
 </Layout>

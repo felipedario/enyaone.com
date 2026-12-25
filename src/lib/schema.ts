@@ -151,7 +151,7 @@ const isoDuration = (s: number) => `PT${Math.floor(s / 60)}M${s % 60}S`;
 export const videoThumbnail = (path: string): string =>
 	`https://i.ytimg.com/vi/${(videoMeta as Record<string, { id: string }>)[path].id}/hqdefault.jpg`;
 
-export const videoSchema = (path: string, name: string, description: string) => {
+export const videoSchema = (path: string, name: string, description: string, videoName = name) => {
 	const meta = (videoMeta as Record<string, { id: string; uploadDate: string; seconds: number }>)[path];
 	const video = videos.find((v) => v.path === path);
 	const label = name.split(' | ')[0];
@@ -164,7 +164,7 @@ export const videoSchema = (path: string, name: string, description: string) => 
 		{
 			'@type': 'VideoObject',
 			'@id': `${abs(path)}#video`,
-			name: label,
+			name: videoName.split(' | ')[0],
 			description,
 			thumbnailUrl: [videoThumbnail(path)],
 			uploadDate: meta.uploadDate,

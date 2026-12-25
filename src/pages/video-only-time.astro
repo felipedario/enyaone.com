@@ -3,28 +3,39 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Only Time (Who Can Say) music video | Enya One";
-const description = "Watch Enya's \"Only Time\" video (2000), directed by Graham Fink, from A Day Without Rain, with the story of the song and a link to its lyrics.";
+const title = "\"Only Time\" by Enya: meaning, story and video | Enya One";
+const description = "What does Enya's \"Only Time\" mean? The questions in the lyrics, what Enya has said about the song, the 9/11 remix, the Volvo advert and the official video.";
+const videoTitle = "Only Time by Enya (official music video, 2000)";
 const canonical = "https://www.enyaone.com/video-only-time/";
 const ogImage = videoThumbnail("/video-only-time/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-only-time/", title, description);
+const schemaJson = videoSchema("/video-only-time/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Only Time music video, 2000 <small>Directed by Graham Fink</small></h1>
+      <h1>Only Time: meaning, story and video <small>Enya, 2000</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="7wfYIMyS_dI" {title} />
+<YouTubeEmbed id="7wfYIMyS_dI" title={videoTitle} />
 
 </div>
 
+<h2>What does "Only Time" mean?</h2>
+
+<p>The song is about what we cannot know in advance. It asks where the road goes, whether love will grow and why a heart sighs or cries, and gives every question the same answer: <strong>only time will tell</strong>. It makes no promises, but its calm tone suggests patience, not fear.</p>
+
+<p>Roma Ryan, who wrote the lyrics, sums it up in one line in her <a href="/a-day-without-rain/#linernotes">notes</a> for the box set <em>Only Time: The Collection</em>: "Who knows the way of love? Only time..."</p>
+
+<p>Enya has linked the song to a time when she wondered whether she should pause her career to have a family. She decided to stop putting pressure on herself: if a relationship does not work, it is not the right one. After 2001 she also spoke of it as a song about how time heals, without erasing the wound.</p>
+
+<p>Read the <a href="/a-day-without-rain/#Only_Time" data-song-action="lyrics" data-song="Only Time" data-source="song"><strong>complete lyrics of "Only Time"</strong></a>. Many people know it by its first words, "Who can say".</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>, the lead single from Enya's fifth studio album, <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>. Directed by Graham Fink, it shows Enya singing through the four seasons. It was remastered in 4K in 2020.</p>
+<p>This is the official video for the lead single from Enya's fifth studio album, <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>. Directed by Graham Fink, it shows Enya singing through the four seasons, a simple picture of time passing. It was remastered in 4K in 2020.</p>
 
 <dl class="album-facts">
 	<dt>Released</dt><dd><time datetime="2000-11-06">6 November 2000</time></dd>
@@ -34,36 +45,44 @@ const schemaJson = videoSchema("/video-only-time/", title, description);
 	<dt>Chart peaks</dt><dd>No. 10 in the US, No. 1 in Germany, No. 32 in the UK</dd>
 </dl>
 
-<h2>The story of "Only Time"</h2>
+<h2>"Only Time" and 11 September</h2>
 
-<p>"Only Time" reached number one in Canada, Germany, Poland and Switzerland. It is Enya's only top-ten single as a solo artist in the United States, where it peaked at number ten on the Billboard Hot 100 and topped the Adult Contemporary chart. The film <em>Sweet November</em> (2001) also used it.</p>
+<p>"Only Time" was ten months old when radio and television networks began to play it in their coverage of the attacks of 11 September 2001. Sales of the single and the album soared.</p>
 
-<p>Enya has linked the song to a time when she wondered whether she should pause her career to have a family. She decided to stop putting pressure on herself: if a relationship does not work, it is not the right one. After 2001 she also spoke of it as a song about how time heals, without erasing the wound.</p>
+<p>"That was something we couldn't have anticipated", Enya's producer, <a href="/roma-ryan-nicky/">Nicky Ryan</a>, told <em>Hot Press</em> in 2010. "We were as gripped by what was going on as everyone else." For Enya, the song still brings back memories of the victims and of the firefighters who died saving others, as she wrote in the notes for <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
 
-<p>After the attacks of 11 September 2001, radio and television networks used the song in their coverage, and sales of the single and the album soared.</p>
+<p>In November 2001 the song was reissued with a remix, and Enya donated her earnings from the single to the Uniformed Firefighters Association's Widows' and Children's Fund. By 2003 the total was more than $461,000.</p>
 
-<p>In November 2001 the song was reissued with a remix by the Swiss American Federation (Christian B. and Marc Dold), finished by Enya's producer, <a href="/roma-ryan-nicky/">Nicky Ryan</a>. Enya donated the proceeds to the Uniformed Firefighters Association's Widows' and Children's Fund.</p>
+<h3>The remix that began without permission</h3>
 
-<p>The remix began without permission. Christian B., a Los Angeles radio DJ and long-time Enya fan, had made it in April 2001, and it spread from station to station until Enya and Nicky Ryan heard of it and approved it. In 2002, "Only Time" won the German ECHO Award for best single.</p>
+<p>Christian B., a Los Angeles radio DJ and long-time Enya fan, had made a dance version with Marc Dold in April 2001. It spread from station to station until Enya and Nicky Ryan heard of it and approved it. Nicky finished the mix, which came out under the name Swiss American Federation.</p>
 
-<p>In 2013, a Volvo Trucks advert with Jean-Claude Van Damme, "The Epic Split", took "Only Time" back to the Billboard Hot 100, at number 43.</p>
+<h2>Charts and awards</h2>
 
-<h2>Singles and the making of the video</h2>
+<p>"Only Time" reached number one in Canada, Germany, Poland and Switzerland. It is Enya's only top-ten single as a solo artist in the United States, where it peaked at number ten on the Billboard Hot 100 and topped the Adult Contemporary chart. In 2002 it won the German ECHO Award for best single.</p>
 
-<p>The 2000 single also has "The First of Autumn" and "The Promise", a piano piece that is not on the album. The 2001 remix single adds <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a> and "Willows on the Water". See <a href="/enya-other/#b_sides">all of Enya's B-sides</a>.</p>
+<h2>The Volvo advert, films and TV</h2>
 
-<p>A short film about the making of the video is on the DVDs <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
+<p>In November 2013, "The Epic Split", a Volvo Trucks advert, showed Jean-Claude Van Damme doing the splits between two moving lorries to the sound of "Only Time". The song went back to the Billboard Hot 100, at number 43.</p>
 
-<h2>"Only Time" on TV and in films</h2>
-
-<p>Enya performed the song on <em>The Tonight Show with Jay Leno</em>, <em>Larry King Live</em>, <em>The View</em> and at the 2001 World Music Awards, among other programmes. According to the fan site Enya.sk, she sang it live for Leno (12 February 2001) and Larry King (8 November 2001), while many of the other appearances were mimed. It was also heard in:</p>
+<p>It was also heard in:</p>
 
 <ul>
+	<li><em>Sweet November</em> (2001)</li>
 	<li><em>Friends</em> (2002): Chandler plays it while he takes a bath</li>
 	<li><em>Deadpool 2</em> (2018)</li>
 	<li><em>Thor: Love and Thunder</em> (2022)</li>
 	<li><em>The Naked Gun</em> (2025)</li>
 </ul>
 
+<h2>Has Enya sung "Only Time" live?</h2>
+
+<p>Yes, but not often. According to the fan site Enya.sk, she sang it live for Jay Leno (12 February 2001) and Larry King (8 November 2001), while many of her other television appearances were mimed. She also performed it on <em>The View</em> and at the 2001 World Music Awards. See <a href="/enya-live-video/">Enya singing live</a>.</p>
+
+<h2>Singles and the making of the video</h2>
+
+<p>The 2000 single also has "The First of Autumn" and "The Promise", a piano piece that is not on the album. The 2001 remix single adds <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a> and "Willows on the Water". See <a href="/enya-other/#b_sides">all of Enya's B-sides</a>.</p>
+
+<p>A short film about the making of the video is on the DVDs <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
 
 </Layout>
