@@ -8,6 +8,8 @@ export interface SearchItem {
 	type: 'Song' | 'Album' | 'Video' | 'Page';
 	/** Texto extra pesquisado, mas só exibido quando ajuda. */
 	info: string;
+	/** Outros nomes, só para a pesquisa. */
+	aka?: string;
 }
 
 const articles: [string, string, string][] = [
@@ -39,9 +41,9 @@ export const searchItems: SearchItem[] = [
 	...articles.map(([title, href, info]): SearchItem => ({ title, href, type: 'Page', info })),
 	...albums.map((a): SearchItem => ({ title: a.title, href: a.path, type: 'Album', info: String(a.year) })),
 	...videos.map((v): SearchItem => ({ title: v.title, href: v.path, type: 'Video', info: String(v.year) })),
-	...(allSongs as { title: string; albumText: string; songLink?: string }[])
+	...(allSongs as { title: string; albumText: string; songLink?: string; aka?: string }[])
 		.filter((s) => s.songLink)
-		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText })),
+		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText, aka: s.aka })),
 	// A lista de músicas aponta para a letra em gaélico; a versão em inglês fica em outra página.
 	{ title: 'Book Of Days (English lyrics)', href: '/enya-other/#Book_Of_Days_English_Lyric', type: 'Song', info: 'Shepherd Moons, Paint the Sky with Stars' },
 ];

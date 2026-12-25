@@ -115,7 +115,7 @@ const clannad: PageLink = { href: '/enya-clannad/', label: "Clannad, Enya's fami
 const celtsDoc: PageLink = { href: '/the-celts-documentary/', label: "The BBC's <em>The Celts</em> documentary" };
 const quotes: PageLink = { href: '/enya-quotes/', label: 'Quotes by and about Enya' };
 const artists: PageLink = { href: '/new-age-music/', label: 'Artists like Enya' };
-const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya videos' };
+export const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya videos' };
 const live: PageLink = { href: '/enya-live-video/', label: 'Enya live performances' };
 const interviews: PageLink = { href: '/enya-interviews/', label: 'Enya interviews on video' };
 const carols: PageLink = { href: '/enya-live-christmas/', label: 'Enya in <em>Christmas Carols from Cork</em>, 2016' };
@@ -125,7 +125,7 @@ const allSongs: PageLink = { href: '/all-enya-songs/', label: 'Complete list of 
 const otherSongs: PageLink = { href: '/enya-other/', label: 'B-sides, soundtrack songs and rarities' };
 const christmasSongs: PageLink = { href: '/enya-other/#Christmas_Secrets', label: 'Other Christmas songs by Enya' };
 
-/** "See also" por página. As páginas de vídeo são montadas a partir de `videos`. */
+/** "See also" por página. Nas páginas de vídeo, estes links vêm depois dos montados a partir de `videos`. */
 export const related: Record<string, PageLink[]> = {
 	'/enya-album/': [album('/the-celts/'), celtsDoc, clannad],
 	'/the-celts/': [album('/enya-album/'), celtsDoc, soundtracks],
@@ -144,7 +144,11 @@ export const related: Record<string, PageLink[]> = {
 	'/enya-interviews/': [allVideos, quotes, ryans, album('/enya-dark-sky-island/')],
 	'/enya-video/': [live, interviews, discography, biography],
 	'/enya-live-video/': [carols, interviews, allVideos, biography],
-	'/enya-live-christmas/': [live, album('/and-winter-came/'), christmasSongs],
+	'/enya-live-christmas/': [live, album('/and-winter-came/'), christmasSongs, allVideos],
+	'/video-only-time/': [live, biography],
+	'/video-orinoco-flow-sail-away/': [biography],
+	'/video-the-humming/': [interviews],
+	'/video-so-i-could-find-my-way/': [interviews],
 	'/enya-biography/': [clannad, ryans, quotes, discography],
 	'/enya-clannad/': [biography, album('/enya-album/'), artists],
 	'/roma-ryan-nicky/': [biography, album('/enya-amarantine/'), lotr],

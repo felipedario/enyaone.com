@@ -2,6 +2,12 @@
 import enyaHome from "../assets/enya_home.jpg";
 import celticWoman from "../assets/cw_home.jpg";
 
+import lyricsImage from "../assets/adwr.jpg";
+import albumsImage from "../assets/wm.jpg";
+import videosImage from "../assets/eitsthumb.jpg";
+import lifeImage from "../assets/el-enya.jpg";
+
+import allSongs from "../data/all-songs.json";
 import Layout from "../layouts/Layout.astro";
 import { homeSchema } from "../lib/schema";
 import { Image } from "astro:assets";
@@ -12,66 +18,49 @@ const canonical = "https://www.enyaone.com/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
 
+const popular = [
+	["Only Time", "/a-day-without-rain/#Only_Time"],
+	["Orinoco Flow", "/watermark/#Orinoco_Flow"],
+	["May It Be", "/enya-other/#May_It_Be"],
+	["Caribbean Blue", "/shepherd-moons/#Caribbean_Blue"],
+];
+
+const tasks = [
+	{ href: "/all-enya-songs/", image: lyricsImage, label: "Song lyrics", text: `${allSongs.length} titles, A&nbsp;to&nbsp;Z` },
+	{ href: "/enya-songs-albums/", image: albumsImage, label: "Albums", text: "In order, and where to start" },
+	{ href: "/enya-video/", image: videosImage, label: "Videos", text: "Music videos and live" },
+	{ href: "/enya-biography/", image: lifeImage, label: "Her life", text: "Age, family, castle and more" },
+];
+
 const schemaJson = homeSchema(title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 	<h1>Enya: songs, lyrics, albums and biography</h1>
 
-	<p class="desc">
-		<strong>Welcome to Enya One!</strong> Explore Enya's <a
-			href="/enya-songs-albums/">song lyrics, translations</a
-		>, <a href="/enya-songs-albums/">albums</a>, <a href="/enya-video/"
-			>videos</a
-		>, and <a href="/enya-biography/">biography</a>.
-	</p>
+	<p>Lyrics, albums, videos and the life of the Irish singer, by a fan since 2001.</p>
 
-	<ul class="feature-cards">
-		<li>
-			<a href="/enya-songs-albums/"
-				><strong>Discography</strong> Discover all songs, albums, and lyrics.</a
-			>
-		</li>
-		<li>
-			<a href="/enya-biography/"
-				><strong>Biography</strong> Learn about Enya's life and career.</a
-			>
-		</li>
-		<li>
-			<a href="/enya-biography/#faq"
-				><strong>FAQs</strong> Find answers to frequently asked questions.</a
-			>
-		</li>
-		<li>
-			<a href="/new-age-music/"
-				><strong>Explore the genre</strong> Discover more artists like Enya:
-				New Age and Celtic artists with a similar ethereal or ambient style.</a
-			>
-		</li>
-	</ul>
-	
+	<form action="/search/" method="get" role="search" class="search-container home-search">
+		<input type="search" name="q" placeholder="Song, lyrics, album or topic" aria-label="Search this site" required />
+		<button type="submit">Search</button>
+	</form>
 
-	<h2><em>Even more about</em> Enya</h2>
+	<nav class="chips" aria-labelledby="popular">
+		<span id="popular">Popular:</span>
+		{popular.map(([song, href]) => <a href={href} data-song-action="lyrics" data-song={song} data-source="home">{song}</a>)}
+		<a href="/enya-other/#Christmas_Secrets">Christmas songs</a>
+	</nav>
 
-	<ul class="feature-cards">
-		<li>
-			<a href="/all-enya-songs/"><strong>All songs, A to Z</strong> Find any Enya song, its album, lyrics and
-				video, and where to stream it.</a>
-		</li>
-		<li>
-			<a href="/roma-ryan-nicky/"
-				><strong>Creative Collaborators</strong> Lyricist Roma Ryan and the late producer Nicky
-				Ryan worked with Enya on every solo album.</a>
-		</li>
-		<li>
-			<a href="/enya-clannad/"
-				><strong>Family Ties</strong> Clannad, the renowned band formed by Enya's
-				family, including her late sister Moya Brennan, shaped her early career.</a>
-		</li>
-		<li>
-			<a href="/enya-video/"><strong>Multimedia</strong> Watch music videos and live performances.</a
-			>
-		</li>
+	<ul class="tasks">
+		{tasks.map(({ href, image, label, text }) => (
+			<li>
+				<a href={href}>
+					<Image src={image} alt="" width="300" loading="eager" />
+					<strong>{label}</strong>
+					<span set:html={text} />
+				</a>
+			</li>
+		))}
 	</ul>
 
 	<h2 id="About_Enya">Who is Enya?</h2>
@@ -101,12 +90,40 @@ const schemaJson = homeSchema(title, description);
 			href="/watermark/#Orinoco_Flow">Orinoco Flow (Sail Away)</a
 		>”.</p>
 
+	<nav class="chips" aria-label="Common questions about Enya">
+		<a href="/enya-biography/#husband">Is she married?</a>
+		<a href="/enya-biography/#net_worth">Net worth</a>
+		<a href="/enya-biography/#Manderley_Castle">Her castle</a>
+		<a href="/enya-biography/#alive">Is she alive?</a>
+		<a href="/enya-biography/#tour">Why no tours?</a>
+	</nav>
+
 		<a href="/enya-biography/" class="btn-primary"
 			><strong>More about Enya &raquo;</strong></a
 		>
 
 	</div>
 
+
+	<h2>More about Enya</h2>
+
+	<ul class="feature-cards">
+		<li>
+			<a href="/roma-ryan-nicky/"><strong>Roma and Nicky Ryan</strong> The lyricist and the late producer who made
+				every solo album with her.</a>
+		</li>
+		<li>
+			<a href="/enya-clannad/"><strong>Clannad</strong> Her family's band, where she began, and her late sister
+				Moya Brennan.</a>
+		</li>
+		<li>
+			<a href="/the-lord-of-the-rings/"><strong>The Lord of the Rings</strong> The story of "May It Be" and
+				"Aníron", and of the Oscar nomination.</a>
+		</li>
+		<li>
+			<a href="/enya-interviews/"><strong>Interviews</strong> Enya, Roma and Nicky talk about the music, on video.</a>
+		</li>
+	</ul>
 
 	<h2>Discover artists like Enya</h2>
 
@@ -139,3 +156,92 @@ const schemaJson = homeSchema(title, description);
 	</div>
 
 </Layout>
+
+<style>
+	.home-search {
+		display: flex;
+		gap: 0.5rem;
+		margin: 0 0 1rem;
+	}
+
+	.home-search input {
+		flex: 1;
+		min-width: 0;
+		height: 52px;
+	}
+
+	.home-search button {
+		padding: 0 1.4rem;
+		font: 700 1rem var(--font-body);
+		color: #fff;
+		background: var(--btn-border);
+		border: none;
+		border-radius: 50px;
+		cursor: pointer;
+	}
+
+	.home-search button:hover {
+		background: var(--btn-border-hover);
+	}
+
+	:global(#content) .tasks {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.75rem;
+		margin: 1.25rem 0 2rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(#content) .tasks li {
+		margin: 0;
+	}
+
+	:global(#content) .tasks a {
+		display: block;
+		height: 100%;
+		overflow: hidden;
+		line-height: 1.4;
+		color: var(--text-primary);
+		text-decoration: none;
+		background: var(--bg-color);
+		border-radius: var(--radius-md);
+	}
+
+	:global(#content) .tasks a:hover {
+		background: var(--bg-quote);
+	}
+
+	.tasks img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		/* As fotos têm o rosto na parte de cima. */
+		object-position: top;
+	}
+
+	.tasks strong,
+	.tasks span {
+		display: block;
+		padding: 0 0.75rem;
+	}
+
+	.tasks strong {
+		margin-top: 0.6rem;
+		font: italic 700 1.25em var(--font-heading);
+		color: var(--brand-primary);
+	}
+
+	.tasks span {
+		padding-bottom: 0.75rem;
+		font-size: 0.9em;
+	}
+
+	@media screen and (min-width: 700px) {
+		:global(#content) .tasks {
+			grid-template-columns: repeat(4, 1fr);
+		}
+	}
+</style>
