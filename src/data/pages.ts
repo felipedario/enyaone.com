@@ -86,7 +86,7 @@ export const pages: Record<string, PageMeta> = {
 	'/video-the-humming/': current(wiki("Dark Sky Island"), sk("music/dark-sky-island", "Dark Sky Island")),
 	'/video-even-in-the-shadows/': current(wiki("Dark Sky Island"), sk("2016/02/even-in-the-shadows-interview", "Even in the Shadows interview")),
 	'/enya-video/': current(sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')),
-	'/pp/': latest(),
+	'/pp/': current(),
 	'/sitemap/': current(),
 	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
 	'/enya-live-video/': current(sk('enya/performances', 'Performances'), enya),

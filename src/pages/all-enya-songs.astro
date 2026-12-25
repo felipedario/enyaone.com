@@ -10,9 +10,31 @@ type Song = {
   streamLink: string;
   songLink?: string;
   videoLink?: string;
+  /** Outro nome pelo qual a música é procurada. */
+  aka?: string;
+  tags: string[];
 };
 
-const allSongs = allSongsData as Song[];
+const sortKey = (title: string) => title.replace(/^[^\p{L}]+/u, "");
+const allSongs = (allSongsData as Song[]).toSorted((a, b) => sortKey(a.title).localeCompare(sortKey(b.title), "en"));
+
+const letters: { letter: string; songs: Song[] }[] = [];
+for (const song of allSongs) {
+  const letter = sortKey(song.title)[0].normalize("NFD")[0].toUpperCase();
+  if (letters.at(-1)?.letter !== letter) letters.push({ letter, songs: [] });
+  letters.at(-1)!.songs.push(song);
+}
+
+const popular = ["Only Time", "Orinoco Flow", "May It Be", "Caribbean Blue", "Wild Child"]
+  .map((title) => allSongs.find((song) => song.title === title)!);
+
+const filters = [
+  ["", "All"],
+  ["video", "With video"],
+  ["christmas", "Christmas and winter"],
+  ["irish", "In Irish"],
+  ["instrumental", "Instrumental"],
+];
 
 const title = "All Enya songs: full A to Z list with albums and lyrics";
 const description = "A to Z list of every Enya song, including B-sides, remixes and soundtrack songs. Find which album each is on, read the lyrics or watch the video.";
@@ -34,60 +56,62 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
       <h1>All Enya songs, A to Z</h1>
 
-      <p>Every song released by <a href="/enya-biography/">Enya</a>, from "A Day Without Rain" to "Willows on the Water": studio albums, compilations, B-sides, remixes and soundtracks. Choose a title to read its lyrics or its story, or an album to see its track list.</p>
-
-      <p>Prefer to browse by album? See <a href="/enya-songs-albums/">Enya's albums in order</a>. Looking for a rarity? Go to <a href="/enya-other/">B-sides, soundtrack songs and rarities</a>, or check the <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</p>
+<p class="intro">Find any Enya song to read the lyrics, watch the video or listen to it.</p>
 
 <div class="search-container">
-  <input type="search" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" aria-controls="all-songs-table" autocomplete="off" />
+  <input type="search" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" aria-controls="song-list" autocomplete="off" />
   <p id="song-count" role="status"></p>
+  <p id="lyrics-search" hidden><a href="/search/">Search the lyrics for these words</a></p>
 </div>
 
-<div class="table-wrapper fixed-columns" tabindex="0" role="region" aria-label="All Enya songs list">
-<table class="wikitable sortable" id="all-songs-table">
-  <thead>
-    <tr>
-      <th scope="col">Song title</th>
-      <th scope="col">Found on...</th>
-    </tr>
-  </thead>
-  <tbody>
-    {allSongs.map((song) => (
-      <tr>
-        <td>
-          {song.songLink ? <a href={song.songLink}>{song.title}</a> : <>{song.title}</>}
-        </td>
-        <td>
-          {song.albumLinks && song.albumLinks.length > 0 ? (
-            song.albumLinks.map((albumLink, index) => (
-              <>
-                <a href={albumLink.href}>{albumLink.title}</a>
-                {index < song.albumLinks.length - 1 ? ' · ' : ''}
-              </>
-            ))
-          ) : (
-            <span>{song.albumText}</span>
-          )}
-          {song.videoLink && (
-            <>
-              {' · '}
-              <a href={song.videoLink} aria-label={`Video of ${song.title}`}>Video</a>
-            </>
-          )}
-          {song.streamLink && (
-            <>
-              {' · '}
-              <a href={song.streamLink} target="_blank" rel="nofollow sponsored noopener" aria-label={`Stream or download ${song.title}`}>
-                Stream or download
-              </a>
-            </>
-          )}
-        </td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+<div class="chips" id="popular-songs" role="group" aria-labelledby="popular-label">
+  <span id="popular-label">Best known:</span>
+  {popular.map((song) => <a href={song.songLink} data-song-action="lyrics" data-song={song.title} data-source="popular">{song.title}</a>)}
 </div>
+
+<div class="chips" id="song-filters" role="group" aria-labelledby="filter-label">
+  <span id="filter-label">Show:</span>
+  {filters.map(([value, label]) => <button type="button" data-filter={value} aria-pressed={String(value === "")}>{label}</button>)}
+</div>
+
+<h2 class="sr" id="songs">Song list</h2>
+
+<nav class="letters" id="song-letters" aria-label="Songs by letter">
+  {letters.map(({ letter }) => <a href={`#letter-${letter}`}>{letter}</a>)}
+</nav>
+
+<div id="song-list">
+{letters.map(({ letter, songs }) => (
+  <section data-letter={letter}>
+    <h3 id={`letter-${letter}`}>{letter}</h3>
+    <ul class="songs">
+      {songs.map(({ title, aka, songLink, albumLinks, albumText, videoLink, streamLink, tags }) => {
+        const hasLyrics = tags.includes("lyrics");
+        return (
+          <li data-tags={[...tags, videoLink && "video"].filter(Boolean).join(" ")} data-aka={aka}>
+            <div>
+              <a class="song-title" href={songLink} data-song-action={hasLyrics ? "lyrics" : "about"} data-song={title}>{title}</a>
+              <span class="song-album">
+                {albumLinks.length > 0 ? albumLinks.map((album, i) => <>{i > 0 && ", "}<a href={album.href}>{album.title}</a></>) : albumText}
+                {tags.includes("instrumental") && " · Instrumental"}
+              </span>
+            </div>
+            <div class="song-actions">
+              {hasLyrics && <a href={songLink} data-song-action="lyrics" data-song={title} aria-label={`Lyrics of ${title}`}>Lyrics</a>}
+              {videoLink && <a href={videoLink} data-song-action="video" data-song={title} aria-label={`Video of ${title}`}>Video</a>}
+              {streamLink && <a href={streamLink} data-song-action="listen" data-song={title} target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen to ${title} on Amazon`}>Listen</a>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+))}
+</div>
+
+<p class="list-note">"Listen" opens Amazon. As an Amazon Associate I earn from qualifying purchases.</p>
+
+<p>This list has every song released by <a href="/enya-biography/">Enya</a>: studio albums, compilations, B-sides, remixes and soundtracks. You can also browse <a href="/enya-songs-albums/">Enya's albums in order</a>, see <a href="/enya-other/">B-sides, soundtrack songs and rarities</a>, or check the <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</p>
 
 <h2>Enya's biggest hit singles</h2>
 
@@ -141,31 +165,241 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 <script>
   import { fold } from '../lib/fold';
 
-  const searchInput = document.querySelector<HTMLInputElement>('#song-search');
-  const count = document.querySelector<HTMLElement>('#song-count');
-  const rows = [...document.querySelectorAll<HTMLTableRowElement>('#all-songs-table tbody tr')]
-    .map((row) => ({ row, text: fold(row.textContent ?? '') }));
+  const track = (name: string, params: Record<string, string | number>) =>
+    document.dispatchEvent(new CustomEvent('track', { detail: [name, params] }));
 
-  if (searchInput && count) {
-    const filterSongs = () => {
-      const term = fold(searchInput.value.trim());
-      let shown = 0;
-      for (const { row, text } of rows) {
-        row.hidden = !text.includes(term);
-        if (!row.hidden) shown++;
+  const input = document.querySelector<HTMLInputElement>('#song-search')!;
+  const list = document.querySelector<HTMLElement>('#song-list')!;
+  const count = document.querySelector<HTMLElement>('#song-count')!;
+  const lyrics = document.querySelector<HTMLElement>('#lyrics-search')!;
+  const popular = document.querySelector<HTMLElement>('#popular-songs')!;
+  const letters = document.querySelector<HTMLElement>('#song-letters')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#song-filters button')];
+  const sections = [...document.querySelectorAll<HTMLElement>('#song-list section')].map((section) => ({
+    section,
+    link: document.querySelector<HTMLElement>(`#song-letters a[href="#letter-${section.dataset.letter}"]`)!,
+    songs: [...section.querySelectorAll('li')].map((li) => ({
+      li,
+      tags: (li.dataset.tags ?? '').split(' '),
+      name: fold(`${li.querySelector('.song-title')!.textContent} ${li.dataset.aka ?? ''}`),
+      text: fold(`${li.querySelector('.song-title')!.textContent} ${li.querySelector('.song-album')!.textContent} ${li.dataset.aka ?? ''}`),
+    })),
+  }));
+
+  let filter = '';
+  const update = () => {
+    const typed = input.value.trim();
+    // "enya only time": o nome dela não está nos títulos.
+    const words = fold(typed).split(/\s+/).filter((word) => word !== 'enya');
+    // Quem tem a busca no título vem antes de quem só tem no nome do álbum.
+    const inName = ({ name }: { name: string }) => words.every((word) => name.includes(word));
+    const nameFirst = <T,>(items: T[], test: (item: T) => boolean) => [...items.filter(test), ...items.filter((item) => !test(item))];
+    list.append(...nameFirst(sections, ({ songs }) => songs.some(inName)).map(({ section }) => section));
+    let shown = 0;
+    for (const { section, link, songs } of sections) {
+      section.querySelector('ul')!.append(...nameFirst(songs, inName).map(({ li }) => li));
+      let any = false;
+      for (const { li, tags, text } of songs) {
+        const match = words.every((word) => text.includes(word)) && (!filter || tags.includes(filter));
+        li.hidden = !match;
+        if (match) {
+          shown++;
+          any = true;
+        }
       }
-      count.textContent = !term ? '' : shown ? `${shown} ${shown === 1 ? 'title' : 'titles'} found` : 'No titles found. Try part of the name.';
-    };
+      section.hidden = !any;
+      link.hidden = !any;
+    }
+    count.textContent = !typed && !filter ? '' : shown ? `${shown} ${shown === 1 ? 'title' : 'titles'} found` : 'No titles found.';
+    // Durante a busca, o resultado precisa ficar perto do campo, acima do teclado do celular.
+    popular.hidden = letters.hidden = typed !== '';
+    // Quem só lembra um trecho da letra continua na busca do site.
+    lyrics.hidden = typed.length < 3;
+    lyrics.querySelector('a')!.href = `/search/?q=${encodeURIComponent(typed)}`;
+    return shown;
+  };
 
-    searchInput.addEventListener('input', filterSongs);
+  let timer: number | undefined;
+  let lastTerm = '';
+  input.addEventListener('input', () => {
+    const results = update();
+    clearTimeout(timer);
+    // Só conta a pesquisa quando a pessoa para de digitar.
+    timer = window.setTimeout(() => {
+      const term = fold(input.value.trim()).slice(0, 100);
+      if (term.length < 2 || term === lastTerm) return;
+      lastTerm = term;
+      track('search', { search_term: term, results, source: 'songs' });
+    }, 1500);
+  });
 
-    // Busca vinda de outra página: /all-enya-songs/?q=termo
-    const query = new URLSearchParams(window.location.search).get('q');
-    if (query) {
-      searchInput.value = query;
-      filterSongs();
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      filter = button.dataset.filter!;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      track('song_filter', { filter: filter || 'all', results: update() });
+    });
+  }
+
+  // Busca vinda de outra página (/all-enya-songs/?q=termo) ou guardada pelo navegador ao voltar
+  input.value = new URLSearchParams(location.search).get('q') ?? input.value;
+  if (input.value) update();
+</script>
+
+<noscript><style>.search-container, #song-filters { display: none; }</style></noscript>
+
+<style>
+  .intro {
+    margin-bottom: 1rem;
+  }
+
+  .search-container {
+    margin-bottom: 1rem;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .chips a,
+  .chips button,
+  .song-actions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 0.8rem;
+    font: 400 0.95rem var(--font-body);
+    color: var(--link-color);
+    text-decoration: none;
+    background: var(--bg-color-alt);
+    border: 1px solid var(--link-color);
+    border-radius: 50px;
+    cursor: pointer;
+  }
+
+  .chips a:hover,
+  .chips button:hover,
+  .song-actions a:hover {
+    color: var(--link-hover);
+    border-color: var(--link-hover);
+  }
+
+  .chips button[aria-pressed="true"] {
+    color: #fff;
+    background: var(--btn-border);
+    border-color: var(--btn-border);
+  }
+
+  .letters {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    margin: 1rem 0 0;
+    overflow-x: auto;
+    background: var(--bg-color-alt);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .letters a {
+    flex: 1 0 auto;
+    min-width: 34px;
+    padding: 0.65rem 0;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  #song-count:empty {
+    display: none;
+  }
+
+  #song-count,
+  #lyrics-search {
+    margin: 0.5rem 0 0;
+  }
+
+  #song-list h3 {
+    margin: 0;
+    padding: 1.25rem 0 0.25rem;
+    scroll-margin-top: 45px;
+  }
+
+  #song-list ul.songs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  #song-list .songs li {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .song-title {
+    font-weight: 700;
+  }
+
+  #song-list .song-title,
+  #song-list .song-actions a {
+    text-decoration: none;
+  }
+
+  .song-album {
+    display: block;
+    font-size: 0.9em;
+    line-height: 1.5;
+    color: var(--text-muted);
+  }
+
+  .song-album a {
+    color: inherit;
+  }
+
+  .song-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .song-actions:empty {
+    display: none;
+  }
+
+  .list-note {
+    margin: 1rem 0 2rem;
+    font-size: 0.9em;
+    color: var(--text-muted);
+  }
+
+  @media screen and (max-width: 699px) {
+    #song-filters {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+    }
+
+    #song-filters > * {
+      flex-shrink: 0;
     }
   }
-</script>
+
+  @media screen and (min-width: 700px) {
+    #song-list .songs li {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+</style>
 
 </Layout>

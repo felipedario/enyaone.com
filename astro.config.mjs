@@ -1,7 +1,5 @@
 import { defineConfig } from 'astro/config';
 
-import partytown from '@astrojs/partytown';
-
 import critters from 'astro-critters';
 
 import publicWebp from './src/integrations/public-webp.mjs';
@@ -11,11 +9,7 @@ export default defineConfig({
     format: 'directory'
   },
 
-  integrations: [partytown({
-      config: {
-        forward: ['dataLayer.push'],
-      },
-    }),
+  integrations: [
     // Inlines the above-the-fold ("critical") CSS directly into each
     // prerendered page's <head> and switches the rest of the shared
     // stylesheet to load asynchronously (preload + swap), so the CSS
