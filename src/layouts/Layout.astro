@@ -36,6 +36,7 @@ import PageNav from '../components/PageNav.astro';
 import PageInfo from '../components/PageInfo.astro';
 import Sidebar from '../components/Sidebar.astro';
 import { buildToc } from '../lib/toc';
+import { fallbackFonts } from '../lib/fallback-fonts';
 
 interface Props {
 	title?: string;
@@ -75,6 +76,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 <html lang="en-GB">
 <head>
 	<meta charset="utf-8">
+	<style is:inline set:html={fallbackFonts}></style>
 	{/* Só prepara a fila: nada é enviado e nenhum cookie é criado até o gtag.js carregar. */}
 	<script type="text/partytown">
   window.dataLayer = window.dataLayer || [];
