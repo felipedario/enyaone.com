@@ -3,28 +3,50 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Caribbean Blue music video | Enya One";
-const description = "Watch Enya's \"Caribbean Blue\" video (1991), directed by Michael Geoghegan, from Shepherd Moons, with the story of the song and a link to its lyrics.";
+const title = "\"Caribbean Blue\" by Enya: meaning, winds, video | Enya One";
+const description = "What does Enya's \"Caribbean Blue\" mean? Roma Ryan's explanation, the four winds named in the lyrics, the actress in the video and the paintings behind it.";
+const videoTitle = "Caribbean Blue by Enya (official music video, 1991)";
 const canonical = "https://www.enyaone.com/video-caribbean-blue/";
 const ogImage = videoThumbnail("/video-caribbean-blue/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-caribbean-blue/", title, description);
+const schemaJson = videoSchema("/video-caribbean-blue/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Caribbean Blue music video, 1991 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Caribbean Blue: meaning, the four winds and video <small>Enya, 1991</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="Jl8iYAo90pE" {title} />
+<YouTubeEmbed id="Jl8iYAo90pE" title={videoTitle} />
 
 </div>
 
+<h2>What does "Caribbean Blue" mean?</h2>
+
+<p>It is a song about daydreaming, not about the Caribbean. The blue is the colour of an imagined sky. Roma Ryan, who wrote the lyrics, summed them up in three words: <strong>"Believe in yourself."</strong></p>
+
+<p>In her notes for <a href="/shepherd-moons/#linernotes"><em>Shepherd Moons</em></a>, she says that "it is much easier to imagine a beautiful place on a rainy day than to imagine a dreary one". Like the winds named in the song, the imagination is free to go where it wants. "As with all dreams we reach for the ideal, and 'Caribbean Blue' represents such a dream."</p>
+
+<p>Read the <a href="/shepherd-moons/#Caribbean_Blue" data-song-action="lyrics" data-song="Caribbean Blue" data-source="song"><strong>complete lyrics of "Caribbean Blue"</strong></a>.</p>
+
+<h2 id="winds">The four winds in the lyrics</h2>
+
+<p>The strange words are not Irish. They are the names of winds in Greek and Roman mythology:</p>
+
+<ul>
+	<li><strong>Boreas:</strong> the cold north wind, who brings winter.</li>
+	<li><strong>Zephyrus:</strong> the gentle west wind, who brings spring.</li>
+	<li><strong>Eurus:</strong> the east wind.</li>
+	<li><strong>Afer Ventus:</strong> Latin for "African wind". The Romans also called it Africus, the name heard at the end of the song.</li>
+</ul>
+
+<p>The last one has a song to itself on the same album, <a href="/shepherd-moons/">"Afer Ventus"</a>, sung in Latin.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/shepherd-moons/#Caribbean_Blue">"Caribbean Blue"</a>, the first single from <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>. Its dreamlike scenes recreate the paintings of the American artist Maxfield Parrish.</p>
+<p>This is the official video for the first single from <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>. Its dreamlike scenes recreate the paintings of the American artist Maxfield Parrish, who also inspired the video for <a href="/video-anywhere-is/">"Anywhere Is"</a>.</p>
 
 <p>The soft pastel look was made by hand: colours were painted on transparent sheets placed over the frames. The version above was remastered in 4K.</p>
 
@@ -40,14 +62,14 @@ const schemaJson = videoSchema("/video-caribbean-blue/", title, description);
 
 <p>One of the young women is Martine McCutcheon, then an unknown teenager. She later became famous in Britain in the soap opera <em>EastEnders</em> and around the world in the film <em>Love Actually</em> (2003).</p>
 
-<h2>The story of "Caribbean Blue"</h2>
+<h2>The music and the charts</h2>
 
-<p>The song is a waltz, and its lyrics name the winds of the ancient world: Boreas, the north wind; Zephyrus, the west; Eurus, the east; and Afer Ventus, the wind from Africa. The last one also has a song to itself on the album, <a href="/shepherd-moons/">"Afer Ventus"</a>.</p>
+<p>"Caribbean Blue" is a fast waltz, and halfway through, the whole song moves up a semitone. The reviewer Ned Raggett, of AllMusic, called it "the closest Enya might ever get to a dance number".</p>
 
 <p>In the United States it reached No. 3 on <em>Billboard</em>'s chart of modern rock, an unusual place for a waltz.</p>
 
-<h2>How the video was made</h2>
+<h2>Where to find it</h2>
 
-<p>A short film about the making of the video is on the DVDs <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). Maxfield Parrish also inspired <a href="/video-anywhere-is/">"Anywhere Is"</a>. See <a href="/enya-video/#making">how other Enya videos were made</a>.</p>
+<p>The B-sides were "Orinoco Flow", "As Baile", "Oriel Window" and, on some editions, "Angeles". A short film about the making of the video is on the DVDs <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). See <a href="/enya-video/#making">how other Enya videos were made</a>.</p>
 
 </Layout>

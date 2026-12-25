@@ -3,30 +3,52 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's May It Be video (lyric video) | Enya One";
-const description = "Watch the official lyric video for Enya's \"May It Be\", from The Lord of the Rings, with the story of the song, its Oscar nomination and a link to the lyrics.";
+const title = "\"May It Be\" by Enya: meaning and Elvish words | Enya One";
+const description = "What does Enya's \"May It Be\" mean? The Elvish words translated from Quenya, how to say them, their link with Tolkien, and the official lyric video.";
+const videoTitle = "May It Be by Enya (official lyric video, 2020)";
 const canonical = "https://www.enyaone.com/video-may-it-be/";
 const ogImage = videoThumbnail("/video-may-it-be/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-may-it-be/", title, description);
+const schemaJson = videoSchema("/video-may-it-be/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>May It Be lyric video, 2020 <small>Official video</small></h1>
+      <h1>May It Be: meaning, Elvish words and video <small>Enya, 2001</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="nt3Ggo1CE3g" {title} />
+<YouTubeEmbed id="nt3Ggo1CE3g" title={videoTitle} />
 
 </div>
 
+<h2>What does "May It Be" mean?</h2>
+
+<p>The song is a blessing for someone on a dark and lonely journey, far from home. It wishes them a star to light the way, courage when night falls and, in the end, the sun. In <a href="/the-lord-of-the-rings/"><em>The Lord of the Rings: The Fellowship of the Ring</em></a> (2001) it plays over the end credits, just after Frodo and Sam set off alone for Mordor.</p>
+
+<p>Even the title comes from Tolkien. Roma Ryan, who wrote the lyrics, <a href="http://enya.sk/only-time-liner-notes/">explained</a> that "may it be" stands for <em>nai</em>, a word that the Elves use to express a wish.</p>
+
+<p>The evening star in the first line suits Tolkien's world. Arwen is called Evenstar, and the glass that Galadriel gives Frodo holds the light of a star, to shine "when all other lights go out".</p>
+
+<p>Read the <a href="/enya-other/#May_It_Be" data-song-action="lyrics" data-song="May It Be" data-source="song"><strong>complete lyrics of "May It Be"</strong></a>.</p>
+
+<h2 id="elvish">The Elvish words, translated</h2>
+
+<p>Most of the song is in English. Two lines are in Quenya, one of the Elvish languages created by J. R. R. Tolkien:</p>
+
+<ul>
+	<li><strong><em>Mornië utúlië</em>:</strong> "Darkness has come". Say it <em>MOR-ni-eh oo-TOO-li-eh</em>.</li>
+	<li><strong><em>Mornië alantië</em>:</strong> "Darkness has fallen". Say it <em>MOR-ni-eh ah-LAN-ti-eh</em>.</li>
+</ul>
+
+<p>Each one is answered in English by a line of hope: believe, and you will find your way. Readers of <em>The Silmarillion</em> may hear an echo of the cry <em>Utúlie'n aurë!</em>, "The day has come!"</p>
+
+<p>The words are not Irish, although Enya often sings in that language. <a href="/roma-ryan-nicky/">Roma</a> studied Tolkien's languages to write them. Enya's other song in the film, <a href="/enya-other/#Aniron">"Aníron"</a>, is in Sindarin, a different Elvish language.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official lyric video for <a href="/enya-other/#May_It_Be">"May It Be"</a>, Enya's song for <a href="/the-lord-of-the-rings/"><em>The Lord of the Rings: The Fellowship of the Ring</em></a> (2001). It was published on her YouTube channel in 2020.</p>
-
-<p>The original music video, directed by Peter Nydrle, came out in January 2002, and there are two versions of it.</p>
+<p>This is the official lyric video, published on Enya's YouTube channel in 2020. The original music video, directed by Peter Nydrle, came out in January 2002 and mixes Enya with scenes from the film. There are two versions of it.</p>
 
 <dl class="album-facts">
 	<dt>Lyric video</dt><dd><time datetime="2020-07-31">31 July 2020</time></dd>
@@ -37,14 +59,14 @@ const schemaJson = videoSchema("/video-may-it-be/", title, description);
 	<dt>Chart peak</dt><dd>No. 1 in Germany</dd>
 </dl>
 
-<h2>The story of "May It Be"</h2>
+<h2>Was "May It Be" nominated for an Oscar?</h2>
 
-<p>Peter Jackson, the director of the film, invited Enya to New Zealand to see an early cut. She and Roma Ryan wrote "May It Be" for the end credits, and <a href="/enya-other/#Aniron">"Aníron"</a> for the scene of Aragorn and Arwen in Rivendell.</p>
+<p>Yes, for Best Original Song, but it lost to Randy Newman's "If I Didn't Have You", from <em>Monsters, Inc.</em> It was also nominated for a Golden Globe and a Grammy, and was named best song at the Critics' Choice Awards. Enya performed it at the Oscars on 24 March 2002, and it is one of the songs that she has <a href="/enya-live-video/">really sung live</a>.</p>
 
-<p>Read the full story in <a href="/the-lord-of-the-rings/">Enya and <em>The Lord of the Rings</em></a>.</p>
+<h2>The single and the story behind it</h2>
 
-<h2>Oscar, Golden Globe and Grammy nominations</h2>
+<p>The single came out in Europe in December 2001 and went straight to number one in Germany. Its other songs were "Isobella" and, on the longer version, "The First of Autumn". "May It Be" is also on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
 
-<p>The song was nominated for an Academy Award, a Golden Globe and a Grammy. It didn't win those, but it was named best song at the Critics' Choice Awards. Enya performed it at the Oscars on 24 March 2002, and it is one of the songs that she has <a href="/enya-live-video/">really sung live</a>.</p>
+<p>How did Enya come to write for Peter Jackson, and is she in the other films? Read the full story in <a href="/the-lord-of-the-rings/">Enya and <em>The Lord of the Rings</em></a>.</p>
 
 </Layout>
