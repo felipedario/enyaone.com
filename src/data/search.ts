@@ -16,7 +16,7 @@ const articles: [string, string, string][] = [
 	["Clannad, Enya's family band", '/enya-clannad/', 'Moya Brennan Máire Ciarán Pól Noel Pádraig Duggan Gweedore Leo\'s Tavern'],
 	['Roma and Nicky Ryan', '/roma-ryan-nicky/', 'lyricist producer Loxian Aigle collaborators'],
 	['Quotes by and about Enya', '/enya-quotes/', 'interviews'],
-	['Artists like Enya', '/new-age-music/', 'similar New Age Celtic ambient ethereal music Yanni Vangelis Loreena McKennitt Celtic Woman Enigma'],
+	['Artists like Enya', '/new-age-music/', 'similar New Age Celtic ambient ethereal music Yanni Vangelis Loreena McKennitt Celtic Woman Enigma Secret Garden Adiemus Era Altan Capercaillie'],
 	['Enya and The Lord of the Rings', '/the-lord-of-the-rings/', 'Tolkien soundtrack Elvish Quenya Sindarin Oscar Fellowship of the Ring'],
 	['The Celts documentary', '/the-celts-documentary/', 'BBC series 1987 television'],
 	['Enya songs and albums', '/enya-songs-albums/', 'discography list order'],
@@ -27,6 +27,7 @@ const articles: [string, string, string][] = [
 	['Enya live performances', '/enya-live-video/', 'concert live'],
 	['Christmas Carols from Cork, 2016', '/enya-live-christmas/', 'live RTÉ Honan Chapel'],
 	['About this site and contact', '/sitemap/#aboutus', 'Felipe Dário contact author'],
+	['Privacy policy', '/pp/', 'cookies data ads AdSense Analytics Amazon GDPR'],
 ];
 
 export const searchItems: SearchItem[] = [
