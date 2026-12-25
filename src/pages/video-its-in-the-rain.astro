@@ -1,26 +1,38 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's It's in the Rain music video | Enya One";
-const description = "Watch Enya's \"It's in the Rain\" video (2006), directed by Tim Royes, from the album Amarantine, with the story of the song and a link to its lyrics.";
+const title = "\"It's in the Rain\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"It's in the Rain\" about? The comfort of listening to the rain, what Roma Ryan wrote about the song, its two releases and the 2006 video.";
+const videoTitle = "It's in the Rain by Enya (official music video, 2006)";
 const canonical = "https://www.enyaone.com/video-its-in-the-rain/";
 const ogImage = videoThumbnail("/video-its-in-the-rain/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-its-in-the-rain/", title, description);
+const schemaJson = videoSchema("/video-its-in-the-rain/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>It's in the Rain music video, 2006 <small>Directed by Tim Royes</small></h1>
+      <h1>It's in the Rain: meaning, story and video <small>Enya, 2006</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="__aCeZSxSmA" {title} />
+<YouTubeEmbed id="__aCeZSxSmA" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "It's in the Rain" about?</h2>
+
+<p>It is about <strong>the comfort of listening to the rain</strong>. "A small oasis. A harbour. A haven", writes <a href="/roma-ryan-nicky/">Roma Ryan</a> in the album notes. For her, the sound of the rain can soothe the mind and bring "quiet moments of reflection and imagination".</p>
+
+<p>In the <a href="/enya-amarantine/#Its_in_the_rain" data-song-action="lyrics" data-song="It's in the Rain" data-source="song">lyrics</a> the singer closes her eyes and listens to the sky as it cries. There is some sadness, but the tears "won't fall forever": all things come and go, and everything will come again. She even hears her own name in the rain.</p>
+
+<p>Rain also falls on <a href="/video-wild-child/">"Wild Child"</a>, <a href="/video-trains-and-winter-rains/">"Trains and Winter Rains"</a> and <a href="/video-echoes-rain/">"Echoes in Rain"</a>, with a different mood each time.</p>
 
 <h2>About the video</h2>
 
@@ -38,7 +50,7 @@ const schemaJson = videoSchema("/video-its-in-the-rain/", title, description);
 
 <h2>Two releases of "It's in the Rain"</h2>
 
-<p>The single came out in some European countries in the first half of 2006. The United Kingdom and Ireland had to wait until November, when it was joined with a carol, "Adeste Fideles", to promote the Christmas edition of the album.</p>
+<p>The single came out in some European countries in the first half of 2006. The United Kingdom and Ireland had to wait until November, when it was joined with a carol, "Adeste Fideles", to promote the Christmas edition of the album. It reached number seven in Italy.</p>
 
 <p>"Adeste Fideles" is one of <a href="/enya-other/#Christmas_Secrets">the Christmas songs that Enya recorded in 2006</a>.</p>
 

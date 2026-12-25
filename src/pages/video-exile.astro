@@ -1,30 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Exile music video | Enya One";
-const description = "Watch Enya's \"Exile\" video (1991), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
+const title = "\"Exile\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Exile\" about? Being apart from the one you love, the influence of Wilfred Owen, the film L.A. Story and the 1991 music video.";
+const videoTitle = "Exile by Enya (official music video, 1991)";
 const canonical = "https://www.enyaone.com/video-exile/";
 const ogImage = videoThumbnail("/video-exile/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-exile/", title, description);
+const schemaJson = videoSchema("/video-exile/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Exile music video, 1991 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Exile: meaning, story and video <small>Enya, 1991</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="8rWyNFiKq2A" {title} />
+<YouTubeEmbed id="8rWyNFiKq2A" title={videoTitle} />
 
 </div>
 
+<SongBox />
+
+<h2>What is "Exile" about?</h2>
+
+<p>The exile in the song is <strong>being apart from the person you love</strong>. For <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the lyrics, it is "more than merely a physical experience. Yet in the loneliness of this song there is hope and determination."</p>
+
+<p>It begins in winter, with northern winds and a cry from a distant shore. Then the singer decides to sail home, with the moon for a light, the ocean for a path and the morning star for a guide. The chorus promises: "I'll find a way home." Read the <a href="/watermark/#Exile" data-song-action="lyrics" data-song="Exile" data-source="song">complete lyrics</a>.</p>
+
+<p>The idea runs through the whole of <a href="/watermark/"><em>Watermark</em></a>. Looking back on it in 2000, Enya spoke of exile "not necessarily from one's country, but from those whom the heart loves".</p>
+
+<h2>From sounds to words</h2>
+
+<p>Enya first recorded the piece without lyrics. Rob Dickins, of Warner, thought that it needed words, in the style of Wilfred Owen, the English poet of the First World War. Roma knew his work and wrote them: they were her first lyrics for the album.</p>
+
+<p>The low whistle is played by Davy Spillane. The version without words came out in 1992 as "As Baile", a B-side of <a href="/video-book-of-days/">"Book of Days"</a>.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/watermark/#Exile">"Exile"</a>, with scenes from the Steve Martin comedy <em>L.A. Story</em> (1991). The film brought the song back almost three years after it came out on <a href="/watermark/"><em>Watermark</em></a>.</p>
+<p>This is the official video for "Exile", with scenes from the Steve Martin comedy <em>L.A. Story</em> (1991). The film brought the song back almost three years after it came out on <em>Watermark</em>, and the single reached number 79 in the United Kingdom.</p>
 
 <dl class="album-facts">
 	<dt>Released</dt><dd><time datetime="1991-05-20">20 May 1991</time></dd>
@@ -33,12 +51,6 @@ const schemaJson = videoSchema("/video-exile/", title, description);
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
 </dl>
-
-<h2>The story of "Exile"</h2>
-
-<p>"Exile" has the first lyrics that <a href="/roma-ryan-nicky/">Roma Ryan</a> wrote for <em>Watermark</em>. She had in mind the style of Wilfred Owen, the English poet of the First World War. The low whistle is played by Davy Spillane.</p>
-
-<p>An earlier version, without words, came out in 1992 as "As Baile", a B-side of <a href="/video-book-of-days/">"Book of Days"</a>.</p>
 
 <h2>"Exile" in films and other songs</h2>
 

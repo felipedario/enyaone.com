@@ -1,26 +1,44 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Only If... music video | Enya One";
-const description = "Watch Enya's \"Only If...\" video (1997), directed by Dan Nathan, from Paint the Sky with Stars, with the story of the song and a link to its lyrics.";
+const title = "\"Only If...\" by Enya: meaning, story and video | Enya One";
+const description = "What does Enya's \"Only If...\" mean? If you really want to, you can: the message, the line in French, the mysterious words and the 1997 music video.";
+const videoTitle = "Only If... by Enya (official music video, 1997)";
 const canonical = "https://www.enyaone.com/video-only-if/";
 const ogImage = videoThumbnail("/video-only-if/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-only-if/", title, description);
+const schemaJson = videoSchema("/video-only-if/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Only If... music video, 1997 <small>Directed by Dan Nathan</small></h1>
+      <h1>Only If...: meaning, story and video <small>Enya, 1997</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="2C68nicab4s" {title} />
+<YouTubeEmbed id="2C68nicab4s" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What does "Only If..." mean?</h2>
+
+<p>The message is simple: <strong>if you really want to, you can</strong>. "If you really want to you can seize the day", says the chorus, and "Only if you want to will you fly away".</p>
+
+<p>The verses offer something to follow in each situation: when there is a shadow, the sun; when there is a journey, a star; for a broken heart, the sky. Read the <a href="/paint-the-sky-with-stars/#Only_If..." data-song-action="lyrics" data-song="Only If..." data-source="song">complete lyrics</a>.</p>
+
+<h2>The line in French and the mysterious words</h2>
+
+<p>In the middle of the song Enya sings in French about flying like a bird. It is the only French in her songs.</p>
+
+<p>The other line that intrigues listeners, "Ooh go doe bay mwa", does not belong to any known language, although it sounds a little like the French "Abandonnez-moi" ("Leave me").</p>
+
+<p>An early version, "Only If You Want To", came out only on rare promotional discs in Japan. It doesn't have the French words.</p>
 
 <h2>About the video</h2>
 
@@ -36,9 +54,11 @@ const schemaJson = videoSchema("/video-only-if/", title, description);
 	<dt>Chart peak</dt><dd>No. 43 in the UK</dd>
 </dl>
 
-<h2>The story of "Only If..."</h2>
+<h2>Charts and reviews</h2>
 
-<p>The single came out a week after the album. Its message is simple: if you really want to, you can. The other new song on the album gives it its title, <a href="/paint-the-sky-with-stars/">"Paint the Sky with Stars"</a>.</p>
+<p>The single came out a week after the album and reached number 43 in the United Kingdom and number 88 in the United States. <em>Music Week</em> found it "the closest Enya has come to a traditional pop arrangement".</p>
+
+<p>The other new song on the album gives it its title, <a href="/paint-the-sky-with-stars/">"Paint the Sky with Stars"</a>.</p>
 
 <h2>On television</h2>
 

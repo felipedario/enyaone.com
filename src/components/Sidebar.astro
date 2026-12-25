@@ -31,10 +31,11 @@ if (index >= 0) {
 	heading = 'More albums';
 	list = [albums[index - 1], albums[index + 1]].filter(Boolean);
 } else if (video) {
-	const own = albums.find((a) => a.path === video.album.href);
-	if (own) {
-		heading = 'From the album';
-		list = [own];
+	// O álbum da música já aparece na caixa abaixo do vídeo (components/SongBox.astro)
+	const own = albums.findIndex((a) => a.path === video.album.href);
+	if (own >= 0) {
+		heading = 'More albums';
+		list = [albums[own - 1], albums[own + 1]].filter(Boolean);
 	}
 }
 // As fotos grandes ficam nas páginas gerais e curtas

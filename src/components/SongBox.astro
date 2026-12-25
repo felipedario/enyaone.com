@@ -1,0 +1,40 @@
+---
+// Caixa abaixo do vídeo: álbum, situação do single e botões da Amazon e da letra.
+import { Image } from 'astro:assets';
+import albumsData from '../data/albums.json';
+import { videos } from '../data/navigation';
+import { amazonLink, peaksLabel, releaseLabel } from '../lib/songs';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const song = videos.find((v) => v.path === path)!;
+const amazon = amazonLink(path);
+const peaks = peaksLabel(song);
+const hasLyrics = !song.lyricsLabel;
+
+// Duas músicas não são de um álbum de Enya.
+const other: Record<string, { intro: string; title: string; year: number; href: string; cover: string }> = {
+	'/video-may-it-be/': { intro: 'From the soundtrack of', title: 'The Fellowship of the Ring', year: 2001, href: '/the-lord-of-the-rings/', cover: '05_A05a.jpg' },
+	'/video-oiche-chiuin/': { intro: 'Also on the digital album', title: 'Christmas Secrets', year: 2019, href: '/enya-other/#Christmas_Secrets', cover: 'ecs.jpg' },
+};
+const fromAlbum = () => {
+	const data = albumsData.find((a) => a.link === song.album.href)!;
+	return { intro: 'From the album', title: data.title, year: Number(data.year), href: data.link, cover: data.cover.replace(/^\//, '') };
+};
+const album = other[path] ?? fromAlbum();
+
+const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,png}', { eager: true });
+const cover = covers[`../assets/${album.cover}`].default;
+---
+
+<div class="song-box">
+	<a href={album.href} tabindex="-1" aria-hidden="true"><Image src={cover} alt="" width="120" height="120" densities={[1, 2]} /></a>
+	<div>
+		<p class="song-box-album">{album.intro} <a href={album.href}><em>{album.title}</em></a>, {album.href === "/the-celts/" ? <>the 1992 reissue of <em>Enya</em> (1987)</> : album.year}</p>
+		<p>{releaseLabel(song)}{peaks && <>. {peaks}</>}</p>
+		<p class="song-box-actions">
+			{amazon && <a class="amazon" href={amazon} data-song-action="listen" data-song={song.title} data-source="song" target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen to ${song.title} on Amazon`}>Listen on Amazon</a>}
+			{hasLyrics && <a href={song.lyrics} data-song-action="lyrics" data-song={song.title} data-source="song">Read the lyrics</a>}
+		</p>
+		{amazon && <p class="song-box-note">Ad · Amazon link</p>}
+	</div>
+</div>

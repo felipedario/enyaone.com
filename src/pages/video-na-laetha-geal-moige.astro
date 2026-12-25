@@ -1,26 +1,46 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Na Laetha Geal M'Óige video | Enya One";
-const description = "Watch Enya perform \"Na Laetha Geal M'Óige\" for the BBC programme Homeward Bound (1989), and read what the song and its Irish title mean.";
+const title = "\"Na Laetha Geal M'Óige\" by Enya: meaning and video | Enya One";
+const description = "What does Enya's \"Na Laetha Geal M'Óige\" mean? \"The Bright Days of My Youth\", a lament in Irish for childhood, with a performance filmed for the BBC.";
+const videoTitle = "Na Laetha Geal M'Óige by Enya (BBC, Homeward Bound, 1989)";
 const canonical = "https://www.enyaone.com/video-na-laetha-geal-moige/";
 const ogImage = videoThumbnail("/video-na-laetha-geal-moige/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-na-laetha-geal-moige/", title, description);
+const schemaJson = videoSchema("/video-na-laetha-geal-moige/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Na Laetha Geal M'Óige video, 1989 <small>Filmed for the BBC</small></h1>
+      <h1>Na Laetha Geal M'Óige: meaning, story and video <small>Enya, 1989</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="FXw5bM3MeSc" {title} />
+<YouTubeEmbed id="FXw5bM3MeSc" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What does "Na Laetha Geal M'Óige" mean?</h2>
+
+<p>It means <strong>"The Bright Days of My Youth"</strong>, in Irish. The singer looks back at a happy child who knew nothing about death and believed in a bright future. Now, she says, she is sorrowful, and that day is long gone. Read the <a href="/watermark/#Na_Laetha_Geal_MÓige" data-song-action="lyrics" data-song="Na Laetha Geal M'Óige" data-source="song">lyrics and the translation</a>.</p>
+
+<p><a href="/roma-ryan-nicky/">Roma Ryan</a> calls it "a reminiscence on the days of youth, which always seem better in retrospect". Enya dedicated it to her grandparents, who also appear in <a href="/video-on-your-shore/">"On Your Shore"</a>.</p>
+
+<h2>A traditional lament</h2>
+
+<p>Enya explained in the BBC programme that the song has the form of a lament. The words "ochón 's ochón ó" stand for crying, in this case for "the loss of my youth, and it's gone forever". It is also about the happy memories of her childhood.</p>
+
+<p>On the album, Davy Spillane plays the uilleann pipes, the Irish bagpipes, an instrument often heard in laments.</p>
+
+<h2>Why it is in Irish</h2>
+
+<p>Irish is Enya's first language. She said in 1989 that this song would be difficult to sing in any other, "because of the particular Gaelic phrasing it has".</p>
 
 <h2>About the video</h2>
 
@@ -35,16 +55,6 @@ const schemaJson = videoSchema("/video-na-laetha-geal-moige/", title, descriptio
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 	<dt>Language</dt><dd>Irish</dd>
 </dl>
-
-<h2>A lament for childhood</h2>
-
-<p>Enya explained in the programme that the song has the form of a traditional lament. The words "ochón 's ochón ó" stand for crying, in this case for "the loss of my youth, and it's gone forever". It is also about the happy memories of her childhood.</p>
-
-<p>She dedicated it to her grandparents. Roma Ryan calls it "a reminiscence on the days of youth, which always seem better in retrospect".</p>
-
-<h2>Why it is in Irish</h2>
-
-<p>Irish is Enya's first language. She said in 1989 that this song would be difficult to sing in any other, "because of the particular Gaelic phrasing it has". <a href="/watermark/#Na_Laetha_Geal_MÓige">Read the lyrics and the translation</a>.</p>
 
 <h2>More from the same programme</h2>
 

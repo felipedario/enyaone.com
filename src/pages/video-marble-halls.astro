@@ -1,26 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Marble Halls video, 1992 | Enya One";
-const description = "Watch Enya sing \"Marble Halls\" and tell the story of the song, filmed in 1992 for London Weekend Television, and read about the opera that it comes from.";
+const title = "\"Marble Halls\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Marble Halls\" about? The dream of riches and love in the lyrics, the 1843 opera it comes from, her mother's story and a film from 1992.";
+const videoTitle = "Marble Halls by Enya (London Weekend Television, 1992)";
 const canonical = "https://www.enyaone.com/video-marble-halls/";
 const ogImage = videoThumbnail("/video-marble-halls/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-marble-halls/", title, description);
+const schemaJson = videoSchema("/video-marble-halls/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Marble Halls video, 1992 <small>Filmed for London Weekend Television</small></h1>
+      <h1>Marble Halls: meaning, story and video <small>Enya, 1992</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="liKBDgw6yo0" {title} thumb="sd" />
+<YouTubeEmbed id="liKBDgw6yo0" title={videoTitle} thumb="sd" />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Marble Halls" about?</h2>
+
+<p>It is the memory of a dream in which <strong>love matters more than wealth</strong>. The singer dreams of marble halls, servants, riches and knights who ask for her hand. But what pleased her most, she says, was "that you loved me still the same". Read the <a href="/shepherd-moons/#Marble_Halls" data-song-action="lyrics" data-song="Marble Halls" data-source="song">complete lyrics</a>.</p>
+
+<h2>The opera behind the song</h2>
+
+<p>The full title is "I Dreamt I Dwelt in Marble Halls". It comes from <em>The Bohemian Girl</em> (1843), an opera by the Irish composer Michael William Balfe, with words by Alfred Bunn. The song is also known as "The Dream".</p>
+
+<p>Arline, a nobleman's daughter, was kidnapped as a child. The halls that she thinks she has dreamed of are those of the home where she was born. The man she loves is Thaddeus, a Polish exile.</p>
+
+<p>The song became so popular that Lewis Carroll wrote a parody of it, and James Joyce mentions it in "Clay", one of the stories in <em>Dubliners</em>.</p>
+
+<h2>A song from her mother's school days</h2>
+
+<p>The opera, and this song in particular, is a favourite of both Enya and her mother, according to <a href="/roma-ryan-nicky/">Roma Ryan</a>. In the film above, Enya says that she was drawn to the melody as soon as she heard it. Only when she mentioned her plan to record it did her mother say: "But I did this song so many years ago." She had sung it at a concert in her boarding school, and probably around the house too.</p>
+
+<p>It was a challenge for Enya, as the song belonged to opera singers. For <a href="/roma-ryan-nicky/">Nicky Ryan</a>, the title itself asked for a big echo, as if she were singing in the marble halls.</p>
 
 <h2>About the video</h2>
 
@@ -35,16 +57,6 @@ const schemaJson = videoSchema("/video-marble-halls/", title, description);
 	<dt>Written by</dt><dd>Michael William Balfe (music) and Alfred Bunn (lyrics)</dd>
 	<dt>Album</dt><dd><a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991)</dd>
 </dl>
-
-<h2>A song from her mother's school days</h2>
-
-<p>Enya tells a story about her mother in the programme. She was drawn to the melody as soon as she heard it, and only when she mentioned her plan to record it did her mother say: "But I did this song so many years ago." She had sung it at a concert in her boarding school, and probably around the house too.</p>
-
-<h2>The opera behind "Marble Halls"</h2>
-
-<p>The full title is "I Dreamt I Dwelt in Marble Halls". It comes from <em>The Bohemian Girl</em> (1843), an opera by the Irish composer Michael William Balfe. Arline, a nobleman's daughter, was kidnapped as a child, and only in a dream does she remember the halls where she used to live.</p>
-
-<p>It was a challenge for Enya, as the song belonged to opera singers. For <a href="/roma-ryan-nicky/">Nicky Ryan</a>, the title itself asked for a big echo, as if she were singing in the marble halls.</p>
 
 <h2>"Marble Halls" in <em>The Age of Innocence</em></h2>
 

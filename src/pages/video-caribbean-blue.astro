@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "\"Caribbean Blue\" by Enya: meaning, winds, video | Enya One";
@@ -22,6 +23,8 @@ const schemaJson = videoSchema("/video-caribbean-blue/", title, description, vid
 <YouTubeEmbed id="Jl8iYAo90pE" title={videoTitle} />
 
 </div>
+
+<SongBox />
 
 <h2>What does "Caribbean Blue" mean?</h2>
 

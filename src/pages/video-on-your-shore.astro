@@ -1,26 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's On Your Shore video, 1989 | Enya One";
-const description = "Watch Enya perform \"On Your Shore\" on her childhood beach in Donegal, for the BBC programme Homeward Bound (1989), and read the story of the song.";
+const title = "\"On Your Shore\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"On Your Shore\" about? The beach of her childhood in Donegal, where her grandparents are buried, with a performance filmed there by the BBC.";
+const videoTitle = "On Your Shore by Enya (BBC, Homeward Bound, 1989)";
 const canonical = "https://www.enyaone.com/video-on-your-shore/";
 const ogImage = videoThumbnail("/video-on-your-shore/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-on-your-shore/", title, description);
+const schemaJson = videoSchema("/video-on-your-shore/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>On Your Shore video, 1989 <small>Filmed for the BBC</small></h1>
+      <h1>On Your Shore: meaning, story and video <small>Enya, 1989</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="A_aEwX1-BXg" {title} />
+<YouTubeEmbed id="A_aEwX1-BXg" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "On Your Shore" about?</h2>
+
+<p>It is about <strong>going back to the beach of your childhood</strong>. The singer is surprised at how her heart beats when she finds herself there again, and at how old memories and an old loss return with the waves. Read the <a href="/watermark/#On_Your_Shore" data-song-action="lyrics" data-song="On Your Shore" data-source="song">complete lyrics</a>.</p>
+
+<p>"No matter how far we are in the journey of our lives, no matter how many days and nights have fallen by us, with all their happenings, the child we were is always within us", writes <a href="/roma-ryan-nicky/">Roma Ryan</a> in the box set <em>Only Time: The Collection</em>.</p>
+
+<h2>The beach in the song</h2>
+
+<p>It is Magheragallon Beach. Enya uses its Irish name, "Machaire De Fhothain", and translates it as "the sheltered plain". In the programme, she remembers whole summer days there with her family, from early morning until eight in the evening.</p>
+
+<p>The graveyard where her grandparents are buried is beside the beach. That is the "loss of comfort gone before" in the lyrics. "The beach attracts me to it, I love it, it makes me very happy", she says, "but now with my grandparents resting there, there's an element of sadness."</p>
+
+<h2>"The one with the clarinet"</h2>
+
+<p>"On Your Shore" was first an instrumental. Enya and <a href="/roma-ryan-nicky/">Nicky Ryan</a> tried many layers of voices, but the piece asked for a single one over a synthesiser. The clarinet came from the demo, where Enya sang the solo. On the album it is played by Neil Buckley.</p>
+
+<p>Nicky later joked that they never expected the comparison with Acker Bilk's clarinet hit "Stranger on the Shore".</p>
 
 <h2>About the video</h2>
 
@@ -35,18 +57,6 @@ const schemaJson = videoSchema("/video-on-your-shore/", title, description);
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
 </dl>
-
-<h2>The beach in the song</h2>
-
-<p>It is Magheragallon Beach. Enya uses its Irish name, "Machaire De Fhothain", and translates it as "the sheltered plain". In the programme, she remembers whole summer days there with her family, from early morning until eight in the evening.</p>
-
-<p>The graveyard where her grandparents are buried is beside the beach. That is the "loss of comfort gone before" in the lyrics. "The beach attracts me to it, I love it, it makes me very happy", she says, "but now with my grandparents resting there, there's an element of sadness."</p>
-
-<h2>"The one with the clarinet"</h2>
-
-<p>"On Your Shore" was first an instrumental. Enya and <a href="/roma-ryan-nicky/">Nicky Ryan</a> tried many layers of voices, but the piece asked for a single one over a synthesiser. The clarinet came from the demo, where Enya sang the solo.</p>
-
-<p>Nicky later joked that they never expected the comparison with Acker Bilk's clarinet hit "Stranger on the Shore".</p>
 
 <h2>More from the same programme</h2>
 

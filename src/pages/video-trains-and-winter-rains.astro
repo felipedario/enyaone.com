@@ -1,27 +1,43 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
-import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 import AdSlot from "../components/AdSlot.astro";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Trains and Winter Rains video | Enya One";
-const description = "Watch Enya's \"Trains and Winter Rains\" video (2008), directed by Rob O'Connor, from And Winter Came..., with the story of the song and a link to its lyrics.";
+const title = "\"Trains and Winter Rains\" by Enya: meaning and video | Enya One";
+const description = "What is Enya's \"Trains and Winter Rains\" about? A lonely journey through the city at night, the Latin words of the choir, the single and the 2008 video.";
+const videoTitle = "Trains and Winter Rains by Enya (official music video, 2008)";
 const canonical = "https://www.enyaone.com/video-trains-and-winter-rains/";
 const ogImage = videoThumbnail("/video-trains-and-winter-rains/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, description);
+const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Trains and Winter Rains video, 2008 <small>Directed by Rob O'Connor</small></h1>
+      <h1>Trains and Winter Rains: meaning, story and video <small>Enya, 2008</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="cuDDPF6vE6Y" {title} />
+<YouTubeEmbed id="cuDDPF6vE6Y" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Trains and Winter Rains" about?</h2>
+
+<p>It is about <strong>a lonely traveller who cannot go home</strong>. City streets, neon signs and cargo trains go by in the rain, and every night is the same: "one more night, one more train". The only fixed point is "in the sky a star alone". Read the <a href="/and-winter-came/#TWR" data-song-action="lyrics" data-song="Trains and Winter Rains" data-source="song">complete lyrics</a>.</p>
+
+<p>In other songs by Enya, such as <a href="/video-on-my-way-home/">"On My Way Home"</a> and <a href="/video-echoes-rain/">"Echoes in Rain"</a>, the traveller is happy to be coming back. Here there is "no going back, no going home".</p>
+
+<p>The choir sings two Latin words from the mass, "Agnus Dei", which mean "Lamb of God".</p>
+
+<h2>The city on a winter album</h2>
+
+<p>It is the most urban song on <a href="/and-winter-came/"><em>And Winter Came...</em></a>, an album about winter and Christmas. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the lyrics, doesn't see the season as a sad one: "Some people see the winter as an ending, with a whole story before it, but I see it very much as a new beginning."</p>
 
 <h2>About the video</h2>
 
@@ -37,17 +53,17 @@ const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, descrip
 	<dt>Album</dt><dd><a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008)</dd>
 </dl>
 
-<h2>The story of "Trains and Winter Rains"</h2>
-
-<p>It is the most urban song on an album about winter and Christmas: a train journey through the night, far from home. The choir sings words from the Latin mass, "Agnus Dei".</p>
-
-<p>The world heard it first on <em>Wake Up to Wogan</em>, on BBC Radio 2, on 29 September 2008.</p>
-
 <h2>Who made the video?</h2>
 
-<p>Rob O'Connor is the founder of the design studio Stylorouge, known for its album covers. Rebekah Roy chose the clothes.</p>
+<p>Rob O'Connor is the founder of the design studio Stylorouge, known for its album covers. The clothes were chosen by the stylist Rebekah Roy.</p>
 
 <p>Enya, Roma and Nicky Ryan talk about each song on the album in a film of 12 minutes: see our page of <a href="/enya-interviews/#and_winter_came">Enya interviews</a>.</p>
+
+<h2>The single</h2>
+
+<p>The world heard the song first on <em>Wake Up to Wogan</em>, on BBC Radio 2, on 29 September 2008. It was the only single from the album to come out on CD: the others were downloads or promotional discs. It reached number 15 in Italy.</p>
+
+<p>Enya performed it on television in Britain and Japan at the end of that year, including the BBC's <em>Children in Need</em>. According to Enya.sk, these performances were mimed.</p>
 
 <AdSlot />
 

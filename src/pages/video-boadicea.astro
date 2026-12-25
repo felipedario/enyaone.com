@@ -1,32 +1,77 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Boadicea video, 1987 | Enya One";
-const description = "Watch Enya perform \"Boadicea\" in the studio in 1987, with the story of the queen behind the song and of the Fugees and The Weeknd hits that sampled it.";
+const title = "\"Boadicea\" by Enya: meaning, samples and video | Enya One";
+const description = "The Enya song sampled in \"Ready or Not\", \"I Don't Wanna Know\" and \"Creepin'\": who Boadicea was, what the piece means and how each hit came to use it.";
+const videoTitle = "Boadicea by Enya (studio performance, 1987)";
 const canonical = "https://www.enyaone.com/video-boadicea/";
 const ogImage = videoThumbnail("/video-boadicea/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-boadicea/", title, description);
+const schemaJson = videoSchema("/video-boadicea/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Boadicea video, 1987 <small>Studio performance</small></h1>
+      <h1>Boadicea: meaning, story and video <small>Enya, 1987</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="-TyHHeWbz_A" {title} />
+<YouTubeEmbed id="-TyHHeWbz_A" title={videoTitle} />
 
 </div>
 
+<SongBox />
+
+<h2>What is "Boadicea" about?</h2>
+
+<p>It is a portrait of <strong>a warrior queen, with no words</strong>. Enya hums a slow, dark melody over a synthesiser, and the title is the only clue to the subject. She wrote it for the BBC series <a href="/the-celts-documentary/"><em>The Celts</em></a>.</p>
+
+<p>If you know the tune from the Fugees, Mario Winans or The Weeknd, this is <a href="#samples">where it comes from</a>.</p>
+
+<p>In 2009 Enya called it "a particular favourite of mine, mainly because of its simplicity".</p>
+
+<h2>Who was Boadicea?</h2>
+
+<p>Boadicea, or Boudica, was the queen of the Iceni, a people of East Anglia. In about AD 60 she led a rebellion against the Romans that destroyed Colchester, London and St Albans. According to one ancient account, she took poison after her defeat. <a href="/roma-ryan-nicky/">Roma Ryan</a> notes in the album booklet that her name means "victorious".</p>
+
+<p>The queen also inspired another song, <a href="/video-i-want-tomorrow/">"I Want Tomorrow"</a>, about being under her spell.</p>
+
+<h2 id="samples">The hits that sampled "Boadicea"</h2>
+
+<p>"Boadicea" was never a single, but few pieces by Enya have been heard by so many people. The music site Hypebot has counted 51 songs that sample it.</p>
+
+<h3>Fugees, "Ready or Not" (1996)</h3>
+
+<p>The Fugees used the recording without asking. "We were actually on the verge of suing them", Enya said, "because they just didn't approach us." She settled out of court when she learned that their music was not gangsta rap, and copies of the album got a sticker with her name. The song was number one in the United Kingdom.</p>
+
+<h3>Mario Winans, "I Don't Wanna Know" (2004)</h3>
+
+<p>Winans first heard "Boadicea" at the end of the film <em>Sleepwalkers</em>, and later in "Ready or Not". This time P. Diddy, who also appears on the song, asked first, and Enya is credited as a featured artist. She has called it a "beautiful rendering".</p>
+
+<p>It spent eight weeks at number two in the United States and was number one in the United Kingdom, Germany and the Netherlands.</p>
+
+<h3>Metro Boomin, The Weeknd and 21 Savage, "Creepin'" (2022)</h3>
+
+<p>This is a new version of the Winans song, so the melody by Enya reached a third generation of listeners.</p>
+
+<h3>Other songs</h3>
+
+<ul>
+	<li>The Pirates, "You Should Really Know" (2004), an answer to Winans and a number eight hit in the United Kingdom.</li>
+	<li>Salvatore Ganacci, "Dive" (2016), a dance track.</li>
+</ul>
+
+<h2>"Boadicea" in films</h2>
+
+<p>It can be heard in the horror film <em>Sleepwalkers</em> (1992) and is on the soundtrack of <em>The Crow</em> (2024). See <a href="/enya-songs-albums/#esoundtrack">more films with Enya's music</a>.</p>
+
 <h2>About the video</h2>
 
-<p>This early video shows Enya in the studio, singing and playing the keyboards. The song is <a href="/the-celts/#Boadicea">"Boadicea"</a>, from her first solo album, and it became one of the most sampled pieces she ever recorded.</p>
-
-<p>It wasn't an ordinary music video for a single. The fan site Enya.sk lists it among the early films from 1987. The copy above was uploaded by a fan, with the sound of the 2009 remastered recording.</p>
+<p>This early film shows Enya in the studio, singing and playing the keyboards. It wasn't a music video for a single. The fan site Enya.sk lists it among the early films from 1987. The copy above was uploaded by a fan, with the sound of the 2009 remastered recording.</p>
 
 <dl class="album-facts">
 	<dt>Filmed</dt><dd>1987</dd>
@@ -36,20 +81,6 @@ const schemaJson = videoSchema("/video-boadicea/", title, description);
 	<dt>Album</dt><dd><a href="/enya-album/"><em>Enya</em></a> (1987), reissued as <a href="/the-celts/"><em>The Celts</em></a></dd>
 </dl>
 
-<h2>Who was Boadicea?</h2>
-
-<p>Boadicea, or Boudica, was the queen of the Iceni, a people of East Anglia. In about AD 60 she led a rebellion against the Romans that destroyed Colchester, London and St Albans. According to one ancient account, she took poison after her defeat. Roma Ryan notes in the album booklet that her name means "victorious".</p>
-
-<p>Enya wrote the piece for <a href="/the-celts-documentary/"><em>The Celts</em></a>. It also led to another song, <a href="/video-i-want-tomorrow/">"I Want Tomorrow"</a>, about being under the queen's spell.</p>
-
-<h2>From the Fugees to The Weeknd</h2>
-
-<ul>
-	<li><strong>Fugees, "Ready or Not" (1996):</strong> they used the music without permission. Enya's side threatened to sue, and the album got a sticker thanking her.</li>
-	<li><strong>Mario Winans, "I Don't Wanna Know" (2004):</strong> with P. Diddy, and with Enya credited from the start.</li>
-	<li><strong>Metro Boomin, The Weeknd and 21 Savage, "Creepin'" (2022):</strong> a new version of the Winans song.</li>
-</ul>
-
-<p>"Boadicea" can also be heard in the horror film <em>Sleepwalkers</em> (1992). See the <a href="/the-celts/">full story of its samples</a> on the album page.</p>
+<p>In 1995 "Boadicea" was a B-side of <a href="/video-anywhere-is/">"Anywhere Is"</a>.</p>
 
 </Layout>

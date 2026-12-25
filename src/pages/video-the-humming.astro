@@ -1,30 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's The Humming lyric video | Enya One";
-const description = "Watch Enya's \"The Humming\" lyric video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
+const title = "\"The Humming\" by Enya: meaning, story and video | Enya One";
+const description = "What does Enya's \"The Humming\" mean? The sound of the young universe, the cycle of change in the lyrics, and the official lyric video (2015).";
+const videoTitle = "The Humming by Enya (official lyric video, 2015)";
 const canonical = "https://www.enyaone.com/video-the-humming/";
 const ogImage = videoThumbnail("/video-the-humming/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-the-humming/", title, description);
+const schemaJson = videoSchema("/video-the-humming/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>The Humming lyric video, 2015 <small>Official video</small></h1>
+      <h1>The Humming: meaning, story and video <small>Enya, 2015</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="FOP_PPavoLA" {title} thumb="sd" />
+<YouTubeEmbed id="FOP_PPavoLA" title={videoTitle} thumb="sd" />
 
 </div>
 
+<SongBox />
+
+<h2>What does "The Humming" mean?</h2>
+
+<p>The humming is <strong>the sound of the young universe</strong>, and the song is about how everything changes and starts again. Waves, winds, stars and clouds all pass. "Only change is here to stay", say the <a href="/enya-dark-sky-island/#The_Humming" data-song-action="lyrics" data-song="The Humming" data-source="song">lyrics</a>, and at the end "all of this begins again".</p>
+
+<h2>How the universe hummed</h2>
+
+<p>While Enya was writing the music, she began to hum along and decided to keep it. <a href="/roma-ryan-nicky/">Roma Ryan</a> then gave her a story to read: the universe, too, had once hummed.</p>
+
+<p>That sound was around 47 octaves below the lowest key of a piano, according to <a href="/roma-ryan-nicky/">Nicky Ryan</a>. Nobody could hear it until scientists took data from the Planck space telescope and raised the pitch.</p>
+
+<h2>The opening of <em>Dark Sky Island</em></h2>
+
+<p>It is the first track of <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>, an album that Enya describes as a series of journeys. AllMusic called it "one of the strongest tracks she's produced in decades" and a "dark cousin" of <a href="/video-caribbean-blue/">"Caribbean Blue"</a>.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official lyric video for <a href="/enya-dark-sky-island/#The_Humming">"The Humming"</a>, the song that opens <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>. It came out a week before the album.</p>
+<p>This is the official lyric video for <a href="/enya-dark-sky-island/#The_Humming">"The Humming"</a>. It came out a week before the album.</p>
 
 <dl class="album-facts">
 	<dt>Released</dt><dd><time datetime="2015-11-13">13 November 2015</time></dd>
@@ -33,17 +51,8 @@ const schemaJson = videoSchema("/video-the-humming/", title, description);
 	<dt>Album</dt><dd><a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015)</dd>
 </dl>
 
-<h2>What is "The Humming"?</h2>
-
-<p>It is the sound of the young universe. While Enya was writing the music, she began to hum along and decided to keep it. Roma Ryan then told her that the universe, too, had once hummed.</p>
-
-<p>That sound was around 47 octaves below the lowest key of a piano, according to <a href="/roma-ryan-nicky/">Nicky Ryan</a>. Nobody could hear it until scientists took data from the Planck space telescope and raised the pitch.</p>
-
-<p>The lyrics reflect on the cycle of the universe and on how everything changes.</p>
-
 <h2>On Japanese television</h2>
 
 <p>Enya performed the song in December 2015 on the Japanese morning show <em>Sukkiri</em>. It was her first visit to Japan in seven years.</p>
-
 
 </Layout>
