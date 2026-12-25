@@ -31,7 +31,7 @@ export interface Video {
 export const albums: Album[] = [
 	{ path: '/enya-album/', title: 'Enya', year: 1987,
 		released: '1987-02-09', kind: 'Studio album',
-		label: 'BBC Records (UK), Atlantic Records (US)', peaks: 'No. 69 in the UK' },
+		label: 'BBC Records (UK), Atlantic Records (US)', peaks: 'No. 8 in Ireland, No. 69 in the UK' },
 	{ path: '/watermark/', title: 'Watermark', year: 1988,
 		released: '1988-09-19', kind: 'Studio album',
 		label: 'WEA (Europe), Geffen Records (US)', peaks: 'No. 5 in the UK, No. 25 in the US' },
@@ -58,7 +58,7 @@ export const albums: Album[] = [
 		label: 'Warner Bros. Records (Europe), Reprise Records (US)', peaks: 'No. 6 in the UK, No. 8 in the US' },
 	{ path: '/very-best-enya/', title: 'The Very Best of Enya', year: 2009,
 		released: '2009-11-23', kind: 'Compilation album', compilation: true,
-		label: 'Warner Bros. Records', peaks: 'No. 32 in the UK, No. 55 in the US' },
+		label: 'Warner Bros. Records (worldwide), Reprise Records (US)', peaks: 'No. 32 in the UK, No. 55 in the US' },
 	{ path: '/enya-dark-sky-island/', title: 'Dark Sky Island', year: 2015,
 		released: '2015-11-20', kind: 'Studio album',
 		label: 'Warner Bros. Records', peaks: 'No. 4 in the UK, No. 8 in the US' },

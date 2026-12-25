@@ -1,14 +1,12 @@
 ---
 import { Image } from 'astro:assets';
-import awc from '../assets/awc.jpg';
-import ecs from '../assets/ecs.jpg';
 import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
-const title = "The Very Best of Enya, 2009 compilation album | Enya Lyrics";
+const title = "The Very Best of Enya (2009): CD and DVD tracks | Enya One";
 const description = "The Very Best of Enya (2009) gathers her hits from 1987 to 2008. Track lists for the CD and the deluxe CD and DVD, with links to lyrics and videos.";
 const canonical = "https://www.enyaone.com/very-best-enya/";
 const ogImage = albumCover("/very-best-enya/");
@@ -46,28 +44,41 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
 
 <AlbumFacts />
 
-<h2>Curated Retrospective & Vision</h2>
+<h2>Curated Retrospective &amp; Vision</h2>
 
 <p>The compilation was selected by Enya alongside her longtime creative team, producer and arranger Nicky Ryan and lyricist Roma Ryan. Together, they chose tracks with both collectors and new listeners in mind.</p>
 
+<p>There are no new songs, unlike in the 1997 collection, but "Aníron" appears in a longer version that had never been released. The older tracks were remastered.</p>
+
 <p><a href="https://www.amazon.com/dp/B002RV01QI?tag=enylyrallenys-20" rel="nofollow sponsored noopener" target="_blank">Stream or download Enya songs</a></p>
 
-<h2>Release Formats & Special Editions</h2>
+<h2>Release Formats &amp; Special Editions</h2>
 
 <p>The compilation was released worldwide across three primary physical formats.</p>
 
 <ul>
     <li><strong>Standard CD Edition:</strong> Includes 18 essential tracks capturing her most celebrated compositions.</li>
-    <li><strong>Deluxe CD/DVD Edition:</strong> Features 22 audio tracks alongside a bonus DVD containing 13 music videos and 3 documentary films.</li>
-    <li><strong>Limited Collector's Edition:</strong> Strictly limited to 1,000 copies worldwide, with 300 copies reserved exclusively for Japan via Warner Music Direct.</li>
-    <li><strong>Regional Bonus Tracks:</strong> Includes "Oíche Chiúin (Chorale)" on the US release, "How Can I Keep From Singing?" in Canada, and "Dreams Are More Precious" in Japan.</li>
+    <li><strong>Deluxe CD/DVD Edition:</strong> Features 22 audio tracks alongside a bonus DVD with 13 music videos, a documentary and two making-of films.</li>
+    <li><strong>Limited Collector's Edition:</strong> A box with the CD and DVD, a 12-inch hardcover book and an "Orinoco Flow" picture disc. It was limited to 1,000 copies worldwide, with 300 copies reserved exclusively for Japan via Warner Music Direct.</li>
+    <li><strong>Regional Bonus Tracks:</strong> "Oíche Chiúin (Chorale)" in the US and Canada, plus "How Can I Keep From Singing?" in Canada. The Japanese CD has "To Go Beyond (Part II)", "Only If..." and "Dreams Are More Precious".</li>
+    <li><strong>Vinyl:</strong> The LP came out on 25 August 2017.</li>
 </ul>
 
-<h2>Announcement & Release Timeline</h2>
+<h2>Announcement &amp; Release Timeline</h2>
 
-<p>Initial news of the release leaked on 15 August 2009 on the website <em>albumvote.co.uk</em>, which predicted a mid-November street date. The album was officially confirmed on 26 August 2009 via Enya's official website, and lyricist Roma Ryan revealed the official cover artwork on the Unity forum on September 19.</p>
+<p>Initial news of the release leaked on 15 August 2009 on the website <em>albumvote.co.uk</em>, which predicted a mid-November street date. The album was officially confirmed on 26 August 2009 via Enya's official website, and lyricist Roma Ryan revealed the official cover artwork on the Unity forum on 19 September. The release was planned for 16 November and then postponed by a week.</p>
+
+<h2 id="charts">Charts and reception</h2>
+
+<p>The album peaked at number 32 in the UK and number 55 on the US Billboard 200. It did better in Belgium (number 2 in Flanders), Japan and New Zealand (number 6 in both) and Switzerland (number 8).</p>
+
+<p>Its success has been a long one. It has spent more than 130 weeks at number 1 on the Billboard New Age Albums chart, and it was certified Platinum in the UK in 2023, fourteen years after its release.</p>
+
+<p>AllMusic praised it as a rare greatest hits collection "that goes deep without depriving the listener of the essentials".</p>
 
 <h2 id="reflections">Personal Liner Notes by Enya</h2>
+
+<p><em>Abridged from the text that Enya wrote for the booklet. The headings are ours.</em></p>
 
 <p>At one time or another nostalgia plays a part in all of our lives, and when Warner Music asked me to choose songs that are particularly dear to me I based my choice on memories and emotions evoked by those songs.</p>
 
@@ -93,7 +104,7 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
 
 <p>So many lost their lives saving others. What can I say that has not already been expressed — it was the saddest time.</p>
 
-<h3>Imperial Encounters in Japan</h3>
+<h3>The Emperor and Empress of Japan</h3>
 
 <p>It was May 2005 when Roma received a call from the Department of Foreign Affairs of Ireland to tell us that their Majesties, the Emperor and Empress of Japan, requested my presence at the Mansion House in Dublin. Meeting them was a particular highlight of my career which I always cherish.</p>
 
@@ -105,7 +116,7 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
 
 <p>We were taken on a tour of the impressive Weta Workshops by Richard Taylor and Tanya Rodgers. What a wonderful experience for the three of us! It is here that I would like to mention "Aníron", a song that has never been released in its full version until now, and "May It Be" which brought us our first visit to the Oscars.</p>
 
-<h3>Royal Command Performances</h3>
+<h3>For a King and a Pope</h3>
 
 <p>It has to be described as one of the most romantic requests to perform at the King of Sweden's birthday. I sang "Anywhere Is" supported by twelve of the King's drummers in full military attire. The King and Queen are very charming, friendly people, and it was an honour to perform in the company of Stevie Wonder, who sang "Happy Birthday".</p>
 
@@ -117,7 +128,7 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
 
 <p>We donated this track to the compilation album <em>Diana – Princess of Wales – Tribute</em>, where all participating artists contributed to her charitable trust fund. Finally, I remember all those at Warner Music throughout the world who worked so hard on my behalf. We delivered the songs, but Warner Music brought them to the entire world. — Enya (from <em>The Very Best of Enya Collector's Edition</em>)</p>
 
-<h3 id="dates">Global Release Schedule</h3>
+<h2 id="dates">Global Release Schedule</h2>
 
 <ul>
     <li><strong>20 November 2009:</strong> Germany, Italy, Switzerland, Ireland</li>
@@ -127,7 +138,7 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
     <li><strong>2 December 2009:</strong> Japan</li>
 </ul>
 
-<h2 id="lyrics">Track Listings & Lyrics</h2>
+<h2 id="lyrics">Track Listings &amp; Lyrics</h2>
 
 <h3>Standard CD Format</h3>
 
@@ -146,9 +157,9 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
     <li><a href="/enya-amarantine/#Amarantine">Amarantine</a> (<a href="/video-amarantine/">Video</a>)</li>
     <li><a href="/the-celts/#Aldebaran">Aldebaran</a> (<a href="/video-aldebaran/">Video</a>)</li>
     <li><a href="/and-winter-came/#TWR">Trains and Winter Rains</a> (<a href="/video-trains-and-winter-rains/">Video</a>)</li>
-    <li>Watermark <em>(Instrumental)</em></li>
-    <li>Boadicea <em>(Instrumental)</em></li>
-    <li>A Day Without Rain <em>(Instrumental)</em></li>
+    <li><a href="/watermark/#Watermark">Watermark</a> <em>(Instrumental)</em></li>
+    <li><a href="/the-celts/#Boadicea">Boadicea</a> <em>(Instrumental)</em></li>
+    <li><a href="/a-day-without-rain/#A_Day_Without_Rain">A Day Without Rain</a> <em>(Instrumental)</em></li>
     <li><a href="/enya-other/#May_It_Be">May It Be</a> (<a href="/video-may-it-be/">Video</a>)</li>
 </ol>
 
@@ -164,7 +175,7 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
     <li><a href="/enya-amarantine/#If_I_could_be_where_you_are">If I Could Be Where You Are</a></li>
     <li><a href="/a-day-without-rain/#Wild_Child">Wild Child</a> (<a href="/video-wild-child/">Video</a>)</li>
     <li><a href="/a-day-without-rain/#Only_Time">Only Time</a> (<a href="/video-only-time/">Video</a>)</li>
-    <li>Drifting <em>(Instrumental)</em></li>
+    <li><a href="/enya-amarantine/#Drifting">Drifting</a> <em>(Instrumental)</em></li>
     <li><a href="/a-day-without-rain/#Floras_Secret">Flora's Secret</a></li>
     <li><a href="/a-day-without-rain/#Fallen_Embers">Fallen Embers</a></li>
     <li><a href="/a-day-without-rain/#One_By_One">One By One</a></li>
@@ -172,34 +183,54 @@ const schemaJson = albumSchema("/very-best-enya/", title, description);
     <li><a href="/the-memory-of-trees/#Athair_Ar_Neamh">Athair ar Neamh</a></li>
     <li><a href="/the-memory-of-trees/#Anywhere_Is">Anywhere Is</a> (<a href="/video-anywhere-is/">Video</a>)</li>
     <li><a href="/watermark/#Orinoco_Flow">Orinoco Flow</a> (<a href="/video-orinoco-flow-sail-away/">Video</a>)</li>
-    <li>Watermark <em>(Instrumental)</em></li>
-    <li>Boadicea <em>(Instrumental)</em></li>
+    <li><a href="/watermark/#Watermark">Watermark</a> <em>(Instrumental)</em></li>
+    <li><a href="/the-celts/#Boadicea">Boadicea</a> <em>(Instrumental)</em></li>
     <li><a href="/enya-other/#May_It_Be">May It Be</a> (<a href="/video-may-it-be/">Video</a>)</li>
     <li><a href="/shepherd-moons/#Caribbean_Blue">Caribbean Blue</a> (<a href="/video-caribbean-blue/">Video</a>)</li>
-    <li><a href="/enya-other/#Aniron">Aniron</a></li>
+    <li><a href="/enya-other/#Aniron">Aníron</a></li>
 </ol>
 
-<h2>Album Credits & Production</h2>
+<h3>DVD in the Deluxe Edition</h3>
+
+<ol>
+<li><a href="/video-orinoco-flow-sail-away/">Orinoco Flow</a></li>
+<li><a href="/video-caribbean-blue/">Caribbean Blue</a></li>
+<li><a href="/video-only-time/">Only Time</a></li>
+<li><a href="/video-the-celts/">The Celts</a></li>
+<li><a href="/video-amarantine/">Amarantine</a></li>
+<li><a href="/video-trains-and-winter-rains/">Trains and Winter Rains</a></li>
+<li><a href="/video-evening-falls/">Evening Falls...</a></li>
+<li><a href="/video-anywhere-is/">Anywhere Is</a></li>
+<li><a href="/video-its-in-the-rain/">It's in the Rain</a></li>
+<li><a href="/video-wild-child/">Wild Child</a></li>
+<li><a href="/video-only-if/">Only If...</a></li>
+<li><a href="/video-storms-in-africa-english/">Storms in Africa</a></li>
+<li><a href="/video-on-my-way-home/">On My Way Home</a></li>
+</ol>
+
+<p>It also has the documentary <em>A Life in Music</em> and the making of the "Caribbean Blue" and "Only Time" videos.</p>
+
+<h2>Album Credits &amp; Production</h2>
 
 <h3>Musical Performance</h3>
 <ul>
-    <li><strong>Lead Vocals & Instruments:</strong> Enya</li>
+    <li><strong>Lead Vocals &amp; Instruments:</strong> Enya</li>
     <li><strong>Additional Vocals:</strong> Nicky Ryan, Roma Ryan</li>
 </ul>
 
-<h3>Production & Engineering</h3>
+<h3>Production &amp; Engineering</h3>
 <ul>
-    <li><strong>Producers & Arrangers:</strong> Enya, Nicky Ryan</li>
-    <li><strong>Recording & Mixing Engineer:</strong> Nicky Ryan</li>
+    <li><strong>Producers &amp; Arrangers:</strong> Enya, Nicky Ryan</li>
+    <li><strong>Recording &amp; Mixing Engineer:</strong> Nicky Ryan</li>
     <li><strong>Digital Technical Advisor:</strong> Daniel Polley</li>
     <li><strong>Mastering Engineer:</strong> Dick Beetham at 360 Mastering, London</li>
 </ul>
 
-<h3>Design & Visual Direction</h3>
+<h3>Design &amp; Visual Direction</h3>
 <ul>
-    <li><strong>Art Direction & Design:</strong> Peacock</li>
+    <li><strong>Art Direction &amp; Design:</strong> Peacock</li>
     <li><strong>Photography:</strong> Simon Fowler, David Scheinmann, Russell Young, Max Adelman</li>
-    <li><strong>Calligraphy & Lettering:</strong> Ruth Rowland</li>
+    <li><strong>Calligraphy &amp; Lettering:</strong> Ruth Rowland</li>
     <li><strong>Publishing:</strong> EMI Music Publishing Ltd.</li>
 </ul>
 

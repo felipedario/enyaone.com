@@ -1,8 +1,5 @@
 ---
-import awc from '../assets/awc.jpg';
 import ea from '../assets/ea.jpg';
-import ecs from '../assets/ecs.jpg';
-import vbe from '../assets/vbe.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
@@ -10,7 +7,7 @@ import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
 const title = "\"Enya\" (1987), the first Enya album | Enya One";
-const description = "Enya (1987) is Enya's debut solo album, drawn from her music for the BBC series The Celts. Release details, singles, \"Boadicea\" samples and charts.";
+const description = "Enya (1987) is Enya's debut solo album, drawn from her music for the BBC series The Celts. Track list, release details, singles, \"Boadicea\" samples and charts.";
 const canonical = "https://www.enyaone.com/enya-album/";
 const ogImage = albumCover("/enya-album/");
 const bodyClass = "";
@@ -23,8 +20,7 @@ const schemaJson = albumSchema("/enya-album/", title, description);
     <nav aria-label="Breadcrumb">
       <ol id="breadcrumb" vocab="https://schema.org/" typeof="BreadcrumbList">
 		<li property="itemListElement" typeof="ListItem"><a href="/" property="item" typeof="WebPage">
-				<span property="name">Home</span>
-			  </a>
+				<span property="name">Home</span></a> &rsaquo;
 			  <meta property="position" content="1"></li>
 		<li property="itemListElement" typeof="ListItem"><a href="/enya-songs-albums/"
 			property="item" typeof="WebPage">
@@ -40,7 +36,7 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 <h1>Enya (1987)</h1>
 
 <a class="new-amazon-album-link" href="https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20" rel="nofollow sponsored noopener" target="_blank">
-	<Image loading="eager" fetchpriority="high"  src={ea} alt="The Celts (1992)"  width="300" height="300" /></a>
+	<Image loading="eager" fetchpriority="high"  src={ea} alt="Enya (1987)"  width="300" height="300" /></a>
 
 <p><strong><em>Enya</em></strong> is the self-titled debut studio album by Irish singer and composer Enya, released on 9 February 1987 by BBC Records in the UK and by Atlantic Records in the US. It features music written and recorded for the soundtrack of the 1987 BBC documentary television series <a href="/the-celts-documentary/"><em>The Celts</em></a>. After her worldwide success, the album was remastered and reissued in November 1992 under the title <em><a href="/the-celts/">The Celts</a></em> by Warner Music.</p>
 
@@ -50,7 +46,29 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 
 <h2>Commissioning and Background</h2>
 
-<p>In 1985, producer Tony McAuley invited Enya to submit a single song for an upcoming BBC2 documentary series about Celtic history and culture. Her submission, "March of the Celts", impressed series director David Richardson, who commissioned her to compose the soundtrack for the entire six-part production.</p>
+<p>In 1985, producer Tony McAuley invited Enya to submit a single song for an upcoming BBC2 documentary series about Celtic history and culture. Her submission, "March of the Celts", impressed series director David Richardson, who commissioned her to compose the soundtrack for the entire six-part production. The first plan was to have a different composer for each episode.</p>
+
+<h2 id="tracks">Track list</h2>
+
+<ol>
+<li><a href="/the-celts/#The_Celts">The Celts</a> (Irish, 2:56)</li>
+<li><a href="/the-celts/#Aldebaran">Aldebaran</a> (Irish, 3:05)</li>
+<li><a href="/the-celts/#I_Want_Tomorrow">I Want Tomorrow</a> (English, 4:03)</li>
+<li><a href="/the-celts/#March_Of_The_Celts">March of the Celts</a> (Irish, 3:15)</li>
+<li><a href="/the-celts/#Deireadh_An_Tuath">Deireadh an Tuath</a> (Irish, 1:42)</li>
+<li><a href="/the-celts/#The_Sun_In_The_Stream">The Sun in the Stream</a> (instrumental, 2:57)</li>
+<li><a href="/the-celts/#To_Go_Beyond_I">To Go Beyond (I)</a> (instrumental, 1:19)</li>
+<li><a href="/the-celts/#Fairy_Tale">Fairytale</a> (instrumental, 3:02)</li>
+<li><a href="/the-celts/#Epona">Epona</a> (instrumental, 1:36)</li>
+<li><a href="/the-celts/#Triad_St._Patrick">Triad: St. Patrick, Cú Chulainn, Oisin</a> (Irish, 4:23)</li>
+<li><a href="/the-celts/#Portrait">Portrait</a> (instrumental, 1:23)</li>
+<li><a href="/the-celts/#Boadicea">Boadicea</a> (instrumental, 3:30)</li>
+<li><a href="/the-celts/#Bard_Dance">Bard Dance</a> (instrumental, 1:23)</li>
+<li><a href="/the-celts/#Dan_Y_Dwr">Dan y Dŵr</a> (Welsh, 1:41)</li>
+<li><a href="/the-celts/#To_Go_Beyond_II">To Go Beyond (II)</a> (instrumental, 2:58)</li>
+</ol>
+
+<p>Each title leads to the lyrics or the track on <a href="/the-celts/"><em>The Celts</em></a> page, which also has the <a href="/the-celts/#videos">videos</a> and the <a href="/the-celts/#linernotes">liner notes</a>.</p>
 
 <h2>Recording Sessions and Production</h2>
 
@@ -62,20 +80,27 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 
 <ul>
 <li><strong>BBC Records Edition</strong>: The original UK release featured a sleeve designed with a prominent white border around a photo of Enya.</li>
-<li><strong>Atlantic Records Edition</strong>: The North American release was issued with a black-bordered cover.</li>
-<li><strong>Content Parity</strong>: The musical contents of both physical versions are completely identical.</li>
+<li><strong>Atlantic Records Edition</strong>: The North American release was issued with a black-bordered cover. Atlantic also labelled it as new age on the disc, which Nicky Ryan later called "a cowardly thing to do".</li>
 </ul>
+
+<p>The track list is the same in both. The wolves on the cover with Enya are stuffed.</p>
+
+<h2>Reception and the contract with Warner</h2>
+
+<p>The album reached number 8 in Ireland, but spent only four weeks on the UK chart, with a peak of number 69 in June 1987. In November, the Australian newspaper <em>The Age</em> compared it to the music of <a href="/enya-clannad/">Clannad</a> and wondered whether it was New Age or "perhaps New Folk".</p>
+
+<p>Its most important listener was Rob Dickins, the chairman of Warner Music UK. He signed Enya, and the result was <a href="/watermark/"><em>Watermark</em></a> (1988).</p>
 
 <h2>1992 Reissue: <em>The Celts</em></h2>
 
-<p>When Warner Music reissued the remastered album under the title <em><a href="/the-celts/">The Celts</a></em> in 1992, the record achieved new commercial success, peaking at number 10 on the UK Albums Chart. On this edition, the original 1:23 track "Portrait" was replaced with a longer 3:12 track titled "Portrait (Out of the Blue)" featuring altered instrumentation. As a result of this modification, the original 1987 pressing of <em>Enya</em> is no longer manufactured.</p>
+<p>When Warner Music reissued the remastered album under the title <em><a href="/the-celts/">The Celts</a></em> in 1992, the record achieved new commercial success, peaking at number 10 on the UK Albums Chart. On this edition, the original 1:23 track "Portrait" was replaced with a longer version (3:12), "Portrait (Out of the Blue)". The short one is only on the editions titled <em>Enya</em>.</p>
 
 <h2>Singles and Unreleased Tracks</h2>
 
 <p>Because the debut album includes only 39 minutes of music from the original sessions, several tracks were issued separately over time:</p>
 
 <ul>
-<li><strong>"I Want Tomorrow"</strong>: Released on 9 March 1987 as Enya's debut solo single on 7-inch vinyl and CD formats.</li>
+<li><strong>"I Want Tomorrow"</strong>: Released on 9 March 1987 as Enya's debut solo single on 7-inch vinyl and CD formats, with "The Celts" as the B-side.</li>
 <li><strong>"The Celts"</strong>: Issued in November 1992 to promote the remastered reissue, peaking at number 29 on the UK Singles Chart.</li>
 <li><strong>"Eclipse"</strong>: Featured as a B-side in 1992, created by playing the track "Deireadh An Tuath" in reverse.</li>
 <li><strong>"Spaghetti Western Theme"</strong>: An unreleased piece in the style of Hugo Montenegro, included on the 2005 "Amarantine" CD single in memory of Tony McAuley.</li>
@@ -86,25 +111,19 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 <p>The instrumental track "Boadicea" became one of the most sampled melodies in contemporary music history:</p>
 
 <ul>
-<li><strong>The Fugees (1996)</strong>: Sampled the melody for "Ready or Not" on <em>The Score</em>. Enya planned legal action for unauthorised use but settled out of court, adding credit stickers to album copies.</li>
-<li><strong>Mario Winans (2004)</strong>: Sampled the song for "I Don't Wanna Know". Producer P. Diddy awarded Enya 60% royalties and co-featured credit, taking the song to number 2 on the Billboard Hot R&amp;B/Hip-Hop chart.</li>
+<li><strong>The Fugees (1996)</strong>: Sampled the melody for "Ready or Not" on <em>The Score</em>. Enya planned legal action for unauthorised use but settled out of court, and a sticker crediting her was added to copies of the album.</li>
+<li><strong>Mario Winans (2004)</strong>: Sampled the song for "I Don't Wanna Know". Producer P. Diddy awarded Enya 60% royalties and co-featured credit, and the song reached number 1 in the UK and number 2 on the Billboard Hot 100.</li>
 <li><strong>The Pirates (2004)</strong>: Sampled the track for the answer song "You Should Really Know", peaking at number 8 on the UK Singles Chart.</li>
-<li><strong>Metro Boomin, The Weeknd &amp; 21 Savage (2022)</strong>: Heavily featured the sample on their chart-topping collaboration "Creepin'".</li>
+<li><strong>Metro Boomin, The Weeknd &amp; 21 Savage (2022)</strong>: Heavily featured the sample on their hit "Creepin'".</li>
 </ul>
 
 <h2>Film and Media Soundtracks</h2>
 
-<p>Music from <em>The Celts</em> soundtrack was later adapted for several independent film and media productions.</p>
-
-<p>Instrumental compositions were reused for the soundtrack of the video production <em>The Memory of Earth</em>, produced by David Bickley. In addition, the song "Boadicea" was featured on the soundtrack for the 1992 film <em>Sleepwalkers</em>, while "Epona" appeared in the 1991 movie <em>L.A. Story</em>.</p>
-
-<p>Single: <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a> (1987)</p>
-
-<p><a href="/the-celts/#lyrics">Lyrics</a>, <a href="/the-celts/#videos">videos list</a> and <a href="/the-celts/#linernotes">liner notes</a> in <em><a href="/the-celts/">The Celts</a></em> album page.</p>
+<p>David Bickley reused music from the album in his documentary <em>The Memory of Earth</em>. "Epona" is in the film <em>L.A. Story</em> (1991), and "Boadicea" is in <em>Sleepwalkers</em> (1992) and on the soundtrack of <em>The Crow</em> (2024). See <a href="/enya-songs-albums/#esoundtrack">more films and series with Enya songs</a>.</p>
 
 <h2 id="charts">Charts</h2>
 
-<div class="table-wrapper" tabindex="0" role="region" aria-label="The Celts album tracklist">
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya: album chart positions">
 <table style="width: 100%;" class="wikitable" border="0" cellpadding="0" cellspacing="0">
 
 <tbody><tr>
@@ -114,18 +133,28 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 </tr>
 <tr>
 <td>1987</td>
-<td>Official Album Chart (UK)</td>
+<td>Official Albums Chart (UK)</td>
 <td>69</td>
 </tr>
 <tr>
-<td>1990</td>
-<td>Top New Age Albums (US)</td>
-<td>14</td>
+<td>1987</td>
+<td>Irish Albums Chart</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1989</td>
+<td>New Zealand Albums Chart</td>
+<td>15</td>
 </tr>
 <tr>
 <td>1992</td>
-<td>Official Album Chart (UK)</td>
+<td>Official Albums Chart (UK), as <em>The Celts</em></td>
 <td>10</td>
+</tr>
+<tr>
+<td>1993</td>
+<td>Top New Age Albums (US)</td>
+<td>14</td>
 </tr>
 </tbody></table>
 </div>

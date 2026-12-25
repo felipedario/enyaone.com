@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's \"Only Time\", \"Orinoco Flow\", \"May It Be\" live performance video";
-const description = "Watch Enya sing \"Only Time\", \"Orinoco Flow\" and \"May It Be\" with live vocals in a compilation of her television and awards show performances.";
+const title = "Enya singing live: \"Only Time\", \"May It Be\" | Enya One";
+const description = "Watch Enya sing \"Only Time\", \"Orinoco Flow\" and \"May It Be\" live in a 31-minute compilation. Plus a list of her live performances and why she never toured.";
 const canonical = "https://www.enyaone.com/enya-live-video/";
 const ogImage = videoThumbnail("/enya-live-video/");
 const bodyClass = "";
@@ -14,8 +14,7 @@ const schemaJson = videoSchema("/enya-live-video/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Enya's "Only Time", "Orinoco Flow", "May It Be" <br /><small>100% live vocal performance compilation</small></h1>
-
+<h1>Enya singing live <small>"Only Time", "Orinoco Flow", "May It Be" and more</small></h1>
 
 <div id="video-screen">
 
@@ -23,14 +22,46 @@ const schemaJson = videoSchema("/enya-live-video/", title, description);
 
 </div>
 
-<h2>About</h2>
-<p>This is a compilation of various 100% live performances by Enya, including "Only Time", "Orinoco Flow", and "May It Be". <a href="https://www.youtube.com/watch?v=LOEkvRTRT_A&t=201s">Click here if the player above doesn't work</a> Since Enya famously creates complex vocal arrangements, in which her voice is layered hundreds of times, replicating those songs on stage wouldn't really have been possible when she started in 1988. That's why she mostly lip-synced in performances and never toured.</p>
+<h2>About the video</h2>
 
-<p>"But now it is very, very possible. You see wonderful concerts. There are orchestras there, choirs there, so it's a different time", <a href="https://www.bbc.com/news/entertainment-arts-34614590">she told the BBC</a>.</p>
+<p>This 31-minute compilation, made by a fan, brings together performances in which Enya sings live. It includes <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>, <a href="/watermark/#Orinoco_Flow">"Orinoco Flow"</a> and <a href="/enya-other/#May_It_Be">"May It Be"</a>. At about 13 minutes there is a rarity: "Mhórag 's na Horo Gheallaidh", a song in Scottish Gaelic, from her time in <a href="/enya-clannad/">Clannad</a>.</p>
 
-<p>Enya is one of the most successful singers of all time, selling more than 80 million records worldwide. Yet she has never played a solo concert, and tends to disappear for years between albums.</p>
+<p>If the player does not work, <a href="https://www.youtube.com/watch?v=LOEkvRTRT_A" rel="noopener">watch it on YouTube</a>.</p>
+
+<h2>Can Enya sing live?</h2>
+
+<p>Yes, although she rarely does. On her records, her voice is layered up to hundreds of times, and one singer cannot reproduce that on a stage. For this reason most of her television appearances were mimed or sung over a recorded track.</p>
+
+<p>The fan site Enya.sk keeps a list of her appearances up to 2009. These are the ones that it marks as live:</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya's live performances">
+<table style="width: 100%;" class="wikitable">
+<thead><tr><th scope="col">Date</th><th scope="col">Song</th><th scope="col">Where</th></tr></thead>
+<tbody>
+<tr><td>19 December 2008</td><td>"White Is in the Winter Night"</td><td><em>Live! with Regis and Kelly</em>, US</td></tr>
+<tr><td>11 March 2006</td><td>"Amarantine"</td><td><em>The Saturday Early Show</em>, US</td></tr>
+<tr><td>26 January 2006</td><td>"Amarantine"</td><td><em>Live! with Regis and Kelly</em>, US</td></tr>
+<tr><td>4 December 2005</td><td>"Amarantine"</td><td><em>Top of the Pops</em>, UK</td></tr>
+<tr><td>13 July 2005</td><td>"Pie Jesu", "Close to You" and "Alleluia"</td><td>Earagail Arts Festival, Ireland, with her sisters</td></tr>
+<tr><td>24 March 2002</td><td>"May It Be"</td><td>Academy Awards, US</td></tr>
+<tr><td>6 March 2002</td><td>"May It Be"</td><td>World Music Awards, Monaco</td></tr>
+<tr><td>23 January 2002</td><td>"May It Be"</td><td><em>Larry King Live</em>, US</td></tr>
+<tr><td>17 January 2002</td><td>"May It Be"</td><td><em>The Tonight Show with Jay Leno</em>, US</td></tr>
+<tr><td>8 November 2001</td><td>"Only Time"</td><td><em>Larry King Live</em>, US</td></tr>
+<tr><td>12 February 2001</td><td>"Only Time"</td><td><em>The Tonight Show with Jay Leno</em>, US</td></tr>
+<tr><td>1989</td><td>"Orinoco Flow"</td><td>French television</td></tr>
+<tr><td>13 February 1982</td><td>"Dúlamán" and "Mhórag 's na Horo Gheallaidh"</td><td>Celtic folk festival, Netherlands, with <a href="/enya-clannad/">Clannad</a></td></tr>
+</tbody></table>
+</div>
+
+<h2>Why has Enya never toured?</h2>
+
+<p>She has sold more than 80 million albums without a single concert tour. In 2015 she <a href="https://www.bbc.com/news/entertainment-arts-34614590" rel="noopener">told the BBC</a> that there were two reasons. In 1988, reproducing her songs on stage "wouldn't really have been possible". And her contract gave her two to three years between albums, so the label feared that a tour would make the gap even longer.</p>
+
+<p>"But now it is very, very possible", she added. "There are orchestras there, choirs there, so it's a different time." She was not sure, however, that she would do it.</p>
+
+<p>She did sing solo on a concert stage at least once, before she was famous: on 23 September 1983, at the National Stadium in Dublin, for the RTÉ programme <em>Festival Folk</em>. Read more in <a href="/enya-biography/#live">her biography</a>.</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
-
 
 </Layout>
