@@ -1,0 +1,87 @@
+---
+// Pergunta que abre e fecha. Os links para o id (#husband) já mostram a resposta aberta.
+interface Props {
+	id: string;
+	question: string;
+}
+
+const { id, question } = Astro.props;
+---
+
+<details class="question" id={id}>
+	<summary><h3>{question}</h3></summary>
+	<div class="answer"><slot /></div>
+</details>
+
+<style>
+	.question {
+		border-bottom: 1px solid var(--border-color);
+		scroll-margin-top: 1rem;
+	}
+
+	summary {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		min-height: 52px;
+		padding: 0.5rem 0;
+		color: var(--link-color);
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	summary:hover {
+		color: var(--link-hover);
+	}
+
+	summary h3 {
+		flex: 1;
+		margin: 0;
+		color: inherit;
+	}
+
+	summary::after {
+		content: "";
+		width: 0.55em;
+		height: 0.55em;
+		margin: 0 0.4em 0.25em 0;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		transform: rotate(45deg);
+	}
+
+	.question[open] summary::after {
+		margin-bottom: -0.25em;
+		transform: rotate(-135deg);
+	}
+
+	.answer {
+		padding: 0.25rem 0 0.5rem;
+	}
+</style>
+
+<script>
+	const open = (id: string) => {
+		const target = document.getElementById(id);
+		if (target instanceof HTMLDetailsElement) target.open = true;
+	};
+	const openTarget = () => open(location.hash.slice(1));
+
+	openTarget();
+	window.addEventListener('hashchange', openTarget);
+	// Clicar de novo no mesmo link não muda o endereço, mas também deve abrir a resposta.
+	document.addEventListener('click', (event) => {
+		const link = (event.target as Element).closest('a[href^="#"]');
+		if (link) open(link.getAttribute('href')!.slice(1));
+	});
+
+	document.querySelectorAll<HTMLDetailsElement>('details.question').forEach((details) =>
+		details.addEventListener('toggle', () => {
+			if (details.open) document.dispatchEvent(new CustomEvent('track', { detail: ['faq_open', { question: details.id }] }));
+		}),
+	);
+</script>

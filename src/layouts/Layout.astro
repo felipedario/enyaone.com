@@ -65,10 +65,9 @@ const {
 
 const currentYear = new Date().getFullYear();
 
-// O índice é montado no build, sem JavaScript. Na biografia ele já está no começo do texto;
-// na lista de músicas, a busca vem primeiro.
+// O índice é montado no build, sem JavaScript. Na lista de músicas, a busca vem primeiro.
 const { html, toc } = buildToc(await Astro.slots.render('default'));
-const inlineToc = toc.length > 0 && !['/enya-biography/', '/all-enya-songs/'].includes(Astro.url.pathname.replace(/\/?$/, '/'));
+const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/all-enya-songs/';
 const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
 
 const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];

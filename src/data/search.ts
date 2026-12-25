@@ -13,6 +13,10 @@ export interface SearchItem {
 const articles: [string, string, string][] = [
 	['Enya biography', '/enya-biography/', 'life family age birthday parents childhood real name Eithne awards Grammy trivia favourites'],
 	['Frequently asked questions about Enya', '/enya-biography/#faq', 'FAQ married husband children net worth castle Manderley Killiney cats tour concerts alive address religion'],
+	['Is Enya married? Does she have children?', '/enya-biography/#husband', 'husband boyfriend wife kids single'],
+	["Enya's net worth", '/enya-biography/#net_worth', 'rich fortune money millionaire'],
+	["Enya's castle", '/enya-biography/#Manderley_Castle', 'Manderley Killiney house home cats address where does she live'],
+	["Why doesn't Enya tour?", '/enya-biography/#tour', 'concerts concert tours tickets live shows'],
 	["Clannad, Enya's family band", '/enya-clannad/', 'Moya Brennan Máire Ciarán Pól Noel Pádraig Duggan Gweedore Leo\'s Tavern'],
 	['Roma and Nicky Ryan', '/roma-ryan-nicky/', 'lyricist producer Loxian Aigle collaborators'],
 	['Quotes by and about Enya', '/enya-quotes/', 'interviews'],
