@@ -1,6 +1,5 @@
 ---
 import { Image } from 'astro:assets';
-import awc from '../assets/awc.jpg';
 import ecs from '../assets/ecs.jpg';
 import frogprince from '../assets/frogprince.jpg';
 import tt from '../assets/tt.jpg';
@@ -9,7 +8,7 @@ import vbe from '../assets/vbe.jpg';
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
 
-const title = "Movie soundtracks by Enya and more (\"May It Be\", \"Aníron\")";
+const title = "Other Enya songs: \"May It Be\", \"Aníron\", B-sides | Enya One";
 const description = "Enya songs outside her studio albums: \"May It Be\", \"Aníron\", Christmas songs, B-sides and The Frog Prince soundtrack, with lyrics and translations.";
 const canonical = "https://www.enyaone.com/enya-other/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
@@ -36,16 +35,18 @@ const schemaJson = pageSchema("/enya-other/", title, description);
 	</ol>
     </nav>
 
-<h1>Other songs by Enya</h1>
+<h1>Other songs by Enya: soundtracks, B-sides and Christmas songs</h1>
 
 <a class="new-amazon-album-link" href="https://amzn.to/3SU09Xt" rel="nofollow sponsored noopener" target="_blank">
     <Image loading="eager" fetchpriority="high" src={vbe} alt="All Enya songs: Complete list for listening and download" width="300" height="300" /></a>
 
 <p>Here are all <strong>songs released by Enya</strong> that are not included in her standard studio albums. This collection spans non-album singles, B-sides, soundtrack contributions, and rare extended plays. While the vast majority of her catalogue appears on her main studio releases, these rare tracks offer a deeper look into her musical career. Most were issued across various physical single releases and compilation sets.</p>
 
-<p>Exclusive B-side tracks such as "Eclipse", "I May Not Awaken", "Morning Glory", and "Isobella" demonstrate Enya's distinct arrangement style outside her primary LPs.</p>
+<p>Exclusive B-side tracks such as "Eclipse", "I May Not Awaken", "Morning Glory", and "Isobella" demonstrate Enya's distinct arrangement style outside her primary LPs. See the <a href="#b_sides">list of B-sides and where to find them</a>.</p>
 
-<h2>Holiday Releases and Christmas EPs</h2>
+<h2 id="Holiday_Releases">Holiday Releases and Christmas EPs</h2>
+
+<p>Enya's first Christmas recording was <a href="#Oiche_Chiun">"Oíche Chiúin"</a>, "Silent Night" in Irish, a B-side of "Evening Falls..." in 1988. It returned on <em>The Christmas EP</em>, released in Canada in November 1994, and on the charity album <em>A Very Special Christmas 3</em> (1997), in aid of the Special Olympics.</p>
 
 <p>The <em>Sounds of the Season: The Enya Collection</em> EP was released on 10 October 2006 in partnership with NBC. It was sold exclusively in Target stores across the United States through Rhino Custom Products.</p>
 
@@ -57,11 +58,11 @@ const schemaJson = pageSchema("/enya-other/", title, description);
     <li><a href="#Christmas_Secrets">"Christmas Secrets"</a></li>
 </ul>
 
-<p>The collection also included <a href="/enya-amarantine/#Amid_the_falling_snow">"Amid the Falling Snow"</a> from <a href="/enya-amarantine/"><em>Amarantine</em></a> and <a href="#Oiche_Chiun">"Oíche Chiúin"</a> ("Silent Night" in Gaelic). The latter previously appeared as a B-side on the <a href="/a-day-without-rain/#Only_Time">"Only Time"</a> single. To promote the release, Enya performed "The Magic of the Night" and "It's in the Rain" live on the <em>Christmas in Rockefeller Centre</em> television broadcast on 29 November 2006.</p>
+<p>The collection also included <a href="/enya-amarantine/#Amid_the_falling_snow">"Amid the Falling Snow"</a> from <a href="/enya-amarantine/"><em>Amarantine</em></a> and <a href="#Oiche_Chiun">"Oíche Chiúin"</a> ("Silent Night" in Gaelic). The latter had also been a B-side of <a href="/a-day-without-rain/#Only_Time">"Only Time"</a>. To promote the release, Enya performed "The Magic of the Night" and "It's in the Rain" on the <em>Christmas in Rockefeller Center</em> television broadcast on 29 November 2006.</p>
 
 <p>In Canada, Warner Bros. released a condensed four-track version titled <em>Christmas Secrets EP</em> on 28 November 2006. In other international territories, these four holiday tracks were bundled with her sixth studio album under the title <a href="/enya-amarantine/"><em>Amarantine: Special Christmas Edition</em></a> on 21 November 2006.</p>
 
-<p>These seasonal sessions were originally intended to build toward a full-length holiday project. That recording concept later evolved into her 2008 winter-themed studio album <em>And Winter Came...</em>.</p>
+<p>These seasonal sessions were originally intended to build toward a full-length holiday project. That recording concept later evolved into her 2008 winter-themed studio album <a href="/and-winter-came/"><em>And Winter Came...</em></a>.</p>
 
 <a class="new-amazon-album-link" href="https://amzn.to/2LtIUcC" rel="nofollow sponsored noopener" target="_blank"><Image src={ecs} alt="Christmas Secrets album cover" width="300" height="300" /></a>
 
@@ -71,17 +72,29 @@ const schemaJson = pageSchema("/enya-other/", title, description);
 
 <p>Enya has also written and recorded featured music for major motion pictures. Key soundtrack releases include <a href="#May_It_Be">"May It Be"</a> and "Aníron" for <em>The Lord of the Rings: The Fellowship of the Ring</em>, as well as her early work on <a href="#The_Frog_Prince">"The Frog Prince"</a>. Her discography also includes alternate edits and single mixes created for radio airplay. Notable variations include <a href="#Book_Of_Days_English_Lyric">"Book of Days" (English lyrics)</a> and <a href="#Storms_In_Africa_Part_II">"Storms in Africa Part II"</a>.</p>
 
-<p>The original Gaelic version of "Book of Days" appeared on 1991 pressings of <em>Shepherd Moons</em>. It was re-recorded with English lyrics in 1992 for the feature film <em>Far and Away</em> and substituted on subsequent album reissues. Other unique releases include "Miraculum", a 50th-anniversary track released digitally on Amazon and iTunes, alongside rare promotional versions like "Wild Child (Vocal Up)" and "Someone Said Goodbye (Remix)".</p>
+<p>The original Gaelic version of "Book of Days" appeared on 1991 pressings of <em>Shepherd Moons</em>. It was re-recorded with English lyrics in 1992 for the feature film <em>Far and Away</em> and substituted on subsequent album reissues. Other unique releases include "Miraculum", which celebrates 20 years of <a href="/watermark/"><em>Watermark</em></a> and was released digitally on Amazon and iTunes, alongside rare promotional versions like "Wild Child (Vocal Up)" and "Someone Said Goodbye (Remix)".</p>
+
+<h3>"May It Be" and "Aníron"</h3>
+
+<p>Peter Jackson, on the suggestion of composer Howard Shore, invited Enya to write for <a href="/the-lord-of-the-rings/"><em>The Lord of the Rings</em></a>. After seeing an early cut of the film in New Zealand, she wrote both songs with <a href="/roma-ryan-nicky/">Nicky and Roma Ryan</a>. She recorded her vocals for "May It Be" at Aigle Studio, and Shore conducted the London Philharmonic Orchestra and the London Voices in London.</p>
+
+<p>Roma studied Tolkien's languages to write the words. "May It Be" is in English and Quenya: <em>Mornië utúlië</em> means "Darkness has come" and <em>Mornië alantië</em>, "Darkness has fallen". "Aníron" is entirely in Sindarin.</p>
+
+<p><a href="/video-may-it-be/">"May It Be"</a> was nominated for an Oscar, a Golden Globe and a Grammy, and won the Critics' Choice award for best song. The single, released in Europe on 10 December 2001 and in the UK on 21 January 2002, entered the German chart at number one.</p>
+
+<h3><em>Calmi Cuori Appassionati</em></h3>
+
+<p>This Japanese film (2001) used Enya songs throughout, with <a href="/video-wild-child/">"Wild Child"</a> as its main theme. The soundtrack album includes two B-sides, "The Promise" and "Song of the Sandman (Lullaby)", and sold over a million copies in Japan.</p>
 
 <h2>Misattributions and Common Misconceptions</h2>
 
 <p>Is this really an Enya song? Numerous ambient and Celtic songs on the internet are mistakenly attributed to Enya. Popular misattributed tracks include "Harry's Game" by <a href="/enya-clannad/">Clannad</a> and "Adiemus" by Karl Jenkins. Neither track features Enya's involvement. Listeners also frequently assume Enya performed on the soundtrack scores for <em>Gladiator</em> or <em>Titanic</em>. Those film scores were composed by Hans Zimmer and James Horner, respectively.</p>
 
-<p>Furthermore, Enya has never recorded vocal duets or rap collaborations. Popular hip-hop songs like "Ready or Not" by The Fugees and "I Don't Wanna Know" by Mario Winans simply sample her 1987 instrumental track "Boadicea". <a href="#wrong">See the full list of songs wrongly attributed to Enya below.</a></p>
+<p>Enya did not record new vocals for hip-hop songs either. "Ready or Not" by the Fugees (1996), "I Don't Wanna Know" by Mario Winans (2004) and "Creepin'" by Metro Boomin, The Weeknd and 21 Savage (2022) sample her 1987 track <a href="/the-celts/#Boadicea">"Boadicea"</a>. That is why she is credited on some of them. <a href="#wrong">See the full list of songs wrongly attributed to Enya below.</a></p>
 
 <h2>Album releases before "Enya", 1987</h2>
 
-<h3><em>Touch Travel,</em> 1984</h3>
+<h3 id="touch_travel"><em>Touch Travel,</em> 1984</h3>
 
 <Image src={tt} alt="Touch Travel compilation cover" class="new-amazon-album-link" width="300" height="300" />
 
@@ -91,7 +104,7 @@ const schemaJson = pageSchema("/enya-other/", title, description);
     <li><strong>"Miss Clare Remembers"</strong> (2:02, an early instrumental version)</li>
 </ul>
 
-<p>Both tracks were produced by Nicky Ryan and recorded at Windmill Lane Studios in Dublin in 1983. Approximately 5,000 cassette copies of this compilation were printed. Enya later re-recorded and expanded "Miss Clare Remembers" for her 1988 breakthrough album <a href="/watermark/"><em>Watermark</em></a>.</p>
+<p>Both tracks were produced by Nicky Ryan and recorded at Windmill Lane Studios in Dublin in 1983. Only a few thousand cassettes were made. Sources disagree on whether there were 4,000 or 5,000. "An Ghaoth ón Ghrian" has never been reissued. Enya later re-recorded and expanded "Miss Clare Remembers" for her 1988 breakthrough album <a href="/watermark/"><em>Watermark</em></a>.</p>
 
 <h3 id="frogprince"><em>The Frog Prince</em> soundtrack, 1985</h3>
 
@@ -99,9 +112,9 @@ const schemaJson = pageSchema("/enya-other/", title, description);
 
 
 
-<p>The commission for <em>The Frog Prince</em> soundtrack was secured through manager and lyricist Roma Ryan. Film producer David Puttnam was searching for a composer for the romantic comedy film. Roma Ryan sent demo tapes to the British producer, who commissioned Enya after listening to her melodies.</p>
+<p>The commission for <em>The Frog Prince</em> soundtrack was secured through lyricist Roma Ryan. Film producer David Puttnam was searching for a composer for the romantic comedy film. Roma Ryan sent demo tapes to the British producer, who commissioned Enya after listening to her melodies.</p>
 
-<p>The soundtrack features compositions by the Irish artist alongside pieces by other performers. While Enya composed nine instrumental themes for the movie, film editor Jim Clark noted that she found writing directly to picture challenging. Arranger Richard Myhill produced and orchestrated her instrumental compositions for the film, along with four jazz standards performed by Jazz Club.</p>
+<p>The soundtrack features compositions by the Irish artist alongside pieces by other performers. While Enya composed nine instrumental themes for the movie, film editor Jim Clark noted that she found writing directly to picture challenging. Arranger Richard Myhill produced and orchestrated her instrumental compositions for the film, along with four jazz standards performed by Jazz Club. Those four, such as "Sweet Georgia Brown", are sometimes credited to Enya online by mistake.</p>
 
 <p>Enya performed lead vocals on two original vocal tracks on the album:</p>
 <ul>
@@ -111,10 +124,41 @@ const schemaJson = pageSchema("/enya-other/", title, description);
 
 <p>The soundtrack album also featured the track "Les Flon-Flons Du Bal" by Édith Piaf. Released in October 1985 on LP and cassette for Island Visual Arts, the record marked the first commercial release to credit her under the phonetic spelling "Enya". The soundtrack was reissued on CD format in 1995 by Spectrum Music, followed by a second CD reissue in 1999 under the same label.</p>
 
-<p>In the CD booklet, a short biography summarises Enya's early career:</p>
+<p>The film, written and directed by Brian Gilbert, follows an English student in Paris in the early 1960s. In the United States it was called <em>French Lesson</em>. The two songs that Enya sings are on the album but not in the film. She later said that the work was a good career move but a disappointing one, because "we weren't part of it at the end".</p>
 
-<p>"At the age of eighteen, Enya (Eithne Ní Bhraonáin) joined Clannad's group, immediately his family. With them he recorded two albums going on tour in Europe for two years. Later he decided to devote his time to his own music. This album sees its first foray into the world of film music. It is a source of pride for Enya that David Puttnam has chosen his music for this project."</p>
+<p>The CD booklet has a short biography. It says that Enya joined Clannad at 18, recorded two albums and toured Europe with them, and then left to work on her own music. It adds that she was proud that David Puttnam had chosen her.</p>
 
+
+<h2 id="b_sides">Enya's B-sides and where to find them</h2>
+
+<p>These songs and instrumentals came out on singles, not on the standard studio albums. Several appeared on more than one single: the table shows a well-known one.</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Enya's B-sides and where to find them">
+<table>
+<thead><tr><th scope="col">Title</th><th scope="col">Single</th><th scope="col">Also on</th><th scope="col" style="min-width: 13em">Good to know</th></tr></thead>
+<tbody>
+<tr><td>As Baile <em>(vocalise)</em></td><td>Book of Days (1992)</td><td><em>The Christmas EP</em></td><td>The first version of <a href="/watermark/#Exile">"Exile"</a>, without words. The title is Irish for "Away from Home".</td></tr>
+<tr><td>The Comb of the Winds <em>(instrumental)</em></td><td>Amarantine (2005)</td><td>–</td><td>Shares its name with Eduardo Chillida's sculptures by the sea in San Sebastián, Spain.</td></tr>
+<tr><td><a href="#eclipse">Eclipse</a></td><td>On My Way Home (1996)</td><td><em>A Box of Dreams</em>, <em>Only Time: The Collection</em></td><td><a href="/the-celts/#Deireadh_An_Tuath">"Deireadh An Tuath"</a> played backwards.</td></tr>
+<tr><td><a href="#I_May_Not_Awaken">I May Not Awaken</a></td><td>On My Way Home (1996)</td><td>–</td><td>–</td></tr>
+<tr><td><a href="/a-day-without-rain/#Isobella">Isobella</a></td><td>May It Be (2001)</td><td><em>A Day Without Rain</em> (Japan), <em>Only Time: The Collection</em></td><td>–</td></tr>
+<tr><td>Midnight Blue <em>(instrumental)</em></td><td>Wild Child (2001)</td><td>–</td><td>Became <a href="/and-winter-came/">"And Winter Came..."</a> and <a href="/and-winter-came/#SAMB">"Stars and Midnight Blue"</a> in 2008.</td></tr>
+<tr><td>Morning Glory <em>(instrumental)</em></td><td>Evening Falls... (1988)</td><td><em>6 Tracks</em>, <em>A Box of Dreams</em></td><td>–</td></tr>
+<tr><td><a href="#Oiche_Chiun">Oíche Chiúin</a></td><td>Evening Falls... (1988)</td><td><em>The Christmas EP</em>, <em>Only Time: The Collection</em></td><td>Recorded again as a chorale for <a href="/and-winter-came/#OCC"><em>And Winter Came...</em></a></td></tr>
+<tr><td>Oriel Window <em>(instrumental)</em></td><td>Anywhere Is (1995)</td><td><em>A Box of Dreams</em></td><td>–</td></tr>
+<tr><td>The Promise <em>(instrumental)</em></td><td>Only Time (2000)</td><td><em>Themes from Calmi Cuori Appassionati</em></td><td>–</td></tr>
+<tr><td><a href="#S_Fagaim_Mo_Bhaile">'S Fágaim Mo Bhaile</a></td><td>How Can I Keep from Singing? (1991)</td><td><em>The Christmas EP</em></td><td>The title is Irish for "And I Leave My Home".</td></tr>
+<tr><td>Smaoitím...</td><td>Orinoco Flow (1988)</td><td><em>6 Tracks</em></td><td>The first version of <a href="/shepherd-moons/#Smaointe...">"Smaointe..."</a></td></tr>
+<tr><td><a href="#SOTS">Song of the Sandman (Lullaby)</a></td><td>Wild Child (2001)</td><td><em>Calmi Cuori Appassionati</em>, <em>Only Time: The Collection</em></td><td>–</td></tr>
+<tr><td>The Spaghetti Western Theme from The Celts <em>(instrumental)</em></td><td>Amarantine (2005)</td><td>–</td><td>One of the pastiches written for the <a href="/the-celts-documentary/">BBC series</a>.</td></tr>
+<tr><td>Willows on the Water <em>(instrumental)</em></td><td>Only If... (1997)</td><td><em>A Box of Dreams</em>, <em>Only Time: The Collection</em></td><td>In the Greek myth quoted by Roma Ryan, the nymph Aigle becomes a willow. Aigle is also the name of the trio's company.</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The hardest to find are the promotional versions: "Only If You Want To", an early "Only If..." without the French words, on a Japanese promo disc, and the American promos "Wild Child (Vocal Up)" and "Someone Said Goodbye (Remix)".</p>
+
+<p>Some of the 72 minutes of music for <em>The Celts</em> never came out on CD either. It can be heard only in the documentary.</p>
 
 <h2 id="lyrics">Lyrics list</h2>
 
@@ -480,7 +524,7 @@ Whom shall I tell my secrets to?<br />
 <br />
 
 
-<div class="btt"><a href="/enya-other/#">Back
+<div class="btt"><a href="#">Back
 to top</a> | <a href="/enya-other/#lyrics">Lyrics
 list</a></div>
 
@@ -600,7 +644,7 @@ It's the magic of the night<br />
 <br />
 
 
-<div class="btt"><a href="/enya-other/#">Back
+<div class="btt"><a href="#">Back
 to top</a> | <a href="/enya-other/#lyrics">Lyrics
 list</a></div>
 
@@ -649,7 +693,7 @@ And a happy new year<br />
 <br />
 
 
-<div class="btt"><a href="/enya-other/#">Back
+<div class="btt"><a href="#">Back
 to top</a> | <a href="/enya-other/#lyrics">Lyrics
 list</a></div>
 
@@ -1243,7 +1287,7 @@ A promise lives within you now<br />
 
 
 <p>From the soundtrack of <a href="/the-lord-of-the-rings/"><em>The Lord of the
-Rings: The Fellowship of the Ring</em></a>. The lyrics in italics are not included in the version feaured on the soundrack.</p>
+Rings: The Fellowship of the Ring</em></a>. The lyrics in italics are not included in the version featured on the soundtrack.</p>
 
 
 <em>

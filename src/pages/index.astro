@@ -6,7 +6,7 @@ import Layout from "../layouts/Layout.astro";
 import { homeSchema } from "../lib/schema";
 import { Image } from "astro:assets";
 
-const title = "Enya songs, albums, biography, lyrics, and more!";
+const title = "Enya songs, lyrics, albums and biography | Enya One";
 const description = "Enya One is a fan guide to Enya: lyrics and translations, every album and video, a full biography and answers to common questions about the Irish singer.";
 const canonical = "https://www.enyaone.com/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
@@ -16,7 +16,7 @@ const schemaJson = homeSchema(title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
-	<h1>Enya songs, albums, biography...</h1>
+	<h1>Enya: songs, lyrics, albums and biography</h1>
 
 	<p class="desc">
 		<strong>Welcome to Enya One!</strong> Explore Enya's <a
@@ -55,8 +55,8 @@ const schemaJson = homeSchema(title, description);
 
 	<ul class="feature-cards">
 		<li>
-			<a href="/all-enya-songs/"><strong>Stream Enya's Music</strong> Explore a complete list of Enya's
-				songs available for streaming and download.</a>
+			<a href="/all-enya-songs/"><strong>All songs, A to Z</strong> Find any Enya song, its album, lyrics and
+				video, and where to stream it.</a>
 		</li>
 		<li>
 			<a href="/roma-ryan-nicky/"
@@ -80,6 +80,7 @@ const schemaJson = homeSchema(title, description);
 
 	<a
 		target="_blank"
+		rel="nofollow sponsored noopener"
 		href="https://link.amazon/B05wk5lWY"
 		><Image
 			src={enyaHome}
@@ -91,9 +92,10 @@ const schemaJson = homeSchema(title, description);
 	>
 
 	<p>
-		<a href="/enya-biography/"><strong>Enya</strong></a> is a Grammy Award-winning Irish
-		singer, often labelled “New Age”. Singing every part and playing most of the
-		instruments herself, she has had worldwide hits such as “<a
+		<a href="/enya-biography/"><strong>Enya</strong></a> is an Irish singer and songwriter,
+			born Eithne Ní Bhraonáin in County Donegal in 1961. She has won four Grammy Awards and
+			sold an estimated 80 million albums, more than any other Irish solo artist. Singing nearly every part
+			and playing most of the instruments herself, she has had worldwide hits such as “<a
 			href="/a-day-without-rain/#Only_Time">Only Time</a
 		>”, “<a href="/enya-other/#May_It_Be">May It Be</a>” and “<a
 			href="/watermark/#Orinoco_Flow">Orinoco Flow (Sail Away)</a
@@ -112,6 +114,7 @@ const schemaJson = homeSchema(title, description);
 
 	<a
 		target="_blank"
+		rel="nofollow sponsored noopener"
 		href="https://link.amazon/A0eAPlD1V"
 		><Image
 			src={celticWoman}
@@ -126,7 +129,7 @@ const schemaJson = homeSchema(title, description);
 			href="/new-age-music/#clannad">Clannad</a
 		> (Enya's family band), <a href="/new-age-music/#loreena-mckennitt">Loreena McKennitt</a>, <a
 			href="/new-age-music/#vangelis">Vangelis</a
-		> and <a href="/new-age-music/#yanni">Yanni</a>, just to name a few.
+		> and <a href="/new-age-music/#yanni">Yanni</a>, to name just a few.
 	</p>
 
 	<a href="/new-age-music/" class="btn-primary"

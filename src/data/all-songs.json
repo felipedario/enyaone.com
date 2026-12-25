@@ -91,7 +91,8 @@
     "title": "An Ghaoth Ón Ghrian",
     "albumText": "Touch Travel",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#touch_travel"
   },
   {
     "title": "And Winter Came",
@@ -145,7 +146,8 @@
     "title": "As Baile",
     "albumText": "Christmas Ep, Book of Days",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Astra Et Luna",
@@ -277,7 +279,8 @@
     "title": "Comb of the Winds",
     "albumText": "Amarantine Pt 2",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Cursum Perficio",
@@ -756,7 +759,8 @@
     "title": "Midnight Blue",
     "albumText": "Wild Child",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Miraculum",
@@ -786,7 +790,8 @@
     "title": "Morning Glory",
     "albumText": "6 Tracks",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "My! My! Time Flies!",
@@ -837,13 +842,6 @@
     "songLink": "/and-winter-came/#OCOCE"
   },
   {
-    "title": "Oíche Chiúin [Silent Night]",
-    "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
-    "albumLinks": [],
-    "streamLink": "",
-    "songLink": "/enya-other/#Oiche_Chiun"
-  },
-  {
     "title": "Oíche Chiúin (Chorale)",
     "albumText": "And Winter Came...",
     "albumLinks": [
@@ -854,6 +852,13 @@
     ],
     "streamLink": "https://amzn.to/2ECHE4N",
     "songLink": "/and-winter-came/#OCC"
+  },
+  {
+    "title": "Oíche Chiúin [Silent Night]",
+    "albumText": "Christmas EP, Only Time/Oíche Chiúin, 6 Tracks",
+    "albumLinks": [],
+    "streamLink": "",
+    "songLink": "/enya-other/#Oiche_Chiun"
   },
   {
     "title": "On My Way Home",
@@ -937,7 +942,8 @@
     "title": "Only If You Want To...",
     "albumText": "Best of... (promo)",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Only Time",
@@ -963,7 +969,8 @@
     "title": "Oriel Window",
     "albumText": "Book of Days/Oíche Chiúin",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Orinoco Flow",
@@ -1164,12 +1171,6 @@
     "songLink": "/enya-other/#SOTS"
   },
   {
-    "title": "Spaghetti Western Theme from the Celts",
-    "albumText": "Amarantine Pt 2",
-    "albumLinks": [],
-    "streamLink": ""
-  },
-  {
     "title": "So I Could Find My Way",
     "albumText": "Dark Sky Island",
     "albumLinks": [
@@ -1193,6 +1194,13 @@
     ],
     "streamLink": "https://amzn.to/2Bvgadk",
     "songLink": "/enya-dark-sky-island/#Solace"
+  },
+  {
+    "title": "Spaghetti Western Theme from the Celts",
+    "albumText": "Amarantine Pt 2",
+    "albumLinks": [],
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "Spirit of Christmas Past",
@@ -1390,7 +1398,8 @@
     "title": "The Promise",
     "albumText": "Only Time",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   },
   {
     "title": "The River Sings",
@@ -1536,6 +1545,7 @@
     "title": "Willows on the Water",
     "albumText": "Only Time/Oíche Chiúin",
     "albumLinks": [],
-    "streamLink": ""
+    "streamLink": "",
+    "songLink": "/enya-other/#b_sides"
   }
 ]
