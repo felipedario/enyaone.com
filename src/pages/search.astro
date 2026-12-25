@@ -28,6 +28,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 </Layout>
 
 <script>
+	import { analyticsLoaded } from '../lib/analytics';
 	import { fold, pairCodes } from '../lib/fold';
 
 	const input = document.getElementById('search-input') as HTMLInputElement;
@@ -59,6 +60,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 		search();
 	};
 
+	let results = 0;
 	const search = () => {
 		const typed: string[] = fold(input.value).match(/[\p{L}\p{N}]+/gu) ?? [];
 		// "enya only time": o nome dela não está nos títulos nem nas letras.
@@ -91,11 +93,41 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 				: lyricsState === 'loading'
 					? 'Searching the lyrics…'
 					: `No results for “${input.value.trim()}”. Try a song title, an album name or fewer words.`;
+		results = found.length;
+	};
+
+	// Estatística: um evento por pesquisa, com o número de resultados (0 mostra o que falta no site).
+	let timer: number | undefined;
+	let lastTerm = '';
+	const record = (attempts: number) => {
+		const term = fold(input.value.trim()).slice(0, 100);
+		if (term.length < 2 || term === lastTerm) return;
+		// O Analytics e as palavras das letras podem chegar depois da pesquisa. Sem o aceite, nada é enviado.
+		if (!analyticsLoaded() || lyricsState !== 'done') {
+			if (attempts > 0) timer = window.setTimeout(() => record(attempts - 1), 500);
+			return;
+		}
+		lastTerm = term;
+		document.dispatchEvent(new CustomEvent('track', { detail: ['search', { search_term: term, results, source: 'search' }] }));
+	};
+	/** Só conta quando a pessoa para de digitar. */
+	const recordSoon = () => {
+		clearTimeout(timer);
+		timer = window.setTimeout(() => record(20), 1500);
 	};
 
 	input.value = new URLSearchParams(location.search).get('q') ?? '';
 	search();
-	input.addEventListener('input', search);
+	recordSoon();
+	input.addEventListener('input', () => {
+		search();
+		recordSoon();
+	});
+	// Quem escolhe um resultado antes disso também conta
+	list.addEventListener('click', () => {
+		clearTimeout(timer);
+		record(0);
+	});
 	document.getElementById('search-form')!.addEventListener('submit', (event) => {
 		event.preventDefault();
 		const query = input.value.trim();

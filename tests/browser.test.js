@@ -68,6 +68,42 @@ test('a busca encontra músicas pelo título e por palavras da letra', async () 
 	}
 });
 
+test('a busca avisa a estatística uma vez por pesquisa, e só com o aceite', async () => {
+	const type = (text) => `(() => {
+		const input = document.querySelector('#search-input');
+		for (const end of [...Array(${text.length}).keys()]) {
+			input.value = ${JSON.stringify(text)}.slice(0, end + 1);
+			input.dispatchEvent(new Event('input', { bubbles: true }));
+		}
+	})()`;
+	const listen = "window.sent = []; document.addEventListener('track', (e) => { if (e.detail[0] === 'search') window.sent.push(e.detail[1]); })";
+	const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+	country.code = 'US';
+	const tab = await browser.newTab();
+	await tab.open(`${server.url}/search/?q=orinoco`);
+	await tab.run(listen);
+	assert.ok(await tab.until('window.sent.length === 1'), 'a busca que veio do menu não foi contada');
+	await tab.run(type('zzxxqq'));
+	assert.ok(await tab.until('window.sent.length === 2'), 'a busca digitada na página não foi contada');
+	await tab.run(type('watermark'));
+	await tab.run("addEventListener('click', (e) => e.preventDefault()); document.querySelector('#search-results li:not([hidden]) a').click()");
+	assert.equal(await tab.run('window.sent.length'), 3, 'a escolha de um resultado não contou a busca');
+	await pause(2000);
+	const [menu, none, chosen, ...rest] = await tab.run('window.sent');
+	assert.deepEqual([menu.search_term, none.search_term, chosen.search_term], ['orinoco', 'zzxxqq', 'watermark']);
+	assert.ok(menu.results > 0 && chosen.results > 0);
+	assert.equal(none.results, 0);
+	assert.equal(rest.length, 0, 'a mesma busca foi contada de novo');
+
+	country.code = 'BR';
+	const undecided = await browser.newTab();
+	await undecided.open(`${server.url}/search/?q=orinoco`);
+	await undecided.run(listen);
+	await pause(3000);
+	assert.equal(await undecided.run('window.sent.length'), 0, 'a busca foi contada antes do aceite');
+});
+
 test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async () => {
 	const shown = "!document.querySelector('#cookie-consent').hidden";
 	const tracking = "Boolean(document.querySelector('script[src*=\"googletagmanager\"]'))";
