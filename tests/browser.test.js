@@ -94,6 +94,9 @@ test('a busca avisa a estatística uma vez por pesquisa, e só com o aceite', as
 	assert.deepEqual([menu.search_term, none.search_term, chosen.search_term], ['orinoco', 'zzxxqq', 'watermark']);
 	assert.ok(menu.results > 0 && chosen.results > 0);
 	assert.equal(none.results, 0);
+	// No Analytics, `source` é a origem do tráfego
+	assert.equal(menu.placement, 'search');
+	assert.equal(menu.source, undefined);
 	assert.equal(rest.length, 0, 'a mesma busca foi contada de novo');
 
 	country.code = 'BR';
