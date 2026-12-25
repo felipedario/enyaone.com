@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's I Want Tomorrow music video | All Enya videos";
+const title = "Enya's I Want Tomorrow music video | Enya One";
 const description = "Watch Enya's \"I Want Tomorrow\" video (1987), directed by David Richardson for the BBC series The Celts, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-i-want-tomorrow/";
 const ogImage = videoThumbnail("/video-i-want-tomorrow/");
@@ -14,7 +14,7 @@ const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>I Want Tomorrow, 1987 <small>by D. Richardson</small></h1>
+      <h1>I Want Tomorrow music video, 1987 <small>Directed by David Richardson</small></h1>
 
 <div id="video-screen">
 
@@ -22,16 +22,35 @@ const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description);
 
 </div>
 
-<h2>About</h2>
-<p>Released in 1987, this is the video of Enya song <a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a>, from the BBC's <a href="/the-celts-documentary/"><em>The Celts</em> documentary</a>.</p>
+<h2>About the video</h2>
 
-<p>Time: 3:50</p>
+<p><a href="/the-celts/#I_Want_Tomorrow">"I Want Tomorrow"</a> was Enya's first solo music video. It was made for <a href="/the-celts-documentary/"><em>The Celts</em></a>, the 1987 BBC series, and appeared in the fourth episode, "The Open-Ended Curve".</p>
 
-<p>Directed by David Richardson, produced by BBC.</p>
+<p>The director of the series, David Richardson, dressed her as a kind of punk Boudica. Her eyes glow, and she destroys a vehicle just by pointing at it.</p>
 
-<p>"Boadicea", which means "victorious", is a reference to the queen Boudica of the British-Celtic Iceni tribe in East Anglia who led a resistance against the occupying forces of the Roman Empire in 60 A.D., but was defeated and subsequently poisoned herself. As a song about her was already written, Richardson wished for a new track that depicted the idea of "being spellbound" by Boudica, which turned into "I Want Tomorrow". In the liner notes of the album's 1992 reissue, "I Want Tomorrow" is described, simply, as "thoughts of the present" and "March of the Celts" as "echoes from the past". </p>
+<dl class="album-facts">
+	<dt>First shown</dt><dd>1987, on BBC television</dd>
+	<dt>Director</dt><dd>David Richardson</dd>
+	<dt>Length</dt><dd>3:50</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Single</dt><dd><time datetime="1987-03-09">9 March 1987</time>, BBC Records</dd>
+	<dt>Album</dt><dd><a href="/enya-album/"><em>Enya</em></a> (1987), reissued as <a href="/the-celts/"><em>The Celts</em></a></dd>
+</dl>
+
+<h2>The story of "I Want Tomorrow"</h2>
+
+<p>The song grew out of another one. Enya had already written <a href="/video-boadicea/">"Boadicea"</a>, about the queen of the Iceni who rebelled against the Romans in about AD 60. Richardson then asked for a new piece about "being spellbound" by her, and it became "I Want Tomorrow".</p>
+
+<p>In the booklet of the 1992 reissue, Roma Ryan describes it as "thoughts of the present", in contrast to "March of the Celts", the "echoes from the past". The electric guitar is played by Arty McGlynn, a well-known Irish traditional musician.</p>
+
+<h2>Enya's first solo single</h2>
+
+<p>"I Want Tomorrow" was also her first solo single, with <a href="/video-the-celts/">"The Celts"</a> on the other side. A longer edition added the two parts of "To Go Beyond".</p>
+
+<h2>Where to find the video</h2>
+
+<p>It isn't on either of Enya's video collections, <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). The official source is the DVD of <a href="/the-celts-documentary/"><em>The Celts</em></a>, in the episode itself. The other song filmed for the series is <a href="/video-aldebaran/">"Aldebaran"</a>.</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
-
 
 </Layout>

@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Even In The Shadows music video | All Enya videos";
+const title = "Enya's Even in the Shadows video | Enya One";
 const description = "Watch Enya's \"Even in the Shadows\" video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-even-in-the-shadows/";
 const ogImage = videoThumbnail("/video-even-in-the-shadows/");
@@ -14,7 +14,7 @@ const schemaJson = videoSchema("/video-even-in-the-shadows/", title, description
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Even In The Shadows, 2015</h1>
+      <h1>Even in the Shadows, 2015 <small>Official audio</small></h1>
 
 <div id="video-screen">
 
@@ -22,12 +22,33 @@ const schemaJson = videoSchema("/video-even-in-the-shadows/", title, description
 
 </div>
 
-<h2>About</h2>
-<p>Released in November 2015, this is the video for Enya song <a href="/enya-dark-sky-island/#Even_In_The_Shadows">"Even In The Shadows"</a>, the fourth from the album <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>.</p>
+<h2>About the video</h2>
 
-<p>Time: 4:14</p>
+<p>This is the official audio of <a href="/enya-dark-sky-island/#Even_In_The_Shadows">"Even in the Shadows"</a>, from <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>, on Enya's YouTube channel. The song has no traditional music video, but it does have a lyric video, which you can watch below.</p>
 
-<p>"Even in the Shadows" features a double bass played by Irish rock and jazz musician Eddie Lee. Lee was a member of Those Nervous Animals from Sligo, Ireland who were labelmates, on Tara Music, of the Brennan family band Clannad in the 1980s; Enya was a member of Clannad from 1980 to 1982.</p>
+<dl class="album-facts">
+	<dt>Audio released</dt><dd><time datetime="2015-11-13">13 November 2015</time></dd>
+	<dt>Lyric video</dt><dd><time datetime="2016-02-01">1 February 2016</time></dd>
+	<dt>Length</dt><dd>4:14</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Double bass</dt><dd>Eddie Lee</dd>
+</dl>
+
+<h2>The lyric video</h2>
+
+<p>It came out when the song was sent to radio stations as the next single from the album.</p>
+
+<YouTubeEmbed id="sgOgodVo4SM" title="Enya's Even in the Shadows, official lyric video" thumb="sd" lazy />
+
+<h2>Enya's "heartbreak song"</h2>
+
+<p>"It's a heartbreak song. I've never done a heartbreak song before", Enya said. She talks about it in a short film, also from February 2016: <a href="/enya-interviews/#even_in_the_shadows">watch the interview</a>.</p>
+
+<h2>The double bass</h2>
+
+<p>The warm pulse of the song is a double bass, a rare guest on an Enya record. It is played by Eddie Lee, of Those Nervous Animals, a band from Sligo. In the 1980s they were on the same label as <a href="/enya-clannad/">Clannad</a>, the band of Enya's family.</p>
+
+<p>Enya performed the song for the first time on Fox 5, in New York, in March 2016.</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 

@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Evening Falls music video | All Enya videos, live performances";
+const title = "Enya's Evening Falls... music video | Enya One";
 const description = "Watch Enya's \"Evening Falls...\" video (1988), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-evening-falls/";
 const ogImage = videoThumbnail("/video-evening-falls/");
@@ -14,7 +14,7 @@ const schemaJson = videoSchema("/video-evening-falls/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Evening Falls..., 1988 <small>Dir. by M. Geoghegan</small></h1>
+      <h1>Evening Falls... music video, 1988 <small>Directed by Michael Geoghegan</small></h1>
 
 <div id="video-screen">
 
@@ -22,14 +22,33 @@ const schemaJson = videoSchema("/video-evening-falls/", title, description);
 
 </div>
 
-<h2>About</h2>
-<p>Released in December 1988, this is the promo video for Enya's single <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, from the album <a href="/watermark/"><em>Watermark</em></a>.</p>
+<h2>About the video</h2>
 
-<p>Time: 3:49</p>
+<p>This is the official video for <a href="/watermark/#Evening_Falls...">"Evening Falls..."</a>, the second single from <a href="/watermark/"><em>Watermark</em></a>. Michael Geoghegan filmed it in black and white, in keeping with the ghost story that inspired the song.</p>
 
-<p>Directed by Michael Geoghegan.</p>
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1988-12-12">12 December 1988</time></dd>
+	<dt>Director</dt><dd>Michael Geoghegan</dd>
+	<dt>Length</dt><dd>3:49</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Chart peaks</dt><dd>No. 3 in Ireland, No. 20 in the UK</dd>
+</dl>
 
-<p>"Evening Falls..." is a song by Irish singer, songwriter and musician Enya. It is the eighth track on her second studio album, Watermark (1988), and was released as its second single in December 1988. It is a new-age track that was written by Enya and Roma Ryan and produced by Nicky Ryan. "Evening Falls..." is a song that Roma described as "a song of a spirit travelling". It is based on a ghost story that Roma had heard, about a woman who had recurring dreams of a house in America, only to accidentally come across it years later in England. Upon entering the house, its inhabitants were frightened of the woman and explained she had haunted the house each time she dreamed about it. Nicky thought a melody Enya had written suited the story, which led to Roma writing a lyric inspired by it.</p>
+<h2>The ghost story behind "Evening Falls..."</h2>
+
+<p>A woman in America dreams of the same house again and again. Years later, on a visit to England, she comes across it. The people who live there are frightened when they see her: she is the ghost who has been haunting the house, on the nights when she dreamed of it.</p>
+
+<p>Roma Ryan had heard this story, and Nicky Ryan thought that it suited a melody that Enya had written. Roma then wrote what she calls "a song of a spirit travelling".</p>
+
+<h2>The early version in colour</h2>
+
+<p>There is also a simpler version, which shows Enya singing in the studio, in colour, with shots of the Irish landscape. The fan site Enya.sk lists it among her early videos. This copy was uploaded by a fan.</p>
+
+<YouTubeEmbed id="aA-E2lgzu1w" title="Enya's Evening Falls..., early version in colour" thumb="hq" lazy />
+
+<h2>The single</h2>
+
+<p>The B-sides were <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a>, the Irish "Silent Night", which has <a href="/video-oiche-chiuin/">its own video</a>, and "Morning Glory". See <a href="/enya-other/#b_sides">all of Enya's B-sides</a>.</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 

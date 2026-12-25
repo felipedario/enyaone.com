@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Exile music video | All Enya videos, live performances";
+const title = "Enya's Exile music video | Enya One";
 const description = "Watch Enya's \"Exile\" video (1991), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-exile/";
 const ogImage = videoThumbnail("/video-exile/");
@@ -14,8 +14,7 @@ const schemaJson = videoSchema("/video-exile/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Exile, 1991 <small>Directed by Michael Geoghegan</small></h1>
-
+      <h1>Exile music video, 1991 <small>Directed by Michael Geoghegan</small></h1>
 
 <div id="video-screen">
 
@@ -23,14 +22,38 @@ const schemaJson = videoSchema("/video-exile/", title, description);
 
 </div>
 
-<h2>About</h2>
-<p>Released in 1991, this is the promo video for Enya's single <a href="/watermark/#Exile">"Exile"</a>, from the album <a href="/watermark/"><em>Watermark</em></a>.</p>
+<h2>About the video</h2>
 
-<p>Time: 4:59</p>
+<p>This is the official video for <a href="/watermark/#Exile">"Exile"</a>, with scenes from the Steve Martin comedy <em>L.A. Story</em> (1991). The film brought the song back almost three years after it came out on <a href="/watermark/"><em>Watermark</em></a>.</p>
 
-<p>Directed by Michael Geoghegan.</p>
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1991-05-20">20 May 1991</time></dd>
+	<dt>Director</dt><dd>Michael Geoghegan</dd>
+	<dt>Length</dt><dd>4:59</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
+</dl>
 
-<p>"Exile" is a song by the Irish singer Enya. It was first released on her 1988 album Watermark, and was later released as the fourth and final single from the album in 1991 after it was featured in the film L.A. Story. The song also appeared in the 1995 film Cry, the Beloved Country and on the TV series Haven. German techno band Scooter sampled "Exile" on their single "Jigga Jigga!", taken from the 2004 album Mind the Gap. </p>
+<h2>The story of "Exile"</h2>
+
+<p>"Exile" has the first lyrics that <a href="/roma-ryan-nicky/">Roma Ryan</a> wrote for <em>Watermark</em>. She had in mind the style of Wilfred Owen, the English poet of the First World War. The low whistle is played by Davy Spillane.</p>
+
+<p>An earlier version, without words, came out in 1992 as "As Baile", a B-side of <a href="/video-book-of-days/">"Book of Days"</a>.</p>
+
+<h2>"Exile" in films and other songs</h2>
+
+<ul>
+	<li><em>L.A. Story</em> (1991), which also uses "On Your Shore" and "Epona".</li>
+	<li><em>Cry, the Beloved Country</em> (1995).</li>
+	<li>The television series <em>Haven</em>.</li>
+	<li>"Jigga Jigga!" (2004), by the German techno group Scooter, which samples it.</li>
+</ul>
+
+<h2>Where to find the video</h2>
+
+<p>It is on the DVD <em>The Video Collection</em> (2001) but not on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). Enya.sk thinks that the film scenes would have needed new permission.</p>
+
+<p>The B-sides of the single were "On Your Shore", "Watermark" and "River".</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 

@@ -1,0 +1,154 @@
+---
+// Menu principal. Os álbuns e os vídeos vêm de data/navigation.ts: ao incluir um lá, ele aparece aqui.
+import { albums, videos } from '../data/navigation';
+
+interface Link {
+	href: string;
+	/** HTML permitido (títulos em itálico). */
+	label: string;
+}
+
+interface Group {
+	id: string;
+	label: string;
+	/** Página principal da seção. */
+	href: string;
+	/** Páginas gerais, em destaque. */
+	main?: Link[];
+	items: Link[];
+}
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const groups: Group[] = [
+	{
+		id: 'albums',
+		label: 'Albums',
+		href: '/enya-songs-albums/',
+		main: [{ href: '/enya-songs-albums/', label: 'All albums, in order' }],
+		items: albums.map((a) => ({ href: a.path, label: `<em>${a.title}</em>, ${a.year}` })),
+	},
+	{
+		id: 'songs',
+		label: 'Songs',
+		href: '/all-enya-songs/',
+		items: [
+			{ href: '/all-enya-songs/', label: 'All songs and lyrics, A to Z' },
+			{ href: '/enya-other/', label: 'Other songs and rarities' },
+			{ href: '/enya-other/#b_sides', label: 'B-sides' },
+			{ href: '/enya-other/#Holiday_Releases', label: 'Christmas songs' },
+			{ href: '/enya-songs-albums/#esoundtrack', label: 'Songs in films and series' },
+			{ href: '/the-lord-of-the-rings/', label: 'Songs for <em>The Lord of the Rings</em>' },
+			{ href: '/enya-other/#wrong', label: 'Songs that are not by Enya' },
+		],
+	},
+	{
+		id: 'videos',
+		label: 'Videos',
+		href: '/enya-video/',
+		main: [
+			{ href: '/enya-video/', label: 'All videos' },
+			{ href: '/enya-live-video/', label: 'Live performances' },
+			{ href: '/enya-live-christmas/', label: '<em>Christmas Carols from Cork</em>' },
+			{ href: '/enya-interviews/', label: 'Interviews' },
+		],
+		items: videos.map((v) => ({ href: v.path, label: v.title })).sort((a, b) => a.label.localeCompare(b.label, 'en')),
+	},
+	{
+		id: 'about',
+		label: 'About Enya',
+		href: '/enya-biography/',
+		items: [
+			{ href: '/enya-biography/', label: 'Biography' },
+			{ href: '/enya-biography/#faq', label: 'FAQ' },
+			{ href: '/roma-ryan-nicky/', label: 'Roma and Nicky Ryan' },
+			{ href: '/enya-clannad/', label: 'Clannad, her family band' },
+			{ href: '/enya-quotes/', label: 'Quotes' },
+			{ href: '/the-celts-documentary/', label: '<em>The Celts</em> documentary' },
+			{ href: '/sitemap/#aboutus', label: 'About this site' },
+			{ href: '/sitemap/#contact', label: 'Contact us' },
+		],
+	},
+];
+
+const current = (href: string) => (href === path ? 'page' : undefined);
+---
+
+<button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
+
+<nav id="menu" aria-label="Main navigation">
+	<form action="/search/" method="get" role="search" class="site-search">
+		<input type="search" name="q" placeholder="Search" aria-label="Search this site" />
+	</form>
+
+	<ul class="menu-groups">
+		{groups.map(({ id, label, href, main, items }) => (
+			<li class={`drop drop-${id}`}>
+				<a href={href} aria-current={current(href)}>{label}</a>
+				<button type="button" aria-expanded="false" aria-controls={`menu-${id}`} aria-label={`${label}: show pages`}></button>
+				<div class="panel" id={`menu-${id}`}>
+					{main && <ul class="panel-main">{main.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>}
+					<ul>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>
+				</div>
+			</li>
+		))}
+		<li><a href="/new-age-music/" aria-current={current('/new-age-music/')}>Artists like Enya</a></li>
+	</ul>
+</nav>
+
+<noscript><style>#menu, #menu .panel { display: block !important; } #menu .drop > button { display: none; }</style></noscript>
+
+<script is:inline>
+	(function () {
+		var toggle = document.getElementById('menu-toggle');
+		var menu = document.getElementById('menu');
+		var buttons = [].slice.call(menu.querySelectorAll('.drop > button'));
+
+		function set(button, open) {
+			button.setAttribute('aria-expanded', String(open));
+			button.parentNode.classList.toggle('open', open);
+		}
+		function closeAll(except) {
+			buttons.forEach(function (b) { if (b !== except) set(b, false); });
+		}
+
+		toggle.addEventListener('click', function () {
+			var open = menu.classList.toggle('open');
+			toggle.setAttribute('aria-expanded', String(open));
+			toggle.textContent = open ? 'Close' : 'Menu';
+		});
+
+		buttons.forEach(function (button) {
+			button.addEventListener('click', function () {
+				var open = button.getAttribute('aria-expanded') !== 'true';
+				closeAll(button);
+				set(button, open);
+			});
+			// Depois do Esc, o painel só volta a abrir com o mouse quando ele sai e entra de novo
+			button.parentNode.addEventListener('mouseleave', function () {
+				button.parentNode.classList.remove('dismissed');
+			});
+			button.parentNode.addEventListener('mouseenter', function () {
+				if (window.innerWidth >= 1080) closeAll(button);
+			});
+		});
+
+		document.addEventListener('keydown', function (event) {
+			if (event.key !== 'Escape') return;
+			buttons.forEach(function (button) {
+				var item = button.parentNode;
+				if (item.classList.contains('open') && item.contains(document.activeElement)) button.focus();
+				if (item.matches(':hover')) item.classList.add('dismissed');
+				set(button, false);
+			});
+		});
+		document.addEventListener('click', function (event) {
+			if (!menu.contains(event.target)) closeAll();
+		});
+		// No computador, o painel fecha quando o foco do teclado sai dele
+		menu.addEventListener('focusout', function (event) {
+			if (window.innerWidth < 1080 || !event.relatedTarget) return;
+			buttons.forEach(function (b) { if (!b.parentNode.contains(event.relatedTarget)) set(b, false); });
+		});
+	})();
+</script>

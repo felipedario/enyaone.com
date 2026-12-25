@@ -3,26 +3,33 @@ import { Image } from 'astro:assets';
 import eitsthumb from '../assets/eitsthumb.jpg';
 import enyaLiveXmas from '../assets/enya-live-xmas.jpg';
 import enyaLive from '../assets/enya-live.jpg';
-import mqdefault from '../assets/mqdefault.jpg';
 import sicfmwthumb from '../assets/sicfmwthumb.jpg';
 import tawrthumb from '../assets/tawr_thumb.jpg';
 import ththumb from '../assets/ththumb.jpg';
 import vai from '../assets/vai.jpg';
 import vald from '../assets/vald.jpg';
 import vamarantine from '../assets/vamarantine.jpg';
+import vboadicea from '../assets/vboadicea.jpg';
 import vbod from '../assets/vbod.jpg';
 import vcb from '../assets/vcb.jpg';
 import ve from '../assets/ve.jpg';
 import vef from '../assets/vef.jpg';
+import veir from '../assets/veir.jpg';
 import vhcikfs from '../assets/vhcikfs.jpg';
 import viwt from '../assets/viwt.jpg';
+import vinterviews from '../assets/vinterviews.jpg';
+import vmh from '../assets/vmh.jpg';
 import vmib from '../assets/vmib.jpg';
+import vnlgm from '../assets/vnlgm.jpg';
+import voc from '../assets/voc.jpg';
 import vof from '../assets/vof.jpg';
 import voi from '../assets/voi.jpg';
 import vomwh from '../assets/vomwh.jpg';
+import voys from '../assets/voys.jpg';
 import vot from '../assets/vot.jpg';
 import vrain from '../assets/vrain.jpg';
 import vsia from '../assets/vsia.jpg';
+import vsiaIrish from '../assets/vsia-irish.jpg';
 import vtc from '../assets/vtc.jpg';
 import vwch from '../assets/vwch.jpg';
 
@@ -32,7 +39,7 @@ import { videos } from "../data/navigation";
 import videoMeta from "../data/video-meta.json";
 
 const title = "Enya music videos and live performances | Enya One";
-const description = "Watch all of Enya's music videos, from \"I Want Tomorrow\" (1987) to \"The Humming\" (2015), plus live performances, with directors and album details.";
+const description = "Watch all of Enya's music videos, from \"I Want Tomorrow\" (1987) to \"The Humming\" (2015), plus rare TV recordings, live performances and interviews.";
 const canonical = "https://www.enyaone.com/enya-video/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "video-home";
@@ -44,9 +51,9 @@ const geoghegan = "Directed by Michael Geoghegan";
 /** Dados que só aparecem aqui; título, ano e duração vêm de src/data. */
 const details: Record<string, { thumb: ImageMetadata; credit?: string; note?: string }> = {
 	"/video-the-humming/": { thumb: ththumb, note: "Lyric video" },
-	"/video-even-in-the-shadows/": { thumb: eitsthumb },
-	"/video-so-i-could-find-my-way/": { thumb: sicfmwthumb, note: "Performance with choir and strings" },
-	"/video-echoes-rain/": { thumb: mqdefault, note: "Lyric video" },
+	"/video-even-in-the-shadows/": { thumb: eitsthumb, note: "Official audio and lyric video" },
+	"/video-so-i-could-find-my-way/": { thumb: sicfmwthumb, credit: "Directed by Ku Nakagawa", note: "Performance with choir and strings" },
+	"/video-echoes-rain/": { thumb: veir, credit: "Directed by Ku Nakagawa", note: "Official video and lyric video" },
 	"/video-trains-and-winter-rains/": { thumb: tawrthumb, credit: "Directed by Rob O'Connor" },
 	"/video-its-in-the-rain/": { thumb: vrain, credit: "Directed by Tim Royes", note: "Animation by Filipe Alçada" },
 	"/video-amarantine/": { thumb: vamarantine, credit: "Directed by Tim Royes", note: "The whole forest was painted digitally, by Charles Darby" },
@@ -55,16 +62,22 @@ const details: Record<string, { thumb: ImageMetadata; credit?: string; note?: st
 	"/video-only-time/": { thumb: vot, credit: "Directed by Graham Fink" },
 	"/video-only-if/": { thumb: voi, credit: "Directed by Dan Nathan", note: "Filmed at Mentmore Towers, England" },
 	"/video-on-my-way-home/": { thumb: vomwh, credit: "Directed by Rob Dickins" },
+	"/video-oiche-chiuin/": { thumb: voc, note: "\"Silent Night\" in Irish, filmed at Christ Church Cathedral, Dublin, for the BBC" },
 	"/video-anywhere-is/": { thumb: vai, credit: "Directed by David Scheinmann" },
 	"/video-the-celts/": { thumb: vtc, credit: geoghegan, note: "Filmed at Bodiam Castle, England" },
 	"/video-book-of-days/": { thumb: vbod, credit: geoghegan, note: "English version, with scenes from the film <em>Far and Away</em>" },
+	"/video-marble-halls/": { thumb: vmh, note: "Song and interview, for London Weekend Television" },
 	"/video-how-can-i-keep-from-singing/": { thumb: vhcikfs, credit: "Produced by Entertainment Productions", note: "Filmed in the Poison Glen, County Donegal" },
 	"/video-caribbean-blue/": { thumb: vcb, credit: geoghegan },
 	"/video-exile/": { thumb: ve, credit: geoghegan },
+	"/video-na-laetha-geal-moige/": { thumb: vnlgm, note: "Filmed for the BBC programme <em>Homeward Bound</em>" },
+	"/video-on-your-shore/": { thumb: voys, note: "Filmed for the BBC programme <em>Homeward Bound</em>" },
+	"/video-storms-in-africa-irish/": { thumb: vsiaIrish, note: "Early version, filmed in the studio" },
 	"/video-storms-in-africa-english/": { thumb: vsia, credit: geoghegan, note: "Version with English lyrics" },
-	"/video-evening-falls/": { thumb: vef, credit: geoghegan, note: "In black and white" },
+	"/video-evening-falls/": { thumb: vef, credit: geoghegan, note: "In black and white; our page also has the early colour version" },
 	"/video-orinoco-flow-sail-away/": { thumb: vof, credit: geoghegan },
 	"/video-i-want-tomorrow/": { thumb: viwt, credit: "Directed by David Richardson" },
+	"/video-boadicea/": { thumb: vboadicea, note: "Early studio performance" },
 	"/video-aldebaran/": { thumb: vald, credit: "Directed by David Richardson" },
 };
 
@@ -76,7 +89,7 @@ const duration = (path: string) => {
 /** Do mais novo para o mais antigo, agrupados por álbum. */
 const groups: { href: string; label: string; items: typeof videos }[] = [];
 for (const video of [...videos].reverse()) {
-	// Os dois vídeos de 1987 são do álbum original, não da reedição de 1992.
+	// Os três vídeos de 1987 são do álbum original, não da reedição de 1992.
 	const album = video.year === 1987 ? { href: "/enya-album/", label: "<em>Enya</em>, 1987" } : video.album;
 	const last = groups.at(-1);
 	if (last?.href === album.href) last.items.push(video);
@@ -86,6 +99,7 @@ for (const video of [...videos].reverse()) {
 const live = [
 	{ path: "/enya-live-christmas/", title: "<em>Christmas Carols from Cork</em>, 2016", thumb: enyaLiveXmas, text: "Three songs and a short interview, for the Irish broadcaster RTÉ" },
 	{ path: "/enya-live-video/", title: "Live vocal performances", thumb: enyaLive, text: "A compilation with \"Only Time\", \"Orinoco Flow\" and \"May It Be\"" },
+	{ path: "/enya-interviews/", title: "Enya interviews", thumb: vinterviews, text: "Nine films with Enya, Roma and Nicky Ryan, from 2008 to 2016" },
 ];
 ---
 
@@ -93,11 +107,11 @@ const live = [
 
       <h1>Enya videos</h1>
 
-<p><strong>This page gathers {videos.length} official Enya videos, from "I Want Tomorrow" and "Aldebaran" (1987) to the four made for <em>Dark Sky Island</em> (2015).</strong> The best known are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, <a href="/video-caribbean-blue/">"Caribbean Blue"</a> and <a href="/video-only-time/">"Only Time"</a>.</p>
+<p><strong>This page gathers {videos.length} Enya videos, from "I Want Tomorrow" (1987) to the four for <em>Dark Sky Island</em> (2015): her music videos and rare recordings made for television.</strong> The best known are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, <a href="/video-caribbean-blue/">"Caribbean Blue"</a> and <a href="/video-only-time/">"Only Time"</a>.</p>
 
-<p>Choose a video to watch it and learn about the song. They are listed by album, from the newest to the oldest. You can also go straight to her <a href="#live">live performances</a> or read <a href="#making">how the videos were made</a>.</p>
+<p>Choose a video to watch it and learn about the song. They are listed by album, from the newest to the oldest. You can also go straight to her <a href="#live">live performances and interviews</a> or read <a href="#making">how the videos were made</a>.</p>
 
-<h2 id="music_videos">Music videos by album</h2>
+<h2 id="music_videos">Videos by album</h2>
 
 {groups.map((group) => (
 	<h3><a href={group.href} set:html={group.label} /></h3>
@@ -119,7 +133,7 @@ const live = [
 	</ul>
 ))}
 
-<h2 id="live">Live performances</h2>
+<h2 id="live">Live performances and interviews</h2>
 
 <p>Enya has never given a full solo concert, but she has often performed on television and at award ceremonies.</p>
 
@@ -141,7 +155,7 @@ const live = [
 
 <p>Most of Enya's videos were filmed in studios, even when they seem to be outdoors. The forest in <a href="/video-amarantine/">"Amarantine"</a> is a digital painting and the exteriors of <a href="/video-wild-child/">"Wild Child"</a> were a large set.</p>
 
-<p>There are exceptions. <a href="/video-the-celts/">"The Celts"</a> was filmed at Bodiam Castle and <a href="/video-only-if/">"Only If..."</a> at Mentmore Towers, both in England. For <a href="/video-how-can-i-keep-from-singing/">"How Can I Keep from Singing?"</a>, the location was the Poison Glen, in her native County Donegal.</p>
+<p>There are exceptions. <a href="/video-the-celts/">"The Celts"</a> was filmed at Bodiam Castle and <a href="/video-only-if/">"Only If..."</a> at Mentmore Towers, both in England. For <a href="/video-how-can-i-keep-from-singing/">"How Can I Keep from Singing?"</a>, the location was the Poison Glen, in her native County Donegal. <a href="/video-oiche-chiuin/">"Oíche Chiúin"</a> was filmed at Christ Church Cathedral, in Dublin.</p>
 
 <h3>Inspired by paintings</h3>
 
@@ -156,12 +170,14 @@ const live = [
 <ul>
   <li><strong>"Only Time":</strong> with scenes from the film <em>Sweet November</em>.</li>
   <li><strong>"Wild Child":</strong> with scenes from the Japanese film <em>Calmi Cuori Appassionati</em>.</li>
-  <li><strong>"Evening Falls...":</strong> an early studio version in colour.</li>
-  <li><strong>"Storms in Africa":</strong> an early studio version, sung in Irish.</li>
+  <li><strong>"May It Be":</strong> two different versions.</li>
+  <li><strong>"The Celts":</strong> with and without the painted pastel effect.</li>
+  <li><strong><a href="/video-evening-falls/">"Evening Falls..."</a>:</strong> an early studio version in colour.</li>
+  <li><strong><a href="/video-storms-in-africa-irish/">"Storms in Africa"</a>:</strong> an early studio version, sung in Irish.</li>
 </ul>
 
 <h3>Enya's videos on DVD</h3>
 
-<p>Two official releases gather her videos: <em>The Video Collection</em> (2001) and the CD and DVD edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
+<p>Two official releases gather her videos: <em>The Video Collection</em> (2001) and the CD and DVD edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). Only the first has <a href="/video-exile/">"Exile"</a>, <a href="/video-how-can-i-keep-from-singing/">"How Can I Keep from Singing?"</a> and <a href="/video-book-of-days/">"Book of Days"</a>. Both include the documentary <em>A Life in Music</em> and films about the making of "Caribbean Blue" and "Only Time".</p>
 
 </Layout>

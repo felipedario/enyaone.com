@@ -48,6 +48,7 @@ ${albums.map((a) => link(`${a.title} (${a.year})`, a.path)).join('\n')}
 ${link('All Enya videos', '/enya-video/')}
 ${link('Live performances', '/enya-live-video/')}
 ${link('Christmas Carols from Cork (2016)', '/enya-live-christmas/')}
+${link('Interviews on video', '/enya-interviews/')}
 
 ## Optional
 

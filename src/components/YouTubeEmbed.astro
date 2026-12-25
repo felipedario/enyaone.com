@@ -6,9 +6,11 @@ interface Props {
 	title: string;
 	/** Largest thumbnail YouTube has for this video. */
 	thumb?: "maxres" | "sd" | "hq";
+	/** For videos further down the page. */
+	lazy?: boolean;
 }
 
-const { id, title, thumb = "maxres" } = Astro.props;
+const { id, title, thumb = "maxres", lazy = false } = Astro.props;
 const label = title.split(" | ")[0];
 const webp = `https://i.ytimg.com/vi_webp/${id}`;
 const src = thumb === "hq" ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : `${webp}/sddefault.webp`;
@@ -25,7 +27,8 @@ const srcset = thumb === "maxres" ? `${webp}/sddefault.webp 640w, ${webp}/maxres
 			width="1280"
 			height="720"
 			alt=""
-			fetchpriority="high"
+			loading={lazy ? "lazy" : undefined}
+			fetchpriority={lazy ? undefined : "high"}
 		/>
 		<span class="video-embed-play" aria-hidden="true"></span>
 	</a>

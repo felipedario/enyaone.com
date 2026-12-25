@@ -1,0 +1,59 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya's Oíche Chiúin (Silent Night) video | Enya One";
+const description = "Watch Enya sing \"Oíche Chiúin\", the Irish \"Silent Night\", at Christ Church Cathedral in Dublin for the BBC (1996), with the story of the song.";
+const canonical = "https://www.enyaone.com/video-oiche-chiuin/";
+const ogImage = videoThumbnail("/video-oiche-chiuin/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-oiche-chiuin/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>Oíche Chiúin video, 1996 <small>Filmed for the BBC</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="g2TJYaFQc_I" {title} thumb="hq" />
+
+</div>
+
+<h2>About the video</h2>
+
+<p>Enya sings <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a>, "Silent Night" in Irish, among the candles of Christ Church Cathedral, in Dublin. The BBC showed it on Christmas Day 1996, in <em>Christmas Day in the Morning</em>.</p>
+
+<p>The copy above was uploaded by a fan. The video was officially released on the fourth disc of the box set <em>Only Time: The Collection</em> (2002).</p>
+
+<dl class="album-facts">
+	<dt>First shown</dt><dd><time datetime="1996-12-25">25 December 1996</time>, on the BBC</dd>
+	<dt>Filmed at</dt><dd>Christ Church Cathedral, Dublin</dd>
+	<dt>Length</dt><dd>3:47</dd>
+	<dt>Written by</dt><dd>Franz Xaver Gruber (music) and Joseph Mohr (original lyrics)</dd>
+	<dt>Language</dt><dd>Irish</dd>
+</dl>
+
+<h2>Enya's first Christmas song</h2>
+
+<p>Enya first recorded it in 1988, as a B-side of <a href="/video-evening-falls/">"Evening Falls..."</a>.</p>
+
+<p>It came back many times:</p>
+
+<ul>
+	<li>as a B-side of <a href="/video-how-can-i-keep-from-singing/">"How Can I Keep from Singing?"</a> (1991) and <a href="/video-only-if/">"Only If..."</a> (1997);</li>
+	<li>on the charity album <em>A Very Special Christmas 3</em> (1997), for the Special Olympics;</li>
+	<li>on the EP <a href="/enya-other/#Christmas_Secrets"><em>Sounds of the Season</em></a> (2006).</li>
+</ul>
+
+<p>For <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008) she recorded a new version, <a href="/and-winter-came/#OCC">"Oíche Chiúin (Chorale)"</a>.</p>
+
+<h2>More Christmas songs by Enya</h2>
+
+<p>Twenty years later, she sang carols on television again, in <a href="/enya-live-christmas/"><em>Christmas Carols from Cork</em></a> (2016). See also <a href="/enya-other/#Christmas_Secrets">her other Christmas songs</a>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya's On Your Shore video, 1989 | Enya One";
+const description = "Watch Enya perform \"On Your Shore\" on her childhood beach in Donegal, for the BBC programme Homeward Bound (1989), and read the story of the song.";
+const canonical = "https://www.enyaone.com/video-on-your-shore/";
+const ogImage = videoThumbnail("/video-on-your-shore/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-on-your-shore/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>On Your Shore video, 1989 <small>Filmed for the BBC</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="A_aEwX1-BXg" {title} />
+
+</div>
+
+<h2>About the video</h2>
+
+<p>Enya performs <a href="/watermark/#On_Your_Shore">"On Your Shore"</a> on the beach that the song is about, near her home in Gweedore, County Donegal. The BBC filmed it for <em>Homeward Bound</em>, a series presented by the Irish singer Val Doonican.</p>
+
+<p>The BBC showed it again in <em>Enya at the BBC</em> (2025), the source of the copy above, which was uploaded by a fan.</p>
+
+<dl class="album-facts">
+	<dt>First shown</dt><dd><time datetime="1989-05-18">18 May 1989</time>, on BBC1</dd>
+	<dt>Programme</dt><dd><em>Homeward Bound</em>, with Val Doonican</dd>
+	<dt>Length</dt><dd>3:46</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
+</dl>
+
+<h2>The beach in the song</h2>
+
+<p>It is Magheragallon Beach. Enya uses its Irish name, "Machaire De Fhothain", and translates it as "the sheltered plain". In the programme, she remembers whole summer days there with her family, from early morning until eight in the evening.</p>
+
+<p>The graveyard where her grandparents are buried is beside the beach. That is the "loss of comfort gone before" in the lyrics. "The beach attracts me to it, I love it, it makes me very happy", she says, "but now with my grandparents resting there, there's an element of sadness."</p>
+
+<h2>"The one with the clarinet"</h2>
+
+<p>"On Your Shore" was first an instrumental. Enya and <a href="/roma-ryan-nicky/">Nicky Ryan</a> tried many layers of voices, but the piece asked for a single one over a synthesiser. The clarinet came from the demo, where Enya sang the solo.</p>
+
+<p>Nicky later joked that they never expected the comparison with Acker Bilk's clarinet hit "Stranger on the Shore".</p>
+
+<h2>More from the same programme</h2>
+
+<p>In <em>Homeward Bound</em>, Enya also performed <a href="/video-na-laetha-geal-moige/">"Na Laetha Geal M'Óige"</a>. The interview, with her father in his pub, <a href="/enya-clannad/">Leo's Tavern</a>, is an extra on the American DVD of <a href="/the-celts-documentary/"><em>The Celts</em></a> (2004). Both songs were mimed, as on most of <a href="/enya-live-video/">her television appearances</a>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

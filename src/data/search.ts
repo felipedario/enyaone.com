@@ -25,6 +25,7 @@ const articles: [string, string, string][] = [
 	['Christmas songs by Enya', '/enya-other/#Christmas_Secrets', 'holiday carols Silent Night Sounds of the Season'],
 	['Enya videos', '/enya-video/', 'EnyaTube music videos'],
 	['Enya live performances', '/enya-live-video/', 'concert live'],
+	['Enya interviews on video', '/enya-interviews/', 'interview documentary making of Dark Sky Island And Winter Came Roma Nicky Ryan This Morning'],
 	['Christmas Carols from Cork, 2016', '/enya-live-christmas/', 'live RTÉ Honan Chapel'],
 	['About this site and contact', '/sitemap/#aboutus', 'Felipe Dário contact author'],
 	['Privacy policy', '/pp/', 'cookies data ads AdSense Analytics Amazon GDPR'],
