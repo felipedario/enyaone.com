@@ -1,26 +1,36 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Wild Child music video | Enya One";
-const description = "Watch Enya's \"Wild Child\" video (2001), directed by Graham Fink, from A Day Without Rain, with the story of the song and a link to its lyrics.";
+const title = "\"Wild Child\" by Enya: meaning, story and video | Enya One";
+const description = "What does Enya's \"Wild Child\" mean? The wild child is the day itself: what Roma Ryan wrote about the song, its success in Japan and the 2001 video.";
+const videoTitle = "Wild Child by Enya (official music video, 2001)";
 const canonical = "https://www.enyaone.com/video-wild-child/";
 const ogImage = videoThumbnail("/video-wild-child/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-wild-child/", title, description);
+const schemaJson = videoSchema("/video-wild-child/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Wild Child music video, 2001 <small>Directed by Graham Fink</small></h1>
+      <h1>Wild Child: meaning, story and video <small>Enya, 2001</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="_wM7A6Eht7s" {title} />
+<YouTubeEmbed id="_wM7A6Eht7s" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What does "Wild Child" mean?</h2>
+
+<p>The wild child is not a person: <strong>it is the day itself</strong>. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the lyrics, explains it in the box set <em>Only Time: The Collection</em>: "The day is a wild child. It is unpredictable, it is reckless, it offers you no security, it promises nothing. It is what you make it. So make it good."</p>
+
+<p>The <a href="/a-day-without-rain/#Wild_Child" data-song-action="lyrics" data-song="Wild Child" data-source="song">lyrics</a> invite us to close our eyes, listen and feel alive. It doesn't matter if there is rain or summer sun, and there is no need for an explanation: "You don't need a reason".</p>
 
 <h2>About the video</h2>
 
@@ -44,7 +54,7 @@ const schemaJson = videoSchema("/video-wild-child/", title, description);
 
 <h2>B-sides and a dance version</h2>
 
-<p>The B-sides were "Midnight Blue", "Song of the Sandman (Lullaby)" and "Isobella". Enya later reworked "Midnight Blue" as the title track of <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008).</p>
+<p>In the United Kingdom, the single reached number 72. The B-sides were "Midnight Blue", "Song of the Sandman (Lullaby)" and "Isobella". Enya later reworked "Midnight Blue" as the title track of <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008).</p>
 
 <p>The Eurodance group CJ Crew recorded a fast version of "Wild Child" for the compilation <em>Dancemania Speed 10</em> (2002).</p>
 

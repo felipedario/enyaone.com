@@ -1,40 +1,38 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Oíche Chiúin (Silent Night) video | Enya One";
-const description = "Watch Enya sing \"Oíche Chiúin\", the Irish \"Silent Night\", at Christ Church Cathedral in Dublin for the BBC (1996), with the story of the song.";
+const title = "\"Oíche Chiúin\" by Enya: Silent Night in Irish | video | Enya One";
+const description = "What does \"Oíche Chiúin\" mean? It is \"Silent Night\" in Irish: the meaning of the verses, how to say the title, Enya's recordings and the 1996 BBC film.";
+const videoTitle = "Oíche Chiúin (Silent Night) by Enya (BBC, 1996)";
 const canonical = "https://www.enyaone.com/video-oiche-chiuin/";
 const ogImage = videoThumbnail("/video-oiche-chiuin/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-oiche-chiuin/", title, description);
+const schemaJson = videoSchema("/video-oiche-chiuin/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Oíche Chiúin video, 1996 <small>Filmed for the BBC</small></h1>
+      <h1>Oíche Chiúin (Silent Night): meaning, story and video <small>Enya, 1996</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="g2TJYaFQc_I" {title} thumb="hq" />
+<YouTubeEmbed id="g2TJYaFQc_I" title={videoTitle} thumb="hq" />
 
 </div>
 
-<h2>About the video</h2>
+<SongBox />
 
-<p>Enya sings <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a>, "Silent Night" in Irish, among the candles of Christ Church Cathedral, in Dublin. The BBC showed it on Christmas Day 1996, in <em>Christmas Day in the Morning</em>.</p>
+<h2>What does "Oíche Chiúin" mean?</h2>
 
-<p>The copy above was uploaded by a fan. The video was officially released on the fourth disc of the box set <em>Only Time: The Collection</em> (2002).</p>
+<p><strong>"Oíche Chiúin" is Irish for "Silent Night"</strong>, and this is the famous carol sung in Enya's first language. <em>Oíche</em> means night and <em>ciúin</em> means quiet. The title sounds roughly like "EE-ha HYOO-in".</p>
 
-<dl class="album-facts">
-	<dt>First shown</dt><dd><time datetime="1996-12-25">25 December 1996</time>, on the BBC</dd>
-	<dt>Filmed at</dt><dd>Christ Church Cathedral, Dublin</dd>
-	<dt>Length</dt><dd>3:47</dd>
-	<dt>Written by</dt><dd>Franz Xaver Gruber (music) and Joseph Mohr (original lyrics)</dd>
-	<dt>Language</dt><dd>Irish</dd>
-</dl>
+<p>The Irish verses are not a word-for-word translation, but they tell the same story: a holy night, a mother and father who watch over a gentle child, the shepherds who are the first to hear the news, and the angels singing alleluia. Read the <a href="/enya-other/#Oiche_Chiun" data-song-action="lyrics" data-song="Oíche Chiúin" data-source="song">lyrics and the translation</a>.</p>
+
+<p>The original carol, "Stille Nacht", is Austrian. Joseph Mohr wrote the words and Franz Xaver Gruber the music, and it was first sung in 1818.</p>
 
 <h2>Enya's first Christmas song</h2>
 
@@ -49,6 +47,20 @@ const schemaJson = videoSchema("/video-oiche-chiuin/", title, description);
 </ul>
 
 <p>For <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008) she recorded a new version, <a href="/and-winter-came/#OCC">"Oíche Chiúin (Chorale)"</a>.</p>
+
+<h2>About the video</h2>
+
+<p>Enya sings <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a>, "Silent Night" in Irish, among the candles of Christ Church Cathedral, in Dublin. The BBC showed it on Christmas Day 1996, in <em>Christmas Day in the Morning</em>.</p>
+
+<p>The copy above was uploaded by a fan. The video was officially released on the fourth disc of the box set <em>Only Time: The Collection</em> (2002).</p>
+
+<dl class="album-facts">
+	<dt>First shown</dt><dd><time datetime="1996-12-25">25 December 1996</time>, on the BBC</dd>
+	<dt>Filmed at</dt><dd>Christ Church Cathedral, Dublin</dd>
+	<dt>Length</dt><dd>3:47</dd>
+	<dt>Written by</dt><dd>Franz Xaver Gruber (music) and Joseph Mohr (original lyrics)</dd>
+	<dt>Language</dt><dd>Irish</dd>
+</dl>
 
 <h2>More Christmas songs by Enya</h2>
 

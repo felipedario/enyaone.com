@@ -8,7 +8,7 @@ const videoIndex = videos.findIndex((v) => v.path === path);
 
 const list = albumIndex >= 0 ? albums : videoIndex >= 0 ? videos : [];
 const index = albumIndex >= 0 ? albumIndex : videoIndex;
-const kind = albumIndex >= 0 ? 'album' : 'video';
+const kind = albumIndex >= 0 ? 'album' : 'song';
 const prev = index > 0 ? list[index - 1] : undefined;
 const next = index >= 0 ? list[index + 1] : undefined;
 
@@ -21,7 +21,7 @@ if (videoIndex >= 0) {
 		// Os vídeos anterior e seguinte já aparecem acima
 		...videos
 			.filter((v) => v.album.href === current.album.href && ![current, prev, next].includes(v))
-			.map((v) => ({ href: v.path, label: `"${v.title}" video` })),
+			.map((v) => ({ href: v.path, label: `"${v.title}": meaning, story and video` })),
 		...links,
 		allVideos,
 	];

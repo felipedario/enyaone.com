@@ -1,26 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Storms in Africa video in Irish | Enya One";
-const description = "Watch the early studio video of Enya's \"Storms in Africa\", with the original Irish lyrics, and read how the song began on a Juno-60 synthesiser.";
+const title = "\"Storms in Africa\" in Irish: Enya's lyrics and video | Enya One";
+const description = "What do the Irish lyrics of Enya's \"Storms in Africa\" mean? The translation, how the song began on a Juno-60 synthesiser, and the rare early video.";
+const videoTitle = "Storms in Africa by Enya, Irish version (studio performance, 1989)";
 const canonical = "https://www.enyaone.com/video-storms-in-africa-irish/";
 const ogImage = videoThumbnail("/video-storms-in-africa-irish/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-storms-in-africa-irish/", title, description);
+const schemaJson = videoSchema("/video-storms-in-africa-irish/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Storms in Africa video, Irish version <small>Studio performance</small></h1>
+      <h1>Storms in Africa in Irish: lyrics, story and video <small>Enya, 1989</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="vHk3JuUyNuU" {title} />
+<YouTubeEmbed id="vHk3JuUyNuU" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What do the Irish lyrics mean?</h2>
+
+<p>They are words of courage: <strong>take heart, and walk through the storms</strong>. The singer asks how far it is from the start of the storm, and from the beginning to the end, and calls it a great journey and a long one. Read the <a href="/watermark/#Storms_In_Africa" data-song-action="lyrics" data-song="Storms in Africa (Irish version)" data-source="song">Irish lyrics and the translation</a>.</p>
+
+<p><a href="/roma-ryan-nicky/">Roma Ryan</a> wrote the words and Enya adapted them into Irish, her first language. This is the original song, from <a href="/watermark/"><em>Watermark</em></a> (1988). The <a href="/video-storms-in-africa-english/">single with English lyrics</a> came later.</p>
+
+<h2>How "Storms in Africa" began</h2>
+
+<p>The song started with a machine. <a href="/roma-ryan-nicky/">Nicky Ryan</a> set up a pulsing pattern on a Juno-60 synthesiser, asked Enya to write something with it and left her alone for a few hours. When he came back, she had the chords.</p>
+
+<p>The title was his. "Once he had heard the initial chord sequence with this sound, he came up with the title 'Storms in Africa', and so we took it", Enya told ITV in 1993. "It was a different approach yet again."</p>
+
+<h2>The favourite version</h2>
+
+<p>For Enya, Roma and Nicky Ryan, the Irish version is the best one. "The Gaelic version is our personal favourite", Roma wrote in 2002, to explain why it was chosen for the box set <em>Only Time: The Collection</em>.</p>
+
+<p>In her notes for another box set, <em>A Box of Dreams</em> (1997), she quotes it in the middle of a dream at sea, when "beautiful storms wrap around me".</p>
 
 <h2>About the video</h2>
 
@@ -35,15 +57,5 @@ const schemaJson = videoSchema("/video-storms-in-africa-irish/", title, descript
 	<dt>Language</dt><dd>Irish</dd>
 	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
 </dl>
-
-<h2>How "Storms in Africa" began</h2>
-
-<p>The song started with a machine. <a href="/roma-ryan-nicky/">Nicky Ryan</a> set up a pulsing pattern on a Juno-60 synthesiser, asked Enya to write something with it and left her alone for a few hours. When he came back, she had the chords.</p>
-
-<p>The title was his. "Once he had heard the initial chord sequence with this sound, he came up with the title 'Storms in Africa', and so we took it", Enya told ITV in 1993. "It was a different approach yet again."</p>
-
-<h2>Irish or English?</h2>
-
-<p>The lyrics speak of walking through the storms. Roma Ryan wrote them and Enya adapted them into Irish: <a href="/watermark/#Storms_In_Africa">read the Irish lyrics</a>, or the <a href="/enya-other/#Storms_In_Africa_Part_II">English lyrics of "Part II"</a>. Roma prefers the Irish version, which she chose for the box set <em>Only Time: The Collection</em>.</p>
 
 </Layout>

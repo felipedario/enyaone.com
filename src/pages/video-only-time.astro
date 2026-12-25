@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "\"Only Time\" by Enya: meaning, story and video | Enya One";
@@ -22,6 +23,8 @@ const schemaJson = videoSchema("/video-only-time/", title, description, videoTit
 <YouTubeEmbed id="7wfYIMyS_dI" title={videoTitle} />
 
 </div>
+
+<SongBox />
 
 <h2>What does "Only Time" mean?</h2>
 

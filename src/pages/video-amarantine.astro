@@ -1,26 +1,42 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Amarantine music video | Enya One";
-const description = "Watch Enya's \"Amarantine\" video (2005), directed by Tim Royes, with the story of the song and a link to its lyrics.";
+const title = "\"Amarantine\" by Enya: meaning, story and video | Enya One";
+const description = "What does \"Amarantine\" mean? Everlasting: the origin of the word, what Roma Ryan wrote about Enya's song, the single and its digitally painted forest.";
+const videoTitle = "Amarantine by Enya (official music video, 2005)";
 const canonical = "https://www.enyaone.com/video-amarantine/";
 const ogImage = videoThumbnail("/video-amarantine/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-amarantine/", title, description);
+const schemaJson = videoSchema("/video-amarantine/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Amarantine music video, 2005 <small>Directed by Tim Royes</small></h1>
+      <h1>Amarantine: meaning, story and video <small>Enya, 2005</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="IQU4DoE1eBg" {title} />
+<YouTubeEmbed id="IQU4DoE1eBg" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What does "Amarantine" mean?</h2>
+
+<p><strong>Amarantine means everlasting</strong>, and Enya's song is about love that does not fade. "In this song, Amarantine means 'everlasting'. It is a song about love", writes <a href="/roma-ryan-nicky/">Roma Ryan</a>, the lyricist, in her notes for the album.</p>
+
+<p>The word is related to the amaranth, a flower that poets imagined would never wither. Its name comes from the Greek for "unfading".</p>
+
+<p>In the <a href="/enya-amarantine/#Amarantine" data-song-action="lyrics" data-song="Amarantine" data-source="song">lyrics</a>, love opens the heart and makes everything new. It can also bring tears, but "they will flow away". The chorus never finishes its definition: it repeats the title and the words "Love is".</p>
+
+<h2>Amarantine, the colour</h2>
+
+<p>The word also describes a reddish purple. Roma had already used it in <a href="/a-day-without-rain/">"Flora's Secret"</a> (2000), spelt a little differently. There, she explains, it stood for the colour purple and for the eyes of a flower looking up to the sky.</p>
 
 <h2>About the video</h2>
 
@@ -36,11 +52,11 @@ const schemaJson = videoSchema("/video-amarantine/", title, description);
 	<dt>Album</dt><dd><a href="/enya-amarantine/"><em>Amarantine</em></a> (2005)</dd>
 </dl>
 
-<h2>What does "Amarantine" mean?</h2>
+<h2>Charts and performances</h2>
 
-<p>It means everlasting. Poets have used the word for a flower that never fades, the amaranth, from the Greek for "unfading". The song is about love that lasts.</p>
+<p>The single reached number 15 in France, number 31 in Austria, number 50 in Ireland and number 53 in the United Kingdom.</p>
 
-<p>Enya sang it live on <em>Top of the Pops</em>, the day before the single came out, and on American television in 2006. See <a href="/enya-live-video/">all her live performances</a>.</p>
+<p>Enya sang it live on <em>Top of the Pops</em>, the day before the single came out. In the United States, she performed it on <em>Live! with Regis and Kelly</em> and <em>The Early Show</em>. See <a href="/enya-live-video/">all her live performances</a>.</p>
 
 <h2>The single</h2>
 

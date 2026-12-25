@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "Orinoco Flow (Sail Away): meaning, places, video | Enya One";
@@ -22,6 +23,8 @@ const schemaJson = videoSchema("/video-orinoco-flow-sail-away/", title, descript
 <YouTubeEmbed id="LTrk4X9ACtw" title={videoTitle} />
 
 </div>
+
+<SongBox />
 
 <h2>What does "Orinoco Flow" mean?</h2>
 

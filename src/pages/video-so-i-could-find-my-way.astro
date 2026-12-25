@@ -1,26 +1,42 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's So I Could Find My Way video | Enya One";
-const description = "Watch Enya's \"So I Could Find My Way\" video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
+const title = "\"So I Could Find My Way\" by Enya: meaning and video | Enya One";
+const description = "What is Enya's \"So I Could Find My Way\" about? A thank-you to a mother who has died, written for Mona Ryan, and the 2015 video with choir and strings.";
+const videoTitle = "So I Could Find My Way by Enya (official music video, 2015)";
 const canonical = "https://www.enyaone.com/video-so-i-could-find-my-way/";
 const ogImage = videoThumbnail("/video-so-i-could-find-my-way/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-so-i-could-find-my-way/", title, description);
+const schemaJson = videoSchema("/video-so-i-could-find-my-way/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>So I Could Find My Way video, 2015 <small>Directed by Ku Nakagawa</small></h1>
+      <h1>So I Could Find My Way: meaning, story and video <small>Enya, 2015</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="aLDLpqZdhX0" {title} />
+<YouTubeEmbed id="aLDLpqZdhX0" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "So I Could Find My Way" about?</h2>
+
+<p>It is <strong>a thank-you to a mother who has died</strong>. "A thousand dreams you gave to me", it begins, and it remembers someone who held the singer high, sheltered her and guided her for years. In return, she offers a dream to take to "another shore". Read the <a href="/enya-dark-sky-island/#So_I_Could_Find_My_Way" data-song-action="lyrics" data-song="So I Could Find My Way" data-source="song">complete lyrics</a>.</p>
+
+<p>The song is dedicated to Mona, the mother of <a href="/roma-ryan-nicky/">Nicky Ryan</a>, Enya's producer.</p>
+
+<p>Enya described the subject, a mother moving on, as "something quite universal": "You think about what she left behind in your life. That's what you'll always remember. What her stories were, what she was hoping for you; hoping you'd find your way".</p>
+
+<h2>The music</h2>
+
+<p>It is a slow waltz in D major that begins with church bells. Enya called the melody "very emotional". For the reviewer of <em>The Irish Times</em>, her voice here "manages to be both frail and strong".</p>
 
 <h2>About the video</h2>
 
@@ -36,15 +52,8 @@ const schemaJson = videoSchema("/video-so-i-could-find-my-way/", title, descript
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 </dl>
 
-<h2>A song for Mona Ryan</h2>
+<h2>Release and performances</h2>
 
-<p>The song is dedicated to Mona, the mother of <a href="/roma-ryan-nicky/">Nicky Ryan</a>, Enya's producer. She had died by the time it was written.</p>
-
-<p>Enya described the melody as "very emotional", and the subject, a mother moving on, as "something quite universal": "You think about what she left behind in your life. That's what you'll always remember. What her stories were, what she was hoping for you; hoping you'd find your way".</p>
-
-<h2>The music</h2>
-
-<p>It is a slow waltz in D major that begins with church bells. Enya also performed it on the BBC programme <em>Songs of Praise</em>, in March 2016.</p>
-
+<p>The song came out for download three weeks before <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>, but not as a single in the shops. Enya also performed it on the BBC programme <em>Songs of Praise</em>, in March 2016.</p>
 
 </Layout>

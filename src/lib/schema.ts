@@ -159,7 +159,7 @@ export const videoSchema = (path: string, name: string, description: string, vid
 		{
 			...webPage(path, name, description),
 			mainEntity: { '@id': `${abs(path)}#video` },
-			breadcrumb: breadcrumb(['Home', '/'], ['Enya videos', '/enya-video/'], [video?.title ?? label, path]),
+			breadcrumb: breadcrumb(['Home', '/'], ['Enya singles and videos', '/enya-video/'], [video?.title ?? label, path]),
 		},
 		{
 			'@type': 'VideoObject',
@@ -181,7 +181,7 @@ export const interviewsSchema = (path: string, name: string, description: string
 		{
 			...webPage(path, name, description, 'CollectionPage'),
 			about: enyaRef,
-			breadcrumb: breadcrumb(['Home', '/'], ['Enya videos', '/enya-video/'], ['Interviews', path]),
+			breadcrumb: breadcrumb(['Home', '/'], ['Enya singles and videos', '/enya-video/'], ['Interviews', path]),
 			mainEntity: {
 				'@type': 'ItemList',
 				numberOfItems: interviews.length,

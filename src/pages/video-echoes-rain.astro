@@ -1,32 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Echoes in Rain music video | Enya One";
-const description = "Watch Enya's \"Echoes in Rain\" official video (2015), directed by Ku Nakagawa, and the lyric video, with the story of the song from Dark Sky Island.";
+const title = "\"Echoes in Rain\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Echoes in Rain\" about? The long journey home, the \"alleluia\" in the chorus, its link with \"Orinoco Flow\", and the two official videos.";
+const videoTitle = "Echoes in Rain by Enya (official music video, 2015)";
 const canonical = "https://www.enyaone.com/video-echoes-rain/";
 const ogImage = videoThumbnail("/video-echoes-rain/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-echoes-rain/", title, description);
+const schemaJson = videoSchema("/video-echoes-rain/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Echoes in Rain music video, 2015 <small>Directed by Ku Nakagawa</small></h1>
+      <h1>Echoes in Rain: meaning, story and video <small>Enya, 2015</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="OWFc5mkABNo" {title} />
+<YouTubeEmbed id="OWFc5mkABNo" title={videoTitle} />
 
 </div>
 
+<SongBox />
+
+<h2>What is "Echoes in Rain" about?</h2>
+
+<p>It is about <strong>the joy of coming home after a long journey</strong>. The traveller goes through the night, "black as a crow", sees silver and gold turn into light, and greets "another new day".</p>
+
+<p>The chorus is a single word, "alleluia", a cry of praise and joy. Read the <a href="/enya-dark-sky-island/#Echoes_In_Rain" data-song-action="lyrics" data-song="Echoes in Rain" data-source="song">complete lyrics</a>.</p>
+
+<h2>The return of "Orinoco Flow"</h2>
+
+<p>Enya has said that the song continues <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>: one sails away, the other comes back. The line "everything flows" may be a nod to it, and the marching rhythm and plucked strings reminded critics of the 1988 hit.</p>
+
+<p>They have something else in common: each was the last song to be worked on for its album. "Echoes in Rain" also has a piano solo, a first for one of Enya's lead singles.</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/enya-dark-sky-island/#Echoes_In_Rain">"Echoes in Rain"</a>, the first single from <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>. The Japanese director Ku Nakagawa filmed it at Harrow School, in London.</p>
+<p>This is the official video for the first single from <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>. The Japanese director Ku Nakagawa filmed it at Harrow School, in London.</p>
 
-<p>Enya sings with the string group Wired Strings and a female choir. A globe turns and the light changes from day to night and back again, like the long journey home in the lyrics.</p>
+<p>Enya sings with the string group Wired Strings and a female choir. A globe turns and the light changes from day to night and back again, like the journey in the lyrics.</p>
 
 <dl class="album-facts">
 	<dt>Single released</dt><dd><time datetime="2015-10-09">9 October 2015</time></dd>
@@ -42,11 +58,9 @@ const schemaJson = videoSchema("/video-echoes-rain/", title, description);
 
 <YouTubeEmbed id="8DDHulO485k" title="Enya's Echoes in Rain, official lyric video" lazy />
 
-<h2>The story of "Echoes in Rain"</h2>
+<h2>On stage and on television</h2>
 
-<p>It was the last song to be worked on for the album. Its subject is the joy of coming home, after travelling through the night and into a new day, and the chorus is a single word: "alleluia".</p>
-
-<p>The marching rhythm and the plucked strings reminded critics of <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>. The song also has a piano solo, a first for one of Enya's lead singles.</p>
+<p>On 13 December 2015 Enya surprised the audience of the Christmas show at Universal Studios Japan, in Osaka, with "Orinoco Flow" and "Echoes in Rain". She also sang it live on the American programme <em>Live with Kelly and Michael</em>, and performed it at the 2016 ECHO Awards, in Germany, with rain falling behind her.</p>
 
 <p>Roma Ryan talks about the song in a short film. Watch it on our page of <a href="/enya-interviews/#roma_echoes">Enya interviews</a>.</p>
 

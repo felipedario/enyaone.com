@@ -1,26 +1,44 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Even in the Shadows video | Enya One";
-const description = "Watch Enya's \"Even in the Shadows\" video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
+const title = "\"Even in the Shadows\" by Enya: meaning and video | Enya One";
+const description = "What is Enya's \"Even in the Shadows\" about? Her first \"heartbreak song\", from Dark Sky Island, with the double bass of Eddie Lee and the lyric video.";
+const videoTitle = "Even in the Shadows by Enya (official audio, 2015)";
 const canonical = "https://www.enyaone.com/video-even-in-the-shadows/";
 const ogImage = videoThumbnail("/video-even-in-the-shadows/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-even-in-the-shadows/", title, description);
+const schemaJson = videoSchema("/video-even-in-the-shadows/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Even in the Shadows, 2015 <small>Official audio</small></h1>
+      <h1>Even in the Shadows: meaning, story and video <small>Enya, 2015</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="2e8iRKReYPo" {title} />
+<YouTubeEmbed id="2e8iRKReYPo" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Even in the Shadows" about?</h2>
+
+<p>It is about <strong>the end of a love that one of the two still feels</strong>. "It's a heartbreak song. I've never done a heartbreak song before", Enya said. Watch her talk about it in <a href="/enya-interviews/#even_in_the_shadows">a short interview</a> from February 2016.</p>
+
+<p>In the <a href="/enya-dark-sky-island/#Even_In_The_Shadows" data-song-action="lyrics" data-song="Even in the Shadows" data-source="song">lyrics</a>, someone turns around to find the other walking away, and wonders why it is over and "why it's not forever". The heart, meanwhile, is "still a part of you".</p>
+
+<p>Enya had sung about separation before, but often with hope: in <a href="/video-exile/">"Exile"</a> there is a way home. Here the question has no answer.</p>
+
+<h2>The double bass</h2>
+
+<p>The warm pulse of the song is a double bass, a rare guest on an Enya record. It is played by Eddie Lee, of Those Nervous Animals, a band from Sligo. In the 1980s they were on the same label as <a href="/enya-clannad/">Clannad</a>, the band of Enya's family.</p>
+
+<p>The critic of Pitchfork called it "one of the best" songs on the album.</p>
 
 <h2>About the video</h2>
 
@@ -40,14 +58,8 @@ const schemaJson = videoSchema("/video-even-in-the-shadows/", title, description
 
 <YouTubeEmbed id="sgOgodVo4SM" title="Enya's Even in the Shadows, official lyric video" thumb="sd" lazy />
 
-<h2>Enya's "heartbreak song"</h2>
+<h2>On television</h2>
 
-<p>"It's a heartbreak song. I've never done a heartbreak song before", Enya said. She talks about it in a short film, also from February 2016: <a href="/enya-interviews/#even_in_the_shadows">watch the interview</a>.</p>
-
-<h2>The double bass</h2>
-
-<p>The warm pulse of the song is a double bass, a rare guest on an Enya record. It is played by Eddie Lee, of Those Nervous Animals, a band from Sligo. In the 1980s they were on the same label as <a href="/enya-clannad/">Clannad</a>, the band of Enya's family.</p>
-
-<p>Enya performed the song for the first time on Fox 5, in New York, in March 2016.</p>
+<p>Enya performed the song for the first time on <em>Good Day New York</em>, on Fox 5, in March 2016. According to the fan site Enya.sk, it was one of the few performances for this album that she sang live.</p>
 
 </Layout>

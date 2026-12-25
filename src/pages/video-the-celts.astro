@@ -1,32 +1,50 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's The Celts music video | Enya One";
-const description = "Watch Enya's \"The Celts\" video (1993), directed by Michael Geoghegan, with the story of the song and a link to its lyrics.";
+const title = "\"The Celts\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"The Celts\" about? The meaning of the Irish words, the theme of the 1987 BBC series, and the video filmed at Bodiam Castle.";
+const videoTitle = "The Celts by Enya (official music video)";
 const canonical = "https://www.enyaone.com/video-the-celts/";
 const ogImage = videoThumbnail("/video-the-celts/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-the-celts/", title, description);
+const schemaJson = videoSchema("/video-the-celts/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>The Celts music video, 1993 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>The Celts: meaning, story and video <small>Enya, 1992</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="rGwUpsyDJTk" {title} />
+<YouTubeEmbed id="rGwUpsyDJTk" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "The Celts" about?</h2>
+
+<p>It says that <strong>the Celts are still alive</strong>. The few lines in Irish mean: life of lives, from the beginning to the end, we are alive forever. It was the theme of a television series about a people whose culture has survived for more than two thousand years.</p>
+
+<p>The rest, such as "Hi-ri, Hi-ra, Hi-ri", has no translation. These are vocables, sounds sung for their rhythm, as in many traditional Gaelic songs. Read the <a href="/the-celts/#The_Celts" data-song-action="lyrics" data-song="The Celts" data-source="song">lyrics and the translation</a>.</p>
+
+<h2>From BBC theme to single</h2>
+
+<p>Enya wrote "The Celts" as the main theme of <a href="/the-celts-documentary/">the BBC series of the same name</a>, shown in 1987. According to <a href="/roma-ryan-nicky/">Roma Ryan</a>, she recorded 72 minutes of music for its six programmes. That year the song was only the B-side of <a href="/video-i-want-tomorrow/">"I Want Tomorrow"</a>.</p>
+
+<p>After the success of <a href="/watermark/"><em>Watermark</em></a> and <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>, Warner reissued her first album as <a href="/the-celts/"><em>The Celts</em></a> in November 1992. The theme became a single at last, and reached number 29 in the United Kingdom.</p>
+
+<p>In Britain it was heard on television again, as the theme of Channel 4's coverage of Gaelic games.</p>
 
 <h2>About the video</h2>
 
 <p>This is the official video for <a href="/the-celts/#The_Celts">"The Celts"</a>. It was filmed at Bodiam Castle, a 14th-century castle with a moat in East Sussex, England.</p>
 
-<p>Enya's costume and the scenes on the water recall <em>The Lady of Shalott</em>, the painting by John William Waterhouse. The version above was remastered in 4K.</p>
+<p>Enya's costume and the scenes on the water recall <em>The Lady of Shalott</em>, the painting by John William Waterhouse. The version above was remastered in 4K. Enya.sk dates the video 1993.</p>
 
 <dl class="album-facts">
 	<dt>Single released</dt><dd><time datetime="1992-11-02">2 November 1992</time></dd>
@@ -36,12 +54,6 @@ const schemaJson = videoSchema("/video-the-celts/", title, description);
 	<dt>Language</dt><dd>Irish</dd>
 	<dt>Chart peak</dt><dd>No. 29 in the UK</dd>
 </dl>
-
-<h2>An old song with a new video</h2>
-
-<p>Enya wrote "The Celts" as the theme of <a href="/the-celts-documentary/">the BBC series of the same name</a>, shown in 1987. That year it was only the B-side of <a href="/video-i-want-tomorrow/">"I Want Tomorrow"</a>.</p>
-
-<p>After the success of <a href="/watermark/"><em>Watermark</em></a> and <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>, Warner reissued her first album as <a href="/the-celts/"><em>The Celts</em></a> in November 1992. The theme became a single at last, and got this video. Enya.sk dates the video 1993.</p>
 
 <h2>Two versions of the video</h2>
 

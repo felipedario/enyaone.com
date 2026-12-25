@@ -1,26 +1,48 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Book of Days music video | Enya One";
-const description = "Watch Enya's \"Book of Days\" video (1992), directed by Michael Geoghegan, from Shepherd Moons, with the story of the song and a link to its lyrics.";
+const title = "\"Book of Days\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Book of Days\" about? The diary that inspired it, the Irish lines and their meaning, the version for Far and Away, and the 1992 video.";
+const videoTitle = "Book of Days by Enya (official music video, 1992)";
 const canonical = "https://www.enyaone.com/video-book-of-days/";
 const ogImage = videoThumbnail("/video-book-of-days/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-book-of-days/", title, description);
+const schemaJson = videoSchema("/video-book-of-days/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Book of Days music video, 1992 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Book of Days: meaning, story and video <small>Enya, 1992</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="LiBwr4U59EI" {title} />
+<YouTubeEmbed id="LiBwr4U59EI" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Book of Days" about?</h2>
+
+<p>The book of days is <strong>a diary, seen as a journey</strong>. Enya keeps one, and <a href="/roma-ryan-nicky/">Roma Ryan</a> suggested it as a subject. Roma collects diaries herself: "I continue to be intrigued by the possibilities of each blank page – what will it hold?", she writes in the notes for <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>.</p>
+
+<p>The version that most people know adds English lyrics, written "around the theme of the film" <em>Far and Away</em>, about two young Irish people who leave for America. Its lines speak of a dream to believe in, of falling and going on, and of "a new earth across a wide ocean".</p>
+
+<p>Read the <a href="/shepherd-moons/#Book_Of_Days" data-song-action="lyrics" data-song="Book of Days" data-source="song">lyrics in English and Irish</a>.</p>
+
+<h2>What do the Irish lines mean?</h2>
+
+<p>The four lines in Irish are in both versions. In English: from day to day, my journey, the long road before me; from night to night, my journey, the stories that will be lost forever. See <a href="/shepherd-moons/#Book_Of_Days">the original text and translation</a>.</p>
+
+<h2>Two versions of "Book of Days"</h2>
+
+<p>The original song, on the first copies of <a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991), is <a href="/shepherd-moons/#Book_Of_Days">entirely in Irish</a> and lasts 2:34. The film version adds English lyrics and is a little longer. From mid-1992 it replaced the original on the album, which made the first edition a collector's item.</p>
+
+<p>It was Enya's second top-ten single in the United Kingdom, after <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>.</p>
 
 <h2>About the video</h2>
 
@@ -33,12 +55,6 @@ const schemaJson = videoSchema("/video-book-of-days/", title, description);
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 	<dt>Chart peaks</dt><dd>No. 10 in the UK, No. 12 in Ireland</dd>
 </dl>
-
-<h2>Two versions of "Book of Days"</h2>
-
-<p>The original song, on the first copies of <a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991), is <a href="/shepherd-moons/#Book_Of_Days">entirely in Irish</a> and lasts 2:34. The film version adds English lyrics and is a little longer. From mid-1992 it replaced the original on the album, which made the first edition a collector's item.</p>
-
-<p>It was Enya's second top-ten single in the United Kingdom, after <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>.</p>
 
 <h2>"Book of Days" and <em>Titanic</em></h2>
 

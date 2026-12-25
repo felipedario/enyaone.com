@@ -1,32 +1,52 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Storms in Africa II music video | Enya One";
-const description = "Watch Enya's \"Storms in Africa\" video (1989), directed by Michael Geoghegan, with the English lyrics, with the story of the song and a link to its lyrics.";
+const title = "\"Storms in Africa\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Storms in Africa\" about? The English and Irish lyrics compared, the difference between the two versions, and the official video (1989).";
+const videoTitle = "Storms in Africa (Part II) by Enya (official music video, 1989)";
 const canonical = "https://www.enyaone.com/video-storms-in-africa-english/";
 const ogImage = videoThumbnail("/video-storms-in-africa-english/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-storms-in-africa-english/", title, description);
+const schemaJson = videoSchema("/video-storms-in-africa-english/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Storms in Africa II music video, 1989 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Storms in Africa: meaning, story and video <small>Enya, 1989</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="SiyiexKOaHk" {title} />
+<YouTubeEmbed id="SiyiexKOaHk" title={videoTitle} />
 
 </div>
 
+<SongBox />
+
+<h2>What is "Storms in Africa" about?</h2>
+
+<p>It is about <strong>going on with a journey when the storm comes</strong>. Someone walks through the warm sands and knows that the winds will grow. The clouds close in, the rain washes the earth away, and time goes on.</p>
+
+<p>"How far to go I cannot say", repeats the traveller. Nobody knows how long the journey will be, or how many will make it. Read the <a href="/enya-other/#Storms_In_Africa_Part_II" data-song-action="lyrics" data-song="Storms in Africa II" data-source="song">English lyrics</a>.</p>
+
+<h2>English or Irish?</h2>
+
+<p>There are two songs with this title. The original, on <a href="/watermark/"><em>Watermark</em></a> (1988), is in Irish. Its message is more direct: take heart, and walk through the storms. See <a href="/video-storms-in-africa-irish/">the Irish version, with its own video</a>.</p>
+
+<p>The English one, "Storms in Africa (Part II)", was recorded for the single. It has new lyrics and a faster arrangement. Some later copies of <em>Watermark</em>, above all in the United States, include it as an extra track.</p>
+
+<p>In 2002 Roma Ryan wrote that the Irish version was still the favourite of the three partners.</p>
+
+<h2>The drums</h2>
+
+<p>Enya and Nicky Ryan wanted a feeling of unrest. Ross Cullum, the co-producer, suggested Chris Hughes, the producer of Tears for Fears, who plays the rototoms and the African hand drums. AllMusic says that they add to "the understated, evocative fire of the song, which certainly lives up to its name".</p>
+
 <h2>About the video</h2>
 
-<p>This is the official video for <a href="/enya-other/#Storms_In_Africa_Part_II">"Storms in Africa (Part II)"</a>, the version with English lyrics. It was the third single from <a href="/watermark/"><em>Watermark</em></a>.</p>
-
-<p>The song on the original album is in Irish, and it has <a href="/video-storms-in-africa-irish/">a video of its own</a>.</p>
+<p>This is the official video for "Storms in Africa (Part II)", the third single from <em>Watermark</em>, with images of the African savannah. The single had been planned for months earlier, but Enya's promotional work delayed it.</p>
 
 <dl class="album-facts">
 	<dt>Released</dt><dd><time datetime="1989-06-05">5 June 1989</time></dd>
@@ -35,12 +55,6 @@ const schemaJson = videoSchema("/video-storms-in-africa-english/", title, descri
 	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
 	<dt>Chart peaks</dt><dd>No. 12 in Ireland, No. 41 in the UK</dd>
 </dl>
-
-<h2>Two versions of the same storm</h2>
-
-<p>Enya recorded the song again for the single, with new lyrics in English, a faster arrangement and drums by Chris Hughes, the producer of Tears for Fears. The single had been planned for months earlier, but her promotional work delayed it.</p>
-
-<p>Some later copies of <em>Watermark</em>, above all in the United States, include "Part II" as an extra track. Roma Ryan has written that the Irish version remains their favourite.</p>
 
 <h2>"Storms in Africa" in films and adverts</h2>
 

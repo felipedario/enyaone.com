@@ -1,6 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
 const title = "\"May It Be\" by Enya: meaning and Elvish words | Enya One";
@@ -22,6 +23,8 @@ const schemaJson = videoSchema("/video-may-it-be/", title, description, videoTit
 <YouTubeEmbed id="nt3Ggo1CE3g" title={videoTitle} />
 
 </div>
+
+<SongBox />
 
 <h2>What does "May It Be" mean?</h2>
 

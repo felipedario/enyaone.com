@@ -1,26 +1,40 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's On My Way Home music video | Enya One";
-const description = "Watch Enya's \"On My Way Home\" video (1996), directed by Rob Dickins, from The Memory of Trees, with the story of the song and a link to its lyrics.";
+const title = "\"On My Way Home\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"On My Way Home\" about? The good memories on a walk at night, the echo of \"Orinoco Flow\", and the video with paper lanterns (1996).";
+const videoTitle = "On My Way Home by Enya (official music video, 1996)";
 const canonical = "https://www.enyaone.com/video-on-my-way-home/";
 const ogImage = videoThumbnail("/video-on-my-way-home/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-on-my-way-home/", title, description);
+const schemaJson = videoSchema("/video-on-my-way-home/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>On My Way Home music video, 1996 <small>Directed by Rob Dickins</small></h1>
+      <h1>On My Way Home: meaning, story and video <small>Enya, 1996</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="uinlWB5W8rU" {title} />
+<YouTubeEmbed id="uinlWB5W8rU" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "On My Way Home" about?</h2>
+
+<p>It is about <strong>the good memories that come to you on the way home</strong>. In Enya's words, "those wonderful memories and fond moments that you have when you're on your way home".</p>
+
+<p>In the <a href="/the-memory-of-trees/#On_My_Way_Home" data-song-action="lyrics" data-song="On My Way Home" data-source="song">lyrics</a>, someone walks at night, under the stars, while snow falls "like angels in flight". It is a moment "from heaven", with a wish under the moonlight, and the chorus remembers "only good days". Enya wanted the chorus to feel positive.</p>
+
+<h2>The hidden echo of "Orinoco Flow"</h2>
+
+<p>Near the end, Enya sings "Turn it up, turn it up, turn it up, up, up, adieu", words that come from <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>. The song also has an echo of <a href="/video-book-of-days/">"Book of Days"</a>. It closes <a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a> with a look back at earlier hits, which suits its subject.</p>
 
 <h2>About the video</h2>
 
@@ -40,9 +54,9 @@ const schemaJson = videoSchema("/video-on-my-way-home/", title, description);
 
 <p>The scene with paper lanterns refers to a well-known painting, <em>Carnation, Lily, Lily, Rose</em>, by John Singer Sargent, at the Tate Britain in London. Other Enya videos were also <a href="/enya-video/#making">inspired by paintings</a>.</p>
 
-<h2>The story of "On My Way Home"</h2>
+<h2>Charts and B-sides</h2>
 
-<p>Enya said that the song is about "those wonderful memories and fond moments that you have when you're on your way home". It closes the album, and carries echoes of two earlier hits, "Orinoco Flow" and <a href="/video-book-of-days/">"Book of Days"</a>.</p>
+<p>The single reached number 26 in the United Kingdom, number 22 in Italy and number four in Brazil. <em>Billboard</em> called it a "sweeping excursion into soothing new-age pop".</p>
 
 <p>The B-sides were "Eclipse" and "I May Not Awaken". See <a href="/enya-other/#b_sides">all of Enya's B-sides</a>.</p>
 

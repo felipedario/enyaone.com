@@ -1,26 +1,42 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Evening Falls... music video | Enya One";
-const description = "Watch Enya's \"Evening Falls...\" video (1988), directed by Michael Geoghegan, from the album Watermark, with the story of the song and a link to its lyrics.";
+const title = "\"Evening Falls...\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Evening Falls...\" about? The ghost story behind the lyrics, told by the ghost herself, with the 1988 video and an early version in colour.";
+const videoTitle = "Evening Falls... by Enya (official music video, 1988)";
 const canonical = "https://www.enyaone.com/video-evening-falls/";
 const ogImage = videoThumbnail("/video-evening-falls/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-evening-falls/", title, description);
+const schemaJson = videoSchema("/video-evening-falls/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Evening Falls... music video, 1988 <small>Directed by Michael Geoghegan</small></h1>
+      <h1>Evening Falls...: meaning, story and video <small>Enya, 1988</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="MhMJ78-Szi8" {title} />
+<YouTubeEmbed id="MhMJ78-Szi8" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Evening Falls..." about?</h2>
+
+<p>It is <strong>a ghost story told by the ghost</strong>, who may not know that she is one. The singer falls asleep, leaves her body and walks towards a place that feels like home, without being sure if it is a dream.</p>
+
+<p>The <a href="/watermark/#Evening_Falls..." data-song-action="lyrics" data-song="Evening Falls..." data-source="song">lyrics</a> keep the doubt until the end: "I am home", she sings, but "feeling oh, so far away". <a href="/roma-ryan-nicky/">Roma Ryan</a> describes it as "a song of a spirit travelling, of the dreaming of the same dream".</p>
+
+<h2>The story behind the song</h2>
+
+<p>A woman in America dreams of the same house again and again. Years later, on a visit to England, she comes across it. The people who live there are frightened when they see her: she is the ghost who has been haunting the house, on the nights when she dreamed of it.</p>
+
+<p>Roma had heard this story, and Nicky Ryan thought that it suited a melody that Enya had written. The lyrics came last.</p>
 
 <h2>About the video</h2>
 
@@ -34,12 +50,6 @@ const schemaJson = videoSchema("/video-evening-falls/", title, description);
 	<dt>Chart peaks</dt><dd>No. 3 in Ireland, No. 20 in the UK</dd>
 </dl>
 
-<h2>The ghost story behind "Evening Falls..."</h2>
-
-<p>A woman in America dreams of the same house again and again. Years later, on a visit to England, she comes across it. The people who live there are frightened when they see her: she is the ghost who has been haunting the house, on the nights when she dreamed of it.</p>
-
-<p>Roma Ryan had heard this story, and Nicky Ryan thought that it suited a melody that Enya had written. Roma then wrote what she calls "a song of a spirit travelling".</p>
-
 <h2>The early version in colour</h2>
 
 <p>There is also a simpler version, which shows Enya singing in the studio, in colour, with shots of the Irish landscape. The fan site Enya.sk lists it among her early videos. This copy was uploaded by a fan.</p>
@@ -47,6 +57,8 @@ const schemaJson = videoSchema("/video-evening-falls/", title, description);
 <YouTubeEmbed id="aA-E2lgzu1w" title="Enya's Evening Falls..., early version in colour" thumb="hq" lazy />
 
 <h2>The single</h2>
+
+<p>"Evening Falls..." reached number three in Ireland and number 20 in the United Kingdom, and was also a top 20 hit in New Zealand. The magazine <em>Music &amp; Media</em> compared it to "Theme from <em>Harry's Game</em>", by <a href="/enya-clannad/">Clannad</a>, and concluded: "Haunting stuff."</p>
 
 <p>The B-sides were <a href="/enya-other/#Oiche_Chiun">"Oíche Chiúin"</a>, the Irish "Silent Night", which has <a href="/video-oiche-chiuin/">its own video</a>, and "Morning Glory". See <a href="/enya-other/#b_sides">all of Enya's B-sides</a>.</p>
 

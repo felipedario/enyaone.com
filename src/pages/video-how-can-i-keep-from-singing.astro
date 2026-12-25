@@ -1,26 +1,52 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's How Can I Keep from Singing? video | Enya One";
-const description = "Watch Enya's \"How Can I Keep from Singing?\" video (1991), from the album Shepherd Moons, with the story of the song and a link to its lyrics.";
+const title = "\"How Can I Keep from Singing?\" by Enya: meaning | Enya One";
+const description = "What does Enya's \"How Can I Keep from Singing?\" mean? Who really wrote the hymn, the verse about tyrants, and the most political of her videos (1991).";
+const videoTitle = "How Can I Keep from Singing? by Enya (official music video, 1991)";
 const canonical = "https://www.enyaone.com/video-how-can-i-keep-from-singing/";
 const ogImage = videoThumbnail("/video-how-can-i-keep-from-singing/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-how-can-i-keep-from-singing/", title, description);
+const schemaJson = videoSchema("/video-how-can-i-keep-from-singing/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>How Can I Keep from Singing? video, 1991 <small>Filmed in Donegal</small></h1>
+      <h1>How Can I Keep from Singing?: meaning, story and video <small>Enya, 1991</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="MM8mOKfxmWw" {title} />
+<YouTubeEmbed id="MM8mOKfxmWw" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What does "How Can I Keep from Singing?" mean?</h2>
+
+<p>It is about <strong>an inner peace that no trouble can take away</strong>. There is tumult, storm and darkness around, but the singer hears a hymn far away and cannot help joining in.</p>
+
+<p>"I believe this in music", Enya has said about it: "at some stage you've got to try and forget the trouble that is around you". Read the <a href="/shepherd-moons/#How_Can_I_Keep_From_Singing" data-song-action="lyrics" data-song="How Can I Keep from Singing?" data-source="song">complete lyrics</a>.</p>
+
+<h2>Why Enya recorded it</h2>
+
+<p>It is one of the few songs on her albums that were not written by her and <a href="/roma-ryan-nicky/">Roma Ryan</a>. Roma suggested it, for the melody and because the words seemed "as relevant today" as when they were written.</p>
+
+<p>Both believed that it was an old hymn of the Shakers, a religious community in the United States. In 1846, during the Great Famine, the Shakers sent food to Ireland, and this also counted in the decision to record it. The hymn, however, has another origin.</p>
+
+<h2>Who wrote "How Can I Keep from Singing?"</h2>
+
+<p>It is an American hymn. The words were published in 1868 and signed only "Pauline T.", and the music is by the Baptist minister Robert Lowry.</p>
+
+<p>The verse about tyrants and prison cells was added much later, in about 1950, by Doris Plenn. It refers to the "witch hunts" of the House Un-American Activities Committee, against people suspected of being communists.</p>
+
+<p>Enya follows the version of the folk singer Pete Seeger, who learned the song from Plenn and replaced some of the religious lines. In 1955 Seeger was himself sentenced to a year in jail, as a result of his testimony to that committee.</p>
+
+<p>It is often called a traditional Quaker or Shaker hymn. It isn't, but Quakers adopted it in the 20th century and still sing it.</p>
 
 <h2>About the video</h2>
 
@@ -35,14 +61,6 @@ const schemaJson = videoSchema("/video-how-can-i-keep-from-singing/", title, des
 	<dt>Written by</dt><dd>Robert Lowry (music); see below for the lyrics</dd>
 	<dt>Chart peaks</dt><dd>No. 19 in Ireland, No. 32 in the UK</dd>
 </dl>
-
-<h2>Who wrote "How Can I Keep from Singing?"</h2>
-
-<p>It is an American hymn. The words were published in 1868 and signed only "Pauline T.", and the music is by the Baptist minister Robert Lowry. The verse about tyrants and prison cells was added much later, in about 1950, by Doris Plenn.</p>
-
-<p>Enya follows the version of the folk singer Pete Seeger, who learned the song from Plenn and replaced some of the religious lines.</p>
-
-<p>It is often called a traditional Quaker or Shaker hymn. It isn't, but Quakers adopted it in the 20th century and still sing it.</p>
 
 <h2>The single and the DVD</h2>
 

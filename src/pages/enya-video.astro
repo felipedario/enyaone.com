@@ -35,11 +35,12 @@ import vwch from '../assets/vwch.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { videoListSchema } from "../lib/schema";
-import { videos } from "../data/navigation";
+import { singles, videos } from "../data/navigation";
+import { amazonLink, releaseLabel } from "../lib/songs";
 import videoMeta from "../data/video-meta.json";
 
-const title = "Enya music videos and live performances | Enya One";
-const description = "Watch all of Enya's music videos, from \"I Want Tomorrow\" (1987) to \"The Humming\" (2015), plus rare TV recordings, live performances and interviews.";
+const title = "Enya singles and music videos: complete list | Enya One";
+const description = "All of Enya's singles in order, with their chart positions, plus the meaning, story and video of 29 songs, from \"Orinoco Flow\" to \"Only Time\".";
 const canonical = "https://www.enyaone.com/enya-video/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "video-home";
@@ -86,6 +87,10 @@ const duration = (path: string) => {
 	return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 };
 
+/** Sem o ano ou o "Enya and" do rótulo dos links. */
+const albumName = (label: string) => label.replace(/, \d{4}$/, "").replace("Enya and ", "");
+const plain = (label: string) => label.replace(/<[^>]+>/g, "");
+
 /** Do mais novo para o mais antigo, agrupados por álbum. */
 const groups: { href: string; label: string; items: typeof videos }[] = [];
 for (const video of [...videos].reverse()) {
@@ -105,16 +110,43 @@ const live = [
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Enya videos</h1>
+      <h1>Enya singles and videos</h1>
 
-<p><strong>This page gathers {videos.length} Enya videos, from "I Want Tomorrow" (1987) to the four for <em>Dark Sky Island</em> (2015): her music videos and rare recordings made for television.</strong> The best known are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, <a href="/video-caribbean-blue/">"Caribbean Blue"</a> and <a href="/video-only-time/">"Only Time"</a>.</p>
+<p><strong>Enya has released {singles.length} singles as a solo artist, from "I Want Tomorrow" (1987) to "Echoes in Rain" (2015).</strong> The biggest hits are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, number one in the United Kingdom, and <a href="/video-only-time/">"Only Time"</a>, a top ten hit in the United States.</p>
 
-<p>Choose a video to watch it and learn about the song. They are listed by album, from the newest to the oldest. You can also go straight to her <a href="#live">live performances and interviews</a> or read <a href="#making">how the videos were made</a>.</p>
+<p>Choose a song to read what it means, learn its story and watch the video. There are {videos.length} pages, because other songs also have videos. You can go straight to the <a href="#music_videos">videos by album</a>, the <a href="#live">live performances and interviews</a> or <a href="#making">how the videos were made</a>.</p>
+
+<h2 id="singles">Enya's singles in order</h2>
+
+<p>The columns show the highest chart position in the United Kingdom, Ireland and the United States.</p>
+
+<div class="table-wrapper">
+<table class="singles">
+	<thead><tr><th scope="col">Single</th><th scope="col">UK</th><th scope="col">Ireland</th><th scope="col">US</th></tr></thead>
+	<tbody>
+	{singles.map(({ path, title, album, single, year }) => (
+		<tr>
+			<td><a class="song-title" href={path}>{title}</a><small>{single.year} · <span set:html={year === 1987 ? "<em>Enya</em>" : albumName(album.label)} />{single.other && ` · ${single.other}`}</small></td>
+			<td>{single.uk ?? "–"}</td>
+			<td>{single.ie ?? "–"}</td>
+			<td>{single.us ?? "–"}</td>
+		</tr>
+	))}
+	</tbody>
+</table>
+</div>
+
+<p>"Marble Halls", "Trains and Winter Rains" and "Echoes in Rain" didn't enter these three charts, and neither did "I Want Tomorrow". Some lists also count <a href="/video-oiche-chiuin/">"Oíche Chiúin"</a>, the Irish "Silent Night", which was a B-side and came out on a Christmas EP. Enya was also a featured artist on "I Don't Wanna Know" (2004), by Mario Winans, a British number one that <a href="/video-boadicea/#samples">samples "Boadicea"</a>.</p>
 
 <h2 id="music_videos">Videos by album</h2>
 
+<p>From the newest to the oldest. The buttons open Amazon. As an Amazon Associate I earn from qualifying purchases.</p>
+
 {groups.map((group) => (
-	<h3><a href={group.href} set:html={group.label} /></h3>
+	<div class="album-listen">
+		<h3><a href={group.href} set:html={group.label} /></h3>
+		<a class="amazon-button" href={amazonLink(group.items[0].path)} data-song={plain(group.label)} data-source="singles" target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen on Amazon: ${plain(group.label)}`}>Listen on Amazon</a>
+	</div>
 	<ul class="video-list">
 		{group.items.map((video) => {
 			const { thumb, credit, note } = details[video.path];
@@ -123,6 +155,7 @@ const live = [
 					<a href={video.path} tabindex="-1" aria-hidden="true"><Image src={thumb} alt="" width={Math.min(thumb.width, 300)} /></a>
 					<div>
 						<p><a href={video.path}>{video.title}</a>, {video.year}</p>
+						<p class="video-note">{releaseLabel(video)}</p>
 						{credit && <p>{credit}</p>}
 						{note && <p class="video-note" set:html={note} />}
 						<p class="video-note">{duration(video.path)}</p>

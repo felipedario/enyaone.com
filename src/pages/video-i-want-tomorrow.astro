@@ -1,26 +1,42 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's I Want Tomorrow music video | Enya One";
-const description = "Watch Enya's \"I Want Tomorrow\" video (1987), directed by David Richardson for the BBC series The Celts, with the story of the song and a link to its lyrics.";
+const title = "\"I Want Tomorrow\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"I Want Tomorrow\" about? A spell that must be broken, the warrior queen behind it, and the story of her first solo single and video (1987).";
+const videoTitle = "I Want Tomorrow by Enya (music video, 1987)";
 const canonical = "https://www.enyaone.com/video-i-want-tomorrow/";
 const ogImage = videoThumbnail("/video-i-want-tomorrow/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description);
+const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>I Want Tomorrow music video, 1987 <small>Directed by David Richardson</small></h1>
+      <h1>I Want Tomorrow: meaning, story and video <small>Enya, 1987</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="ZqZlx_Zl-tU" {title} />
+<YouTubeEmbed id="ZqZlx_Zl-tU" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "I Want Tomorrow" about?</h2>
+
+<p>It is about <strong>breaking free from a spell</strong>. The singer sees a face and a light "that I must follow", and feels that this force could take her life far away. She decides to leave: "Now I know I must leave your spell, I want tomorrow." Read the <a href="/the-celts/#I_Want_Tomorrow" data-song-action="lyrics" data-song="I Want Tomorrow" data-source="song">complete lyrics</a>.</p>
+
+<p>The spell is that of <a href="/video-boadicea/">Boadicea</a>, the queen of the Iceni who rebelled against the Romans in about AD 60. Enya had already written a piece about her for <a href="/the-celts-documentary/"><em>The Celts</em></a>, but the director, David Richardson, asked for one more. <a href="/roma-ryan-nicky/">Roma Ryan</a> explains that he wanted "a fascination or the idea of 'being spellbound' by Boadicea".</p>
+
+<h2>Past, present and future</h2>
+
+<p>In the booklet of the 1992 reissue, Roma sums up three tracks of the album in a few words. "March of the Celts" is "echoes from the past", "I Want Tomorrow" is "thoughts of the present" and "To Go Beyond" is "reflection on the future".</p>
+
+<p>The electric guitar is played by Arty McGlynn, a well-known Irish traditional musician.</p>
 
 <h2>About the video</h2>
 
@@ -36,12 +52,6 @@ const schemaJson = videoSchema("/video-i-want-tomorrow/", title, description);
 	<dt>Single</dt><dd><time datetime="1987-03-09">9 March 1987</time>, BBC Records</dd>
 	<dt>Album</dt><dd><a href="/enya-album/"><em>Enya</em></a> (1987), reissued as <a href="/the-celts/"><em>The Celts</em></a></dd>
 </dl>
-
-<h2>The story of "I Want Tomorrow"</h2>
-
-<p>The song grew out of another one. Enya had already written <a href="/video-boadicea/">"Boadicea"</a>, about the queen of the Iceni who rebelled against the Romans in about AD 60. Richardson then asked for a new piece about "being spellbound" by her, and it became "I Want Tomorrow".</p>
-
-<p>In the booklet of the 1992 reissue, Roma Ryan describes it as "thoughts of the present", in contrast to "March of the Celts", the "echoes from the past". The electric guitar is played by Arty McGlynn, a well-known Irish traditional musician.</p>
 
 <h2>Enya's first solo single</h2>
 

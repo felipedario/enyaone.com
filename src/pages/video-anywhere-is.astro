@@ -1,27 +1,51 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
-import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 import AdSlot from "../components/AdSlot.astro";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's Anywhere Is music video | Enya One";
-const description = "Watch Enya's \"Anywhere Is\" video (1995), directed by David Scheinmann, from The Memory of Trees, with the story of the song and a link to its lyrics.";
+const title = "\"Anywhere Is\" by Enya: meaning, story and video | Enya One";
+const description = "What is Enya's \"Anywhere Is\" about? The search for home in the lyrics, the hit that was almost left out, the king and the pope who heard it, and the video.";
+const videoTitle = "Anywhere Is by Enya (official music video, 1995)";
 const canonical = "https://www.enyaone.com/video-anywhere-is/";
 const ogImage = videoThumbnail("/video-anywhere-is/");
 const bodyClass = "";
 
-const schemaJson = videoSchema("/video-anywhere-is/", title, description);
+const schemaJson = videoSchema("/video-anywhere-is/", title, description, videoTitle);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Anywhere Is music video, 1995 <small>Directed by David Scheinmann</small></h1>
+      <h1>Anywhere Is: meaning, story and video <small>Enya, 1995</small></h1>
 
 <div id="video-screen">
 
-<YouTubeEmbed id="EZ98IJ0usoE" {title} />
+<YouTubeEmbed id="EZ98IJ0usoE" title={videoTitle} />
 
 </div>
+
+<SongBox />
+
+<h2>What is "Anywhere Is" about?</h2>
+
+<p>The song is about <strong>looking for a way home without knowing where it is</strong>. Whoever is singing walks "the maze of moments" and finds that every turn is a new beginning and every horizon leads to another.</p>
+
+<p>Nature keeps moving too: the moon, the waves, the shells carried far from their own lands. The stars could show the way, but the night is cloudy. The <a href="/the-memory-of-trees/#Anywhere_Is" data-song-action="lyrics" data-song="Anywhere Is" data-source="song">lyrics</a> end where they started, with one more turn.</p>
+
+<p>It was the melody that led <a href="/roma-ryan-nicky/">Roma Ryan</a> to this subject. <em>Billboard</em> described it as the search for "the temporal heaven all cultures call 'home'".</p>
+
+<h2>Where is "anywhere"?</h2>
+
+<p>In her notes for the album, Roma answers with a list that mixes real and imaginary places: Gaothdobhair (Gweedore, where Enya grew up), <a href="/video-orinoco-flow-sail-away/">Orinoco</a>, Lothlórien, <a href="/video-aldebaran/">Aldebaran</a>, "life" and "my way home".</p>
+
+<p>Seven years later, in the box set <em>Only Time: The Collection</em>, she needed only one line: "Well, it is, isn't it?"</p>
+
+<h2>The hit that was almost left out</h2>
+
+<p>The song grew from a series of short, detached notes with what Enya called a "march feel". She and <a href="/roma-ryan-nicky/">Nicky Ryan</a> had only the backing and didn't plan to put it on the album.</p>
+
+<p>In August 1995 Rob Dickins, the head of Warner in the UK, visited them in Ireland to hear the new songs. He sensed a hit and asked them to finish it. It became the last track completed, after about a year and a half of work, and Dickins is thanked in Irish on the sleeve.</p>
 
 <h2>About the video</h2>
 
@@ -37,15 +61,15 @@ const schemaJson = videoSchema("/video-anywhere-is/", title, description);
 	<dt>Chart peaks</dt><dd>No. 7 in the UK; top ten in Ireland, Austria and Iceland</dd>
 </dl>
 
-<h2>The hit that was almost left out</h2>
+<h2>Sung for a king and a pope</h2>
 
-<p>Enya and <a href="/roma-ryan-nicky/">Nicky Ryan</a> had only the backing of the song and didn't plan to put it on the album. In August 1995 Rob Dickins, the head of Warner in the UK, visited them in Ireland to hear the new songs. He sensed a hit and asked them to finish it.</p>
+<p>In the notes for <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009), Enya remembers two special audiences. At a birthday of the King of Sweden, twelve of the king's drummers, in uniform, accompanied her on snare drums. Stevie Wonder was there too, to sing "Happy Birthday".</p>
 
-<p>It became the last track completed for the album, after about a year and a half of work. Dickins is thanked in Irish on the sleeve.</p>
+<p>She also performed "Anywhere Is" at the Vatican, for Pope John Paul II, and met him in a private audience the next day.</p>
 
-<h2>What is "Anywhere Is" about?</h2>
+<h2>Charts and B-sides</h2>
 
-<p>The song grew from a series of short, detached notes with what Enya called a "march feel". The melody led Roma Ryan to write about the search for home, or, in the words of <em>Billboard</em>, "the temporal heaven all cultures call 'home'".</p>
+<p>"Anywhere Is" reached number seven in the United Kingdom and number eight in Ireland and Austria. <em>Music Week</em> made it Single of the Week, and <em>Billboard</em> called it "an exhilarating uptempo pop waltz".</p>
 
 <p>The B-sides were <a href="/video-boadicea/">"Boadicea"</a> and "Oriel Window". The next single was <a href="/video-on-my-way-home/">"On My Way Home"</a>.</p>
 

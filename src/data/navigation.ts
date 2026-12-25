@@ -27,6 +27,19 @@ export interface Video {
 	lyrics: string;
 	/** Texto do link da letra; o padrão é "título" lyrics. */
 	lyricsLabel?: string;
+	single?: Single;
+	/** Situação das músicas que não saíram como single comercial. */
+	release?: string;
+}
+
+/** Lançamento como single e posição mais alta nas paradas. */
+export interface Single {
+	year: number;
+	uk?: number;
+	ie?: number;
+	us?: number;
+	/** Destaque em outro país. */
+	other?: string;
 }
 
 /** Em ordem de lançamento. */
@@ -73,8 +86,41 @@ const album = (path: string): PageLink => {
 
 const lotr: PageLink = { href: '/the-lord-of-the-rings/', label: 'Enya and <em>The Lord of the Rings</em>' };
 const video = (slug: string, title: string, year: number, albumLink: PageLink, lyrics: string, lyricsLabel?: string): Video => ({
-	path: `/video-${slug}/`, title, year, album: albumLink, lyrics, lyricsLabel,
+	path: `/video-${slug}/`, title, year, album: albumLink, lyrics, lyricsLabel, ...releases[slug],
 });
+
+/** Paradas: Wikipedia, "Enya discography". */
+const releases: Record<string, Pick<Video, 'single' | 'release'>> = {
+	'i-want-tomorrow': { single: { year: 1987 } },
+	aldebaran: { release: 'Album track, 1987' },
+	boadicea: { release: 'Album track, 1987; B-side, 1995' },
+	'orinoco-flow-sail-away': { single: { year: 1988, uk: 1, ie: 1, us: 24 } },
+	'evening-falls': { single: { year: 1988, uk: 20, ie: 3 } },
+	'storms-in-africa-english': { single: { year: 1989, uk: 41, ie: 12 } },
+	'storms-in-africa-irish': { release: 'Album track, 1988; B-side, 1989' },
+	'on-your-shore': { release: 'Album track, 1988; B-side, 1991' },
+	'na-laetha-geal-moige': { release: 'Album track, 1988' },
+	exile: { single: { year: 1991, uk: 79 } },
+	'caribbean-blue': { single: { year: 1991, uk: 13, ie: 8, us: 79 } },
+	'how-can-i-keep-from-singing': { single: { year: 1991, uk: 32, ie: 19 } },
+	'marble-halls': { single: { year: 1994 } },
+	'book-of-days': { single: { year: 1992, uk: 10, ie: 12 } },
+	'the-celts': { single: { year: 1992, uk: 29 } },
+	'anywhere-is': { single: { year: 1995, uk: 7, ie: 8 } },
+	'on-my-way-home': { single: { year: 1996, uk: 26 } },
+	'oiche-chiuin': { release: 'B-side, 1988' },
+	'only-if': { single: { year: 1997, uk: 43, us: 88 } },
+	'only-time': { single: { year: 2000, uk: 32, us: 10, other: 'No. 1 in Germany' } },
+	'wild-child': { single: { year: 2001, uk: 72 } },
+	'may-it-be': { single: { year: 2002, uk: 50, ie: 30, other: 'No. 1 in Germany' } },
+	amarantine: { single: { year: 2005, uk: 53, ie: 50, other: 'No. 15 in France' } },
+	'its-in-the-rain': { single: { year: 2006, uk: 195, other: 'No. 7 in Italy' } },
+	'trains-and-winter-rains': { single: { year: 2008, other: 'No. 15 in Italy' } },
+	'echoes-rain': { single: { year: 2015 } },
+	'so-i-could-find-my-way': { release: 'Promotional single, 2015' },
+	'the-humming': { release: 'Promotional single, 2015' },
+	'even-in-the-shadows': { release: 'Promotional single, 2016' },
+};
 
 /** Em ordem cronológica. */
 export const videos: Video[] = [
@@ -109,13 +155,18 @@ export const videos: Video[] = [
 	video('even-in-the-shadows', 'Even in the Shadows', 2015, album('/enya-dark-sky-island/'), '/enya-dark-sky-island/#Even_In_The_Shadows'),
 ];
 
+/** Singles em ordem de lançamento. */
+export const singles = videos
+	.filter((v): v is Video & { single: Single } => Boolean(v.single))
+	.sort((a, b) => a.single.year - b.single.year);
+
 const biography: PageLink = { href: '/enya-biography/', label: 'Enya biography and FAQ' };
 const ryans: PageLink = { href: '/roma-ryan-nicky/', label: "Roma and Nicky Ryan, Enya's creative partners" };
 const clannad: PageLink = { href: '/enya-clannad/', label: "Clannad, Enya's family band" };
 const celtsDoc: PageLink = { href: '/the-celts-documentary/', label: "The BBC's <em>The Celts</em> documentary" };
 const quotes: PageLink = { href: '/enya-quotes/', label: 'Quotes by and about Enya' };
 const artists: PageLink = { href: '/new-age-music/', label: 'Artists like Enya' };
-export const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya videos' };
+export const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya singles and videos' };
 const live: PageLink = { href: '/enya-live-video/', label: 'Enya live performances' };
 const interviews: PageLink = { href: '/enya-interviews/', label: 'Enya interviews on video' };
 const carols: PageLink = { href: '/enya-live-christmas/', label: 'Enya in <em>Christmas Carols from Cork</em>, 2016' };

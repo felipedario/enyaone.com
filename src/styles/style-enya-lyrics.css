@@ -1264,3 +1264,110 @@ th {
     column-gap: 3rem;
   }
 }
+
+/* Páginas de singles e vídeos: álbum e botões (components/SongBox.astro) */
+.song-box {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 1.75rem;
+  padding: 0.75rem;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+.song-box img {
+  display: block;
+  flex: none;
+  width: 92px;
+  height: 92px;
+  max-width: none;
+  object-fit: cover;
+}
+.song-box p {
+  margin: 0;
+}
+.song-box .song-box-album {
+  font-size: 1.1em;
+}
+.song-box .song-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.song-box-actions a,
+.amazon-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  font-weight: 700;
+  color: var(--link-color);
+  text-decoration: none;
+  background: var(--bg-color-alt);
+  border: 1px solid var(--link-color);
+  border-radius: 50px;
+}
+#content .song-box-actions a,
+#content .amazon-button {
+  text-decoration: none;
+}
+.song-box-actions a:hover {
+  color: var(--link-hover);
+  border-color: var(--link-hover);
+}
+#content .song-box-actions .amazon,
+#content .amazon-button {
+  color: #fff;
+  background: var(--btn-border);
+  border-color: var(--btn-border);
+}
+#content .song-box-actions .amazon:hover,
+#content .amazon-button:hover {
+  background: var(--btn-border-hover);
+  border-color: var(--btn-border-hover);
+}
+.song-box .song-box-note {
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+@media screen and (min-width: 600px) {
+  .song-box img {
+    width: 120px;
+    height: 120px;
+  }
+}
+@media screen and (max-width: 420px) {
+  .song-box {
+    align-items: flex-start;
+  }
+  .song-box img {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Lista de singles (pages/enya-video.astro) */
+.singles .song-title {
+  font-weight: 700;
+}
+.singles td:not(:first-child),
+.singles th:not(:first-child) {
+  text-align: center;
+}
+.singles small {
+  display: block;
+  color: var(--text-muted);
+}
+.album-listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.album-listen h3 {
+  margin: 0;
+}
