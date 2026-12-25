@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya's Na Laetha Geal M'Óige video | Enya One";
+const description = "Watch Enya perform \"Na Laetha Geal M'Óige\" for the BBC programme Homeward Bound (1989), and read what the song and its Irish title mean.";
+const canonical = "https://www.enyaone.com/video-na-laetha-geal-moige/";
+const ogImage = videoThumbnail("/video-na-laetha-geal-moige/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-na-laetha-geal-moige/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>Na Laetha Geal M'Óige video, 1989 <small>Filmed for the BBC</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="FXw5bM3MeSc" {title} />
+
+</div>
+
+<h2>About the video</h2>
+
+<p>Enya performs <a href="/watermark/#Na_Laetha_Geal_MÓige">"Na Laetha Geal M'Óige"</a> for a BBC programme filmed in County Donegal, where she grew up. The title means "The Bright Days of My Youth", and the song closes the original edition of <a href="/watermark/"><em>Watermark</em></a>.</p>
+
+<p>The programme was <em>Homeward Bound</em>, presented by the Irish singer Val Doonican. The copy above was uploaded by a fan, from the 2025 programme <em>Enya at the BBC</em>.</p>
+
+<dl class="album-facts">
+	<dt>First shown</dt><dd><time datetime="1989-05-18">18 May 1989</time>, on BBC1</dd>
+	<dt>Programme</dt><dd><em>Homeward Bound</em>, with Val Doonican</dd>
+	<dt>Length</dt><dd>3:42</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Language</dt><dd>Irish</dd>
+</dl>
+
+<h2>A lament for childhood</h2>
+
+<p>Enya explained in the programme that the song has the form of a traditional lament. The words "ochón 's ochón ó" stand for crying, in this case for "the loss of my youth, and it's gone forever". It is also about the happy memories of her childhood.</p>
+
+<p>She dedicated it to her grandparents. Roma Ryan calls it "a reminiscence on the days of youth, which always seem better in retrospect".</p>
+
+<h2>Why it is in Irish</h2>
+
+<p>Irish is Enya's first language. She said in 1989 that this song would be difficult to sing in any other, "because of the particular Gaelic phrasing it has". <a href="/watermark/#Na_Laetha_Geal_MÓige">Read the lyrics and the translation</a>.</p>
+
+<h2>More from the same programme</h2>
+
+<p>Enya also performed <a href="/video-on-your-shore/">"On Your Shore"</a>, on the beach that inspired it. For more about Gweedore and her family, see <a href="/enya-biography/">her biography</a> and <a href="/enya-clannad/">the story of Clannad</a>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

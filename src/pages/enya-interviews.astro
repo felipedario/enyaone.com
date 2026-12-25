@@ -1,0 +1,112 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { interviewsSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya interviews on video, 2008 to 2016 | Enya One";
+const description = "Watch nine Enya interviews: how she, Roma and Nicky Ryan made Dark Sky Island and And Winter Came, plus This Morning, Top Billing and the ECHO Awards.";
+const canonical = "https://www.enyaone.com/enya-interviews/";
+const ogImage = videoThumbnail("/enya-interviews/");
+const bodyClass = "";
+
+const schemaJson = interviewsSchema("/enya-interviews/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>Enya interviews on video</h1>
+
+<p><strong>Enya gives few interviews, and most of the filmed ones are about her latest album, <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015).</strong> This page gathers nine of them. All were published on YouTube by her official channel or by the broadcasters and organisers themselves.</p>
+
+<p>Looking for something to read instead? See <a href="/enya-quotes/">quotes by and about Enya</a> and <a href="/enya-biography/#faq">frequently asked questions</a>.</p>
+
+<h2 id="dark_sky_island">Official films about <em>Dark Sky Island</em></h2>
+
+<h3 id="making_of">Making <em>Dark Sky Island</em></h3>
+
+<YouTubeEmbed id="W1J4Yv4gwQs" title="Making Dark Sky Island" />
+
+<p>Enya, <a href="/roma-ryan-nicky/">Roma Ryan and Nicky Ryan</a> talk about how they made <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>. It is the longest film about the album on this page, and the only one with Nicky, who died in 2025.</p>
+
+<p class="video-note">10:10. Published by Enya's official channel on <time datetime="2015-11-25">25 November 2015</time>.</p>
+
+<h3 id="introduction">Enya introduces <em>Dark Sky Island</em></h3>
+
+<YouTubeEmbed id="x74kTbUreQQ" title="Enya introduces Dark Sky Island" lazy />
+
+<p>A short introduction to the album, published five weeks before its release. The title comes from the island of Sark, in the English Channel, which was chosen as a "dark sky island" because there is so little light to hide the stars.</p>
+
+<p class="video-note">1:47. Published by Enya's official channel on <time datetime="2015-10-13">13 October 2015</time>.</p>
+
+<h3 id="roma_echoes">Roma Ryan on "Echoes in Rain"</h3>
+
+<YouTubeEmbed id="DxceVqTzm_M" title="Roma Ryan on 'Echoes in Rain'" lazy />
+
+<p>The lyricist talks about the first single from <em>Dark Sky Island</em>. It is a rare chance to see her on film. You can also watch the <a href="/video-echoes-rain/">video of "Echoes in Rain"</a> and read <a href="/roma-ryan-nicky/">more about Roma</a>.</p>
+
+<p class="video-note">1:09. Published by Enya's official channel on <time datetime="2015-10-20">20 October 2015</time>.</p>
+
+<h3 id="even_in_the_shadows">Enya on "Even in the Shadows"</h3>
+
+<YouTubeEmbed id="HfsUk8-LyUw" title="Enya on 'Even in the Shadows'" lazy />
+
+<p>Enya talks about <a href="/video-even-in-the-shadows/">"Even in the Shadows"</a>, the next song sent to radio stations. She has called it her first "heartbreak song".</p>
+
+<p class="video-note">1:45. Published by Enya's official channel on <time datetime="2016-02-12">12 February 2016</time>.</p>
+
+<h2 id="television">Interviews for television and the press</h2>
+
+<h3 id="associated_press">Associated Press: a musical journey</h3>
+
+<YouTubeEmbed id="G3G2GkQTd-k" title="Associated Press: a musical journey" thumb="hq" lazy />
+
+<p>Enya explains to the news agency why the album is a musical journey and why she prefers to stay out of the limelight.</p>
+
+<p class="video-note">2:07. Published by Associated Press on <time datetime="2015-12-22">22 December 2015</time>.</p>
+
+<h3 id="top_billing"><em>Top Billing</em>, South Africa</h3>
+
+<YouTubeEmbed id="zhMSqp5Ho7I" title="Top Billing, South Africa" lazy />
+
+<p>The South African programme travelled to London to interview Enya about her first new album in seven years.</p>
+
+<p class="video-note">5:48. Published by <em>Top Billing</em> on <time datetime="2015-12-18">18 December 2015</time>.</p>
+
+<h3 id="this_morning"><em>This Morning</em>, United Kingdom</h3>
+
+<YouTubeEmbed id="sNA3uv9BseM" title="This Morning, United Kingdom" lazy />
+
+<p>In the studio of the ITV morning show, Enya talks about her long break between albums and how her life has changed since she started in music.</p>
+
+<p class="video-note">5:44. Published by <em>This Morning</em> on <time datetime="2016-03-02">2 March 2016</time>.</p>
+
+<h3 id="echo">ECHO Awards, Germany</h3>
+
+<YouTubeEmbed id="yw_3o3vHdh0" title="ECHO Awards, Germany" lazy />
+
+<p>Enya spoke to the organisers of the German awards in Berlin, hours before she performed "Echoes in Rain" there. She was nominated for best international female artist, and Adele won.</p>
+
+<p class="video-note">2:51. Published by ECHO music awards on <time datetime="2016-04-07">7 April 2016</time>.</p>
+
+<h2 id="winter">Official film about <em>And Winter Came...</em></h2>
+
+<h3 id="and_winter_came">A guide to <em>And Winter Came...</em></h3>
+
+<YouTubeEmbed id="znmQhptP8VA" title="A guide to And Winter Came..." thumb="hq" lazy />
+
+<p>Enya, Roma and Nicky go through <a href="/and-winter-came/"><em>And Winter Came...</em></a> and explain what inspired each song. Roma tells how "One Toy Soldier" got its happy ending. It was filmed in 2008 at the Powerscourt Estate, near Dublin, and at Aigle Studio.</p>
+
+<p class="video-note">12:09. Published by Enya's official channel on <time datetime="2009-10-29">29 October 2009</time>.</p>
+
+<h2 id="dvd">Interviews on DVD</h2>
+
+<ul>
+	<li><strong><em>Enya: A Life in Music</em>:</strong> the best introduction to how Enya, Roma and Nicky work. It was filmed at Humewood Castle, in County Wicklow, at the time of <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>, and it is on <em>The Video Collection</em> (2001) and <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</li>
+	<li><strong><em>Homeward Bound</em> (1989):</strong> Enya walks through the Donegal countryside with the singer Val Doonican. It is an extra on the American DVD of <a href="/the-celts-documentary/"><em>The Celts</em></a> (2004). Watch the songs from the programme: <a href="/video-on-your-shore/">"On Your Shore"</a> and <a href="/video-na-laetha-geal-moige/">"Na Laetha Geal M'Óige"</a>.</li>
+</ul>
+
+<p>There is also a short interview with Enya in <a href="/enya-live-christmas/"><em>Christmas Carols from Cork</em></a> (2016), and she talks about her mother in the 1992 video of <a href="/video-marble-halls/">"Marble Halls"</a>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

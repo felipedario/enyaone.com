@@ -1,0 +1,51 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya's Storms in Africa video in Irish | Enya One";
+const description = "Watch the early studio video of Enya's \"Storms in Africa\", with the original Irish lyrics, and read how the song began on a Juno-60 synthesiser.";
+const canonical = "https://www.enyaone.com/video-storms-in-africa-irish/";
+const ogImage = videoThumbnail("/video-storms-in-africa-irish/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-storms-in-africa-irish/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>Storms in Africa video, Irish version <small>Studio performance</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="vHk3JuUyNuU" {title} />
+
+</div>
+
+<h2>About the video</h2>
+
+<p>In this early video, Enya sings the original <a href="/watermark/#Storms_In_Africa">"Storms in Africa"</a>, with its Irish lyrics. She is seen in the studio, with images of landscapes.</p>
+
+<p>It is much rarer than the <a href="/video-storms-in-africa-english/">official video of "Storms in Africa (Part II)"</a>, sung in English. The copy above was uploaded by a fan. Enya.sk dates the film 1989, while the title on YouTube says 1988.</p>
+
+<dl class="album-facts">
+	<dt>Filmed</dt><dd>1988 or 1989</dd>
+	<dt>Length</dt><dd>3:43</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Language</dt><dd>Irish</dd>
+	<dt>Album</dt><dd><a href="/watermark/"><em>Watermark</em></a> (1988)</dd>
+</dl>
+
+<h2>How "Storms in Africa" began</h2>
+
+<p>The song started with a machine. <a href="/roma-ryan-nicky/">Nicky Ryan</a> set up a pulsing pattern on a Juno-60 synthesiser, asked Enya to write something with it and left her alone for a few hours. When he came back, she had the chords.</p>
+
+<p>The title was his. "Once he had heard the initial chord sequence with this sound, he came up with the title 'Storms in Africa', and so we took it", Enya told ITV in 1993. "It was a different approach yet again."</p>
+
+<h2>Irish or English?</h2>
+
+<p>The lyrics speak of walking through the storms. Roma Ryan wrote them and Enya adapted them into Irish: <a href="/watermark/#Storms_In_Africa">read the Irish lyrics</a>, or the <a href="/enya-other/#Storms_In_Africa_Part_II">English lyrics of "Part II"</a>. Roma prefers the Irish version, which she chose for the box set <em>Only Time: The Collection</em>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

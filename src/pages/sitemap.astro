@@ -50,9 +50,10 @@ const schemaJson = pageSchema("/sitemap/", title, description);
   <li><a href="/enya-video/">All Enya videos</a>: with directors and albums.</li>
   <li><a href="/enya-live-video/">Live performances</a>.</li>
   <li><a href="/enya-live-christmas/"><em>Christmas Carols from Cork</em></a>, 2016.</li>
+  <li><a href="/enya-interviews/">Interviews</a>: with Enya, Roma and Nicky Ryan.</li>
 </ul>
 
-<p>Music videos:</p>
+<p>Videos by song:</p>
 
 <ul class="link-columns">
   {videos.map((video) => <li><a href={video.path}>{video.title}</a>, {video.year}</li>)}

@@ -16,7 +16,7 @@ let links: PageLink[] = related[path] ?? [];
 if (videoIndex >= 0) {
 	const current = videos[videoIndex];
 	links = [
-		{ href: current.lyrics, label: `"${current.title}" lyrics` },
+		{ href: current.lyrics, label: current.lyricsLabel ?? `"${current.title}" lyrics` },
 		current.album,
 		// Os vídeos anterior e seguinte já aparecem acima
 		...videos

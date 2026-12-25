@@ -1,0 +1,55 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya's Marble Halls video, 1992 | Enya One";
+const description = "Watch Enya sing \"Marble Halls\" and tell the story of the song, filmed in 1992 for London Weekend Television, and read about the opera that it comes from.";
+const canonical = "https://www.enyaone.com/video-marble-halls/";
+const ogImage = videoThumbnail("/video-marble-halls/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-marble-halls/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>Marble Halls video, 1992 <small>Filmed for London Weekend Television</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="liKBDgw6yo0" {title} thumb="sd" />
+
+</div>
+
+<h2>About the video</h2>
+
+<p>Enya sings part of <a href="/shepherd-moons/#Marble_Halls">"Marble Halls"</a> and talks about the song, by a lake and an old castle. It was made for <em>Music from the Bridge</em>, a programme by London Weekend Television.</p>
+
+<p>The song has no official music video. The copy above was uploaded by a fan.</p>
+
+<dl class="album-facts">
+	<dt>Filmed</dt><dd>1992</dd>
+	<dt>Programme</dt><dd><em>Music from the Bridge</em>, London Weekend Television</dd>
+	<dt>Length</dt><dd>2:49, with an interview</dd>
+	<dt>Written by</dt><dd>Michael William Balfe (music) and Alfred Bunn (lyrics)</dd>
+	<dt>Album</dt><dd><a href="/shepherd-moons/"><em>Shepherd Moons</em></a> (1991)</dd>
+</dl>
+
+<h2>A song from her mother's school days</h2>
+
+<p>Enya tells a story about her mother in the programme. She was drawn to the melody as soon as she heard it, and only when she mentioned her plan to record it did her mother say: "But I did this song so many years ago." She had sung it at a concert in her boarding school, and probably around the house too.</p>
+
+<h2>The opera behind "Marble Halls"</h2>
+
+<p>The full title is "I Dreamt I Dwelt in Marble Halls". It comes from <em>The Bohemian Girl</em> (1843), an opera by the Irish composer Michael William Balfe. Arline, a nobleman's daughter, was kidnapped as a child, and only in a dream does she remember the halls where she used to live.</p>
+
+<p>It was a challenge for Enya, as the song belonged to opera singers. For <a href="/roma-ryan-nicky/">Nicky Ryan</a>, the title itself asked for a big echo, as if she were singing in the marble halls.</p>
+
+<h2>"Marble Halls" in <em>The Age of Innocence</em></h2>
+
+<p>Martin Scorsese used her recording in <em>The Age of Innocence</em> (1993), and the song came out as a single in 1994. See <a href="/enya-songs-albums/#esoundtrack">more films with Enya's music</a>.</p>
+
+<p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
+
+</Layout>

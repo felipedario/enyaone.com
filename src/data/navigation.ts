@@ -25,6 +25,8 @@ export interface Video {
 	year: number;
 	album: PageLink;
 	lyrics: string;
+	/** Texto do link da letra; o padrão é "título" lyrics. */
+	lyricsLabel?: string;
 }
 
 /** Em ordem de lançamento. */
@@ -70,24 +72,30 @@ const album = (path: string): PageLink => {
 };
 
 const lotr: PageLink = { href: '/the-lord-of-the-rings/', label: 'Enya and <em>The Lord of the Rings</em>' };
-const video = (slug: string, title: string, year: number, albumLink: PageLink, lyrics: string): Video => ({
-	path: `/video-${slug}/`, title, year, album: albumLink, lyrics,
+const video = (slug: string, title: string, year: number, albumLink: PageLink, lyrics: string, lyricsLabel?: string): Video => ({
+	path: `/video-${slug}/`, title, year, album: albumLink, lyrics, lyricsLabel,
 });
 
 /** Em ordem cronológica. */
 export const videos: Video[] = [
 	video('i-want-tomorrow', 'I Want Tomorrow', 1987, album('/the-celts/'), '/the-celts/#I_Want_Tomorrow'),
 	video('aldebaran', 'Aldebaran', 1987, album('/the-celts/'), '/the-celts/#Aldebaran'),
+	video('boadicea', 'Boadicea', 1987, album('/the-celts/'), '/the-celts/#Boadicea', 'About "Boadicea"'),
 	video('orinoco-flow-sail-away', 'Orinoco Flow', 1988, album('/watermark/'), '/watermark/#Orinoco_Flow'),
 	video('evening-falls', 'Evening Falls...', 1988, album('/watermark/'), '/watermark/#Evening_Falls...'),
 	video('storms-in-africa-english', 'Storms in Africa II', 1989, album('/watermark/'), '/enya-other/#Storms_In_Africa_Part_II'),
+	video('storms-in-africa-irish', 'Storms in Africa (Irish version)', 1989, album('/watermark/'), '/watermark/#Storms_In_Africa'),
+	video('on-your-shore', 'On Your Shore', 1989, album('/watermark/'), '/watermark/#On_Your_Shore'),
+	video('na-laetha-geal-moige', "Na Laetha Geal M'Óige", 1989, album('/watermark/'), '/watermark/#Na_Laetha_Geal_MÓige'),
 	video('exile', 'Exile', 1991, album('/watermark/'), '/watermark/#Exile'),
 	video('caribbean-blue', 'Caribbean Blue', 1991, album('/shepherd-moons/'), '/shepherd-moons/#Caribbean_Blue'),
 	video('how-can-i-keep-from-singing', 'How Can I Keep from Singing?', 1991, album('/shepherd-moons/'), '/shepherd-moons/#How_Can_I_Keep_From_Singing'),
+	video('marble-halls', 'Marble Halls', 1992, album('/shepherd-moons/'), '/shepherd-moons/#Marble_Halls'),
 	video('book-of-days', 'Book of Days', 1992, album('/shepherd-moons/'), '/shepherd-moons/#Book_Of_Days'),
 	video('the-celts', 'The Celts', 1993, album('/the-celts/'), '/the-celts/#The_Celts'),
 	video('anywhere-is', 'Anywhere Is', 1995, album('/the-memory-of-trees/'), '/the-memory-of-trees/#Anywhere_Is'),
 	video('on-my-way-home', 'On My Way Home', 1996, album('/the-memory-of-trees/'), '/the-memory-of-trees/#On_My_Way_Home'),
+	video('oiche-chiuin', 'Oíche Chiúin', 1996, { href: '/enya-other/', label: "Enya's other songs" }, '/enya-other/#Oiche_Chiun'),
 	video('only-if', 'Only If...', 1997, album('/paint-the-sky-with-stars/'), '/paint-the-sky-with-stars/#Only_If...'),
 	video('only-time', 'Only Time', 2000, album('/a-day-without-rain/'), '/a-day-without-rain/#Only_Time'),
 	video('wild-child', 'Wild Child', 2001, album('/a-day-without-rain/'), '/a-day-without-rain/#Wild_Child'),
@@ -109,6 +117,7 @@ const quotes: PageLink = { href: '/enya-quotes/', label: 'Quotes by and about En
 const artists: PageLink = { href: '/new-age-music/', label: 'Artists like Enya' };
 const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya videos' };
 const live: PageLink = { href: '/enya-live-video/', label: 'Enya live performances' };
+const interviews: PageLink = { href: '/enya-interviews/', label: 'Enya interviews on video' };
 const carols: PageLink = { href: '/enya-live-christmas/', label: 'Enya in <em>Christmas Carols from Cork</em>, 2016' };
 const discography: PageLink = { href: '/enya-songs-albums/', label: 'All Enya albums' };
 const soundtracks: PageLink = { href: '/enya-songs-albums/#esoundtrack', label: 'Enya on film and TV soundtracks' };
@@ -128,17 +137,18 @@ export const related: Record<string, PageLink[]> = {
 	'/enya-amarantine/': [{ href: '/roma-ryan-nicky/', label: 'Roma Ryan, who created Loxian' }, christmasSongs, album('/and-winter-came/')],
 	'/and-winter-came/': [christmasSongs, carols, album('/enya-amarantine/')],
 	'/very-best-enya/': [album('/paint-the-sky-with-stars/'), lotr, allSongs],
-	'/enya-dark-sky-island/': [{ href: '/roma-ryan-nicky/', label: 'Roma Ryan, who created Loxian' }, carols, biography],
+	'/enya-dark-sky-island/': [{ href: '/roma-ryan-nicky/', label: 'Roma Ryan, who created Loxian' }, interviews, carols, biography],
 	'/enya-other/': [lotr, soundtracks, album('/and-winter-came/'), allSongs],
 	'/enya-songs-albums/': [allSongs, otherSongs, allVideos, biography],
 	'/all-enya-songs/': [discography, otherSongs, allVideos],
-	'/enya-video/': [live, discography, biography],
-	'/enya-live-video/': [carols, allVideos, biography],
+	'/enya-interviews/': [allVideos, quotes, ryans, album('/enya-dark-sky-island/')],
+	'/enya-video/': [live, interviews, discography, biography],
+	'/enya-live-video/': [carols, interviews, allVideos, biography],
 	'/enya-live-christmas/': [live, album('/and-winter-came/'), christmasSongs],
 	'/enya-biography/': [clannad, ryans, quotes, discography],
 	'/enya-clannad/': [biography, album('/enya-album/'), artists],
 	'/roma-ryan-nicky/': [biography, album('/enya-amarantine/'), lotr],
-	'/enya-quotes/': [biography, ryans, discography],
+	'/enya-quotes/': [biography, interviews, ryans, discography],
 	'/new-age-music/': [clannad, biography, discography],
 	'/the-lord-of-the-rings/': [
 		{ href: '/enya-other/#May_It_Be', label: '"May It Be" lyrics' },

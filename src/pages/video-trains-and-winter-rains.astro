@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
-import AdSlot from "../components/AdSlot.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+import AdSlot from "../components/AdSlot.astro";
 
-const title = "Enya's Trains and Winter Rains music video | All Enya music videos";
+const title = "Enya's Trains and Winter Rains video | Enya One";
 const description = "Watch Enya's \"Trains and Winter Rains\" video (2008), directed by Rob O'Connor, from And Winter Came..., with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-trains-and-winter-rains/";
 const ogImage = videoThumbnail("/video-trains-and-winter-rains/");
@@ -14,7 +14,8 @@ const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, descrip
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
-      <h1>Trains and Winter Rains, 2008 <small>Dir. by Rob O'Connor</small></h1>
+
+      <h1>Trains and Winter Rains video, 2008 <small>Directed by Rob O'Connor</small></h1>
 
 <div id="video-screen">
 
@@ -22,14 +23,31 @@ const schemaJson = videoSchema("/video-trains-and-winter-rains/", title, descrip
 
 </div>
 
-<h2>About</h2>
-<p>Released in 2008, this is the video of Enya song <a href="/and-winter-came/#TWR">"Trains and Winter Rains"</a>, from the <a href="/and-winter-came/"><em>And Winter Came...</em></a> album.</p>
+<h2>About the video</h2>
 
-<p>Time: 3:33</p>
+<p>This is the official video for <a href="/and-winter-came/#TWR">"Trains and Winter Rains"</a>, the only one made for <a href="/and-winter-came/"><em>And Winter Came...</em></a>. It was first shown on Enya's website on 22 October 2008.</p>
 
-<p>Directed by Rob O'Connor</p>
+<p>The city in the video is really two. It was filmed in London, around the Canary Wharf and Heron Quays stations, with shots of the New York skyline.</p>
 
-<p>"Trains and Winter Rains" is a single by Irish musician Enya, the first to be taken from the album And Winter Came.... The BBC Radio 2 show Wake up to Wogan was given the world exclusive of the new song, which aired on 29 September 2008. The song features Agnus Dei, a Christian verse commonly heard in churches. </p>
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2008-10-22">22 October 2008</time></dd>
+	<dt>Director</dt><dd>Rob O'Connor, with Mikkel Lundsager</dd>
+	<dt>Length</dt><dd>3:33</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Album</dt><dd><a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008)</dd>
+</dl>
+
+<h2>The story of "Trains and Winter Rains"</h2>
+
+<p>It is the most urban song on an album about winter and Christmas: a train journey through the night, far from home. The choir sings words from the Latin mass, "Agnus Dei".</p>
+
+<p>The world heard it first on <em>Wake Up to Wogan</em>, on BBC Radio 2, on 29 September 2008.</p>
+
+<h2>Who made the video?</h2>
+
+<p>Rob O'Connor is the founder of the design studio Stylorouge, known for its album covers. Rebekah Roy chose the clothes.</p>
+
+<p>Enya, Roma and Nicky Ryan talk about each song on the album in a film of 12 minutes: see our page of <a href="/enya-interviews/#and_winter_came">Enya interviews</a>.</p>
 
 <AdSlot />
 

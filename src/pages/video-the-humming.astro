@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
 
-const title = "Enya's The Humming music video | All Enya videos, live performances";
+const title = "Enya's The Humming lyric video | Enya One";
 const description = "Watch Enya's \"The Humming\" lyric video (2015), from the album Dark Sky Island, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-the-humming/";
 const ogImage = videoThumbnail("/video-the-humming/");
@@ -13,9 +13,8 @@ const schemaJson = videoSchema("/video-the-humming/", title, description);
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
-  
-      <h1>The Humming (Lyric Video), 2015</h1>
 
+      <h1>The Humming lyric video, 2015 <small>Official video</small></h1>
 
 <div id="video-screen">
 
@@ -23,13 +22,30 @@ const schemaJson = videoSchema("/video-the-humming/", title, description);
 
 </div>
 
+<h2>About the video</h2>
 
-<h2>About</h2>
-<p>Released in November 2015, this is the lyric video for Enya song <a href="/enya-dark-sky-island/#The_Humming">"The Humming"</a>, the third from the album <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>.</p>
+<p>This is the official lyric video for <a href="/enya-dark-sky-island/#The_Humming">"The Humming"</a>, the song that opens <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>. It came out a week before the album.</p>
 
-<p>Time: 3:45</p>
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2015-11-13">13 November 2015</time></dd>
+	<dt>Length</dt><dd>3:45</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Album</dt><dd><a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015)</dd>
+</dl>
 
-<p>"The Humming..." is a song "that muses on the cycle of the universe and how change affects everything". While Enya was working on the music, she started to hum along to one part and decided to keep it. Roma had given her a story about the earliest sound in the universe, a hum that Nicky said was around 47 octaves below the lowest piano key. The sound was inaudible to humans until scientists took the information picked up by the Planck space telescope and reproduced it through audio compression and pitch alteration, which created a humming sound and gave the track a fitting title.</p>
+<h2>What is "The Humming"?</h2>
+
+<p>It is the sound of the young universe. While Enya was writing the music, she began to hum along and decided to keep it. Roma Ryan then told her that the universe, too, had once hummed.</p>
+
+<p>That sound was around 47 octaves below the lowest key of a piano, according to <a href="/roma-ryan-nicky/">Nicky Ryan</a>. Nobody could hear it until scientists took data from the Planck space telescope and raised the pitch.</p>
+
+<p>The lyrics reflect on the cycle of the universe and on how everything changes.</p>
+
+<h2>On Japanese television</h2>
+
+<p>Enya performed the song in December 2015 on the Japanese morning show <em>Sukkiri</em>. It was her first visit to Japan in seven years.</p>
+
+<p>More from the album: <a href="/video-even-in-the-shadows/">"Even in the Shadows"</a> and <a href="/enya-interviews/">the interviews about <em>Dark Sky Island</em></a>.</p>
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
 

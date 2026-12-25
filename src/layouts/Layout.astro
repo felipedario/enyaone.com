@@ -32,6 +32,7 @@ import '../styles/style-enya-lyrics.css';
 
 import HolidaysAd from '../components/HolidaysAd.astro';
 import CookieConsent from '../components/CookieConsent.astro';
+import MainMenu from '../components/MainMenu.astro';
 import PageNav from '../components/PageNav.astro';
 import PageInfo from '../components/PageInfo.astro';
 import Sidebar from '../components/Sidebar.astro';
@@ -132,50 +133,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 		<header>
 			<div id="logo"><a href="/" title="Enya Lyrics main page">Enya One: Enya songs, albums, biography, lyrics, and more!</a></div>
 
-			<button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
-
-			<nav id="menu" aria-label="Main navigation">
-				<form action="/search/" method="get" role="search" class="site-search">
-					<input type="search" name="q" placeholder="Search" aria-label="Search this site" />
-				</form>
-
-				<ul>
-					<li class="drop"><a href="/enya-songs-albums/" title="Albums and lyrics list" id="sm">Songs, Albums &amp; Lyrics</a>
-						<ul>
-							<li><a href="/enya-album/"><em>Enya</em>, 1987</a></li>
-							<li><a href="/watermark/"><em>Watermark</em>, 1988</a></li>
-							<li><a href="/shepherd-moons/"><em>Shepherd Moons</em>, 1991</a></li>
-							<li><a href="/the-celts/"><em>The Celts</em>, 1992</a></li>
-							<li><a href="/the-memory-of-trees/"><em>The Memory of Trees</em>, 1995</a></li>
-							<li><a href="/paint-the-sky-with-stars/"><em>Paint The Sky With Stars</em>, 1997</a></li>
-							<li><a href="/a-day-without-rain/"><em>A Day Without Rain</em>, 2000</a></li>
-							<li><a href="/enya-amarantine/"><em>Amarantine</em>, 2005</a></li>
-							<li><a href="/and-winter-came/"><em>And Winter Came</em>, 2008</a></li>
-							<li><a href="/very-best-enya/"><em>The Very Best of Enya</em>, 2009</a></li>
-							<li><a href="/enya-dark-sky-island/"><em>Dark Sky Island</em>, 2015</a></li>
-							<li><a href="/enya-other/">Other songs by Enya</a></li>
-							<li><a href="/all-enya-songs/">List of all songs</a></li>
-						</ul>
-					</li>
-					<li><a href="/enya-biography/" title="Enya biography">Biography</a></li>
-					<li><a href="/new-age-music/" title="New Age music">Artists like Enya</a></li>
-					<li><a href="/enya-video/" title="EnyaTube Enya videos">Videos</a></li>
-					<li><a href="/sitemap/" title="More about Enya">More <span class="sr">about Enya: sitemap</span></a></li>
-				</ul>
-			</nav>
-
-			<noscript><style>#menu { display: block !important; }</style></noscript>
-			<script is:inline>
-				(function () {
-					var toggle = document.getElementById('menu-toggle');
-					var menu = document.getElementById('menu');
-					toggle.addEventListener('click', function () {
-						var open = menu.classList.toggle('open');
-						toggle.setAttribute('aria-expanded', String(open));
-						toggle.textContent = open ? 'Close' : 'Menu';
-					});
-				})();
-			</script>
+			<MainMenu />
 
 		</header>
 
@@ -248,6 +206,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 			<ul>
 				<li><a href="/sitemap/">Sitemap<span>: more about Enya</span></a></li>
 				<li><a href="/enya-video/">EnyaTube<span>: all Enya videos</span></a></li>
+				<li><a href="/enya-interviews/">Interviews<span> with Enya, Roma and Nicky Ryan</span></a></li>
 			</ul>
 		</nav>
 

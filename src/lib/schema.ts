@@ -1,4 +1,5 @@
 // Dados estruturados (schema.org) gerados a partir de src/data.
+import { interviews } from '../data/interviews';
 import { albums, videos } from '../data/navigation';
 import { updatedOf } from '../data/pages';
 import albumsData from '../data/albums.json';
@@ -174,6 +175,36 @@ export const videoSchema = (path: string, name: string, description: string) => 
 		publisher,
 	);
 };
+
+export const interviewsSchema = (path: string, name: string, description: string) =>
+	graph(
+		{
+			...webPage(path, name, description, 'CollectionPage'),
+			about: enyaRef,
+			breadcrumb: breadcrumb(['Home', '/'], ['Enya videos', '/enya-video/'], ['Interviews', path]),
+			mainEntity: {
+				'@type': 'ItemList',
+				numberOfItems: interviews.length,
+				itemListElement: interviews.map((video, i) => ({
+					'@type': 'ListItem',
+					position: i + 1,
+					item: {
+						'@type': 'VideoObject',
+						'@id': `${abs(path)}#${video.anchor}`,
+						url: `${abs(path)}#${video.anchor}`,
+						name: video.name,
+						description: `Video interview: ${video.name}`,
+						thumbnailUrl: [`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`],
+						uploadDate: video.uploadDate,
+						duration: isoDuration(video.seconds),
+						embedUrl: `https://www.youtube.com/embed/${video.id}`,
+						about: enyaRef,
+					},
+				})),
+			},
+		},
+		publisher,
+	);
 
 export const videoListSchema = (path: string, name: string, description: string) =>
 	graph(

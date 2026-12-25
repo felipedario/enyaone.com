@@ -1,10 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { videoSchema, videoThumbnail } from "../lib/schema";
-import AdSlot from "../components/AdSlot.astro";
 import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+import AdSlot from "../components/AdSlot.astro";
 
-const title = "Enya's Anywhere Is music video | All Enya videos, live performances";
+const title = "Enya's Anywhere Is music video | Enya One";
 const description = "Watch Enya's \"Anywhere Is\" video (1995), directed by David Scheinmann, from The Memory of Trees, with the story of the song and a link to its lyrics.";
 const canonical = "https://www.enyaone.com/video-anywhere-is/";
 const ogImage = videoThumbnail("/video-anywhere-is/");
@@ -15,7 +15,7 @@ const schemaJson = videoSchema("/video-anywhere-is/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Anywhere Is, 1995 <small>Dir. by David Scheinmann</small></h1>
+      <h1>Anywhere Is music video, 1995 <small>Directed by David Scheinmann</small></h1>
 
 <div id="video-screen">
 
@@ -23,18 +23,34 @@ const schemaJson = videoSchema("/video-anywhere-is/", title, description);
 
 </div>
 
-<h2>About</h2>
-<p>Released in November 1995, this is the promo video for Enya's single <a href="/the-memory-of-trees/#Anywhere_Is">"Anywhere Is"</a>, from the album <a href="/the-memory-of-trees/"><em>The Memory Of Trees</em></a>.</p>
+<h2>About the video</h2>
 
-<p>Time: 3:45</p>
+<p>This is the official video for <a href="/the-memory-of-trees/#Anywhere_Is">"Anywhere Is"</a>, the first single from <a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a>. In it, the cover of the album comes to life.</p>
 
-<p>Directed by David Scheinmann.</p>
+<p>The cover is based on a painting by Maxfield Parrish, <em>The Young King of the Black Isles</em>. David Scheinmann, the director, was also a photographer of Enya. The version above was remastered in 4K.</p>
 
-<p>"Anywhere Is" is a song by Irish singer Enya, taken from her fourth studio album The Memory of Trees. It became a top-ten hit in Austria, Iceland, Ireland and the United Kingdom. "Anywhere Is" is developed from a staccato line that Enya has described as having a "march feel". She and producer Nicky Ryan initially wanted to leave it off the album The Memory of Trees. It was developed further after Rob Dickins, then chairman of Warner Music UK who had signed Enya, was invited to Ireland in August 1995 to listen to the album, roughly a year and a half into the recording process. Only its backing tracks had been recorded, but Dickins sensed the song had the makings of a hit single and encouraged them to complete it; it was the final track of the new album to be worked on. Enya's melody for the song inspired Roma Ryan to write lyrics about, as Billboard magazine put it, "the search for the temporal heaven all cultures call 'home'", a subject that Enya felt was important as she only writes and rehearses her songs in Ireland. Dickins received a dedication on the album's sleeve in Gaelic. </p>
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1995-11-06">6 November 1995</time></dd>
+	<dt>Director</dt><dd>David Scheinmann</dd>
+	<dt>Length</dt><dd>3:45</dd>
+	<dt>Written by</dt><dd>Enya (music) and <a href="/roma-ryan-nicky/">Roma Ryan</a> (lyrics)</dd>
+	<dt>Chart peaks</dt><dd>No. 7 in the UK; top ten in Ireland, Austria and Iceland</dd>
+</dl>
+
+<h2>The hit that was almost left out</h2>
+
+<p>Enya and <a href="/roma-ryan-nicky/">Nicky Ryan</a> had only the backing of the song and didn't plan to put it on the album. In August 1995 Rob Dickins, the head of Warner in the UK, visited them in Ireland to hear the new songs. He sensed a hit and asked them to finish it.</p>
+
+<p>It became the last track completed for the album, after about a year and a half of work. Dickins is thanked in Irish on the sleeve.</p>
+
+<h2>What is "Anywhere Is" about?</h2>
+
+<p>The song grew from a series of short, detached notes with what Enya called a "march feel". The melody led Roma Ryan to write about the search for home, or, in the words of <em>Billboard</em>, "the temporal heaven all cultures call 'home'".</p>
+
+<p>The B-sides were <a href="/video-boadicea/">"Boadicea"</a> and "Oriel Window". The next single was <a href="/video-on-my-way-home/">"On My Way Home"</a>.</p>
 
 <AdSlot />
 
 <p><strong><a href="/enya-video/">&laquo; EnyaTube home</a></strong></p>
-
 
 </Layout>
