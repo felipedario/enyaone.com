@@ -28,9 +28,9 @@ document.addEventListener('track', (event) => send(...((event as CustomEvent<[st
 document.addEventListener('click', (event) => {
 	const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
 	if (!link) return;
-	const { songAction: action, song = '', source = 'list' } = link.dataset;
-	if (action) send('song_action', { action, song, source });
+	const { songAction: action, song = '', source } = link.dataset;
+	if (action) send('song_action', { action, song, source: source ?? 'list' });
 	if (/(^|\.)(amazon\.[a-z.]+|link\.amazon|amzn\.to)$/.test(link.hostname)) {
-		send('amazon_click', { item: (song || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100) });
+		send('amazon_click', { item: (song || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100), source: source ?? 'page' });
 	}
 });
