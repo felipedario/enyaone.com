@@ -32,6 +32,16 @@ const tasks = [
 	{ href: "/enya-biography/", image: lifeImage, label: "Her life", text: "Age, family, castle and more" },
 ];
 
+// Tópicos no estilo de uma comunidade de fãs. Os fatos já estão, com as fontes, nas páginas de destino.
+const bbcTopics = [
+	{ tag: "Series", year: "1987", href: "/the-celts-documentary/", title: "The BBC wanted one track. How did Enya end up with the whole series?", text: "The director of <em>The Celts</em> heard \"March of the Celts\" and gave her all six episodes." },
+	{ tag: "Music", year: "1987", href: "/video-boadicea/", title: "Did you know \"Boadicea\" was written for the BBC?", text: "She hums it, without a single word, and it was later sampled by the Fugees." },
+	{ tag: "On location", year: "1989", href: "/video-on-your-shore/", title: "Enya sings \"On Your Shore\" on the beach it is about", text: "Filmed near her home in Donegal for Val Doonican's <em>Homeward Bound</em>." },
+	{ tag: "Christmas", year: "1996", href: "/video-oiche-chiuin/", title: "\"Silent Night\" in Irish, on Christmas Day", text: "By candlelight in Christ Church Cathedral, Dublin." },
+	{ tag: "Radio", year: "2008", href: "/video-trains-and-winter-rains/", title: "Who played \"Trains and Winter Rains\" first?", text: "Terry Wogan's breakfast show, on BBC Radio 2." },
+	{ tag: "Interview", year: "2015", href: "/enya-live-video/", title: "Would Enya ever tour? What she told the BBC", text: "\"Very, very possible\", she said, but she wasn't sure that she would do it." },
+];
+
 const schemaJson = homeSchema(title, description);
 ---
 
@@ -120,6 +130,22 @@ const schemaJson = homeSchema(title, description);
 		<li>
 			<a href="/enya-interviews/"><strong>Interviews</strong> Enya, Roma and Nicky talk about the music, on video.</a>
 		</li>
+	</ul>
+
+	<h2 id="Enya_and_the_BBC">Enya and the BBC: fan talking points</h2>
+
+	<p>From her first solo music to <em>Enya at the BBC</em>, broadcast in 2025. Which one is your favourite?</p>
+
+	<ul class="topics">
+		{bbcTopics.map(({ tag, year, href, title, text }) => (
+			<li>
+				<a href={href}>
+					<span class="topic-tag">{tag} · {year}</span>
+					<strong>{title}</strong>
+					<span set:html={text} />
+				</a>
+			</li>
+		))}
 	</ul>
 
 	<h2>Discover artists like Enya</h2>
@@ -229,6 +255,45 @@ const schemaJson = homeSchema(title, description);
 	.tasks span {
 		padding-bottom: 0.75rem;
 		font-size: 0.9em;
+	}
+
+	:global(#content) .topics {
+		margin: 1.25rem 0 2rem;
+		padding: 0;
+		list-style: none;
+		border: 1px solid var(--border-color);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+
+	:global(#content) .topics li {
+		margin: 0;
+	}
+
+	:global(#content) .topics li + li {
+		border-top: 1px solid var(--border-color);
+	}
+
+	:global(#content) .topics a {
+		display: block;
+		padding: 0.85rem 1rem;
+		line-height: 1.45;
+		color: var(--text-primary);
+		text-decoration: none;
+	}
+
+	:global(#content) .topics a:hover {
+		background: var(--bg-quote);
+	}
+
+	.topics strong {
+		display: block;
+		color: var(--link-color);
+	}
+
+	.topic-tag {
+		font-size: 0.85em;
+		color: var(--text-muted);
 	}
 
 	@media screen and (min-width: 700px) {
