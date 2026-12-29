@@ -128,3 +128,54 @@ test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async
 		assert.equal(await tab.run(tracking), false, `${code}: o Analytics carregou depois da recusa`);
 	}
 });
+
+test('cada modo da página mostra só os links e anúncios certos', async () => {
+	country.code = 'US';
+	const links = "[...document.querySelectorAll('a[rel~=sponsored]')].filter((a) => a.offsetHeight).length";
+	const loose = "[...document.querySelectorAll('a[rel~=sponsored]')].filter((a) => !a.closest('[data-amazon]')).length";
+	const google = "Boolean(document.querySelector('script[src*=\"adsbygoogle\"]'))";
+	const analytics = "Boolean(document.querySelector('script[src*=\"googletagmanager\"]'))";
+	for (const [mode, amazon, ads, button] of [['read', false, true, 'See this album on Amazon'], ['browse', true, true, 'See this album on Amazon'], ['buy', true, false, 'Buy this album on Amazon']]) {
+		const tab = await browser.newTab();
+		await tab.open(`${server.url}/watermark/?visitor=${mode}`);
+		// O Analytics e os anúncios começam juntos
+		assert.ok(await tab.until(analytics), `${mode}: o Analytics não carregou`);
+		assert.equal(await tab.run(`${links} > 0`), amazon, `${mode}: links da Amazon`);
+		assert.equal(await tab.run(google), ads, `${mode}: anúncios do Google`);
+		assert.equal(await tab.run("document.querySelector('.album-amazon').textContent.trim()"), button, `${mode}: texto do botão`);
+	}
+	const tab = await browser.newTab();
+	const problems = [];
+	for (const path of paths) {
+		await tab.open(`${server.url}${path}?visitor=read`);
+		const [visible, outside] = await tab.run(`[${links}, ${loose}]`);
+		if (visible || outside) problems.push(`${path}: ${visible} links visíveis, ${outside} fora de data-amazon`);
+	}
+	assert.deepEqual(problems, []);
+});
+
+test('no celular, os álbuns da Amazon vêm depois do conteúdo', async () => {
+	const tab = await browser.newTab();
+	const below = "document.querySelector('#seasonal-ad').getBoundingClientRect().top > document.querySelector('#main').getBoundingClientRect().bottom";
+	for (const [width, expected] of [[390, true], [1280, false]]) {
+		await tab.resize(width);
+		await tab.open(`${server.url}/watermark/?visitor=browse`);
+		assert.equal(await tab.run(below), expected, `em ${width} px`);
+	}
+});
+
+test('a volta rápida da Amazon é contada', async () => {
+	country.code = 'US';
+	const tab = await browser.newTab();
+	await tab.open(`${server.url}/watermark/?visitor=browse`);
+	assert.ok(await tab.until("document.querySelector('script[src*=\"googletagmanager\"]')"));
+	await tab.run(`(() => {
+		addEventListener('click', (e) => e.preventDefault());
+		const visible = (hidden) => { Object.defineProperty(document, 'hidden', { value: hidden, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+		document.querySelector('.album-amazon').click();
+		visible(true);
+		visible(false);
+	})()`);
+	const sent = await tab.run("dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name.startsWith('amazon')).map(([, name, params]) => [name, params.item, params.placement, params.stay ?? ''])");
+	assert.deepEqual(sent, [['amazon_click', 'Watermark', 'album', ''], ['amazon_return', 'Watermark', 'album', 'under 10 s']]);
+});

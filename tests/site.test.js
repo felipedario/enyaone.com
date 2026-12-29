@@ -182,6 +182,19 @@ test('links da Amazon têm o código de afiliado e são marcados como anúncio',
 	none(problems);
 });
 
+test('cada link da Amazon diz que leva à Amazon, e nenhuma foto leva até lá', () => {
+	const problems = [];
+	for (const [path, { html }] of pages) {
+		for (const [, tag, inner] of html.matchAll(/<a\s([^>]*sponsored[^>]*)>([\s\S]*?)<\/a>/g)) {
+			// O bloco de álbuns tem o próprio aviso: "Ad · Amazon links"
+			if (tag.includes('data-source="banner"')) continue;
+			const text = inner.replace(/<[^>]+>/g, '').trim();
+			if (inner.includes('<img') || !/amazon/i.test(text)) problems.push(`${path}: ${text || 'foto'}`);
+		}
+	}
+	none(problems);
+});
+
 test('páginas de músicas têm vídeo, álbum e botão da Amazon', () => {
 	const songs = [...pages].filter(([path]) => path.startsWith('/video-'));
 	assert.ok(songs.length >= 29, `só ${songs.length} páginas`);

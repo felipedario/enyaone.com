@@ -56,7 +56,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
       <h1>All Enya songs, A to Z</h1>
 
-<p class="intro">Find any Enya song to read the lyrics, watch the video or listen to it.</p>
+<p class="intro">Find any Enya song to read the lyrics or watch the video<span data-amazon>, or find the album on Amazon</span>.</p>
 
 <div class="search-container">
   <input type="search" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" aria-controls="song-list" autocomplete="off" />
@@ -99,7 +99,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
             <div class="song-actions">
               {hasLyrics && <a href={songLink} data-song-action="lyrics" data-song={title} aria-label={`Lyrics of ${title}`}>Lyrics</a>}
               {videoLink && <a href={videoLink} data-song-action="video" data-song={title} aria-label={`Video of ${title}`}>Video</a>}
-              {streamLink && <a href={streamLink} data-song-action="listen" data-song={title} target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen to ${title} on Amazon`}>Listen</a>}
+              {streamLink && <a href={streamLink} data-amazon data-song-action="amazon" data-song={title} target="_blank" rel="nofollow sponsored noopener" aria-label={`Album on Amazon: ${title}`}>Album on Amazon</a>}
             </div>
           </li>
         );
@@ -109,7 +109,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 ))}
 </div>
 
-<p class="list-note">"Listen" opens Amazon. As an Amazon Associate I earn from qualifying purchases.</p>
+<p class="list-note" data-amazon>As an Amazon Associate I earn from qualifying purchases.</p>
 
 <p>This list has every song released by <a href="/enya-biography/">Enya</a>: studio albums, compilations, B-sides, remixes and soundtracks. You can also browse <a href="/enya-songs-albums/">Enya's albums in order</a>, see <a href="/enya-other/">B-sides, soundtrack songs and rarities</a>, or check the <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</p>
 

@@ -32,9 +32,9 @@ const cover = covers[`../assets/${album.cover}`].default;
 		<p class="song-box-album">{album.intro} <a href={album.href}><em>{album.title}</em></a>, {album.href === "/the-celts/" ? <>the 1992 reissue of <em>Enya</em> (1987)</> : album.year}</p>
 		<p>{releaseLabel(song)}{peaks && <>. {peaks}</>}</p>
 		<p class="song-box-actions">
-			{amazon && <a class="amazon" href={amazon} data-song-action="listen" data-song={song.title} data-source="song" target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen to ${song.title} on Amazon`}>Listen on Amazon</a>}
+			{amazon && <a class="amazon" href={amazon} data-amazon data-song-action="amazon" data-song={song.title} data-source="song" target="_blank" rel="nofollow sponsored noopener">See the album on Amazon</a>}
 			{hasLyrics && <a href={song.lyrics} data-song-action="lyrics" data-song={song.title} data-source="song">Read the lyrics</a>}
 		</p>
-		{amazon && <p class="song-box-note">Ad · Amazon link</p>}
+		{amazon && <p class="song-box-note" data-amazon>Ad · Amazon link</p>}
 	</div>
 </div>

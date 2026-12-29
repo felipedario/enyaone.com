@@ -204,6 +204,24 @@ blockquote {
   margin: 0 auto;
 }
 
+/* No celular, os álbuns da Amazon vêm depois do conteúdo (components/SeasonalAd.astro) */
+@media screen and (max-width: 799px) {
+  #wrap {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #wrap > .seasonal-ad,
+  #wrap > nav,
+  #wrap > footer {
+    order: 1;
+  }
+
+  #wrap > .seasonal-ad {
+    margin-top: 1.5rem;
+  }
+}
+
 /* Header & Navigation */
 header {
   display: flex;
@@ -1330,6 +1348,18 @@ th {
 }
 #content .song-box-actions .amazon:hover,
 #content .amazon-button:hover {
+  background: var(--btn-border-hover);
+  border-color: var(--btn-border-hover);
+}
+/* Quem parece decidido a comprar vê o botão em destaque (components/VisitorIntent.astro) */
+[data-visitor="buy"] #content .album-amazon {
+  min-height: 44px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--btn-border);
+  border-color: var(--btn-border);
+}
+[data-visitor="buy"] #content .album-amazon:hover {
   background: var(--btn-border-hover);
   border-color: var(--btn-border-hover);
 }
