@@ -33,6 +33,7 @@ const articles: [string, string, string][] = [
 	['Songs that sampled "Boadicea"', '/video-boadicea/#samples', 'sample Fugees Ready or Not Mario Winans I Don\'t Wanna Know Creepin The Weeknd Metro Boomin'],
 	['Enya live performances', '/enya-live-video/', 'concert live'],
 	['Enya interviews on video', '/enya-interviews/', 'interview documentary making of Dark Sky Island And Winter Came Roma Nicky Ryan This Morning'],
+	['Enya at the BBC, 2025', '/enya-at-the-bbc/', 'clip show compilation live Top of the Pops Wogan Pebble Mill Val Doonican Homeward Bound'],
 	['Christmas Carols from Cork, 2016', '/enya-live-christmas/', 'live RTÉ Honan Chapel'],
 	['About this site and contact', '/sitemap/#aboutus', 'Felipe Dário contact author'],
 	['Privacy policy', '/pp/', 'cookies data ads AdSense Analytics Amazon GDPR'],

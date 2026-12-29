@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "Enya at the BBC (2025 clip show): songs and video | Enya One";
+const description = "Enya at the BBC isn't a new concert: it's a 2025 compilation of her BBC performances from 1987 to 2016. Watch it, with every song, programme and date.";
+const videoTitle = "Enya at the BBC (2025 clip show)";
+const canonical = "https://www.enyaone.com/enya-at-the-bbc/";
+const ogImage = videoThumbnail("/enya-at-the-bbc/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/enya-at-the-bbc/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1><em>Enya at the BBC</em> <small>(2025 clip show)</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="FomVvfd3k3o" title={videoTitle} thumb="sd" />
+
+</div>
+
+<h2>Is <em>Enya at the BBC</em> new?</h2>
+
+<p><strong>No. It is a compilation of old performances, not a new concert or a new interview.</strong> BBC Two first showed it on <time datetime="2025-03-15">15 March 2025</time>. It brings together Enya's appearances on the broadcaster's programmes, with parts of her music videos and of an interview from 2016. What the BBC added are the captions, with facts about the songs.</p>
+
+<p>Enya's latest studio album is still <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a>, from 2015.</p>
+
+<h2 id="songs">The songs, in order</h2>
+
+<p>The times are approximate and refer to the video above.</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Songs in Enya at the BBC">
+<table style="width: 100%;" class="wikitable">
+<thead><tr><th scope="col">Time</th><th scope="col">Song</th><th scope="col">Where it comes from</th></tr></thead>
+<tbody>
+<tr><td>Cut</td><td><a href="/enya-live-video/#Top_of_the_Pops">"Orinoco Flow"</a></td><td><em>Top of the Pops</em>, October 1988</td></tr>
+<tr><td>0:30</td><td><a href="/video-evening-falls/">"Evening Falls..."</a></td><td><em>Wogan</em>, December 1988</td></tr>
+<tr><td>4:00</td><td><a href="/video-anywhere-is/">"Anywhere Is"</a></td><td><em>Top of the Pops</em>, 1995</td></tr>
+<tr><td>7:10</td><td><a href="/video-i-want-tomorrow/">"I Want Tomorrow"</a></td><td><a href="/the-celts-documentary/"><em>The Celts</em></a>, June 1987</td></tr>
+<tr><td>13:20</td><td><a href="/video-na-laetha-geal-moige/">"Na Laetha Geal M'Óige"</a></td><td><em>Homeward Bound</em>, with Val Doonican, May 1989</td></tr>
+<tr><td>17:40</td><td><a href="/video-on-your-shore/">"On Your Shore"</a></td><td><em>Homeward Bound</em>, with Val Doonican, May 1989</td></tr>
+<tr><td>22:00</td><td><a href="/video-caribbean-blue/">"Caribbean Blue"</a></td><td><em>Pebble Mill</em>, September 1991</td></tr>
+<tr><td>Cut</td><td><a href="/video-only-time/">"Only Time"</a></td><td>Only a few seconds remain, at 25:25</td></tr>
+<tr><td>26:00</td><td><a href="/video-amarantine/">"Amarantine"</a></td><td><em>Top of the Pops</em>, December 2005</td></tr>
+<tr><td>29:30</td><td><a href="/video-so-i-could-find-my-way/">"So I Could Find My Way"</a></td><td><em>Songs of Praise</em>, March 2016</td></tr>
+<tr><td>33:00</td><td><a href="/video-book-of-days/">"Book of Days"</a></td><td>Studio performance</td></tr>
+</tbody></table>
+</div>
+
+<p>Between "I Want Tomorrow" and "Na Laetha Geal M'Óige", there is a segment about <em>The Celts</em>, the series that launched her solo career.</p>
+
+<h2>Why are two songs missing?</h2>
+
+<p>We uploaded this copy, courtesy of The Enya Archive. Warner Music claimed "Orinoco Flow" and "Only Time", so we cut most of both to keep the rest free to watch. That is why the video lasts 36 minutes and the original programme about 43.</p>
+
+<p>You can still see both on this site: <a href="/enya-live-video/#Top_of_the_Pops">"Orinoco Flow" on <em>Top of the Pops</em></a> and <a href="/video-only-time/">the official video for "Only Time"</a>.</p>
+
+<h2>Is Enya singing live?</h2>
+
+<p>Mostly not. Of these television appearances, the fan site Enya.sk lists only "Amarantine" as live. It marks the others on its list as lip-synced, which was common on television. See <a href="/enya-live-video/">when Enya really sang live</a>.</p>
+
+<dl class="album-facts">
+	<dt>First shown</dt><dd><time datetime="2025-03-15">15 March 2025</time>, on BBC Two</dd>
+	<dt>Length</dt><dd>36:21</dd>
+	<dt>Performances</dt><dd>1987 to 2016</dd>
+	<dt>Official page</dt><dd><a href="https://www.bbc.co.uk/programmes/m00293tm" rel="noopener">BBC Two: <em>Enya at the BBC</em></a></dd>
+</dl>
+
+</Layout>
