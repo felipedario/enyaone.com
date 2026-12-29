@@ -61,21 +61,29 @@ export function announcement(html) {
 	return { title: meta('title'), description: meta('description'), image: meta('image'), links: [...new Set(links)].sort() };
 }
 
-/** Avisa se o enya.com mudou. Não é erro: é notícia. */
-async function watchEnyaCom(save) {
+export const saveEnyaCom = (now) => writeFileSync(SNAPSHOT, `${JSON.stringify(now, null, '\t')}\n`);
+
+/** Compara o enya.com de agora com o guardado. */
+export async function compareEnyaCom() {
 	const response = await fetch(ENYA_COM, {
 		headers: { 'user-agent': 'Mozilla/5.0 (link-check)' },
 		signal: AbortSignal.timeout(TIMEOUT),
 	});
 	const now = announcement(await response.text());
 	if (!response.ok || !now.title) throw new Error(`resposta ${response.status}, sem título`);
+	const before = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
+	const changed = Object.keys(now).filter((key) => JSON.stringify(now[key]) !== JSON.stringify(before[key]));
+	return { now, before, changed };
+}
+
+/** Avisa se o enya.com mudou. Não é erro: é notícia. */
+async function watchEnyaCom(save) {
+	const { now, before, changed } = await compareEnyaCom();
 	if (save) {
-		writeFileSync(SNAPSHOT, `${JSON.stringify(now, null, '\t')}\n`);
+		saveEnyaCom(now);
 		console.log(`enya.com guardado: "${now.title}".`);
 		return;
 	}
-	const before = JSON.parse(readFileSync(SNAPSHOT, 'utf8'));
-	const changed = Object.keys(now).filter((key) => JSON.stringify(now[key]) !== JSON.stringify(before[key]));
 	if (!changed.length) return console.log(`enya.com sem novidades: "${now.title}".`);
 	const mark = process.env.GITHUB_ACTIONS ? '::warning title=O enya.com mudou::' : '*** O enya.com mudou! ';
 	const details = changed.map((key) => `${key}: ${JSON.stringify(before[key])} → ${JSON.stringify(now[key])}`);
