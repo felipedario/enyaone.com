@@ -380,7 +380,9 @@ header {
 
 #main p a,
 #main dd a,
-#main li a {
+#main li a,
+#main .video-s a,
+footer p a {
   text-decoration: underline;
 }
 
