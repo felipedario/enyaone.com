@@ -36,6 +36,7 @@ const tasks = [
 const bbcTopics = [
 	{ tag: "Series", year: "1987", href: "/the-celts-documentary/", title: "The BBC wanted one track. How did Enya end up with the whole series?", text: "The director of <em>The Celts</em> heard \"March of the Celts\" and gave her all six episodes." },
 	{ tag: "Music", year: "1987", href: "/video-boadicea/", title: "Did you know \"Boadicea\" was written for the BBC?", text: "She hums it, without a single word, and it was later sampled by the Fugees." },
+	{ tag: "On TV", year: "1988", href: "/enya-live-video/#Top_of_the_Pops", title: "Watch Enya on <em>Top of the Pops</em> in 1988", text: "She performed \"Orinoco Flow\" while it was climbing the UK chart." },
 	{ tag: "On location", year: "1989", href: "/video-on-your-shore/", title: "Enya sings \"On Your Shore\" on the beach it is about", text: "Filmed near her home in Donegal for Val Doonican's <em>Homeward Bound</em>." },
 	{ tag: "Christmas", year: "1996", href: "/video-oiche-chiuin/", title: "\"Silent Night\" in Irish, on Christmas Day", text: "By candlelight in Christ Church Cathedral, Dublin." },
 	{ tag: "Radio", year: "2008", href: "/video-trains-and-winter-rains/", title: "Who played \"Trains and Winter Rains\" first?", text: "Terry Wogan's breakfast show, on BBC Radio 2." },
@@ -141,7 +142,7 @@ const schemaJson = homeSchema(title, description);
 			<li>
 				<a href={href}>
 					<span class="topic-tag">{tag} · {year}</span>
-					<strong>{title}</strong>
+					<strong set:html={title} />
 					<span set:html={text} />
 				</a>
 			</li>

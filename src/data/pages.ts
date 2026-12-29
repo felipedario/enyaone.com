@@ -89,7 +89,7 @@ export const pages: Record<string, PageMeta> = {
 	'/pp/': current(),
 	'/sitemap/': { ...current(), updated: '2026-12-29' },
 	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
-	'/enya-live-video/': current(sk('enya/performances', 'Performances'), enya),
+	'/enya-live-video/': { ...current(sk('enya/performances', 'Performances'), enya), updated: '2026-12-29' },
 	'/enya-live-christmas/': current(sk('2017/01/christmas-carols-cork', 'Christmas Carols from Cork'), { name: 'Irish Examiner: Enya in the Honan Chapel', href: 'https://www.irishexaminer.com/ireland/hark-the-herald-enya-sings-in-historic-cork-chapel-431919.html' }),
 };
 
