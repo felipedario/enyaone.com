@@ -145,7 +145,7 @@ const live = [
 {groups.map((group) => (
 	<div class="album-listen">
 		<h3><a href={group.href} set:html={group.label} /></h3>
-		<a class="amazon-button" href={amazonLink(group.items[0].path)} data-song={plain(group.label)} data-source="singles" target="_blank" rel="nofollow sponsored noopener" aria-label={`Listen on Amazon: ${plain(group.label)}`}>Listen on Amazon</a>
+		<a class="amazon-button" href={amazonLink(group.items[0].path)} data-song={plain(group.label)} data-amazon data-source="singles" target="_blank" rel="nofollow sponsored noopener" aria-label={`See the album on Amazon: ${plain(group.label)}`}>See the album on Amazon</a>
 	</div>
 	<ul class="video-list">
 		{group.items.map((video) => {

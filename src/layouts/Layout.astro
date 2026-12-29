@@ -30,6 +30,7 @@ import lato700Italic from '@fontsource/lato/files/lato-latin-700-italic.woff2?ur
 
 import '../styles/style-enya-lyrics.css';
 
+import VisitorIntent from '../components/VisitorIntent.astro';
 import SeasonalAd from '../components/SeasonalAd.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import MainMenu from '../components/MainMenu.astro';
@@ -78,13 +79,14 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 <head>
 	<meta charset="utf-8">
 	<style is:inline set:html={fallbackFonts}></style>
+	<VisitorIntent />
 	{/* Só prepara a fila: nada é enviado e nenhum cookie é criado até o gtag.js carregar. */}
 	<script is:inline>
   window.dataLayer = window.dataLayer || [];
   function gtag(){window.dataLayer.push(arguments);}
   window.gtag = gtag;
   gtag('js', new Date());
-  gtag('config', 'G-DGJ1308PT5');
+  gtag('config', 'G-DGJ1308PT5', { visitor: document.documentElement.dataset.visitor });
 </script>
 
 <link rel="preload" href={alegreya400} as="font" type="font/woff2" crossorigin />

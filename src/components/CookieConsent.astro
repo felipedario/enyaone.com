@@ -26,9 +26,11 @@
 	const banner = document.getElementById('cookie-consent')!;
 	let region: Region = 'consent';
 	let adsLoaded = false;
+	/** Quem parece querer comprar vê só os links da Amazon (components/VisitorIntent.astro). */
+	const buying = document.documentElement.dataset.visitor === 'buy';
 
 	const loadAds = () => {
-		if (adsLoaded) return;
+		if (adsLoaded || buying) return;
 		adsLoaded = true;
 		const script = document.createElement('script');
 		script.async = true;

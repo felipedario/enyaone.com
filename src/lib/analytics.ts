@@ -1,6 +1,7 @@
 // Google Analytics: carregamento e eventos. Usado por components/CookieConsent.astro.
 // Fica na thread principal: no Partytown, o tempo de leitura e os cliques de saída nunca eram enviados.
-// Eventos do site: song_action, song_filter, search, video_play e amazon_click.
+// Eventos do site: song_action, song_filter, search, video_play, amazon_click e amazon_return.
+// Todos levam `visitor`, o modo da página (components/VisitorIntent.astro).
 
 type Params = Record<string, string | number>;
 
@@ -25,6 +26,20 @@ const send = (name: string, params: Params) => {
 // Outras partes do site avisam com: document.dispatchEvent(new CustomEvent('track', { detail: [nome, parâmetros] }))
 document.addEventListener('track', (event) => send(...((event as CustomEvent<[string, Params]>).detail)));
 
+// Quem volta da Amazon em poucos segundos provavelmente clicou sem querer.
+let clicked: { at: number; params: Params } | undefined;
+document.addEventListener('visibilitychange', () => {
+	if (!clicked) return;
+	const seconds = (Date.now() - clicked.at) / 1000;
+	if (document.hidden) {
+		// A página só some logo depois do clique se a Amazon abriu na frente dela.
+		if (seconds > 3) clicked = undefined;
+		return;
+	}
+	send('amazon_return', { ...clicked.params, stay: seconds < 10 ? 'under 10 s' : '10 s or more' });
+	clicked = undefined;
+});
+
 // O lugar do clique (data-source) vai como `placement`: no Analytics, `source` é a origem do tráfego.
 document.addEventListener('click', (event) => {
 	const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
@@ -32,6 +47,8 @@ document.addEventListener('click', (event) => {
 	const { songAction: action, song = '', source } = link.dataset;
 	if (action) send('song_action', { action, song, placement: source ?? 'list' });
 	if (/(^|\.)(amazon\.[a-z.]+|link\.amazon|amzn\.to)$/.test(link.hostname)) {
-		send('amazon_click', { item: (song || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100), placement: source ?? 'page' });
+		const params = { item: (song || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100), placement: source ?? 'page' };
+		send('amazon_click', params);
+		clicked = { at: Date.now(), params };
 	}
 });

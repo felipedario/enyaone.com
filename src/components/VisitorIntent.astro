@@ -1,0 +1,49 @@
+---
+// Decide, antes de a página aparecer, se ela mostra links da Amazon, anúncios do Google ou os dois.
+//   read:   só anúncios do Google. Fora dos países da lista, ou quem chega de fora a uma página que não é de música.
+//   browse: links da Amazon e anúncios do Google. Quem vê músicas e álbuns, ou já navega pelo site.
+//   buy:    só links da Amazon. Quem chega a uma página de álbum vindo de outra página do site.
+// Só usa o fuso horário, o tipo da página e a página anterior: nada é gravado nem enviado para decidir.
+// Tudo que leva à Amazon fica dentro de um elemento com data-amazon, para poder sumir sem deixar frases quebradas.
+// No modo buy, os botões de álbum (.album-amazon) dizem "Buy" em vez de "See".
+// No localhost, ?visitor=buy (ou read, browse) mostra o modo pedido.
+import { albums, videos } from '../data/navigation';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const MUSIC = ['/all-enya-songs/', '/enya-songs-albums/', '/enya-other/', '/enya-video/', ...videos.map((video) => video.path)];
+const page = albums.some((album) => album.path === path) ? 'album' : MUSIC.includes(path) ? 'music' : 'other';
+---
+
+<script is:inline define:vars={{ page }}>
+	const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+	// Países de língua inglesa em que comprar na Amazon é comum: EUA, Canadá, Reino Unido, Irlanda, Austrália e Nova Zelândia.
+	const shopper = [
+		/^(US|Canada|Australia)\//,
+		/^Pacific\/(Honolulu|Auckland)$/,
+		/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man|Dublin)$/,
+		/^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne)/,
+		/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson)/,
+	].some((zones) => zones.test(zone));
+	const inside = document.referrer.startsWith(`${location.origin}/`);
+
+	let visitor = 'read';
+	if (shopper && page === 'album' && inside) visitor = 'buy';
+	else if (shopper && (page !== 'other' || inside)) visitor = 'browse';
+
+	if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+		const asked = new URLSearchParams(location.search).get('visitor');
+		if (['read', 'browse', 'buy'].includes(asked)) visitor = asked;
+	}
+	document.documentElement.dataset.visitor = visitor;
+
+	if (visitor === 'buy') {
+		document.addEventListener('DOMContentLoaded', () => {
+			for (const button of document.querySelectorAll('.album-amazon')) button.textContent = button.textContent.replace(/^See /, 'Buy ');
+		});
+	}
+</script>
+
+{/* Embutido na página: não pode esperar a folha de estilos, senão os links aparecem e somem. */}
+<style is:inline>
+	[data-visitor="read"] [data-amazon] { display: none !important; }
+</style>

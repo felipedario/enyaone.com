@@ -231,7 +231,7 @@ const seasons: Record<string, Season> = {
 <!-- The markup is in the HTML and the script right after it runs before the first
      paint, so the block doesn't push the page down. Images inside <template> are
      only downloaded for the four albums of the season. -->
-<div id="seasonal-ad" class="seasonal-ad">
+<div id="seasonal-ad" class="seasonal-ad" data-amazon>
   <template>
     <p class="ad-title"><span class="short"></span><span class="long"></span> <span class="ad-label">Ad · Amazon links</span></p>
 
@@ -284,7 +284,7 @@ const seasons: Record<string, Season> = {
   }
 
   .ad-grid {
-    /* No celular, uma linha que rola para o lado, para não empurrar o título da página. */
+    /* No celular, uma linha que rola para o lado, para ocupar pouco espaço. */
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: 160px;
@@ -375,6 +375,9 @@ const seasons: Record<string, Season> = {
 
 <script is:inline define:vars={{ seasons }}>
   (function () {
+    // Escondido por components/VisitorIntent.astro: não baixa as capas
+    if (document.documentElement?.dataset.visitor === 'read') return;
+
     const today = new Date();
     const year = today.getFullYear();
     today.setHours(0, 0, 0, 0);

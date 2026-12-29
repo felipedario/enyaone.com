@@ -31,7 +31,7 @@ const facts = [info?.peaks, info?.grammy && `Grammy ${info.grammy}`].filter(Bool
 		{(link || buyLink) && (
 			<div class="chips">
 				{link && <a href={link} aria-label={`${open}: ${title}`}>{open}</a>}
-				{buyLink && <a href={buyLink} data-song={title} target="_blank" rel="nofollow sponsored noopener" aria-label={buyText ? `${title}: ${buyText}` : `Listen to ${title} on Amazon`}>{buyText ?? 'Listen'}</a>}
+				{buyLink && <a href={buyLink} data-amazon data-song={title} data-source="albums" target="_blank" rel="nofollow sponsored noopener" aria-label={`${title}: ${buyText ?? 'see on Amazon'}`}>{buyText ?? 'See on Amazon'}</a>}
 			</div>
 		)}
 	</div>
