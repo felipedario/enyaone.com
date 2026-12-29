@@ -34,7 +34,7 @@ const latest = (...sources: Source[]): PageMeta => ({ updated: LATEST, sources }
 const current = (...sources: Source[]): PageMeta => ({ updated: CURRENT, sources });
 
 export const pages: Record<string, PageMeta> = {
-	'/': current(),
+	'/': { ...current(), updated: '2026-12-29' },
 	'/enya-biography/': current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
 	'/enya-clannad/': current(wiki('Clannad'), wiki('Moya Brennan'), wiki('Fuaim'), wiki("Theme from Harry's Game"), sk('enya/quotes', 'Quotes about Enya'), { name: 'Donegal Daily: Freedom of Donegal', href: 'https://www.donegaldaily.com/2024/05/17/clannad-thank-family-for-musical-and-artistic-playground-as-they-received-freedom-of-donegal' }),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),
@@ -55,7 +55,7 @@ export const pages: Record<string, PageMeta> = {
 	'/enya-other/': current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
 	'/enya-songs-albums/': current(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
 	'/all-enya-songs/': current(wiki('Enya discography'), enya, sk('faq', 'FAQ')),
-	'/video-only-time/': current(wiki('Only Time'), wiki('A Day Without Rain'), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("enya-the-very-best-of-enya", "Enya for The Very Best of Enya"), { name: 'Hot Press: Song of the Decade, "Only Time"', href: 'https://www.hotpress.com/music/song-of-the-decade-enya-only-time-6300430' }, sk('enya/performances', 'Performances'), sk('discography', 'Discography'), fandom('Only Time')),
+	'/video-only-time/': { ...current(wiki('Only Time'), wiki('A Day Without Rain'), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("enya-the-very-best-of-enya", "Enya for The Very Best of Enya"), { name: 'Hot Press: Song of the Decade, "Only Time"', href: 'https://www.hotpress.com/music/song-of-the-decade-enya-only-time-6300430' }, sk('enya/performances', 'Performances'), sk('discography', 'Discography'), fandom('Only Time')), updated: '2026-12-29' },
 	'/enya-interviews/': current({ name: "Enya's YouTube channel", href: 'https://www.youtube.com/@enyatv' }, sk("2012/07/collecting-enya-video-documentaries", "Video documentaries"), sk("video-locations", "Video locations"), sk("music/videos", "Videos")),
 	'/video-i-want-tomorrow/': current(wiki("Enya (album)"), sk("music/videos", "Videos"), fandom("I Want Tomorrow"), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("the-celts-liner-notes", "The Celts liner notes")),
 	'/video-aldebaran/': current(wiki("Enya (album)"), sk("music/videos", "Videos"), fandom("Aldebaran"), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("the-celts-liner-notes", "The Celts liner notes")),
