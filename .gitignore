@@ -13,5 +13,3 @@ dist/
 
 # Python
 .venv/
-# Criado por scripts/enya-watch.js
-scripts/last-ok.txt

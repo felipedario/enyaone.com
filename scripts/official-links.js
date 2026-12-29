@@ -109,18 +109,16 @@ async function check(link, address, deadline) {
 	return { result: 'unknown', answer: answer ?? 'sem tempo' };
 }
 
-async function main() {
-	const strict = process.argv.includes('--strict');
+/** Recebe pares [página, html] e devolve cada link com { result, answer, pages }. */
+export async function checkLinks(pages) {
 	const found = new Map();
-	for (const file of readdirSync(DIST, { recursive: true })) {
-		if (!file.endsWith('.html')) continue;
-		const page = `/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`;
-		for (const [link, address] of officialLinks(readFileSync(new URL(file, DIST), 'utf8'))) {
+	for (const [page, html] of pages) {
+		for (const [link, address] of officialLinks(html)) {
 			if (!found.has(link)) found.set(link, { link, address, pages: [] });
 			found.get(link).pages.push(page);
 		}
 	}
-	if (!found.size) throw new Error('nenhum link oficial em dist/; rode o build antes');
+	if (!found.size) throw new Error('nenhum link oficial nas páginas');
 
 	const deadline = AbortSignal.timeout(TOTAL_TIMEOUT);
 	const queue = [...found.values()];
@@ -131,8 +129,16 @@ async function main() {
 			}
 		})
 	);
+	return [...found.values()];
+}
 
-	const all = [...found.values()];
+async function main() {
+	const strict = process.argv.includes('--strict');
+	const all = await checkLinks(
+		readdirSync(DIST, { recursive: true })
+			.filter((file) => file.endsWith('.html'))
+			.map((file) => [`/${file.replaceAll('\\', '/').replace(/index\.html$/, '')}`, readFileSync(new URL(file, DIST), 'utf8')])
+	);
 	const report = (result, label, command) => {
 		const items = all.filter((item) => item.result === result);
 		for (const { link, answer, pages } of items) {

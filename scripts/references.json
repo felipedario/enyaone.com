@@ -1,0 +1,21 @@
+[
+	{ "type": "oficial", "name": "Enya.com", "url": "https://www.enya.com/", "how": "vigiado à parte" },
+	{ "type": "oficial", "name": "Canal enyatv no YouTube", "url": "https://www.youtube.com/@enyatv", "how": "vigiado à parte" },
+	{ "type": "oficial", "name": "Warner Music Ireland", "url": "https://www.warnermusic.ie/", "how": "manual" },
+	{ "type": "oficial", "name": "Instagram", "url": "https://www.instagram.com/official_enya/", "how": "manual" },
+	{ "type": "oficial", "name": "Facebook", "url": "https://www.facebook.com/officialenya", "how": "manual" },
+	{ "type": "enciclopédia", "name": "Wikipedia: Enya", "title": "Enya", "how": "wikipedia", "page": "/enya-biography/", "facts": ["17 May 1961", "80 million albums", "four Grammy Awards", "£91 million", "£2.5 million"] },
+	{ "type": "enciclopédia", "name": "Wikipedia: discografia", "title": "Enya discography", "how": "wikipedia", "page": "/enya-songs-albums/", "facts": ["eight studio albums"] },
+	{ "type": "enciclopédia", "name": "Wikipedia: prêmios", "title": "List of awards and nominations received by Enya", "how": "wikipedia", "page": "/enya-biography/#awards", "facts": ["four Grammy Awards"] },
+	{ "type": "enciclopédia", "name": "Wikipedia: Clannad", "title": "Clannad", "how": "wikipedia", "page": "/enya-clannad/" },
+	{ "type": "enciclopédia", "name": "Wikipedia: Roma Ryan", "title": "Roma Ryan", "how": "wikipedia", "page": "/roma-ryan-nicky/" },
+	{ "type": "enciclopédia", "name": "Wikipedia: Nicky Ryan", "title": "Nicky Ryan", "how": "wikipedia", "page": "/roma-ryan-nicky/" },
+	{ "type": "enciclopédia", "name": "Wikipedia: Only Time", "title": "Only Time", "how": "wikipedia", "page": "/video-only-time/" },
+	{ "type": "enciclopédia", "name": "Wikipedia: Orinoco Flow", "title": "Orinoco Flow", "how": "wikipedia", "page": "/video-orinoco-flow-sail-away/" },
+	{ "type": "enciclopédia", "name": "MusicBrainz: lançamentos", "url": "https://musicbrainz.org/artist/4967c0a1-b9f3-465e-8440-4598fd9fc33c", "how": "musicbrainz", "page": "/enya-songs-albums/" },
+	{ "type": "fãs", "name": "Enya.sk (EnyaBlues)", "url": "http://enya.sk/", "feed": "http://enya.sk/feed/", "how": "feed" },
+	{ "type": "fãs", "name": "Sail Away (italiano)", "url": "https://enya-sailaway.blogspot.com/", "feed": "https://enya-sailaway.blogspot.com/feeds/posts/default?max-results=3", "how": "feed" },
+	{ "type": "fãs", "name": "Enya Wiki (Fandom)", "url": "https://enya.fandom.com/wiki/Special:RecentChanges", "how": "manual" },
+	{ "type": "fãs", "name": "r/Enya (Reddit)", "url": "https://www.reddit.com/r/Enya/top/?t=month", "how": "manual" },
+	{ "type": "fãs", "name": "All Things Enya (Tumblr)", "url": "https://enyanow.tumblr.com/", "how": "manual" }
+]
