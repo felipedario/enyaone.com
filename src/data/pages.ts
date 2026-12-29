@@ -85,11 +85,12 @@ export const pages: Record<string, PageMeta> = {
 	'/video-so-i-could-find-my-way/': current(wiki("Dark Sky Island"), fandom("So I Could Find My Way")),
 	'/video-the-humming/': current(wiki("Dark Sky Island"), sk("music/dark-sky-island", "Dark Sky Island")),
 	'/video-even-in-the-shadows/': current(wiki("Dark Sky Island"), sk("2016/02/even-in-the-shadows-interview", "Even in the Shadows interview")),
-	'/enya-video/': current(wiki('Enya discography'), sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')),
+	'/enya-video/': { ...current(wiki('Enya discography'), sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')), updated: '2026-12-29' },
 	'/pp/': current(),
-	'/sitemap/': current(),
+	'/sitemap/': { ...current(), updated: '2026-12-29' },
 	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
-	'/enya-live-video/': current(sk('enya/performances', 'Performances'), enya),
+	'/enya-live-video/': { ...current(sk('enya/performances', 'Performances'), enya), updated: '2026-12-29' },
+	'/enya-at-the-bbc/': { ...current({ name: 'BBC Two: Enya at the BBC', href: 'https://www.bbc.co.uk/programmes/m00293tm' }, sk('enya/performances', 'Performances'), enya), updated: '2026-12-29' },
 	'/enya-live-christmas/': current(sk('2017/01/christmas-carols-cork', 'Christmas Carols from Cork'), { name: 'Irish Examiner: Enya in the Honan Chapel', href: 'https://www.irishexaminer.com/ireland/hark-the-herald-enya-sings-in-historic-cork-chapel-431919.html' }),
 };
 

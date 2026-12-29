@@ -26,6 +26,12 @@
 /shepperd-moons.html /shepherd-moons/ 301
 /shepperd-moons /shepherd-moons/ 301
 /shepperd-moons/ /shepherd-moons/ 301
+/enya-links.html /sitemap/#fan-sites 301
+/enya-links /sitemap/#fan-sites 301
+/enya-links/ /sitemap/#fan-sites 301
+/news-archive.html /enya-biography/#Recent_Releases 301
+/news-archive /enya-biography/#Recent_Releases 301
+/news-archive/ /enya-biography/#Recent_Releases 301
 
 # Current pages: old .html address and address without the trailing slash
 /a-day-without-rain.html /a-day-without-rain/ 301
@@ -44,6 +50,8 @@
 /enya-clannad /enya-clannad/ 301
 /enya-dark-sky-island.html /enya-dark-sky-island/ 301
 /enya-dark-sky-island /enya-dark-sky-island/ 301
+/enya-at-the-bbc.html /enya-at-the-bbc/ 301
+/enya-at-the-bbc /enya-at-the-bbc/ 301
 /enya-live-christmas.html /enya-live-christmas/ 301
 /enya-live-christmas /enya-live-christmas/ 301
 /enya-live-video.html /enya-live-video/ 301

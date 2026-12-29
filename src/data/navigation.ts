@@ -170,6 +170,7 @@ export const allVideos: PageLink = { href: '/enya-video/', label: 'All Enya sing
 const live: PageLink = { href: '/enya-live-video/', label: 'Enya live performances' };
 const interviews: PageLink = { href: '/enya-interviews/', label: 'Enya interviews on video' };
 const carols: PageLink = { href: '/enya-live-christmas/', label: 'Enya in <em>Christmas Carols from Cork</em>, 2016' };
+const atTheBbc: PageLink = { href: '/enya-at-the-bbc/', label: '<em>Enya at the BBC</em>, the 2025 clip show' };
 const discography: PageLink = { href: '/enya-songs-albums/', label: 'All Enya albums' };
 const soundtracks: PageLink = { href: '/enya-songs-albums/#esoundtrack', label: 'Enya on film and TV soundtracks' };
 const allSongs: PageLink = { href: '/all-enya-songs/', label: 'Complete list of Enya songs' };
@@ -194,7 +195,8 @@ export const related: Record<string, PageLink[]> = {
 	'/all-enya-songs/': [discography, otherSongs, allVideos],
 	'/enya-interviews/': [allVideos, quotes, ryans, album('/enya-dark-sky-island/')],
 	'/enya-video/': [live, interviews, discography, biography],
-	'/enya-live-video/': [carols, interviews, allVideos, biography],
+	'/enya-live-video/': [atTheBbc, carols, interviews, allVideos, biography],
+	'/enya-at-the-bbc/': [live, celtsDoc, interviews, allVideos],
 	'/enya-live-christmas/': [live, album('/and-winter-came/'), christmasSongs, allVideos],
 	'/video-only-time/': [live, biography],
 	'/video-orinoco-flow-sail-away/': [biography],
