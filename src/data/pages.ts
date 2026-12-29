@@ -87,7 +87,7 @@ export const pages: Record<string, PageMeta> = {
 	'/video-even-in-the-shadows/': current(wiki("Dark Sky Island"), sk("2016/02/even-in-the-shadows-interview", "Even in the Shadows interview")),
 	'/enya-video/': current(wiki('Enya discography'), sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')),
 	'/pp/': current(),
-	'/sitemap/': current(),
+	'/sitemap/': { ...current(), updated: '2026-12-29' },
 	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
 	'/enya-live-video/': current(sk('enya/performances', 'Performances'), enya),
 	'/enya-live-christmas/': current(sk('2017/01/christmas-carols-cork', 'Christmas Carols from Cork'), { name: 'Irish Examiner: Enya in the Honan Chapel', href: 'https://www.irishexaminer.com/ireland/hark-the-herald-enya-sings-in-historic-cork-chapel-431919.html' }),

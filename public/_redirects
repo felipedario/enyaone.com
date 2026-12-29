@@ -26,6 +26,12 @@
 /shepperd-moons.html /shepherd-moons/ 301
 /shepperd-moons /shepherd-moons/ 301
 /shepperd-moons/ /shepherd-moons/ 301
+/enya-links.html /sitemap/#fan-sites 301
+/enya-links /sitemap/#fan-sites 301
+/enya-links/ /sitemap/#fan-sites 301
+/news-archive.html /enya-biography/#Recent_Releases 301
+/news-archive /enya-biography/#Recent_Releases 301
+/news-archive/ /enya-biography/#Recent_Releases 301
 
 # Current pages: old .html address and address without the trailing slash
 /a-day-without-rain.html /a-day-without-rain/ 301
