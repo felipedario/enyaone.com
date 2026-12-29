@@ -1,0 +1,46 @@
+# Enya One: instruções para agentes
+
+Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O merge na `main` publica o site.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm run build` | monta `dist/` e confere os links oficiais (só avisa) |
+| `npm test` | testa `dist/`; rode o build antes |
+| `npm run check` | build e testes |
+| `npm run links` | confere vídeos e links oficiais e compara o enya.com; `-- --save` guarda a versão nova |
+| `npm run compare` | compara com os sites de `scripts/references.json`; `-- --seen` marca como visto |
+| `npm run video -- <antigo> <novo>` | troca um vídeo do YouTube em todo o site |
+| `node scripts/enya-watch.js install` | instala o vigia diário no Mac; repita depois de mudar os scripts dele ou o `references.json` |
+| `node scripts/gsc.js`, `ga.js`, `adsense.js` | leem os dados do Google; o uso está no começo de cada arquivo |
+
+## Antes de mudar
+
+- Trabalhe em um branch e abra um pull request. O merge é decisão do dono do site.
+- O build e todos os testes têm de passar.
+- Nunca grave no repositório, que é público, senhas, tokens, dados de receita ou e-mails.
+
+## Textos do site
+
+- Em inglês britânico. Comentários do código, commits e pull requests, em português.
+- Só fatos com fonte. As fontes e a data de cada página ficam em `src/data/pages.ts`: mude a data quando mudar o conteúdo.
+- Nada de citações, usuários, votos ou avaliações inventados.
+- Títulos com até 70 caracteres; descrições, de 50 a 165.
+- Mudou o endereço de uma página? Crie o redirecionamento em `public/_redirects`. Nunca apague uma página sem isso.
+
+## Links da Amazon e anúncios
+
+- O objetivo é o clique de quem quer comprar, nunca o clique sem querer. Todo link para a Amazon diz "Amazon".
+- `src/components/VisitorIntent.astro` decide quem vê Amazon e quem vê AdSense. Em `localhost`, `?visitor=buy`, `browse` ou `read` força um modo.
+
+## Atualizar o conteúdo
+
+- Compare com os sites de `scripts/references.json`: oficiais, Wikipedia, MusicBrainz e fã-sites. Os marcados "manual" só abrem no navegador; respeite o bloqueio a robôs.
+- A Wikipedia também erra. Se duas páginas discordam, procure a fonte original antes de mudar o site.
+- Depois de `npm run video`, releia as frases que o comando mostra: elas podem falar do vídeo antigo.
+
+## Código
+
+- Tabs, sem dependências novas quando o Node ou o Astro já resolvem.
+- Comentários só para o que o código não mostra.
