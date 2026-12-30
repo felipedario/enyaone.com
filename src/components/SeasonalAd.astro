@@ -389,6 +389,7 @@ const seasons: Record<string, Season> = {
       : zone === 'Europe/Dublin' ? 'ie'
       : /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson))/.test(zone) ? 'ca'
       : /^(US\/|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/.test(zone) ? 'us'
+      : /^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Araguaina|Belem|Santarem|Manaus|Boa_Vista|Porto_Velho|Cuiaba|Campo_Grande|Rio_Branco|Eirunepe|Noronha)$/.test(zone) ? 'br'
       : { 'Europe/Paris': 'fr', 'Europe/Warsaw': 'pl', 'Europe/Stockholm': 'se', 'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es', 'Europe/Lisbon': 'pt', 'Atlantic/Madeira': 'pt', 'Atlantic/Azores': 'pt' }[zone] ?? '';
 
     /** Enésimo dia da semana do mês; month começa em 0, weekday 0 é domingo. */
@@ -446,6 +447,10 @@ const seasons: Record<string, Season> = {
       : at < 901 ? 'summer'
       : at < 1101 ? 'autumn'
       : 'christmas';
+    // No hemisfério sul, as estações são as opostas
+    if (country === 'br' || /^(Australia\/|Pacific\/Auckland$)/.test(zone)) {
+      name = { winter: 'summer', spring: 'autumn', summer: 'winter', autumn: 'spring' }[name] ?? name;
+    }
     if (['localhost', '127.0.0.1'].includes(location.hostname)) {
       const asked = new URLSearchParams(location.search).get('season');
       if (seasons[asked]) name = asked;
