@@ -434,7 +434,7 @@
     },
     {
       "name": "Aníron",
-      "url": "/enya-other/#Aniron"
+      "url": "/the-lord-of-the-rings/#Aniron"
     },
     {
       "name": "Storms in Africa",
@@ -495,7 +495,7 @@
     },
     {
       "name": "May It Be",
-      "url": "/enya-other/#May_It_Be"
+      "url": "/the-lord-of-the-rings/#May_It_Be"
     }
   ],
   "/enya-dark-sky-island/": [
@@ -554,6 +554,56 @@
     {
       "name": "Remember Your Smile",
       "url": "/enya-dark-sky-island/#Remember_Your_Smile"
+    }
+  ],
+  "/christmas-secrets/": [
+    {
+      "name": "Oíche Chiúin (Silent Night)",
+      "url": "/enya-other/#Oiche_Chiun"
+    },
+    {
+      "name": "We Wish You a Merry Christmas",
+      "url": "/enya-other/#We_Wish_You_A_Merry_Christmas"
+    },
+    {
+      "name": "White Is in the Winter Night",
+      "url": "/and-winter-came/#WIITWN"
+    },
+    {
+      "name": "Adeste, Fideles",
+      "url": "/enya-other/#Adeste_Fideles"
+    },
+    {
+      "name": "Christmas Secret",
+      "url": "/enya-other/#Christmas_Secrets"
+    },
+    {
+      "name": "Journey of the Angels",
+      "url": "/and-winter-came/#JOTF"
+    },
+    {
+      "name": "O Come, O Come, Emmanuel",
+      "url": "/and-winter-came/#OCOCE"
+    },
+    {
+      "name": "Amid the Falling Snow",
+      "url": "/enya-amarantine/#Amid_the_falling_snow"
+    },
+    {
+      "name": "The Magic of the Night",
+      "url": "/enya-other/#The_Magic_Of_The_Night"
+    },
+    {
+      "name": "The Spirit of Christmas Past",
+      "url": "/and-winter-came/#TSOCP"
+    },
+    {
+      "name": "Dreams Are More Precious",
+      "url": "/and-winter-came/#DAMP"
+    },
+    {
+      "name": "Oíche Chiúin (Chorale)",
+      "url": "/and-winter-came/#OCC"
     }
   ]
 }

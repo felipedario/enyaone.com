@@ -28,6 +28,9 @@ const fandom = (article: string): Source => ({
 	href: `https://enya.fandom.com/wiki/${encodeURI(article.replace(/ /g, '_'))}`,
 });
 
+const musicbrainz: Source = { name: 'MusicBrainz: Enya', href: 'https://musicbrainz.org/artist/4967c0a1-b9f3-465e-8440-4598fd9fc33c' };
+const topic = (id: string): Source => ({ name: 'YouTube: official audio and credits', href: `https://www.youtube.com/watch?v=${id}` });
+
 const enya = wiki('Enya');
 const page = (...sources: Source[]): PageMeta => ({ updated: REVIEW, sources });
 const latest = (...sources: Source[]): PageMeta => ({ updated: LATEST, sources });
@@ -39,22 +42,22 @@ export const pages: Record<string, PageMeta> = {
 	'/enya-clannad/': current(wiki('Clannad'), wiki('Moya Brennan'), wiki('Fuaim'), wiki("Theme from Harry's Game"), sk('enya/quotes', 'Quotes about Enya'), { name: 'Donegal Daily: Freedom of Donegal', href: 'https://www.donegaldaily.com/2024/05/17/clannad-thank-family-for-musical-and-artistic-playground-as-they-received-freedom-of-donegal' }),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),
 	'/new-age-music/': latest(wiki('New-age music'), wiki('Celtic music'), wiki('Ambient music'), wiki('Ethereal wave'), wiki('Clannad'), wiki('Altan (band)'), wiki('Grammy Award for Best New Age, Ambient or Chant Album'), wiki('Titanic: Music from the Motion Picture')),
-	'/the-lord-of-the-rings/': current(wiki('May It Be'), enya, wiki('The Lord of the Rings: The Fellowship of the Ring (soundtrack)'), wiki('The Lord of the Rings'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), sk('enya/performances', 'Performances')),
+	'/the-lord-of-the-rings/': { ...current(wiki('May It Be'), enya, wiki('The Lord of the Rings: The Fellowship of the Ring (soundtrack)'), wiki('The Lord of the Rings'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), sk('enya/performances', 'Performances'), { name: 'Gwaith-i-Phethdain: Elvish in the film soundtrack', href: 'https://elvish.org/gwaith/movie_soundtrack_fotr.htm' }), updated: '2026-12-29' },
 	'/the-celts-documentary/': current(wiki('The Celts (1987 TV series)'), wiki('Enya (album)'), enya, wiki('Frank Delaney'), sk('music/enya-the-celts', 'ENYA/The Celts')),
 	'/enya-album/': current(wiki('Enya (album)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
-	'/watermark/': current(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ')),
-	'/shepherd-moons/': current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes')),
+	'/watermark/': { ...current(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ'), musicbrainz), updated: '2026-12-29' },
+	'/shepherd-moons/': { ...current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes'), musicbrainz), updated: '2026-12-29' },
 	'/the-celts/': current(wiki('Enya (album)'), wiki('The Celts (song)'), sk('music/enya-the-celts', 'ENYA/The Celts')),
-	'/the-memory-of-trees/': current(wiki('The Memory of Trees'), wiki('On My Way Home (song)'), sk('music/the-memory-of-trees', 'The Memory of Trees'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes')),
+	'/the-memory-of-trees/': { ...current(wiki('The Memory of Trees'), wiki('On My Way Home (song)'), sk('music/the-memory-of-trees', 'The Memory of Trees'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes'), musicbrainz), updated: '2026-12-29' },
 	'/paint-the-sky-with-stars/': current(wiki('Paint the Sky with Stars'), wiki('Only If...'), sk('music/paint-the-sky-with-stars', 'Paint the Sky with Stars'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes')),
 	'/a-day-without-rain/': current(wiki('A Day Without Rain'), wiki('Only Time'), sk('music/day-without-rain', 'A Day Without Rain')),
 	'/enya-amarantine/': current(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds')),
-	'/and-winter-came/': current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum')),
+	'/and-winter-came/': { ...current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum'), musicbrainz), updated: '2026-12-29' },
 	'/very-best-enya/': current(wiki('The Very Best of Enya'), sk('music/the-very-best-of-enya', 'The Very Best of Enya'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), fandom('The Very Best Of Enya')),
-	'/enya-dark-sky-island/': current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island')),
-	'/enya-other/': current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')),
-	'/enya-songs-albums/': current(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')),
-	'/all-enya-songs/': current(wiki('Enya discography'), enya, sk('faq', 'FAQ')),
+	'/enya-dark-sky-island/': { ...current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island'), musicbrainz), updated: '2026-12-29' },
+	'/enya-other/': { ...current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')), updated: '2026-12-29' },
+	'/enya-songs-albums/': { ...current(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')), updated: '2026-12-29' },
+	'/all-enya-songs/': { ...current(wiki('Enya discography'), enya, sk('faq', 'FAQ')), updated: '2026-12-29' },
 	'/video-only-time/': { ...current(wiki('Only Time'), wiki('A Day Without Rain'), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("enya-the-very-best-of-enya", "Enya for The Very Best of Enya"), { name: 'Hot Press: Song of the Decade, "Only Time"', href: 'https://www.hotpress.com/music/song-of-the-decade-enya-only-time-6300430' }, sk('enya/performances', 'Performances'), sk('discography', 'Discography'), fandom('Only Time')), updated: '2026-12-29' },
 	'/enya-interviews/': current({ name: "Enya's YouTube channel", href: 'https://www.youtube.com/@enyatv' }, sk("2012/07/collecting-enya-video-documentaries", "Video documentaries"), sk("video-locations", "Video locations"), sk("music/videos", "Videos")),
 	'/video-i-want-tomorrow/': current(wiki("Enya (album)"), sk("music/videos", "Videos"), fandom("I Want Tomorrow"), sk("only-time-liner-notes", "Only Time: The Collection liner notes"), sk("the-celts-liner-notes", "The Celts liner notes")),
@@ -85,6 +88,11 @@ export const pages: Record<string, PageMeta> = {
 	'/video-so-i-could-find-my-way/': current(wiki("Dark Sky Island"), fandom("So I Could Find My Way")),
 	'/video-the-humming/': current(wiki("Dark Sky Island"), sk("music/dark-sky-island", "Dark Sky Island")),
 	'/video-even-in-the-shadows/': current(wiki("Dark Sky Island"), sk("2016/02/even-in-the-shadows-interview", "Even in the Shadows interview")),
+	'/cursum-perficio/': { ...current(sk('music/watermark/cursum-perficio', 'Cursum Perficio'), wiki('Watermark (Enya album)'), wiki('12305 Fifth Helena Drive'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes'), topic('Rc78j1yICps')), updated: '2026-12-29' },
+	'/afer-ventus/': { ...current(sk('music/shepherd-moons/afer-ventus', 'Afer Ventus'), wiki('Shepherd Moons'), wiki('Anemoi'), wiki('Ad astra (phrase)'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes'), topic('BNTdxTV9cOY')), updated: '2026-12-29' },
+	'/pax-deorum/': { ...current(sk('music/the-memory-of-trees/pax-deorum', 'Pax Deorum'), wiki('The Memory of Trees'), { name: 'Poetry in Translation: Horace, Epistles I.4', href: 'https://www.poetryintranslation.com/PITBR/Latin/HoraceEpistlesBkIEpIV.php' }, topic('I5zyjP24pp8')), updated: '2026-12-29' },
+	'/aniron/': { ...current({ name: 'Gwaith-i-Phethdain: Elvish in the film soundtrack', href: 'https://elvish.org/gwaith/movie_soundtrack_fotr.htm' }, wiki('The Lord of the Rings: The Fellowship of the Ring (soundtrack)'), wiki('Aragorn'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), topic('6Qgk_8fEQhs')), updated: '2026-12-29' },
+	'/christmas-secrets/': { ...current(wiki('Sounds of the Season: The Enya Collection'), { name: 'MusicBrainz: Christmas Secrets', href: 'https://musicbrainz.org/search?query=Enya+Christmas+Secrets&type=release' }, sk('b-sides', 'B-sides'), sk('discography', 'Discography')), updated: '2026-12-29' },
 	'/enya-video/': { ...current(wiki('Enya discography'), sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')), updated: '2026-12-29' },
 	'/pp/': current(),
 	'/sitemap/': { ...current(), updated: '2026-12-29' },

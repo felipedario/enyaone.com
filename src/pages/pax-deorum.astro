@@ -1,0 +1,75 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Pax Deorum\" by Enya: meaning and translation | Enya One";
+const description = "\"Pax Deorum\" is Latin for \"Peace of the Gods\". What the dark song by Enya is about, the line by Horace in it, and how that ominous sound was made.";
+const videoTitle = "Pax Deorum by Enya (official audio)";
+const canonical = "https://www.enyaone.com/pax-deorum/";
+const ogImage = videoThumbnail("/pax-deorum/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/pax-deorum/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Pax Deorum: meaning and story <small>Enya, 1995</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="I5zyjP24pp8" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Pax Deorum" mean?</h2>
+
+<p>It is Latin for <strong>"Peace of the Gods"</strong>. In ancient Rome, it was the good relationship between the city and its gods. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the words, says in her notes that many other cultures have had the same idea.</p>
+
+<h2 id="translation">The lyrics, line by line</h2>
+
+<p>The song has only three ideas, and it repeats them:</p>
+
+<ul>
+	<li><strong>A prayer in Latin</strong>, murmured so fast that the words run together. It calls on the Lord to come.</li>
+	<li><strong>A prayer in Irish</strong>, "Athair ar neamh, Dia linn": "Father in Heaven, God bless us". It leads into the next song on the album, <a href="/the-memory-of-trees/#Athair_Ar_Neamh">"Athair Ar Neamh"</a>.</li>
+	<li><strong>A line of Roman poetry</strong>, "Omnem crede diem tibi diluxisse supremum": "Believe that each day which breaks is your last".</li>
+</ul>
+
+<p>See the <a href="/the-memory-of-trees/#Pax_Deorum" data-song-action="lyrics" data-song="Pax Deorum" data-source="song">complete lyrics</a>.</p>
+
+<h2>The line by Horace</h2>
+
+<p>It sounds gloomy, but it isn't. It comes from a letter in verse that Horace wrote to a fellow poet, Tibullus. Among all your hopes and worries, he says, treat every day as your last, and each hour that you didn't count on will be welcome. Then he jokes about how fat he has become, and invites his friend to visit.</p>
+
+<h2>Is it a dark song?</h2>
+
+<p>It is one of the darkest that Enya has made. The "big, ominous sound", as she called it, isn't one instrument. It is a blend of strings and synthesisers that <a href="/roma-ryan-nicky/">Nicky Ryan</a> layered until they became something new.</p>
+
+<p>Enya plays the cello and the violin herself. She isn't a soloist, she said, but she knew enough chords to build the layers.</p>
+
+<h2>The song they almost got wrong</h2>
+
+<p>Enya and Nicky were working on it just before Christmas 1994, and it went in a direction that they didn't like. So they left it alone for a few months. Then they went back to the basic melody and spent two or three more months on it.</p>
+
+<p>When Enya played the melody to Roma, both knew that it wouldn't be in English. Roma suggested Latin, for its "classic feel".</p>
+
+<p>The idea was older, though. According to the fan site Enya.sk, an early version can be heard in <a href="/the-celts-documentary/"><em>The Celts</em></a>, the BBC series of 1987.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a>, on the <em>Oceans</em> disc of the box set <em>A Box of Dreams</em> (1997) and on the deluxe edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). The audio above is the 2009 remaster.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1995-11-20">20 November 1995</time></dd>
+	<dt>Length</dt><dd>4:59</dd>
+	<dt>Languages</dt><dd>Latin and Irish</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

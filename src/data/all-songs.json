@@ -32,7 +32,12 @@
   {
     "title": "Adeste Fideles",
     "albumText": "Christmas Secrets, It's In The Rain, Amarantine (Christmas edition)",
-    "albumLinks": [],
+    "albumLinks": [
+      {
+        "title": "Christmas Secrets",
+        "href": "/christmas-secrets/"
+      }
+    ],
     "streamLink": "https://www.amazon.com/dp/B0198LIG4I?tag=enylyrallenys-20",
     "songLink": "/enya-other/#Adeste_Fideles",
     "tags": [
@@ -159,9 +164,18 @@
   {
     "title": "Aníron (Theme for Aragorn and Arwen)",
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
-    "albumLinks": [],
+    "albumLinks": [
+      {
+        "title": "The Lord of the Rings: The Fellowship of the Ring",
+        "href": "/the-lord-of-the-rings/"
+      },
+      {
+        "title": "The Very Best of Enya",
+        "href": "/very-best-enya/"
+      }
+    ],
     "streamLink": "https://www.amazon.com/dp/B002UTKSBK?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#Aniron",
+    "songLink": "/the-lord-of-the-rings/#Aniron",
     "tags": [
       "lyrics"
     ]
@@ -344,7 +358,12 @@
   {
     "title": "Christmas Secrets",
     "albumText": "Christmas Secrets",
-    "albumLinks": [],
+    "albumLinks": [
+      {
+        "title": "Christmas Secrets",
+        "href": "/christmas-secrets/"
+      }
+    ],
     "streamLink": "https://www.amazon.com/dp/B0198LIG4I?tag=enylyrallenys-20",
     "songLink": "/enya-other/#Christmas_Secrets",
     "tags": [
@@ -953,7 +972,7 @@
     "albumText": "May It Be",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B00005QZWI?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#May_It_Be",
+    "songLink": "/the-lord-of-the-rings/#May_It_Be",
     "videoLink": "/video-may-it-be/",
     "tags": [
       "lyrics"
@@ -965,7 +984,7 @@
     "albumText": "The Lord of the Rings: The Fellowship of the Ring (Soundtrack)",
     "albumLinks": [],
     "streamLink": "https://www.amazon.com/dp/B002UTKSBK?tag=enylyrallenys-20",
-    "songLink": "/enya-other/#May_It_Be",
+    "songLink": "/the-lord-of-the-rings/#May_It_Be",
     "tags": [
       "lyrics"
     ]
@@ -1776,7 +1795,12 @@
   {
     "title": "The Magic Of The Night",
     "albumText": "Christmas Secrets",
-    "albumLinks": [],
+    "albumLinks": [
+      {
+        "title": "Christmas Secrets",
+        "href": "/christmas-secrets/"
+      }
+    ],
     "streamLink": "",
     "songLink": "/enya-other/#The_Magic_Of_The_Night",
     "tags": [
@@ -1943,7 +1967,12 @@
   {
     "title": "We Wish You A Merry Christmas",
     "albumText": "Christmas Secrets",
-    "albumLinks": [],
+    "albumLinks": [
+      {
+        "title": "Christmas Secrets",
+        "href": "/christmas-secrets/"
+      }
+    ],
     "streamLink": "",
     "songLink": "/enya-other/#We_Wish_You_A_Merry_Christmas",
     "tags": [

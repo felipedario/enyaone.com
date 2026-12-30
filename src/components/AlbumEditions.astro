@@ -1,0 +1,57 @@
+---
+// Edições do álbum em CD e vinil, para quem coleciona ou quer comprar o disco certo. Dados de data/editions.ts.
+import { editions } from '../data/editions';
+import { albums } from '../data/navigation';
+
+const TAG = 'enylyrallenys-20';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const { title } = albums.find((a) => a.path === path)!;
+const list = editions[path].map((edition) => {
+	const { asin, search } = edition.amazon ?? {};
+	return { ...edition, href: asin ? `https://www.amazon.com/dp/${asin}?tag=${TAG}` : search && `https://www.amazon.com/s?${new URLSearchParams({ k: search, tag: TAG })}` };
+});
+---
+
+<h2 id="editions"><em>{title}</em> on CD and vinyl</h2>
+
+<ul class="editions">
+	{list.map(({ format, when, text, amazon, href }) => (
+		<li>
+			<p><strong>{format}, {when}.</strong> <Fragment set:html={text} /></p>
+			{amazon && <p class="chips" data-amazon><a class="album-amazon" href={href} data-song={`${title} (${amazon.label})`} data-source="editions" target="_blank" rel="nofollow sponsored noopener">See the {amazon.label} on Amazon</a></p>}
+		</li>
+	))}
+</ul>
+
+<p class="editions-note" data-amazon>Ad · Amazon links. Shops also sell used and imported copies: check the format and the track list before you buy.</p>
+
+<style>
+	:global(#content) .editions {
+		margin: 0 0 0.75rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	:global(#content) .editions li {
+		margin: 0;
+		padding: 0.75rem 0;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.editions p {
+		margin: 0;
+	}
+
+	.editions .chips {
+		margin-top: 0.5rem;
+	}
+
+	:global(#content) .editions .chips a {
+		text-decoration: none;
+	}
+
+	.editions-note {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+</style>

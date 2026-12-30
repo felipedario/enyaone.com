@@ -4,6 +4,7 @@ import sm from '../assets/sm.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumEditions from "../components/AlbumEditions.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Shepherd Moons by Enya: \"Caribbean Blue\" lyrics | Enya One";
@@ -53,12 +54,13 @@ const schemaJson = albumSchema("/shepherd-moons/", title, description);
     <li><a href="#Evacuee" data-song-action="lyrics" data-song="Evacuee" data-source="album">Evacuee</a></li>
     <li id="Lothlorien">Lothlórien <em>(Instrumental)</em></li>
     <li><a href="#Marble_Halls" data-song-action="lyrics" data-song="Marble Halls" data-source="album">Marble Halls</a> <a class="song-video" href="/video-marble-halls/" data-song-action="video" data-song="Marble Halls" data-source="album" aria-label="Video of Marble Halls">Video</a></li>
-    <li><a href="#Afer_Ventus" data-song-action="lyrics" data-song="Afer Ventus" data-source="album">Afer Ventus</a></li>
+    <li><a href="#Afer_Ventus" data-song-action="lyrics" data-song="Afer Ventus" data-source="album">Afer Ventus</a> <a class="song-video" href="/afer-ventus/" data-song-action="about" data-song="Afer Ventus" data-source="album" aria-label="Meaning of Afer Ventus">Meaning</a></li>
     <li><a href="#Smaointe..." data-song-action="lyrics" data-song="Smaointe..." data-source="album">Smaointe...</a></li>
 </ol>
 
 <div class="chips" id="videos">
     <a class="album-amazon" href="https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20" data-amazon data-song="Shepherd Moons" data-source="album" target="_blank" rel="nofollow sponsored noopener">See this album on Amazon</a>
+    <a href="#editions">CD and vinyl editions</a>
     <a href="/enya-video/">All Enya singles and videos</a>
 </div>
 
@@ -103,6 +105,8 @@ const schemaJson = albumSchema("/shepherd-moons/", title, description);
 <p>David Scheinmann took the photographs for the album, and Enya's costumes were by The New Renaissance.</p>
 
 <p>On 4 November 2021, the album's 30th anniversary, Enya's YouTube channel broadcast it in full, with poems and comments by <a href="/roma-ryan-nicky/">Roma Ryan</a>. The stories behind each song are in the <a href="#linernotes">liner notes</a> below.</p>
+
+<AlbumEditions />
 
 <h2 id="complyrics">Lyrics</h2>
 
@@ -799,7 +803,7 @@ day and night. <br /><br />
 
 <p>The sweeping melodic lines fit together to mirror James Joyce's literary concept of <strong>Epiphanies</strong>.</p>
 
-<p>Although fleeting and brief, these moments remain crucial and revealing throughout a lifetime.</p>
+<p>Although fleeting and brief, these moments remain crucial and revealing throughout a lifetime. See <a href="/afer-ventus/">what "Afer Ventus" means, line by line</a>.</p>
 
 <h3>Smaointe... (D'Aodh Agus Do Mháire Uí Dhúgain)</h3>
 

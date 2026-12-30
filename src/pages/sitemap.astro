@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
-import { albums, videos } from "../data/navigation";
+import { albums, songPages, videos } from "../data/navigation";
 
 const title = "Sitemap, about this site and contact | Enya One";
 const description = "All sections of Enya One: albums, lyrics, videos, biography and articles. Also find out who runs this fan site and how to contact us.";
@@ -25,7 +25,7 @@ const schemaJson = pageSchema("/sitemap/", title, description);
   <li><a href="/roma-ryan-nicky/">Roma and Nicky Ryan</a>: Enya's lyricist and her late producer.</li>
   <li><a href="/enya-clannad/">Clannad</a>: her family's band.</li>
   <li><a href="/enya-quotes/">Quotes</a>: by and about Enya.</li>
-  <li><a href="/the-lord-of-the-rings/"><em>The Lord of the Rings</em></a>: her songs for the film, "May It Be" and "Aníron".</li>
+  <li><a href="/the-lord-of-the-rings/"><em>The Lord of the Rings</em></a>: the soundtrack and her two songs, "May It Be" and "Aníron", with lyrics.</li>
   <li><a href="/the-celts-documentary/"><em>The Celts</em> documentary</a>: the 1987 BBC series with music by Enya.</li>
   <li><a href="/new-age-music/">Artists like Enya</a>: similar singers and a guide to Celtic, New Age and ambient music.</li>
 </ul>
@@ -35,7 +35,7 @@ const schemaJson = pageSchema("/sitemap/", title, description);
 <ul>
   <li><a href="/all-enya-songs/">All Enya songs</a>: A to Z list, with albums and lyrics.</li>
   <li><a href="/enya-songs-albums/">Enya songs and albums</a>: the discography in order, with <a href="/enya-songs-albums/#esoundtrack">film and TV soundtracks</a>.</li>
-  <li><a href="/enya-other/">Other songs</a>: B-sides, soundtrack songs, <a href="/enya-other/#Christmas_Secrets">Christmas songs</a> and <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</li>
+  <li><a href="/enya-other/">Other songs</a>: B-sides, soundtrack songs, <a href="/enya-other/#Holiday_Releases">Christmas EPs</a> and <a href="/enya-other/#wrong">songs wrongly attributed to Enya</a>.</li>
 </ul>
 
 <p>Lyrics by album:</p>
@@ -58,6 +58,12 @@ const schemaJson = pageSchema("/sitemap/", title, description);
 
 <ul class="link-columns">
   {videos.map((video) => <li><a href={video.path}>{video.title}</a>, {video.year}</li>)}
+</ul>
+
+<p>More songs explained:</p>
+
+<ul class="link-columns">
+  {songPages.map((song) => <li><a href={song.path}>{song.title}</a>, {song.year}</li>)}
 </ul>
 
 <h2 id="aboutus">About this site</h2>

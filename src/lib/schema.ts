@@ -1,6 +1,6 @@
 // Dados estruturados (schema.org) gerados a partir de src/data.
 import { interviews } from '../data/interviews';
-import { albums, videos } from '../data/navigation';
+import { albums, songPages, videos } from '../data/navigation';
 import { updatedOf } from '../data/pages';
 import albumsData from '../data/albums.json';
 import tracksData from '../data/tracks.json';
@@ -175,6 +175,65 @@ export const videoSchema = (path: string, name: string, description: string, vid
 		publisher,
 	);
 };
+
+/** Página de uma música sem clipe, com o áudio oficial do YouTube. */
+export const songSchema = (path: string, name: string, description: string, videoName: string) => {
+	const song = songPages.find((s) => s.path === path)!;
+	const meta = (videoMeta as Record<string, { id: string; uploadDate: string; seconds: number }>)[path];
+	return graph(
+		{
+			...webPage(path, name, description),
+			mainEntity: { '@id': `${abs(path)}#song` },
+			breadcrumb: breadcrumb(['Home', '/'], ['All Enya songs', '/all-enya-songs/'], [song.title, path]),
+		},
+		{
+			'@type': 'MusicRecording',
+			'@id': `${abs(path)}#song`,
+			name: song.title,
+			url: abs(path),
+			byArtist: enyaRef,
+			inAlbum: { '@type': 'MusicAlbum', '@id': `${abs(song.album.href)}#album`, name: albums.find((a) => a.path === song.album.href)!.title, url: abs(song.album.href) },
+			duration: isoDuration(meta.seconds),
+		},
+		{
+			'@type': 'VideoObject',
+			'@id': `${abs(path)}#video`,
+			name: videoName,
+			description,
+			thumbnailUrl: [videoThumbnail(path)],
+			uploadDate: meta.uploadDate,
+			duration: isoDuration(meta.seconds),
+			embedUrl: `https://www.youtube.com/embed/${meta.id}`,
+			about: enyaRef,
+		},
+		publisher,
+	);
+};
+
+/** Trilha sonora de "A Sociedade do Anel": o disco é do Howard Shore, com duas músicas da Enya. */
+export const soundtrackSchema = (path: string, name: string, description: string, album: { title: string; released: string; image: string; tracks: string[] }) =>
+	graph(
+		{
+			...webPage(path, name, description),
+			about: enyaRef,
+			mainEntity: { '@id': `${abs(path)}#album` },
+			breadcrumb: breadcrumb(['Home', '/'], ['Enya songs and albums', '/enya-songs-albums/'], ['The Lord of the Rings', path]),
+		},
+		{
+			'@type': 'MusicAlbum',
+			'@id': `${abs(path)}#album`,
+			name: album.title,
+			url: abs(path),
+			image: abs(album.image),
+			datePublished: album.released,
+			albumProductionType: 'https://schema.org/SoundtrackAlbum',
+			byArtist: { '@type': 'Person', name: 'Howard Shore' },
+			contributor: enyaRef,
+			numTracks: album.tracks.length,
+			track: album.tracks.map((track, i) => ({ '@type': 'MusicRecording', position: i + 1, name: track })),
+		},
+		publisher,
+	);
 
 export const interviewsSchema = (path: string, name: string, description: string) =>
 	graph(

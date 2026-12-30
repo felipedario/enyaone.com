@@ -7,6 +7,7 @@ import tawrbCopy from '../assets/tawrb-copy.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumEditions from "../components/AlbumEditions.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "And Winter Came by Enya: Christmas album lyrics | Enya One";
@@ -63,6 +64,7 @@ const schemaJson = albumSchema("/and-winter-came/", title, description);
 
 <div class="chips" id="videos">
     <a class="album-amazon" href="https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20" data-amazon data-song="And Winter Came..." data-source="album" target="_blank" rel="nofollow sponsored noopener">See this album on Amazon</a>
+    <a href="#editions">CD and vinyl editions</a>
     <a href="/enya-video/">All Enya singles and videos</a>
 </div>
 
@@ -98,7 +100,6 @@ const schemaJson = albumSchema("/and-winter-came/", title, description);
 <ul>
 <li><strong>Physical Single:</strong> "Trains and Winter Rains" served as the album's sole physical CD single release.</li>
 <li><strong>Digital Downloads:</strong> Tracks including "White Is in the Winter Night", "My! My! Time Flies!", and "Dreams Are More Precious" were issued exclusively as digital singles.</li>
-<li><strong>Vinyl Release:</strong> The album received its first vinyl LP pressings in the US on 20 October 2017 and in Europe on 12 October 2018.</li>
 </ul>
 
 <h2>Track Insights and Composition</h2>
@@ -173,6 +174,8 @@ const schemaJson = albumSchema("/and-winter-came/", title, description);
   </tbody>
 </table>
 </div>
+
+<AlbumEditions />
 
 <h2 id="complyrics">Lyrics</h2>
 

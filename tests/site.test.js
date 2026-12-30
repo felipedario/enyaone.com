@@ -196,13 +196,29 @@ test('cada link da Amazon diz que leva à Amazon, e nenhuma foto leva até lá',
 });
 
 test('páginas de músicas têm vídeo, álbum e botão da Amazon', () => {
-	const songs = [...pages].filter(([path]) => path.startsWith('/video-'));
-	assert.ok(songs.length >= 29, `só ${songs.length} páginas`);
+	const explained = ['/cursum-perficio/', '/afer-ventus/', '/pax-deorum/', '/aniron/'];
+	const songs = [...pages].filter(([path]) => path.startsWith('/video-') || explained.includes(path));
+	assert.ok(songs.length >= 33, `só ${songs.length} páginas`);
 	none(songs.flatMap(([path, { main }]) => [
 		!main.includes('data-youtube-id="') && `${path}: sem vídeo`,
 		!main.includes('class="song-box"') && `${path}: sem a caixa do álbum`,
 		!/<a class="amazon"/.test(main) && `${path}: sem o botão da Amazon`,
 	].filter(Boolean)));
+});
+
+test('as edições em CD e vinil têm link para a edição certa na Amazon', () => {
+	const albums = ['/watermark/', '/shepherd-moons/', '/the-memory-of-trees/', '/and-winter-came/', '/enya-dark-sky-island/'];
+	none(albums.flatMap((path) => {
+		const { main } = pages.get(path);
+		const links = main.match(/<a [^>]*data-source="editions"[^>]*>/g) ?? [];
+		const products = links.map((a) => attr(a, 'href'));
+		return [
+			!main.includes('id="editions"') && `${path}: sem a seção de edições`,
+			!links.some((a) => / CD\)|\(CD\)/.test(attr(a, 'data-song'))) && `${path}: sem CD`,
+			!links.some((a) => attr(a, 'data-song').includes('(vinyl)')) && `${path}: sem vinil`,
+			repeated(products).length && `${path}: duas edições com o mesmo link`,
+		].filter(Boolean);
+	}));
 });
 
 test('o texto não tem sobras de código', () => {

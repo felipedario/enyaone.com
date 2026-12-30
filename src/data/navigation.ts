@@ -13,6 +13,8 @@ export interface Album {
 	released: string; // AAAA-MM-DD
 	kind: string;
 	compilation?: boolean;
+	/** HTML; o padrão é Enya (música) e Roma Ryan (letra). */
+	writers?: string;
 	label: string;
 	peaks?: string;
 	/** Ano do Grammy de Best New Age Album. */
@@ -77,6 +79,9 @@ export const albums: Album[] = [
 	{ path: '/enya-dark-sky-island/', title: 'Dark Sky Island', year: 2015,
 		released: '2015-11-20', kind: 'Studio album',
 		label: 'Warner Bros. Records', peaks: 'No. 4 in the UK, No. 8 in the US' },
+	{ path: '/christmas-secrets/', title: 'Christmas Secrets', year: 2019,
+		released: '2019-12-06', kind: 'Compilation album, digital only', compilation: true,
+		label: 'Warner Music', writers: 'Enya and <a href="/roma-ryan-nicky/">Roma Ryan</a>, except the traditional carols' },
 ];
 
 const album = (path: string): PageLink => {
@@ -145,7 +150,7 @@ export const videos: Video[] = [
 	video('only-if', 'Only If...', 1997, album('/paint-the-sky-with-stars/'), '/paint-the-sky-with-stars/#Only_If...'),
 	video('only-time', 'Only Time', 2000, album('/a-day-without-rain/'), '/a-day-without-rain/#Only_Time'),
 	video('wild-child', 'Wild Child', 2001, album('/a-day-without-rain/'), '/a-day-without-rain/#Wild_Child'),
-	video('may-it-be', 'May It Be', 2002, lotr, '/enya-other/#May_It_Be'),
+	video('may-it-be', 'May It Be', 2002, lotr, '/the-lord-of-the-rings/#May_It_Be'),
 	video('amarantine', 'Amarantine', 2005, album('/enya-amarantine/'), '/enya-amarantine/#Amarantine'),
 	video('its-in-the-rain', "It's in the Rain", 2006, album('/enya-amarantine/'), '/enya-amarantine/#Its_in_the_rain'),
 	video('trains-and-winter-rains', 'Trains and Winter Rains', 2008, album('/and-winter-came/'), '/and-winter-came/#TWR'),
@@ -153,6 +158,14 @@ export const videos: Video[] = [
 	video('so-i-could-find-my-way', 'So I Could Find My Way', 2015, album('/enya-dark-sky-island/'), '/enya-dark-sky-island/#So_I_Could_Find_My_Way'),
 	video('the-humming', 'The Humming', 2015, album('/enya-dark-sky-island/'), '/enya-dark-sky-island/#The_Humming'),
 	video('even-in-the-shadows', 'Even in the Shadows', 2015, album('/enya-dark-sky-island/'), '/enya-dark-sky-island/#Even_In_The_Shadows'),
+];
+
+/** Músicas com página própria (pages/), sem single nem clipe: a página traz o áudio oficial. Em ordem de lançamento. */
+export const songPages: Video[] = [
+	{ path: '/cursum-perficio/', title: 'Cursum Perficio', year: 1988, album: album('/watermark/'), lyrics: '/watermark/#Cursum_Perficio', release: 'Album track, 1988' },
+	{ path: '/afer-ventus/', title: 'Afer Ventus', year: 1991, album: album('/shepherd-moons/'), lyrics: '/shepherd-moons/#Afer_Ventus', release: 'Album track, 1991' },
+	{ path: '/pax-deorum/', title: 'Pax Deorum', year: 1995, album: album('/the-memory-of-trees/'), lyrics: '/the-memory-of-trees/#Pax_Deorum', release: 'Album track, 1995' },
+	{ path: '/aniron/', title: 'Aníron', year: 2001, album: album('/very-best-enya/'), lyrics: '/the-lord-of-the-rings/#Aniron', release: 'Soundtrack song, 2001; longer version, 2009' },
 ];
 
 /** Singles em ordem de lançamento. */
@@ -175,7 +188,7 @@ const discography: PageLink = { href: '/enya-songs-albums/', label: 'All Enya al
 const soundtracks: PageLink = { href: '/enya-songs-albums/#esoundtrack', label: 'Enya on film and TV soundtracks' };
 const allSongs: PageLink = { href: '/all-enya-songs/', label: 'Complete list of Enya songs' };
 const otherSongs: PageLink = { href: '/enya-other/', label: 'B-sides, soundtrack songs and rarities' };
-const christmasSongs: PageLink = { href: '/enya-other/#Christmas_Secrets', label: 'Other Christmas songs by Enya' };
+const christmasSongs: PageLink = { href: '/christmas-secrets/', label: '<em>Christmas Secrets</em>, all her Christmas songs in one album' };
 
 /** "See also" por página. Nas páginas de vídeo, estes links vêm depois dos montados a partir de `videos`. */
 export const related: Record<string, PageLink[]> = {
@@ -190,6 +203,8 @@ export const related: Record<string, PageLink[]> = {
 	'/and-winter-came/': [christmasSongs, carols, album('/enya-amarantine/')],
 	'/very-best-enya/': [album('/paint-the-sky-with-stars/'), lotr, allSongs],
 	'/enya-dark-sky-island/': [{ href: '/roma-ryan-nicky/', label: 'Roma Ryan, who created Loxian' }, interviews, carols, biography],
+	'/christmas-secrets/': [album('/and-winter-came/'), carols, { href: '/video-oiche-chiuin/', label: '"Oíche Chiúin": meaning, story and video' }, otherSongs],
+	'/aniron/': [lotr, { href: '/video-may-it-be/', label: '"May It Be": meaning, story and video' }],
 	'/enya-other/': [lotr, soundtracks, album('/and-winter-came/'), allSongs],
 	'/enya-songs-albums/': [allSongs, otherSongs, allVideos, biography],
 	'/all-enya-songs/': [discography, otherSongs, allVideos],
@@ -208,9 +223,10 @@ export const related: Record<string, PageLink[]> = {
 	'/enya-quotes/': [biography, interviews, ryans, discography],
 	'/new-age-music/': [clannad, biography, discography],
 	'/the-lord-of-the-rings/': [
-		{ href: '/enya-other/#May_It_Be', label: '"May It Be" lyrics' },
-		{ href: '/enya-other/#Aniron', label: '"Aníron" lyrics' },
-		{ href: '/video-may-it-be/', label: '"May It Be" video' },
+		{ href: '/video-may-it-be/', label: '"May It Be": meaning, story and video' },
+		{ href: '/aniron/', label: '"Aníron": meaning and story' },
+		album('/very-best-enya/'),
+		soundtracks,
 		ryans,
 	],
 	'/the-celts-documentary/': [album('/enya-album/'), album('/the-celts/'), clannad],

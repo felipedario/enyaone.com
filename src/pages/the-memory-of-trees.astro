@@ -3,6 +3,7 @@ import tmot from '../assets/tmot.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumEditions from "../components/AlbumEditions.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
@@ -45,7 +46,7 @@ const schemaJson = albumSchema("/the-memory-of-trees/", title, description);
 <ol class="song-list">
     <li id="The_Memory_Of_Trees">The Memory of Trees <em>(Instrumental)</em></li>
     <li><a href="#Anywhere_Is" data-song-action="lyrics" data-song="Anywhere Is" data-source="album">Anywhere Is</a> <a class="song-video" href="/video-anywhere-is/" data-song-action="video" data-song="Anywhere Is" data-source="album" aria-label="Video of Anywhere Is">Video</a></li>
-    <li><a href="#Pax_Deorum" data-song-action="lyrics" data-song="Pax Deorum" data-source="album">Pax Deorum</a></li>
+    <li><a href="#Pax_Deorum" data-song-action="lyrics" data-song="Pax Deorum" data-source="album">Pax Deorum</a> <a class="song-video" href="/pax-deorum/" data-song-action="about" data-song="Pax Deorum" data-source="album" aria-label="Meaning of Pax Deorum">Meaning</a></li>
     <li><a href="#Athair_Ar_Neamh" data-song-action="lyrics" data-song="Athair Ar Neamh" data-source="album">Athair Ar Neamh</a></li>
     <li id="From_Where_I_Am">From Where I Am <em>(Instrumental)</em></li>
     <li><a href="#China_Roses" data-song-action="lyrics" data-song="China Roses" data-source="album">China Roses</a></li>
@@ -58,6 +59,7 @@ const schemaJson = albumSchema("/the-memory-of-trees/", title, description);
 
 <div class="chips" id="videos">
     <a class="album-amazon" href="https://www.amazon.com/dp/B000002N3N?tag=enylyrallenys-20" data-amazon data-song="The Memory of Trees" data-source="album" target="_blank" rel="nofollow sponsored noopener">See this album on Amazon</a>
+    <a href="#editions">CD and vinyl editions</a>
     <a href="/enya-video/">All Enya singles and videos</a>
 </div>
 
@@ -76,7 +78,7 @@ const schemaJson = albumSchema("/the-memory-of-trees/", title, description);
 <ul>
     <li><strong>"The Memory of Trees":</strong> the title came first, which was unusual. Roma suggested it after reading about the druids, and Enya wrote the music about two weeks later. She said that it isn't an ecological statement. It is more about what trees may think of us.</li>
     <li><strong>"Anywhere Is":</strong> Enya and Nicky were going to leave it out. In August 1995 Rob Dickins, the chairman of Warner Music UK, heard the backing tracks and persuaded them to finish it. It was the last song completed and the first single.</li>
-    <li><strong>"Pax Deorum":</strong> Enya plays the cello and the violin, although she knew only basic chords. The verse "Omnem crede diem tibi diluxisse supremum" is by the Roman poet Horace.</li>
+    <li><strong>"Pax Deorum":</strong> Enya plays the cello and the violin, although she knew only basic chords. The verse "Omnem crede diem tibi diluxisse supremum" is by the Roman poet Horace. See <a href="/pax-deorum/">what the song means</a>.</li>
     <li><strong>"Hope Has a Place":</strong> Roma wrote the words first, for her daughter Ebony, about first love. Enya sang the lead vocal on location at the Silent Valley Reservoir, in the Mourne Mountains.</li>
     <li><strong>"Once You Had Gold":</strong> its structure and melody come from the hymns that Enya sang when she was young.</li>
     <li><strong>"La Soñadora":</strong> inspired by the poem of the druid Amergin, who arrived in Ireland from Spain. Enya's mother's family has Spanish ancestors, so Roma suggested singing it in Spanish.</li>
@@ -109,13 +111,7 @@ const schemaJson = albumSchema("/the-memory-of-trees/", title, description);
 
 <p>Most reviews were good, and the question was how little her sound had changed. <em>The Boston Globe</em> praised the album's "serene ambience" but did not find it "quite as exotic or transcendent" as the previous two. See more about <a href="/enya-other/#b_sides">Enya's B-sides</a>.</p>
 
-<h3>Other editions</h3>
-
-<ul>
-    <li><strong>Japan, 1995:</strong> with "Oriel Window" as a bonus track.</li>
-    <li><strong>Japan, 2009:</strong> remastered on Super High Material CD, with "I May Not Awaken" and the single versions of "Anywhere Is" and "On My Way Home".</li>
-    <li><strong>Vinyl, 2016:</strong> the first LP edition, released on 11 November.</li>
-</ul>
+<AlbumEditions />
 
 <h2 id="complyrics">Lyrics</h2>
 					
