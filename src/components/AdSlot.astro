@@ -1,26 +1,48 @@
 ---
-// Fixed AdSense unit with reserved height, so the ad doesn't push the content when it loads.
-// The library itself is loaded once per page by Layout.astro.
+// Anúncio do AdSense de tamanho fixo, com o espaço reservado: não empurra o conteúdo quando carrega.
+// A biblioteca é carregada uma vez por página, por CookieConsent.astro.
 ---
 
 <div class="ad-slot">
 	<ins
 		class="adsbygoogle"
-		style="display:block"
 		data-ad-client="ca-pub-6820018585261081"
-		data-ad-slot="6987262141"
-		data-ad-format="rectangle"
-		data-full-width-responsive="false"></ins>
+		data-ad-slot="6987262141"></ins>
+	<script is:inline>
+		(window.adsbygoogle = window.adsbygoogle || []).push({});
+	</script>
 </div>
-
-<script is:inline>
-	(window.adsbygoogle = window.adsbygoogle || []).push({});
-</script>
 
 <style>
 	.ad-slot {
-		min-height: 280px;
-		margin: 1.5rem 0;
+		position: relative;
+		margin: 2rem 0;
+		padding-top: 1.25rem;
 		text-align: center;
+	}
+
+	/* Só quando há anúncio: sem ele, o aviso ficaria sozinho no espaço reservado. */
+	.ad-slot:has([data-ad-status="filled"])::before {
+		content: "Advertisement";
+		position: absolute;
+		inset: 0 0 auto;
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		color: var(--text-muted);
+	}
+
+	/* O AdSense usa o tamanho definido aqui. */
+	.ad-slot ins {
+		display: inline-block;
+		width: 300px;
+		height: 250px;
+		vertical-align: top;
+	}
+
+	@media screen and (min-width: 380px) {
+		.ad-slot ins {
+			width: 336px;
+			height: 280px;
+		}
 	}
 </style>

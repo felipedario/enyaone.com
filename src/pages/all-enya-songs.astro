@@ -1,4 +1,5 @@
 ---
+import AdSlot from "../components/AdSlot.astro";
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
 import allSongsData from "../data/all-songs.json";
@@ -24,6 +25,9 @@ for (const song of allSongs) {
   if (letters.at(-1)?.letter !== letter) letters.push({ letter, songs: [] });
   letters.at(-1)!.songs.push(song);
 }
+
+/** O anúncio entra depois desta letra, no primeiro terço da lista. */
+const AD_AFTER = "D";
 
 const popular = ["Only Time", "Orinoco Flow", "May It Be", "Caribbean Blue", "Wild Child"]
   .map((title) => allSongs.find((song) => song.title === title)!);
@@ -82,6 +86,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
 <div id="song-list">
 {letters.map(({ letter, songs }) => (
+  <>
   <section data-letter={letter}>
     <h3 id={`letter-${letter}`}>{letter}</h3>
     <ul class="songs">
@@ -106,6 +111,8 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
       })}
     </ul>
   </section>
+  {letter === AD_AFTER && <AdSlot />}
+  </>
 ))}
 </div>
 
@@ -131,6 +138,8 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
   </tbody>
 </table>
 </div>
+
+<AdSlot />
 
 <h2>Who writes Enya's songs?</h2>
 
@@ -170,6 +179,8 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
   const input = document.querySelector<HTMLInputElement>('#song-search')!;
   const list = document.querySelector<HTMLElement>('#song-list')!;
+  const ad = list.querySelector<HTMLElement>('.ad-slot')!;
+  const beforeAd = [...list.children].indexOf(ad);
   const count = document.querySelector<HTMLElement>('#song-count')!;
   const lyrics = document.querySelector<HTMLElement>('#lyrics-search')!;
   const popular = document.querySelector<HTMLElement>('#popular-songs')!;
@@ -194,7 +205,11 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     // Quem tem a busca no título vem antes de quem só tem no nome do álbum.
     const inName = ({ name }: { name: string }) => words.every((word) => name.includes(word));
     const nameFirst = <T,>(items: T[], test: (item: T) => boolean) => [...items.filter(test), ...items.filter((item) => !test(item))];
-    list.append(...nameFirst(sections, ({ songs }) => songs.some(inName)).map(({ section }) => section));
+    const ordered = nameFirst(sections, ({ songs }) => songs.some(inName)).map(({ section }) => section);
+    // As letras mudam de lugar em volta do anúncio: se ele se mexesse, carregaria de novo.
+    ad.before(...ordered.slice(0, beforeAd));
+    list.append(...ordered.slice(beforeAd));
+    ad.hidden = typed !== '' || filter !== '';
     let shown = 0;
     for (const { section, link, songs } of sections) {
       section.querySelector('ul')!.append(...nameFirst(songs, inName).map(({ li }) => li));
@@ -314,6 +329,13 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     margin: 0;
     padding: 0.7rem 0;
     border-bottom: 1px solid var(--border-color);
+  }
+
+  /* Links com pelo menos 24px de altura, para o dedo não errar. */
+  .song-title,
+  .song-album a {
+    display: inline-block;
+    padding: 0.15rem 0;
   }
 
   .song-title {
