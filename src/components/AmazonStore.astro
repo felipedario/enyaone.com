@@ -29,6 +29,7 @@ const others = ['/enya-other/', '/new-age-music/', '/the-lord-of-the-rings/'].in
 		const [store, tag] =
 			/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Araguaina|Belem|Santarem|Manaus|Boa_Vista|Porto_Velho|Cuiaba|Campo_Grande|Rio_Branco|Eirunepe|Noronha)$/.test(zone) ? ['www.amazon.com.br', 'enylyrallen0a-20']
 			: zone === 'Europe/Dublin' ? ['www.amazon.ie', 'enylyrallenys-21']
+			: /^Australia\//.test(zone) ? ['www.amazon.com.au', 'enyaone-22']
 			: [];
 		if (!store) return;
 

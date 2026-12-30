@@ -34,7 +34,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 
 - O objetivo é o clique de quem quer comprar, nunca o clique sem querer. Todo link para a Amazon diz "Amazon".
 - A capa no alto de cada página de álbum (`AlbumCover.astro`) sempre leva à Amazon, em todos os modos, com o botão "Buy on Amazon" visível. É a única foto que leva até lá.
-- `src/components/AmazonStore.astro` troca a loja nos países que o OneLink não redireciona (Brasil e Irlanda): abre a busca da loja local pelo nome do disco, que vem de `data-song`. Todo link novo para a Amazon precisa de `data-song`.
+- `src/components/AmazonStore.astro` troca a loja nos países que o OneLink não redireciona (Brasil, Irlanda e Austrália): abre a busca da loja local pelo nome do disco, que vem de `data-song`. Todo link novo para a Amazon precisa de `data-song`.
 - Anúncio do Google no meio da página: `AdSlot.astro`, que reserva o espaço. `/all-enya-songs/` está nas páginas excluídas dos anúncios automáticos do AdSense, porque eles empurravam a lista.
 - `src/components/VisitorIntent.astro` decide quem vê Amazon e quem vê AdSense, pelo país (fuso horário) e pela página. A lista segue os países ativos no OneLink, mais Brasil, Irlanda, Portugal, Austrália e Nova Zelândia. Em `localhost`, `?visitor=buy`, `browse` ou `read` força um modo.
 

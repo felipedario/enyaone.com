@@ -27,8 +27,8 @@ const visit = (timeZone) => pages.flatMap(({ path, code, links }) => {
 	return links.map(({ href, song }, i) => ({ path, song, before: href, after: anchors[i].href }));
 });
 
-test('Brasil e Irlanda abrem a busca da própria loja, com o código dela', () => {
-	for (const [zone, host, tag] of [['America/Sao_Paulo', 'www.amazon.com.br', 'enylyrallen0a-20'], ['America/Manaus', 'www.amazon.com.br', 'enylyrallen0a-20'], ['Europe/Dublin', 'www.amazon.ie', 'enylyrallenys-21']]) {
+test('Brasil, Irlanda e Austrália abrem a busca da própria loja, com o código dela', () => {
+	for (const [zone, host, tag] of [['America/Sao_Paulo', 'www.amazon.com.br', 'enylyrallen0a-20'], ['America/Manaus', 'www.amazon.com.br', 'enylyrallen0a-20'], ['Europe/Dublin', 'www.amazon.ie', 'enylyrallenys-21'], ['Australia/Sydney', 'www.amazon.com.au', 'enyaone-22'], ['Australia/Perth', 'www.amazon.com.au', 'enyaone-22']]) {
 		const links = visit(zone);
 		assert.ok(links.length > 1000, `só ${links.length} links`);
 		const wrong = links.filter(({ after }) => {
@@ -55,7 +55,7 @@ test('a busca usa o nome do disco', () => {
 });
 
 test('nos outros países, os links não mudam', () => {
-	for (const zone of ['America/New_York', 'Europe/London', 'Europe/Lisbon', 'Asia/Singapore', 'Australia/Sydney', '']) {
+	for (const zone of ['America/New_York', 'Europe/London', 'Europe/Lisbon', 'Asia/Singapore', 'Pacific/Auckland', '']) {
 		assert.deepEqual(visit(zone).filter(({ before, after }) => before !== after), [], zone);
 	}
 });
