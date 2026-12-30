@@ -12,7 +12,7 @@ const names = Object.fromEntries(Object.entries(seasons).map(([name, s]) => [s.s
 const albums = [...html.matchAll(/\sdata-album="([^"]+)"/g)].map((m) => m[1]);
 const script = new vm.Script(code);
 
-const ZONES = { us: 'America/New_York', ca: 'America/Toronto', uk: 'Europe/London', ie: 'Europe/Dublin', br: 'America/Sao_Paulo', fr: 'Europe/Paris', de: 'Europe/Berlin', es: 'Europe/Madrid', pl: 'Europe/Warsaw', se: 'Europe/Stockholm' };
+const ZONES = { us: 'America/New_York', ca: 'America/Toronto', uk: 'Europe/London', ie: 'Europe/Dublin', br: 'America/Sao_Paulo', fr: 'Europe/Paris', de: 'Europe/Berlin', es: 'Europe/Madrid', pl: 'Europe/Warsaw', se: 'Europe/Stockholm', pt: 'Europe/Lisbon' };
 
 const show = (country, year, month, day) => {
 	const now = new Date(year, month - 1, day, 23, 30);
@@ -56,7 +56,7 @@ const CASES = [
 	['us', '2027-03-17', 'stpatrick'], ['us', '2027-03-18', 'spring'],
 	['us', '2027-05-09', 'mothersday'], ['br', '2027-05-09', 'mothersday'], ['us', '2027-05-10', 'spring'],
 	['uk', '2027-05-09', 'spring'], ['br', '2027-05-17', 'birthday'],
-	['es', '2027-05-02', 'mothersday'], ['es', '2027-05-03', 'spring'], ['de', '2027-05-09', 'mothersday'],
+	['es', '2027-05-02', 'mothersday'], ['es', '2027-05-03', 'spring'], ['pt', '2027-05-02', 'mothersday'], ['pt', '2027-05-03', 'spring'], ['de', '2027-05-09', 'mothersday'],
 	['pl', '2027-05-17', 'birthday'], ['pl', '2027-05-26', 'mothersday'], ['pl', '2027-05-27', 'spring'],
 	['se', '2027-05-30', 'mothersday'], ['se', '2027-05-31', 'spring'],
 	['fr', '2027-05-30', 'mothersday'], ['fr', '2027-05-31', 'spring'],

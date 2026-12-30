@@ -389,7 +389,7 @@ const seasons: Record<string, Season> = {
       : zone === 'Europe/Dublin' ? 'ie'
       : /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson))/.test(zone) ? 'ca'
       : /^(US\/|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/.test(zone) ? 'us'
-      : { 'Europe/Paris': 'fr', 'Europe/Warsaw': 'pl', 'Europe/Stockholm': 'se', 'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es' }[zone] ?? '';
+      : { 'Europe/Paris': 'fr', 'Europe/Warsaw': 'pl', 'Europe/Stockholm': 'se', 'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es', 'Europe/Lisbon': 'pt', 'Atlantic/Madeira': 'pt', 'Atlantic/Azores': 'pt' }[zone] ?? '';
 
     /** Enésimo dia da semana do mês; month começa em 0, weekday 0 é domingo. */
     const nth = (n, weekday, month) =>
@@ -417,6 +417,7 @@ const seasons: Record<string, Season> = {
       uk: easter(-21),
       ie: easter(-21),
       es: nth(1, 0, 4),
+      pt: nth(1, 0, 4),
       pl: new Date(year, 4, 26),
       se: lastSundayOfMay,
       // Na França, passa para junho quando cai em Pentecostes
