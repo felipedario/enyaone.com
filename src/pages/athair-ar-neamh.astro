@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Athair Ar Neamh\" by Enya: meaning and translation | Enya One";
+const description = "\"Athair Ar Neamh\" is Irish for \"Father in Heaven\". What the song by Enya says, line by line, the peace it is about and how it differs from the Our Father.";
+const videoTitle = "Athair Ar Neamh by Enya (official audio)";
+const canonical = "https://www.enyaone.com/athair-ar-neamh/";
+const ogImage = videoThumbnail("/athair-ar-neamh/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/athair-ar-neamh/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Athair Ar Neamh: meaning and story <small>Enya, 1995</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="mkASV4hlVTg" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Athair Ar Neamh" mean?</h2>
+
+<p>It is Irish for <strong>"Father in Heaven"</strong>: <i lang="ga">athair</i> is father and <i lang="ga">neamh</i> is heaven. The song is a short prayer of praise. It praises God by day and by night, and it names simple things: joy, love, the moon, the sun and the wind.</p>
+
+<h2>What is the song about?</h2>
+
+<p>It is about a moment of peace. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the words, calls it "the voice of epiphany" in the <a href="/the-memory-of-trees/#linernotes">album notes</a>: a sense of calm and understanding in the middle of a busy day. It is brief, she says, but it is complete.</p>
+
+<p>She had used the same idea before. Her notes for <a href="/afer-ventus/">"Afer Ventus"</a> (1991) are also about epiphanies, the short moments when life makes sense.</p>
+
+<h2 id="translation">Some of the lines, translated</h2>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Irish lines in Athair Ar Neamh">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Irish</th><th scope="col">In English</th></tr></thead>
+<tbody>
+<tr><td lang="ga">Athair ar neamh, Dia linn</td><td>Father in Heaven, God bless us</td></tr>
+<tr><td lang="ga">Fada an lá, go sámh</td><td>Long is the day, and peaceful</td></tr>
+<tr><td lang="ga">Aoibhneas, áthas, grá</td><td>Happiness, joy, love</td></tr>
+<tr><td lang="ga">Móraim thú, ó lá go lá</td><td>I praise you from day to day</td></tr>
+<tr><td lang="ga">An ghealach, an ghrian, an ghaoth</td><td>The moon, the sun, the wind</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Read the <a href="/the-memory-of-trees/#Athair_Ar_Neamh" data-song-action="lyrics" data-song="Athair Ar Neamh" data-source="song">complete lyrics and translation</a>.</p>
+
+<h2>What does "Dia linn" mean?</h2>
+
+<p>Word for word, it is "God with us". In everyday Irish it is a blessing, "God bless us", and some translations of the song have "God help us". One line later, <i lang="ga">Dia liom</i> makes it personal: "God bless me".</p>
+
+<h2>Is it the Our Father in Irish?</h2>
+
+<p>No. The Our Father begins in a similar way, <i lang="ga">Ár nAthair, atá ar neamh</i>, "Our Father, who art in heaven". But after the first words, Roma's lyrics are a different prayer.</p>
+
+<h2>The link with "Pax Deorum"</h2>
+
+<p>The first two lines are already in <a href="/pax-deorum/">"Pax Deorum"</a>, the song just before it on the album, murmured over a dark sound. Then "Athair Ar Neamh" begins with the same words. It is the only song on the album that is entirely in Irish.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/the-memory-of-trees/"><em>The Memory of Trees</em></a>, on the <em>Stars</em> disc of the box set <em>A Box of Dreams</em> (1997) and on the deluxe edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). It wasn't a single and it has no official video. The audio above is the 2009 remaster.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1995-11-20">20 November 1995</time></dd>
+	<dt>Length</dt><dd>3:42</dd>
+	<dt>Language</dt><dd>Irish</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

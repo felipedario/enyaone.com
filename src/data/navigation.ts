@@ -165,6 +165,7 @@ export const songPages: Video[] = [
 	{ path: '/cursum-perficio/', title: 'Cursum Perficio', year: 1988, album: album('/watermark/'), lyrics: '/watermark/#Cursum_Perficio', release: 'Album track, 1988' },
 	{ path: '/afer-ventus/', title: 'Afer Ventus', year: 1991, album: album('/shepherd-moons/'), lyrics: '/shepherd-moons/#Afer_Ventus', release: 'Album track, 1991' },
 	{ path: '/pax-deorum/', title: 'Pax Deorum', year: 1995, album: album('/the-memory-of-trees/'), lyrics: '/the-memory-of-trees/#Pax_Deorum', release: 'Album track, 1995' },
+	{ path: '/athair-ar-neamh/', title: 'Athair Ar Neamh', year: 1995, album: album('/the-memory-of-trees/'), lyrics: '/the-memory-of-trees/#Athair_Ar_Neamh', release: 'Album track, 1995' },
 	{ path: '/aniron/', title: 'Aníron', year: 2001, album: album('/very-best-enya/'), lyrics: '/the-lord-of-the-rings/#Aniron', release: 'Soundtrack song, 2001; longer version, 2009' },
 ];
 
