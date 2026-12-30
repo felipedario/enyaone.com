@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"One by One\" by Enya: meaning of the lyrics | Enya One";
+const description = "\"One by One\" by Enya tells four love stories, one for each season, and only the last has no goodbye. What the lyrics mean and why she sings \"Adiós\".";
+const videoTitle = "One by One by Enya (official audio)";
+const canonical = "https://www.enyaone.com/one-by-one/";
+const ogImage = videoThumbnail("/one-by-one/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/one-by-one/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>One by One: meaning and story <small>Enya, 2000</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="vYihhTS6US8" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What is "One by One" about?</h2>
+
+<p>It is about <strong>how love ends, and how sometimes it doesn't</strong>. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the words, describes it as "four tales, four seasons, four loves", all told under a cherry tree. The pages of the stories fall one by one, like the leaves.</p>
+
+<h2>The four stories</h2>
+
+<ul>
+	<li><strong>The first three</strong> end with a goodbye. She won't break down and cry, she wants to fly, or she was "aiming too high".</li>
+	<li><strong>The fourth</strong> is different. There is "a love that won't die", so the song asks the lovers not to say goodbye.</li>
+</ul>
+
+<p>Read the <a href="/a-day-without-rain/#One_By_One" data-song-action="lyrics" data-song="One by One" data-source="song">complete lyrics</a>.</p>
+
+<h2>Why does she sing "Adiós"?</h2>
+
+<p><i lang="es">Adiós</i> is Spanish for goodbye. It is sung before the English word, so each farewell comes twice. Enya had already sung in Spanish on her album before this one, in <a href="/the-memory-of-trees/">"La Soñadora"</a>.</p>
+
+<h2>Was it a single?</h2>
+
+<p>No, and it has no official video. Even so, it often appears among Enya's most played songs on streaming services, with two others from the same album: <a href="/video-only-time/">"Only Time"</a> and <a href="/video-wild-child/">"Wild Child"</a>.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> and on the deluxe edition of <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2000-11-20">20 November 2000</time></dd>
+	<dt>Length</dt><dd>3:57</dd>
+	<dt>Language</dt><dd>English, with one word in Spanish</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

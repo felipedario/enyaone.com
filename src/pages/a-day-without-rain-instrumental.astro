@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"A Day Without Rain\" by Enya: meaning and story | Enya One";
+const description = "Enya wrote the instrumental \"A Day Without Rain\" when the sun came out after days of rain in Ireland. The story of the piece, and the lyrics it almost had.";
+const videoTitle = "A Day Without Rain by Enya (official audio)";
+const canonical = "https://www.enyaone.com/a-day-without-rain-instrumental/";
+const ogImage = videoThumbnail("/a-day-without-rain-instrumental/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/a-day-without-rain-instrumental/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>A Day Without Rain: meaning and story <small>Enya, 2000</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="81gfs4sd76E" title={videoTitle} thumb="sd" />
+
+</div>
+
+<SongBox />
+
+<h2>What is "A Day Without Rain" about?</h2>
+
+<p>It is about exactly what the title says. It had been raining in Ireland for days, and then <strong>the sun came out</strong>. Enya wrote a short piece about "the mood of a particularly peaceful day".</p>
+
+<h2>It almost had lyrics</h2>
+
+<p>The plan was to make it a song, and <a href="/roma-ryan-nicky/">Roma Ryan</a> had already started the words. As the arrangement grew, they decided that the music was enough, and it stayed an instrumental.</p>
+
+<h2>The rain is on the album too</h2>
+
+<p>The album has many plucked strings, and Enya thought that they came from the patter of rain. It could be heard clearly in the room above the studio, where they rested. Read <a href="/a-day-without-rain/#stories">more stories behind the songs</a>.</p>
+
+<h2>An opening without words</h2>
+
+<p>Enya likes to open an album with an instrumental that gives it its name. She did the same with <a href="/video-watermark/">"Watermark"</a>, <a href="/shepherd-moons-instrumental/">"Shepherd Moons"</a> and "The Memory of Trees".</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is the first track of <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a>, and it is also on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009). It wasn't a single and it has no official video.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2000-11-20">20 November 2000</time></dd>
+	<dt>Length</dt><dd>2:38</dd>
+	<dt>Lyrics</dt><dd>None: it is an instrumental</dd>
+	<dt>Music by</dt><dd>Enya</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

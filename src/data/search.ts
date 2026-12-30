@@ -1,5 +1,5 @@
 // Itens da busca do site (pages/search.astro).
-import { albums, songPages, videos } from './navigation';
+import { albums, samplePages, songPages, videos } from './navigation';
 import allSongs from './all-songs.json';
 
 export interface SearchItem {
@@ -44,6 +44,7 @@ export const searchItems: SearchItem[] = [
 	...albums.map((a): SearchItem => ({ title: a.title, href: a.path, type: 'Album', info: String(a.year) })),
 	...videos.map((v): SearchItem => ({ title: v.title, href: v.path, type: 'Video', info: String(v.year) })),
 	...songPages.map((s): SearchItem => ({ title: `${s.title}: meaning and story`, href: s.path, type: 'Page', info: String(s.year) })),
+	...samplePages.map((s): SearchItem => ({ title: `${s.title}: the Enya sample`, href: s.path, type: 'Page', info: `${s.artists.join(', ')}, ${s.year}` })),
 	...(allSongs as { title: string; albumText: string; songLink?: string; aka?: string }[])
 		.filter((s) => s.songLink)
 		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText, aka: s.aka })),

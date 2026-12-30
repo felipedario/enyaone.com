@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { videoSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Watermark\" by Enya: meaning, story and video | Enya One";
+const description = "\"Watermark\" is the short piano piece that opens the album of the same name. The poem behind its title, the link with Princess Diana and the official video.";
+const videoTitle = "Watermark by Enya (official video)";
+const canonical = "https://www.enyaone.com/video-watermark/";
+const ogImage = videoThumbnail("/video-watermark/");
+const bodyClass = "";
+
+const schemaJson = videoSchema("/video-watermark/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Watermark: meaning, story and video <small>Enya, 1988</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="bPCdsa7hS7M" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Watermark" mean?</h2>
+
+<p>It has <strong>no lyrics</strong>, so the title is the only clue. <a href="/roma-ryan-nicky/">Roma Ryan</a>, who writes the words for Enya, took it from a poem of hers about love and memory. In her notes, a watermark is "the line of separation", "the impression" and "the mark left".</p>
+
+<h2>The poem that was never sung</h2>
+
+<p>Roma felt that the rhythm of the poem flowed with the melody. Even so, the three of them decided that the piece was meant to be an instrumental.</p>
+
+<p>The poem says that love is an ocean, and that the heart is an island "where memories wash on the shore". It was printed for the first time in 2002, in the booklet of the box set <em>Only Time: The Collection</em>.</p>
+
+<h2>The link with Princess Diana</h2>
+
+<p>Enya met Princess Diana, who told her that "Watermark" was a favourite of hers. After the princess died, Enya gave the piece to <em>Diana, Princess of Wales: Tribute</em> (1997), an album that raised money for her memorial fund.</p>
+
+<h2>"Watermark" in films</h2>
+
+<p>It can be heard in <em>Green Card</em> (1990), with <a href="/video-storms-in-africa-english/">"Storms in Africa"</a> and "River". See <a href="/enya-songs-albums/#esoundtrack">more films with Enya's music</a>.</p>
+
+<h2>About the video</h2>
+
+<p>Enya's official channel published it on <time datetime="2021-03-17">17 March 2021</time>, more than 30 years after the album. "Watermark" was never a single, only a B-side of <a href="/video-exile/">"Exile"</a> in 1991.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is the first track of <a href="/watermark/"><em>Watermark</em></a>. It is also on <a href="/paint-the-sky-with-stars/"><em>Paint the Sky with Stars</em></a> (1997), on the <em>Clouds</em> disc of the box set <em>A Box of Dreams</em> (1997) and on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1988-09-19">19 September 1988</time></dd>
+	<dt>Length</dt><dd>2:26</dd>
+	<dt>Lyrics</dt><dd>None: it is an instrumental</dd>
+	<dt>Music by</dt><dd>Enya</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"The Longships\" by Enya: meaning and translation | Enya One";
+const description = "\"The Longships\" by Enya is about the ships of the Vikings who came to Ireland. What the Irish words mean, and the history of the raids behind the song.";
+const videoTitle = "The Longships by Enya (official audio)";
+const canonical = "https://www.enyaone.com/the-longships/";
+const ogImage = videoThumbnail("/the-longships/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/the-longships/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>The Longships: meaning and story <small>Enya, 1988</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="-tyzEtCam74" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What is "The Longships" about?</h2>
+
+<p>It is about <strong>the ships of the Vikings</strong>. Longships were the long, narrow warships that brought them to Ireland.</p>
+
+<h2>What do the words mean?</h2>
+
+<p>Only two lines have a translation, from Irish:</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Irish lines in The Longships">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Irish</th><th scope="col">In English</th></tr></thead>
+<tbody>
+<tr><td lang="ga">Tá muid beo</td><td>We live</td></tr>
+<tr><td lang="ga">Go deo na ndeor</td><td>Forever and ever</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The rest, such as "hi-ri-u" and "ho-ro-ho", are sounds to be sung. See the <a href="/watermark/#The_Longships" data-song-action="lyrics" data-song="The Longships" data-source="song">complete lyrics</a>.</p>
+
+<h2>The Vikings in Ireland</h2>
+
+<p><a href="/roma-ryan-nicky/">Roma Ryan</a> tells the story in her notes. According to the Irish annals, the first Viking raid was in the year 795, at a place called Rechru, which she identifies as Rathlin Island. By 841 they had a settlement in Dublin, whose name comes from <i lang="ga">Duibhlinn</i>, "black pool".</p>
+
+<h2>It began in <em>The Celts</em></h2>
+
+<p>According to the fan site Enya.sk, an early version of the song can be heard in <a href="/the-celts-documentary/"><em>The Celts</em></a>, the BBC series of 1987. That was a year before <em>Watermark</em>.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/watermark/"><em>Watermark</em></a> and on the <em>Oceans</em> disc of the box set <em>A Box of Dreams</em> (1997). It wasn't a single and it has no official video. The audio above is the 2009 remaster.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1988-09-19">19 September 1988</time></dd>
+	<dt>Length</dt><dd>3:39</dd>
+	<dt>Language</dt><dd>Irish</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

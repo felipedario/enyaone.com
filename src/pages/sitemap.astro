@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
-import { albums, songPages, videos } from "../data/navigation";
+import { albums, samplePages, songPages, videos } from "../data/navigation";
 
 const title = "Sitemap, about this site and contact | Enya One";
 const description = "All sections of Enya One: albums, lyrics, videos, biography and articles. Also find out who runs this fan site and how to contact us.";
@@ -64,6 +64,12 @@ const schemaJson = pageSchema("/sitemap/", title, description);
 
 <ul class="link-columns">
   {songPages.map((song) => <li><a href={song.path}>{song.title}</a>, {song.year}</li>)}
+</ul>
+
+<p>Hits that sampled Enya:</p>
+
+<ul class="link-columns">
+  {samplePages.map((song) => <li><a href={song.path}>{song.title}</a>, {song.artists.join(', ')}, {song.year}</li>)}
 </ul>
 
 <h2 id="aboutus">About this site</h2>

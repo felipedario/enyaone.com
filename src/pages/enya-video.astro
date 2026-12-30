@@ -32,6 +32,7 @@ import vrain from '../assets/vrain.jpg';
 import vsia from '../assets/vsia.jpg';
 import vsiaIrish from '../assets/vsia-irish.jpg';
 import vtc from '../assets/vtc.jpg';
+import vwatermark from '../assets/vwatermark.jpg';
 import vwch from '../assets/vwch.jpg';
 
 import Layout from "../layouts/Layout.astro";
@@ -41,7 +42,7 @@ import { amazonLink, releaseLabel } from "../lib/songs";
 import videoMeta from "../data/video-meta.json";
 
 const title = "Enya singles and music videos: complete list | Enya One";
-const description = "All of Enya's singles in order, with their chart positions, plus the meaning, story and video of 29 songs, from \"Orinoco Flow\" to \"Only Time\".";
+const description = "All of Enya's singles in order, with their chart positions, plus the meaning, story and video of 30 songs, from \"Orinoco Flow\" to \"Only Time\".";
 const canonical = "https://www.enyaone.com/enya-video/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "video-home";
@@ -77,6 +78,7 @@ const details: Record<string, { thumb: ImageMetadata; credit?: string; note?: st
 	"/video-storms-in-africa-irish/": { thumb: vsiaIrish, note: "Early version, filmed in the studio" },
 	"/video-storms-in-africa-english/": { thumb: vsia, credit: geoghegan, note: "Version with English lyrics" },
 	"/video-evening-falls/": { thumb: vef, credit: geoghegan, note: "In black and white; our page also has the early colour version" },
+	"/video-watermark/": { thumb: vwatermark, note: "Official video, released in 2021" },
 	"/video-orinoco-flow-sail-away/": { thumb: vof, credit: geoghegan },
 	"/video-i-want-tomorrow/": { thumb: viwt, credit: "Directed by David Richardson" },
 	"/video-boadicea/": { thumb: vboadicea, note: "Early studio performance" },
@@ -138,7 +140,7 @@ const live = [
 </table>
 </div>
 
-<p>"Marble Halls", "Trains and Winter Rains" and "Echoes in Rain" didn't enter these three charts, and neither did "I Want Tomorrow". Some lists also count <a href="/video-oiche-chiuin/">"Oíche Chiúin"</a>, the Irish "Silent Night", which was a B-side and came out on a Christmas EP. Enya was also a featured artist on "I Don't Wanna Know" (2004), by Mario Winans, a British number one that <a href="/video-boadicea/#samples">samples "Boadicea"</a>.</p>
+<p>"Marble Halls", "Trains and Winter Rains" and "Echoes in Rain" didn't enter these three charts, and neither did "I Want Tomorrow". Some lists also count <a href="/video-oiche-chiuin/">"Oíche Chiúin"</a>, the Irish "Silent Night", which was a B-side and came out on a Christmas EP. Enya was also a featured artist on <a href="/i-dont-wanna-know/">"I Don't Wanna Know"</a> (2004), by Mario Winans, a British number one that <a href="/video-boadicea/#samples">samples "Boadicea"</a>.</p>
 
 <h2 id="music_videos">Videos by album</h2>
 

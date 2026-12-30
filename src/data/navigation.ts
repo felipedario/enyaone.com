@@ -100,6 +100,7 @@ const releases: Record<string, Pick<Video, 'single' | 'release'>> = {
 	aldebaran: { release: 'Album track, 1987' },
 	boadicea: { release: 'Album track, 1987; B-side, 1995' },
 	'orinoco-flow-sail-away': { single: { year: 1988, uk: 1, ie: 1, us: 24 } },
+	watermark: { release: 'Album track, 1988; B-side, 1991' },
 	'evening-falls': { single: { year: 1988, uk: 20, ie: 3 } },
 	'storms-in-africa-english': { single: { year: 1989, uk: 41, ie: 12 } },
 	'storms-in-africa-irish': { release: 'Album track, 1988; B-side, 1989' },
@@ -133,6 +134,7 @@ export const videos: Video[] = [
 	video('aldebaran', 'Aldebaran', 1987, album('/the-celts/'), '/the-celts/#Aldebaran'),
 	video('boadicea', 'Boadicea', 1987, album('/the-celts/'), '/the-celts/#Boadicea', 'About "Boadicea"'),
 	video('orinoco-flow-sail-away', 'Orinoco Flow', 1988, album('/watermark/'), '/watermark/#Orinoco_Flow'),
+	video('watermark', 'Watermark', 1988, album('/watermark/'), '/watermark/', 'All the songs on <em>Watermark</em>'),
 	video('evening-falls', 'Evening Falls...', 1988, album('/watermark/'), '/watermark/#Evening_Falls...'),
 	video('storms-in-africa-english', 'Storms in Africa II', 1989, album('/watermark/'), '/enya-other/#Storms_In_Africa_Part_II'),
 	video('storms-in-africa-irish', 'Storms in Africa (Irish version)', 1989, album('/watermark/'), '/watermark/#Storms_In_Africa'),
@@ -160,13 +162,35 @@ export const videos: Video[] = [
 	video('even-in-the-shadows', 'Even in the Shadows', 2015, album('/enya-dark-sky-island/'), '/enya-dark-sky-island/#Even_In_The_Shadows'),
 ];
 
-/** Músicas com página própria (pages/), sem single nem clipe: a página traz o áudio oficial. Em ordem de lançamento. */
+/** Músicas com página própria (pages/), sem single nem clipe: a página traz o áudio ou o lyric video oficial. Em ordem de lançamento. */
 export const songPages: Video[] = [
+	{ path: '/fairytale/', title: 'Fairytale', year: 1987, album: album('/the-celts/'), lyrics: '/the-celts/', lyricsLabel: 'All the songs on <em>The Celts</em>', release: 'Album track, 1987' },
 	{ path: '/cursum-perficio/', title: 'Cursum Perficio', year: 1988, album: album('/watermark/'), lyrics: '/watermark/#Cursum_Perficio', release: 'Album track, 1988' },
+	{ path: '/the-longships/', title: 'The Longships', year: 1988, album: album('/watermark/'), lyrics: '/watermark/#The_Longships', release: 'Album track, 1988' },
+	{ path: '/shepherd-moons-instrumental/', title: 'Shepherd Moons', year: 1991, album: album('/shepherd-moons/'), lyrics: '/shepherd-moons/', lyricsLabel: 'All the songs on <em>Shepherd Moons</em>', release: 'Album track, 1991' },
 	{ path: '/afer-ventus/', title: 'Afer Ventus', year: 1991, album: album('/shepherd-moons/'), lyrics: '/shepherd-moons/#Afer_Ventus', release: 'Album track, 1991' },
 	{ path: '/pax-deorum/', title: 'Pax Deorum', year: 1995, album: album('/the-memory-of-trees/'), lyrics: '/the-memory-of-trees/#Pax_Deorum', release: 'Album track, 1995' },
 	{ path: '/athair-ar-neamh/', title: 'Athair Ar Neamh', year: 1995, album: album('/the-memory-of-trees/'), lyrics: '/the-memory-of-trees/#Athair_Ar_Neamh', release: 'Album track, 1995' },
+	{ path: '/a-day-without-rain-instrumental/', title: 'A Day Without Rain', year: 2000, album: album('/a-day-without-rain/'), lyrics: '/a-day-without-rain/', lyricsLabel: 'All the songs on <em>A Day Without Rain</em>', release: 'Album track, 2000' },
+	{ path: '/one-by-one/', title: 'One by One', year: 2000, album: album('/a-day-without-rain/'), lyrics: '/a-day-without-rain/#One_By_One', release: 'Album track, 2000' },
 	{ path: '/aniron/', title: 'Aníron', year: 2001, album: album('/very-best-enya/'), lyrics: '/the-lord-of-the-rings/#Aniron', release: 'Soundtrack song, 2001; longer version, 2009' },
+	{ path: '/we-wish-you-a-merry-christmas/', title: 'We Wish You a Merry Christmas', year: 2006, album: album('/christmas-secrets/'), lyrics: '/enya-other/#We_Wish_You_A_Merry_Christmas', release: 'Christmas EP, 2006' },
+	{ path: '/o-come-o-come-emmanuel/', title: 'O Come, O Come, Emmanuel', year: 2008, album: album('/and-winter-came/'), lyrics: '/and-winter-came/#OCOCE', release: 'Album track, 2008' },
+];
+
+export interface Sample extends Video {
+	artists: string[];
+}
+
+const sample = (slug: string, title: string, year: number, ...artists: string[]): Sample => ({
+	path: `/${slug}/`, title, year, artists, album: album('/the-celts/'), lyrics: '/video-boadicea/', lyricsLabel: '"Boadicea", the piece by Enya', release: '"Boadicea", 1987',
+});
+
+/** Sucessos de outros artistas com sample de "Boadicea", com página própria. O álbum e o link da Amazon são os da gravação da Enya. */
+export const samplePages: Sample[] = [
+	sample('ready-or-not', 'Ready or Not', 1996, 'Fugees'),
+	sample('i-dont-wanna-know', "I Don't Wanna Know", 2004, 'Mario Winans'),
+	sample('creepin', "Creepin'", 2022, 'Metro Boomin', 'The Weeknd', '21 Savage'),
 ];
 
 /** Singles em ordem de lançamento. */

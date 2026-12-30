@@ -1,11 +1,12 @@
 ---
-import { albums, allVideos, songPages, videos, related, type PageLink } from '../data/navigation';
+import { albums, allVideos, samplePages, songPages, videos, related, type PageLink } from '../data/navigation';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 const albumIndex = albums.findIndex((a) => a.path === path);
 const videoIndex = videos.findIndex((v) => v.path === path);
 const songPage = songPages.find((s) => s.path === path);
+const samplePage = samplePages.find((s) => s.path === path);
 
 const list = albumIndex >= 0 ? albums : videoIndex >= 0 ? videos : [];
 const index = albumIndex >= 0 ? albumIndex : videoIndex;
@@ -14,6 +15,14 @@ const prev = index > 0 ? list[index - 1] : undefined;
 const next = index >= 0 ? list[index + 1] : undefined;
 
 let links: PageLink[] = related[path] ?? [];
+if (samplePage) {
+	links = [
+		{ href: samplePage.lyrics, label: samplePage.lyricsLabel! },
+		...samplePages.filter((s) => s !== samplePage).map((s) => ({ href: s.path, label: `"${s.title}", ${s.year}: the Enya sample` })),
+		samplePage.album,
+		allVideos,
+	];
+}
 if (videoIndex >= 0 || songPage) {
 	const current = songPage ?? videos[videoIndex];
 	links = [

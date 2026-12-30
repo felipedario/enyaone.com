@@ -2,11 +2,11 @@
 // Caixa abaixo do vídeo: álbum, situação do single e botões da Amazon e da letra.
 import { Image } from 'astro:assets';
 import albumsData from '../data/albums.json';
-import { songPages, videos } from '../data/navigation';
+import { samplePages, songPages, videos } from '../data/navigation';
 import { amazonLink, peaksLabel, releaseLabel } from '../lib/songs';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-const song = [...videos, ...songPages].find((v) => v.path === path)!;
+const song = [...videos, ...songPages, ...samplePages].find((v) => v.path === path)!;
 const amazon = amazonLink(path);
 const peaks = peaksLabel(song);
 const hasLyrics = !song.lyricsLabel;
@@ -18,7 +18,7 @@ const other: Record<string, { intro: string; title: string; year: number; href: 
 };
 const fromAlbum = () => {
 	const data = albumsData.find((a) => a.link === song.album.href)!;
-	return { intro: 'From the album', title: data.title, year: Number(data.year), href: data.link, cover: data.cover.replace(/^\//, '') };
+	return { intro: samplePages.some((s) => s.path === path) ? 'The Enya sample is from' : 'From the album', title: data.title, year: Number(data.year), href: data.link, cover: data.cover.replace(/^\//, '') };
 };
 const album = other[path] ?? fromAlbum();
 

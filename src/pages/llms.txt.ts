@@ -1,6 +1,6 @@
 // Resumo do site para ferramentas de IA (https://llmstxt.org/), gerado no build.
 // As descrições vêm das próprias páginas.
-import { albums, songPages, videos } from '../data/navigation';
+import { albums, samplePages, songPages, videos } from '../data/navigation';
 
 export const prerender = true;
 
@@ -54,6 +54,10 @@ ${link('Interviews on video', '/enya-interviews/')}
 ## Meaning of other songs
 
 ${songPages.map((s) => link(`${s.title} (${s.year})`, s.path)).join('\n')}
+
+## Hits that sampled Enya
+
+${samplePages.map((s) => link(`${s.title}, by ${s.artists.join(', ')} (${s.year})`, s.path)).join('\n')}
 
 ## Optional
 
