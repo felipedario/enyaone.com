@@ -155,6 +155,15 @@ test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async
 	}
 });
 
+test('no Brasil, a capa, o botão e o banner abrem a Amazon brasileira', async () => {
+	const tab = await browser.newTab();
+	await tab.timezone('America/Sao_Paulo');
+	await tab.open(`${server.url}/watermark/?visitor=buy`);
+	const hrefs = await tab.run("['.cover-buy', '.album-amazon', '#seasonal-ad .ad-item'].map((s) => document.querySelector(s).href)");
+	assert.deepEqual(hrefs.slice(0, 2), Array(2).fill('https://www.amazon.com.br/s?k=Enya+Watermark&tag=enylyrallen0a-20'));
+	assert.ok(hrefs[2].startsWith('https://www.amazon.com.br/s?k='), hrefs[2]);
+});
+
 test('cada modo da página mostra só os links e anúncios certos', async () => {
 	country.code = 'US';
 	// O link da capa aparece em todos os modos (components/AlbumCover.astro)

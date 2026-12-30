@@ -85,7 +85,7 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
 					<tr id={artist.id}>
 						<td><strong>{artist.name}</strong></td>
 						<td set:html={artist.why} />
-						<td set:html={artist.start} />
+						<td set:html={artist.start.replaceAll("data-song=", `data-artist="${artist.name}" data-song=`)} />
 					</tr>
 				))}
 			</tbody>
@@ -113,7 +113,7 @@ const groups: { id: string; title: string; intro: string; artists: Artist[] }[] 
   <li><strong>Many languages:</strong> she has sung in <a href="/enya-biography/#languages">Irish, English, Latin, Welsh, Spanish, French and Japanese</a>, in Tolkien's Quenya and Sindarin, and in Loxian, a language created by Roma Ryan.</li>
 </ul>
 
-<p>New to her music? <a href="/watermark/"><em>Watermark</em></a> (1988) and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000) are good places to begin<span data-amazon>, or see <a href="https://www.amazon.com/music/player/artists/B000QJP7J4?tag=enylyrallenys-20" target="_blank" rel="nofollow sponsored noopener">Enya's albums on Amazon</a></span>.</p>
+<p>New to her music? <a href="/watermark/"><em>Watermark</em></a> (1988) and <a href="/a-day-without-rain/"><em>A Day Without Rain</em></a> (2000) are good places to begin<span data-amazon>, or see <a href="https://www.amazon.com/music/player/artists/B000QJP7J4?tag=enylyrallenys-20" data-song="Enya" target="_blank" rel="nofollow sponsored noopener">Enya's albums on Amazon</a></span>.</p>
 
 <h2>What is New Age music?</h2>
 

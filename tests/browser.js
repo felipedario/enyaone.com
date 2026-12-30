@@ -87,6 +87,7 @@ export const launch = async () => {
 		const tab = {
 			errors: [],
 			resize: (width) => command('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 800 }),
+			timezone: (timezoneId) => command('Emulation.setTimezoneOverride', { timezoneId }),
 			async open(url) {
 				tab.errors = [];
 				let listener;

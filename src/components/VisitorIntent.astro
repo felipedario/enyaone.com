@@ -20,8 +20,8 @@ const page = ALBUMS.includes(path) ? 'album' : MUSIC.includes(path) ? 'music' : 
 <script is:inline define:vars={{ page }}>
 	const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
 	// EUA e os países do OneLink, que leva cada pessoa à Amazon do país dela: Canadá, Reino Unido, França, Alemanha, Itália,
-	// Países Baixos, Polônia, Espanha e Suécia; com conta própria ligada ao OneLink, Brasil, Irlanda e Singapura.
-	// Portugal vai à loja da Espanha. Austrália e Nova Zelândia ainda não têm conta ligada.
+	// Países Baixos, Polônia, Espanha, Suécia e Singapura. Portugal vai à loja da Espanha.
+	// Brasil, Irlanda e Austrália têm links próprios (AmazonStore.astro). A Nova Zelândia vai à loja dos EUA.
 	const shopper = [
 		/^(US|Canada|Australia)\//,
 		/^Pacific\/(Honolulu|Auckland)$/,

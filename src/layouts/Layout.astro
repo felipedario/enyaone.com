@@ -30,6 +30,7 @@ import lato700Italic from '@fontsource/lato/files/lato-latin-700-italic.woff2?ur
 
 import '../styles/style-enya-lyrics.css';
 
+import AmazonStore from '../components/AmazonStore.astro';
 import VisitorIntent from '../components/VisitorIntent.astro';
 import SeasonalAd from '../components/SeasonalAd.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -222,6 +223,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 		</footer>
 	</div>
 
+	<AmazonStore />
 	<CookieConsent />
 </body>
 </html>
