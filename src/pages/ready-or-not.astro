@@ -1,0 +1,63 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { sampleSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Ready or Not\" by the Fugees: the Enya sample | Enya One";
+const description = "The dark hum in \"Ready or Not\" by the Fugees is Enya's \"Boadicea\". How the group used it without asking, why she nearly sued and how it was settled.";
+const videoTitle = "Ready or Not by the Fugees (official video)";
+const canonical = "https://www.enyaone.com/ready-or-not/";
+const ogImage = videoThumbnail("/ready-or-not/");
+const bodyClass = "";
+
+const schemaJson = sampleSchema("/ready-or-not/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Ready or Not: the Enya sample <small>Fugees, 1996</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="aIXyKmElvv8" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What is the Enya sample in "Ready or Not"?</h2>
+
+<p>It is <strong><a href="/video-boadicea/">"Boadicea"</a></strong>, from her first album, of 1987. The deep hum behind the song is Enya's own voice, recorded for a BBC series about the Celts. She sings no words, only the melody.</p>
+
+<p>The chorus has another source: "Ready or Not Here I Come (Can't Hide from Love)", by the soul group the Delfonics.</p>
+
+<h2>Why did Enya almost sue the Fugees?</h2>
+
+<p>Because they didn't ask. "We were actually on the verge of suing them", she said, "because they just didn't approach us." Her name wasn't in the credits, although the sample was "very much a part of the song".</p>
+
+<p>She was hurt, and she was also worried about her fans, who might think that she was part of a record with strong language. "I would have been flattered had they asked me", she told <em>The New York Times</em> in 1997.</p>
+
+<h2>How was it settled?</h2>
+
+<p>Taking the album off the shelves was possible, but Enya didn't want that. The group's manager apologised and explained what the Fugees' music was about. They settled out of court, and the record got a sticker with her name. Today Enya is credited as one of the writers.</p>
+
+<p>Wyclef Jean said that the group knew little about clearing samples at the time: "she gave us a pass, which she don't even need to do".</p>
+
+<h2>How big was the song?</h2>
+
+<p>It was <strong>number one in the United Kingdom</strong> and reached the top ten in fifteen countries. In the United States it wasn't sold as a single, so it couldn't enter the main chart. The video, directed by Marcus Nispel, has helicopters, explosions and sharks, and is said to have cost 1.3 million dollars.</p>
+
+<h2>What came next</h2>
+
+<p>The song showed "Boadicea" to a new generation. Mario Winans loved it and made <a href="/i-dont-wanna-know/">"I Don't Wanna Know"</a> (2004), which became <a href="/creepin/">"Creepin'"</a> (2022). See <a href="/video-boadicea/#samples">all the hits that sampled "Boadicea"</a>.</p>
+
+<dl class="album-facts">
+	<dt>Artist</dt><dd>Fugees: Lauryn Hill, Wyclef Jean and Pras</dd>
+	<dt>Album</dt><dd><em>The Score</em></dd>
+	<dt>Released</dt><dd>September 1996</dd>
+	<dt>Chart peak</dt><dd>No. 1 in the UK</dd>
+	<dt>Enya sample</dt><dd><a href="/video-boadicea/">"Boadicea"</a> (1987)</dd>
+</dl>
+
+</Layout>

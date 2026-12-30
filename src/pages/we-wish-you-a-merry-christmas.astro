@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"We Wish You a Merry Christmas\" by Enya: story | Enya One";
+const description = "Enya recorded \"We Wish You a Merry Christmas\" for a Christmas EP in 2006. The story of the carol, what figgy pudding is and where to find her version.";
+const videoTitle = "We Wish You a Merry Christmas by Enya (official lyric video)";
+const canonical = "https://www.enyaone.com/we-wish-you-a-merry-christmas/";
+const ogImage = videoThumbnail("/we-wish-you-a-merry-christmas/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/we-wish-you-a-merry-christmas/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>We Wish You a Merry Christmas: the story <small>Enya, 2006</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="5I1rNuw8w9A" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>Enya's version</h2>
+
+<p>In 2006 the American shops Target asked Enya for a Christmas record that only they would sell. The result was the EP <em>Sounds of the Season</em>, released on <time datetime="2006-10-10">10 October 2006</time>, and this carol is on it. Enya and Nicky Ryan made the arrangement.</p>
+
+<h2>Where does the carol come from?</h2>
+
+<p>It is a traditional song from <strong>the West Country, in the south-west of England</strong>. Nobody knows who wrote it. It was almost unknown elsewhere until 1935, when Arthur Warrell, a conductor from Bristol, arranged it for a university choir and published it.</p>
+
+<p>It probably comes from an old custom. On Christmas Eve, people went from door to door singing for their richer neighbours, who gave them treats.</p>
+
+<h2>What is figgy pudding?</h2>
+
+<p>It is a rich pudding with dried fruit, similar to today's Christmas pudding. In the West Country, "figgy" could mean raisins or plums, so it didn't always have figs. That is the treat the singers refuse to leave without.</p>
+
+<p>Read the <a href="/enya-other/#We_Wish_You_A_Merry_Christmas" data-song-action="lyrics" data-song="We Wish You a Merry Christmas" data-source="song">complete lyrics</a>.</p>
+
+<h2>Where to hear it</h2>
+
+<p>The easiest place is <a href="/christmas-secrets/"><em>Christmas Secrets</em></a> (2019), a digital album with all her Christmas songs. On CD, it is on the American EP and on the special Christmas edition of <a href="/enya-amarantine/"><em>Amarantine</em></a>, both from 2006. The lyric video above is from Enya's official channel, published on <time datetime="2020-12-04">4 December 2020</time>.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2006-10-10">10 October 2006</time></dd>
+	<dt>Length</dt><dd>3:40</dd>
+	<dt>Language</dt><dd>English</dd>
+	<dt>Written by</dt><dd>Traditional</dd>
+	<dt>Arranged by</dt><dd>Enya and Nicky Ryan</dd>
+</dl>
+
+</Layout>

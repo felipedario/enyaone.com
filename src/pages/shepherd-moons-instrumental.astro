@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Shepherd Moons\" by Enya: what the title means | Enya One";
+const description = "The instrumental \"Shepherd Moons\" is named after two small moons of Saturn. What they do, how Roma Ryan chose the title and what astronomers found later.";
+const videoTitle = "Shepherd Moons by Enya (official audio)";
+const canonical = "https://www.enyaone.com/shepherd-moons-instrumental/";
+const ogImage = videoThumbnail("/shepherd-moons-instrumental/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/shepherd-moons-instrumental/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Shepherd Moons: meaning and story <small>Enya, 1991</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="YP58ka8Knyg" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What are shepherd moons?</h2>
+
+<p>They are <strong>small moons that keep the rings of a planet in place</strong>, as a shepherd keeps a flock together. The two in the title belong to Saturn. They travel on either side of one of its thin outer rings, the F ring.</p>
+
+<h2>How the piece got its name</h2>
+
+<p>Enya wrote the music first. When <a href="/roma-ryan-nicky/">Roma Ryan</a> heard it, she said "Shepherd Moons!", and Enya asked what they were. She liked the answer: it "says it's circling something", and there is "the romance of the moon". The title was so good that they gave it to the <a href="/shepherd-moons/">whole album</a>.</p>
+
+<p>Roma admired the two moons because they work without glory. Everyone looks at the rings of Saturn, she wrote, but where would the planet be without those "precious, mis-shapen, miniature moons"?</p>
+
+<h2>Which moons are they?</h2>
+
+<p>The space probe <em>Voyager 1</em> photographed them in 1980. At first they had only numbers, 1980 S26 and 1980 S27. Today they are called <strong>Pandora</strong> and <strong>Prometheus</strong>.</p>
+
+<p>Science has moved on since the song. Recent studies say that only Prometheus really shepherds the ring.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It opens <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>. It is also on <a href="/paint-the-sky-with-stars/"><em>Paint the Sky with Stars</em></a> (1997) and on the <em>Clouds</em> disc of the box set <em>A Box of Dreams</em> (1997). It wasn't a single and it has no official video. The audio above is the 2009 remaster.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1991-11-04">4 November 1991</time></dd>
+	<dt>Length</dt><dd>3:45</dd>
+	<dt>Lyrics</dt><dd>None: it is an instrumental</dd>
+	<dt>Music by</dt><dd>Enya</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

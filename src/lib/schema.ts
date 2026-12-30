@@ -1,6 +1,6 @@
 // Dados estruturados (schema.org) gerados a partir de src/data.
 import { interviews } from '../data/interviews';
-import { albums, songPages, videos } from '../data/navigation';
+import { albums, samplePages, songPages, videos } from '../data/navigation';
 import { updatedOf } from '../data/pages';
 import albumsData from '../data/albums.json';
 import tracksData from '../data/tracks.json';
@@ -205,6 +205,39 @@ export const songSchema = (path: string, name: string, description: string, vide
 			duration: isoDuration(meta.seconds),
 			embedUrl: `https://www.youtube.com/embed/${meta.id}`,
 			about: enyaRef,
+		},
+		publisher,
+	);
+};
+
+/** Página de um sucesso de outros artistas com sample de "Boadicea". */
+export const sampleSchema = (path: string, name: string, description: string, videoName: string) => {
+	const song = samplePages.find((s) => s.path === path)!;
+	const meta = (videoMeta as Record<string, { id: string; uploadDate: string; seconds: number }>)[path];
+	return graph(
+		{
+			...webPage(path, name, description),
+			about: enyaRef,
+			mainEntity: { '@id': `${abs(path)}#song` },
+			breadcrumb: breadcrumb(['Home', '/'], ['"Boadicea" by Enya', '/video-boadicea/'], [song.title, path]),
+		},
+		{
+			'@type': 'MusicRecording',
+			'@id': `${abs(path)}#song`,
+			name: song.title,
+			url: abs(path),
+			byArtist: song.artists.map((artist) => ({ '@type': artist === 'Fugees' ? 'MusicGroup' : 'Person', name: artist })),
+			isBasedOn: { '@type': 'MusicRecording', name: 'Boadicea', url: abs('/video-boadicea/'), byArtist: enyaRef },
+		},
+		{
+			'@type': 'VideoObject',
+			'@id': `${abs(path)}#video`,
+			name: videoName,
+			description,
+			thumbnailUrl: [videoThumbnail(path)],
+			uploadDate: meta.uploadDate,
+			duration: isoDuration(meta.seconds),
+			embedUrl: `https://www.youtube.com/embed/${meta.id}`,
 		},
 		publisher,
 	);

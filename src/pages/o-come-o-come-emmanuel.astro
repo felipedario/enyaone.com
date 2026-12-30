@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"O Come, O Come, Emmanuel\" by Enya: meaning | Enya One";
+const description = "Enya sings \"O Come, O Come, Emmanuel\" in English and Latin. What the hymn means, the translation of the Latin verse and why she chose it for her album.";
+const videoTitle = "O Come, O Come, Emmanuel by Enya (official lyric video)";
+const canonical = "https://www.enyaone.com/o-come-o-come-emmanuel/";
+const ogImage = videoThumbnail("/o-come-o-come-emmanuel/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/o-come-o-come-emmanuel/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>O Come, O Come, Emmanuel: meaning and story <small>Enya, 2008</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="01BcaggibDw" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does the hymn mean?</h2>
+
+<p>It is a song of waiting, for Advent, the weeks before Christmas. The people of Israel, "in lonely exile", ask for the coming of <strong>Emmanuel, a name that means "God with us"</strong>. The chorus answers with joy: he will come.</p>
+
+<h2>Why did Enya record it?</h2>
+
+<p>She knew it from school. "I was introduced to it at boarding school, when I was singing in the school choir", she said in 2008. She wanted to make her own version of a "very, very old carol". <a href="/roma-ryan-nicky/">Roma Ryan</a> added that it was one that both of them had always loved.</p>
+
+<h2 id="translation">The Latin verse, translated</h2>
+
+<p>Enya sings the same verse twice, first in English and then in Latin:</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Latin lines in O Come, O Come, Emmanuel">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Latin</th><th scope="col">In English</th></tr></thead>
+<tbody>
+<tr><td lang="la">Veni, veni, Emmanuel</td><td>Come, come, Emmanuel</td></tr>
+<tr><td lang="la">Captivum solve Israel</td><td>Free captive Israel</td></tr>
+<tr><td lang="la">Qui gemit in exilio</td><td>Who groans in exile</td></tr>
+<tr><td lang="la">Privatus Dei Filio</td><td>Deprived of the Son of God</td></tr>
+<tr><td lang="la">Gaude! Gaude!</td><td>Rejoice! Rejoice!</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Read the <a href="/and-winter-came/#OCOCE" data-song-action="lyrics" data-song="O Come, O Come, Emmanuel" data-source="song">complete lyrics</a>.</p>
+
+<h2>How old is it?</h2>
+
+<p>The words and the tune were born apart:</p>
+
+<ul>
+	<li><strong>The idea</strong> comes from the "O Antiphons", chants that monks sang in the days before Christmas more than a thousand years ago.</li>
+	<li><strong>The Latin hymn</strong> was first printed in Cologne in 1710.</li>
+	<li><strong>The tune</strong> is from 15th-century France.</li>
+	<li><strong>The English version</strong>, by John Mason Neale, joined the words to that tune in 1851.</li>
+</ul>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/and-winter-came/"><em>And Winter Came...</em></a> (2008) and on the digital album <a href="/christmas-secrets/"><em>Christmas Secrets</em></a> (2019). The lyric video above is from Enya's official channel, published on <time datetime="2020-11-27">27 November 2020</time>.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2008-11-07">7 November 2008</time></dd>
+	<dt>Length</dt><dd>3:40</dd>
+	<dt>Languages</dt><dd>English and Latin</dd>
+	<dt>Written by</dt><dd>Traditional</dd>
+	<dt>Arranged by</dt><dd>Enya and Nicky Ryan</dd>
+</dl>
+
+</Layout>

@@ -1,0 +1,60 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Fairytale\" by Enya: the Irish legend behind it | Enya One";
+const description = "\"Fairytale\" by Enya has no words, but it tells an old Irish love story: the fairy king Midir and Étaín, who was turned into water and then into a butterfly.";
+const videoTitle = "Fairytale by Enya (official audio)";
+const canonical = "https://www.enyaone.com/fairytale/";
+const ogImage = videoThumbnail("/fairytale/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/fairytale/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Fairytale: meaning and story <small>Enya, 1987</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="ulHsDBa3J2U" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What is "Fairytale" about?</h2>
+
+<p>It is an instrumental, but there is a story behind it: <strong>the love of the fairy king Midir for the beautiful Étaín</strong>. It is one of the great love stories of Irish mythology. <a href="/roma-ryan-nicky/">Roma Ryan</a> calls it a story of "great love, jealousy, secrets and endurance".</p>
+
+<h2>The legend of Midir and Étaín</h2>
+
+<ol>
+	<li><strong>The jealousy.</strong> Midir marries Étaín. His first wife, Fúamnach, is a sorceress, and she turns her rival into a pool of water.</li>
+	<li><strong>The butterfly.</strong> From the water comes a butterfly, and Midir has no interest in any other woman. Fúamnach blows it away with a magic wind.</li>
+	<li><strong>The new birth.</strong> After many years the insect falls into a cup of wine, and a woman swallows it. Étaín is born again, 1,012 years after her first birth.</li>
+	<li><strong>The return.</strong> She marries the High King of Ireland and remembers nothing. Midir finds her, wins an embrace in a board game, and the two fly away as swans.</li>
+</ol>
+
+<p>The butterfly is a kind translation. In the old text the word means a fly.</p>
+
+<h2>A piece for <em>The Celts</em></h2>
+
+<p>Enya wrote it for <a href="/the-celts-documentary/"><em>The Celts</em></a>, the BBC series of 1987. The electric guitar is by Arty McGlynn.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/enya-album/"><em>Enya</em></a> (1987), reissued in 1992 as <a href="/the-celts/"><em>The Celts</em></a>, and on the soundtrack album of the Japanese film <a href="/enya-other/"><em>Calmi Cuori Appassionati</em></a> (2001). It wasn't a single and it has no official video.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1987-02-09">9 February 1987</time></dd>
+	<dt>Length</dt><dd>3:02</dd>
+	<dt>Lyrics</dt><dd>None: it is an instrumental</dd>
+	<dt>Music by</dt><dd>Enya</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

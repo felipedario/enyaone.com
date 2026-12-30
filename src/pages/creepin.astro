@@ -1,0 +1,62 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { sampleSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Creepin'\" by Metro Boomin: the Enya sample | Enya One";
+const description = "\"Creepin'\" by Metro Boomin, The Weeknd and 21 Savage has a melody by Enya. Where it comes from, how she helped to choose the title and the prize it won.";
+const videoTitle = "Creepin' by Metro Boomin, The Weeknd and 21 Savage (official visualizer)";
+const canonical = "https://www.enyaone.com/creepin/";
+const ogImage = videoThumbnail("/creepin/");
+const bodyClass = "";
+
+const schemaJson = sampleSchema("/creepin/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Creepin': the Enya sample <small>Metro Boomin, The Weeknd and 21 Savage, 2022</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="61ymOWwOwuk" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What is the Enya sample in "Creepin'"?</h2>
+
+<p>It is <strong><a href="/video-boadicea/">"Boadicea"</a></strong>, a piece without words that Enya recorded in 1987. "Creepin'" is a new version of <a href="/i-dont-wanna-know/">"I Don't Wanna Know"</a>, by Mario Winans, which was built on it. Winans himself sings in the background.</p>
+
+<h2>One melody, four songs</h2>
+
+<ol>
+	<li><strong>1987:</strong> Enya, <a href="/video-boadicea/">"Boadicea"</a></li>
+	<li><strong>1996:</strong> Fugees, <a href="/ready-or-not/">"Ready or Not"</a></li>
+	<li><strong>2004:</strong> Mario Winans, <a href="/i-dont-wanna-know/">"I Don't Wanna Know"</a></li>
+	<li><strong>2022:</strong> Metro Boomin, The Weeknd and 21 Savage, "Creepin'"</li>
+</ol>
+
+<h2>Enya had a say in the title</h2>
+
+<p>The working title was "IDWK", the initials of the old song, and Enya didn't approve it. She accepted a few others, such as "Undecided", "Don't Come Back to Me" and "Creepin'". Metro Boomin was happy in the end: "it's the best name for it".</p>
+
+<h2>How big was the song?</h2>
+
+<p>It reached <strong>number three in the United States</strong>, number seven in the United Kingdom and number one in Canada. In 2024 it was Song of the Year at the BMI London Awards, a prize that Enya shared as one of the writers.</p>
+
+<h2>Did Enya record it with them?</h2>
+
+<p>No. As with the other hits, the melody goes back to the recording of 1987. She, Nicky Ryan and <a href="/roma-ryan-nicky/">Roma Ryan</a> are credited as writers, with the writers of the songs in between.</p>
+
+<dl class="album-facts">
+	<dt>Artists</dt><dd>Metro Boomin, The Weeknd and 21 Savage</dd>
+	<dt>Album</dt><dd><em>Heroes &amp; Villains</em></dd>
+	<dt>Released</dt><dd><time datetime="2022-12-02">2 December 2022</time>, on the album</dd>
+	<dt>Chart peaks</dt><dd>No. 3 in the US, No. 7 in the UK, No. 1 in Canada</dd>
+	<dt>Enya sample</dt><dd><a href="/video-boadicea/">"Boadicea"</a> (1987)</dd>
+</dl>
+
+</Layout>

@@ -196,9 +196,12 @@ test('cada link da Amazon diz que leva à Amazon, e nenhuma foto leva até lá',
 });
 
 test('páginas de músicas têm vídeo, álbum e botão da Amazon', () => {
-	const explained = ['/cursum-perficio/', '/afer-ventus/', '/pax-deorum/', '/athair-ar-neamh/', '/aniron/'];
+	const explained = [
+		'/cursum-perficio/', '/afer-ventus/', '/pax-deorum/', '/athair-ar-neamh/', '/aniron/', '/fairytale/', '/the-longships/', '/shepherd-moons-instrumental/',
+		'/a-day-without-rain-instrumental/', '/one-by-one/', '/we-wish-you-a-merry-christmas/', '/o-come-o-come-emmanuel/', '/ready-or-not/', '/i-dont-wanna-know/', '/creepin/',
+	];
 	const songs = [...pages].filter(([path]) => path.startsWith('/video-') || explained.includes(path));
-	assert.ok(songs.length >= 34, `só ${songs.length} páginas`);
+	assert.ok(songs.length >= 45, `só ${songs.length} páginas`);
 	none(songs.flatMap(([path, { main }]) => [
 		!main.includes('data-youtube-id="') && `${path}: sem vídeo`,
 		!main.includes('class="song-box"') && `${path}: sem a caixa do álbum`,
