@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import sm from '../assets/sm.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
 import AlbumEditions from "../components/AlbumEditions.astro";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Shepherd Moons by Enya: \"Caribbean Blue\" lyrics | Enya One";
@@ -36,8 +36,7 @@ const schemaJson = albumSchema("/shepherd-moons/", title, description);
 
 <h1>Shepherd Moons (1991)</h1>
 
-<div class="new-amazon-album-link album-top">
-  <Image loading="eager" fetchpriority="high"  src={sm} alt="Shepherd Moons (1991)"  width="300" height="300" /></div>
+<AlbumCover src={sm} alt="Shepherd Moons (1991)" title="Shepherd Moons" href="https://www.amazon.com/dp/B000002LRT?tag=enylyrallenys-20" />
 
 <p>Enya's third studio album, <em>Shepherd Moons</em>, was officially released on 4 November 1991 in Europe by WEA and on 19 November 1991 in the United States by Reprise Records. Serving as the direct follow-up to her 1988 breakthrough release <em>Watermark</em>, the album secured the Grammy Award for Best New Age Album in 1993.</p>
 

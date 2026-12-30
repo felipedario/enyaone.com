@@ -131,8 +131,10 @@ test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async
 
 test('cada modo da página mostra só os links e anúncios certos', async () => {
 	country.code = 'US';
-	const links = "[...document.querySelectorAll('a[rel~=sponsored]')].filter((a) => a.offsetHeight).length";
-	const loose = "[...document.querySelectorAll('a[rel~=sponsored]')].filter((a) => !a.closest('[data-amazon]')).length";
+	// O link da capa aparece em todos os modos (components/AlbumCover.astro)
+	const cover = "Boolean(document.querySelector('.cover-buy')?.offsetHeight)";
+	const links = "[...document.querySelectorAll('a[rel~=sponsored]:not(.cover-buy)')].filter((a) => a.offsetHeight).length";
+	const loose = "[...document.querySelectorAll('a[rel~=sponsored]:not(.cover-buy)')].filter((a) => !a.closest('[data-amazon]')).length";
 	const google = "Boolean(document.querySelector('script[src*=\"adsbygoogle\"]'))";
 	const analytics = "Boolean(document.querySelector('script[src*=\"googletagmanager\"]'))";
 	for (const [mode, amazon, ads, button] of [['read', false, true, 'See this album on Amazon'], ['browse', true, true, 'See this album on Amazon'], ['buy', true, false, 'Buy this album on Amazon']]) {
@@ -141,6 +143,7 @@ test('cada modo da página mostra só os links e anúncios certos', async () => 
 		// O Analytics e os anúncios começam juntos
 		assert.ok(await tab.until(analytics), `${mode}: o Analytics não carregou`);
 		assert.equal(await tab.run(`${links} > 0`), amazon, `${mode}: links da Amazon`);
+		assert.ok(await tab.run(cover), `${mode}: capa sem link`);
 		assert.equal(await tab.run(google), ads, `${mode}: anúncios do Google`);
 		assert.equal(await tab.run("document.querySelector('.album-amazon').textContent.trim()"), button, `${mode}: texto do botão`);
 	}

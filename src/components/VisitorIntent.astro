@@ -5,6 +5,7 @@
 //   buy:    só links da Amazon. Quem chega a uma página de álbum vindo de outra página do site.
 // Só usa o fuso horário, o tipo da página e a página anterior: nada é gravado nem enviado para decidir.
 // Tudo que leva à Amazon fica dentro de um elemento com data-amazon, para poder sumir sem deixar frases quebradas.
+// Exceção: a capa das páginas de álbum (AlbumCover.astro), que leva à Amazon em todos os modos.
 // No modo buy, os botões de álbum (.album-amazon) dizem "Buy" em vez de "See".
 // No localhost, ?visitor=buy (ou read, browse) mostra o modo pedido.
 import { albums, songPages, videos } from '../data/navigation';

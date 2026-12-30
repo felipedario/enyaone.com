@@ -5,6 +5,7 @@ import iitr from '../assets/iitr.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Amarantine by Enya: lyrics, translations, Loxian | Enya One";
@@ -37,8 +38,7 @@ const schemaJson = albumSchema("/enya-amarantine/", title, description);
   
    <h1>Amarantine (2005)</h1>
 
-<div class="new-amazon-album-link album-top">
-  <Image loading="eager" fetchpriority="high" src={am} alt="Amarantine (2005)" width="300" height="300" /></div>
+<AlbumCover src={am} alt="Amarantine (2005)" title="Amarantine" href="https://www.amazon.com/dp/B000B8QEYC?tag=enylyrallenys-20" />
 
 <p>Enya's <strong>sixth studio album</strong>, <em>Amarantine</em>, was released on 21 November 2005 in Europe and 22 November 2005 in North America. It won the Grammy Award for Best New Age Album in 2007, Enya's fourth win in that category.</p>
 

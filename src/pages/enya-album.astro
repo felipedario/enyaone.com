@@ -3,8 +3,8 @@ import ea from '../assets/ea.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
-import { Image } from 'astro:assets';
 
 const title = "\"Enya\" (1987), the first Enya album | Enya One";
 const description = "Enya (1987) is Enya's debut solo album, drawn from her music for the BBC series The Celts. Track list, release details, singles, \"Boadicea\" samples and charts.";
@@ -35,8 +35,7 @@ const schemaJson = albumSchema("/enya-album/", title, description);
 
 <h1>Enya (1987)</h1>
 
-<div class="new-amazon-album-link album-top">
-	<Image loading="eager" fetchpriority="high"  src={ea} alt="Enya (1987)"  width="300" height="300" /></div>
+<AlbumCover src={ea} alt="Enya (1987)" title="Enya" href="https://www.amazon.com/dp/B000002MSM?tag=enylyrallenys-20" label="Buy the 1992 reissue on Amazon" />
 
 <p><strong><em>Enya</em></strong> is the self-titled debut studio album by Irish singer and composer Enya, released on 9 February 1987 by BBC Records in the UK and by Atlantic Records in the US. It features music written and recorded for the soundtrack of the 1987 BBC documentary television series <a href="/the-celts-documentary/"><em>The Celts</em></a>. After her worldwide success, the album was remastered and reissued in November 1992 under the title <em><a href="/the-celts/">The Celts</a></em> by Warner Music.</p>
 

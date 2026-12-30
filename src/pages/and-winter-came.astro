@@ -8,6 +8,7 @@ import tawrbCopy from '../assets/tawrb-copy.jpg';
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
 import AlbumEditions from "../components/AlbumEditions.astro";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "And Winter Came by Enya: Christmas album lyrics | Enya One";
@@ -39,8 +40,7 @@ const schemaJson = albumSchema("/and-winter-came/", title, description);
 
 <h1>And Winter Came... (2008)</h1>
 
-<div class="new-amazon-album-link album-top">
-    <Image loading="eager" fetchpriority="high"  src={awc} alt="And Winter Came... (2008)"  width="300" height="300" /></div>
+<AlbumCover src={awc} alt="And Winter Came... (2008)" title="And Winter Came..." href="https://www.amazon.com/dp/B001GQ2TGA?tag=enylyrallenys-20" />
 
 <p>Irish singer and composer Enya released her seventh studio album, <em>And Winter Came...</em>, in November 2008. Issued internationally by Warner Bros. Records on 7 November 2008 and by Reprise Records in the United States on 11 November 2008, the album immerses listeners in a rich seasonal ambiance.</p>
 

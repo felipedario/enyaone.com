@@ -3,8 +3,8 @@ import adwr from '../assets/adwr.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
-import { Image } from 'astro:assets';
 
 const title = "A Day Without Rain by Enya: \"Only Time\" lyrics | Enya One";
 const description = "A Day Without Rain (2000) is the best-selling New Age album ever. Lyrics for \"Only Time\" and \"Wild Child\", track list, videos, charts and awards.";
@@ -35,9 +35,7 @@ const schemaJson = albumSchema("/a-day-without-rain/", title, description);
 
 				<h1>A Day Without Rain (2000)</h1>
 
-<div class="new-amazon-album-link album-top">
-    <Image loading="eager" fetchpriority="high" src={adwr} alt="A Day Without Rain (2000)" width="300" height="300" />
-</div>
+<AlbumCover src={adwr} alt="A Day Without Rain (2000)" title="A Day Without Rain" href="https://www.amazon.com/dp/B000050XEI?tag=enylyrallenys-20" />
 
 <p><strong><em>A Day Without Rain</em></strong> is the fifth studio album by Irish singer and composer <a href="/enya-biography/">Enya</a>. It was released on 20 November 2000 under WEA in Europe and 21 November 2000 under Reprise Records in the United States. It stands as the best-selling new age album in history, with over 16 million copies sold worldwide.</p>
 
