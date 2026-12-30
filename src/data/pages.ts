@@ -106,7 +106,7 @@ export const pages: Record<string, PageMeta> = {
 	'/creepin/': { ...current(wiki("Creepin' (Metro Boomin, the Weeknd and 21 Savage song)"), enya, { name: 'YouTube: official visualizer', href: 'https://www.youtube.com/watch?v=61ymOWwOwuk' }), updated: '2026-12-29' },
 	'/christmas-secrets/': { ...current(wiki('Sounds of the Season: The Enya Collection'), { name: 'MusicBrainz: Christmas Secrets', href: 'https://musicbrainz.org/search?query=Enya+Christmas+Secrets&type=release' }, sk('b-sides', 'B-sides'), sk('discography', 'Discography')), updated: '2026-12-29' },
 	'/enya-video/': { ...current(wiki('Enya discography'), sk('music/videos', 'Videos'), sk('video-locations', 'Video locations'), sk('2012/07/collecting-enya-music-videos', 'Collecting Enya: Music videos')), updated: '2026-12-29' },
-	'/pp/': current(),
+	'/pp/': { ...current(), updated: '2026-12-30' },
 	'/sitemap/': { ...current(), updated: '2026-12-29' },
 	'/enya-quotes/': current({ name: 'Wikiquote: Enya', href: 'https://en.wikiquote.org/wiki/Enya' }, sk('enya/quotes', 'Quotes about Enya')),
 	'/enya-live-video/': { ...current(sk('enya/performances', 'Performances'), enya), updated: '2026-12-29' },

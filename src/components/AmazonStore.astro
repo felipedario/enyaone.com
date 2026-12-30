@@ -1,0 +1,46 @@
+---
+// Troca o destino dos links da Amazon nos países que o OneLink não redireciona.
+// Abre a busca da loja local, e não a página do produto: o mesmo código pode não existir lá.
+// Vem no fim da página, depois de todos os links. O país sai do fuso horário, como em VisitorIntent.astro.
+import albums from '../data/albums.json';
+
+// Discos em que "Enya" e o título não bastam para a busca
+const NAMES: Record<string, string> = {
+	'/very-best-enya/': 'The Very Best of Enya',
+	'/the-celts-documentary/': 'Enya The Celts DVD',
+	'/the-lord-of-the-rings/': 'The Lord of the Rings The Fellowship of the Ring soundtrack',
+};
+const SOUNDTRACKS = ['Far And Away', 'Toys'];
+
+const discs = Object.fromEntries(
+	albums.flatMap(({ title, link, buyLink }) => {
+		const asin = buyLink?.match(/\/dp\/(\w+)/)?.[1];
+		return asin ? [[asin, NAMES[link] ?? (SOUNDTRACKS.includes(title) ? `${title} soundtrack` : `Enya ${title.replace('...', '')}`)]] : [];
+	}),
+);
+
+// Páginas com discos de outros artistas: a busca não leva o nome da Enya
+const others = ['/enya-other/', '/new-age-music/', '/the-lord-of-the-rings/'].includes(Astro.url.pathname.replace(/\/?$/, '/'));
+---
+
+<script is:inline define:vars={{ discs, others }}>
+	(function () {
+		const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+		const [store, tag] =
+			/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Maceio|Araguaina|Belem|Santarem|Manaus|Boa_Vista|Porto_Velho|Cuiaba|Campo_Grande|Rio_Branco|Eirunepe|Noronha)$/.test(zone) ? ['www.amazon.com.br', 'enylyrallen0a-20']
+			: zone === 'Europe/Dublin' ? ['www.amazon.ie', 'enylyrallenys-21']
+			: [];
+		if (!store) return;
+
+		for (const link of document.querySelectorAll('a[href^="https://www.amazon.com/"][rel~="sponsored"]')) {
+			const url = new URL(link.href);
+			const { artist = '', song: title = '' } = link.dataset;
+			// "Watermark (vinyl)" vira "Watermark vinyl"
+			const song = `${artist} ${title}`.replace(/[()]|\.+$|\.{3}/g, ' ').replace(/\s+/g, ' ').trim();
+			const words = url.searchParams.get('k')
+				|| discs[url.pathname.match(/\/dp\/(\w+)/)?.[1]]
+				|| (song && (others || song.includes('Enya') ? song : `Enya ${song}`));
+			if (words) link.href = `https://${store}/s?${new URLSearchParams({ k: words, tag })}`;
+		}
+	})();
+</script>
