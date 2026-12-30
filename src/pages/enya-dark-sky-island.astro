@@ -1,10 +1,10 @@
 ---
-import { Image } from 'astro:assets';
 import dsi from '../assets/dsi.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
 import AlbumEditions from "../components/AlbumEditions.astro";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Dark Sky Island by Enya: \"Echoes in Rain\" lyrics | Enya One";
@@ -36,8 +36,7 @@ const schemaJson = albumSchema("/enya-dark-sky-island/", title, description);
 
 <h1>Dark Sky Island (2015)</h1>
 
-<div class="new-amazon-album-link album-top">
-    <Image loading="eager" fetchpriority="high"  src={dsi} alt="Dark Sky Island (2015)"  width="300" height="300" /></div>
+<AlbumCover src={dsi} alt="Dark Sky Island (2015)" title="Dark Sky Island" href="https://www.amazon.com/dp/B0168KQSYM?tag=enylyrallenys-20" />
 
 <p>Irish singer and composer <a href="/enya-biography/">Enya</a> returned with her eighth studio album, <em>Dark Sky Island</em>. It was released on 20 November 2015, through Warner Bros. Records.</p>
 

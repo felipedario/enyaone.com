@@ -182,14 +182,14 @@ test('links da Amazon têm o código de afiliado e são marcados como anúncio',
 	none(problems);
 });
 
-test('cada link da Amazon diz que leva à Amazon, e nenhuma foto leva até lá', () => {
+test('cada link da Amazon diz que leva à Amazon, e só a capa do álbum pode ter foto', () => {
 	const problems = [];
 	for (const [path, { html }] of pages) {
 		for (const [, tag, inner] of html.matchAll(/<a\s([^>]*sponsored[^>]*)>([\s\S]*?)<\/a>/g)) {
 			// O bloco de álbuns tem o próprio aviso: "Ad · Amazon links"
 			if (tag.includes('data-source="banner"')) continue;
 			const text = inner.replace(/<[^>]+>/g, '').trim();
-			if (inner.includes('<img') || !/amazon/i.test(text)) problems.push(`${path}: ${text || 'foto'}`);
+			if ((inner.includes('<img') && !tag.includes('class="cover-buy"')) || !/amazon/i.test(text)) problems.push(`${path}: ${text || 'foto'}`);
 		}
 	}
 	none(problems);
@@ -204,6 +204,19 @@ test('páginas de músicas têm vídeo, álbum e botão da Amazon', () => {
 		!main.includes('class="song-box"') && `${path}: sem a caixa do álbum`,
 		!/<a class="amazon"/.test(main) && `${path}: sem o botão da Amazon`,
 	].filter(Boolean)));
+});
+
+test('a capa de cada álbum leva à Amazon, ao mesmo produto do botão da página', () => {
+	const albums = ['/enya-album/', '/watermark/', '/shepherd-moons/', '/the-celts/', '/the-memory-of-trees/', '/paint-the-sky-with-stars/', '/a-day-without-rain/', '/enya-amarantine/', '/and-winter-came/', '/very-best-enya/', '/enya-dark-sky-island/', '/christmas-secrets/', '/the-lord-of-the-rings/'];
+	none(albums.flatMap((path) => {
+		const { main } = pages.get(path);
+		const cover = main.match(/<a [^>]*class="cover-buy"[^>]*>/g) ?? [];
+		const button = main.match(/<a [^>]*class="album-amazon"[^>]*data-source="album"[^>]*>/)?.[0] ?? '';
+		return [
+			cover.length !== 1 && `${path}: ${cover.length} capas com link`,
+			cover.length === 1 && attr(cover[0], 'href') !== attr(button, 'href') && `${path}: a capa e o botão levam a produtos diferentes`,
+		].filter(Boolean);
+	}));
 });
 
 test('as edições em CD e vinil têm link para a edição certa na Amazon', () => {

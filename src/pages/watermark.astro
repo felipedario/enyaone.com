@@ -4,8 +4,8 @@ import wm from '../assets/wm.jpg';
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
 import AlbumEditions from "../components/AlbumEditions.astro";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
-import { Image } from 'astro:assets';
 
 const title = "Watermark by Enya: \"Orinoco Flow\" lyrics | Enya One";
 const description = "Watermark (1988) is the album that made Enya famous with \"Orinoco Flow\". Lyrics and translations, track list, videos and the story of the recording.";
@@ -37,8 +37,7 @@ const schemaJson = albumSchema("/watermark/", title, description);
 
 				<h1>Watermark (1988)</h1>
 				
-				<div class="new-amazon-album-link album-top">
-					<Image loading="eager" fetchpriority="high"  src={wm} alt="Watermark (1988)"  width="300" height="300" /></div>
+<AlbumCover src={wm} alt="Watermark (1988)" title="Watermark" href="https://www.amazon.com/dp/B000002LRR?tag=enylyrallenys-20" />
 
 <p><em>Watermark</em> was released on 19 September 1988 by WEA Records as the landmark second studio album by Irish singer and composer Enya. The album marked her global commercial breakthrough, reaching number 5 on the UK Albums Chart and number 25 on the US Billboard 200 while selling an estimated eight million copies worldwide. It went to number 1 in New Zealand and Switzerland. In 2025 it won the RTÉ Choice Music Prize for Classic Irish Album.</p>
 

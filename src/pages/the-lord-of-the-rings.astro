@@ -4,6 +4,7 @@ import lr_book from '../assets/lr-book.jpg';
 import lr_movie from '../assets/lr-movie.jpg';
 import soundtrack from '../assets/lotr-soundtrack.jpg';
 
+import AlbumCover from "../components/AlbumCover.astro";
 import Layout from "../layouts/Layout.astro";
 import { soundtrackSchema } from "../lib/schema";
 
@@ -55,8 +56,7 @@ const schemaJson = soundtrackSchema("/the-lord-of-the-rings/", title, descriptio
 
 <h1>Enya and <em>The Lord of the Rings</em> (2001)</h1>
 
-<div class="new-amazon-album-link album-top">
-	<Image loading="eager" fetchpriority="high" src={soundtrack} alt="Cover of The Lord of the Rings: The Fellowship of the Ring soundtrack, with Gandalf" width="300" height="303" /></div>
+<AlbumCover src={soundtrack} alt="Cover of The Lord of the Rings: The Fellowship of the Ring soundtrack, with Gandalf" title="The Fellowship of the Ring soundtrack" href="https://www.amazon.com/dp/B00005QZWI?tag=enylyrallenys-20" label="Buy the soundtrack on Amazon" />
 
 <p>Enya wrote and sang two songs for <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001), the first film of Peter Jackson's trilogy: "May It Be" and "Aníron". Both are on the soundtrack album, by the composer Howard Shore. "May It Be" was nominated for an Oscar, a Golden Globe and a Grammy.</p>
 

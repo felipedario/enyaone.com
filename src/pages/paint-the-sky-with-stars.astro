@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import ptsws from '../assets/ptsws.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumCover from "../components/AlbumCover.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Paint the Sky with Stars by Enya: song lyrics | Enya One";
@@ -35,8 +35,7 @@ const schemaJson = albumSchema("/paint-the-sky-with-stars/", title, description)
 
   <h1>Paint the Sky with Stars (1997)</h1>
                 
-                <div class="new-amazon-album-link album-top">
-                    <Image loading="eager" fetchpriority="high"  src={ptsws} alt="Paint the Sky with Stars (1997)"  width="300" height="300" /></div>
+<AlbumCover src={ptsws} alt="Paint the Sky with Stars (1997)" title="Paint the Sky with Stars" href="https://www.amazon.com/dp/B000002NJH?tag=enylyrallenys-20" />
 
 <p>Released on 3 November 1997 in Europe by WEA and 11 November 1997 in the United States by Reprise Records, <em>Paint the Sky with Stars: The Best of Enya</em> is the first greatest hits collection by Irish singer and composer Enya. Spanning 16 tracks across a total length of 57:46, the album takes listeners through a decade of recordings made between 1986 and 1997.</p>
 
