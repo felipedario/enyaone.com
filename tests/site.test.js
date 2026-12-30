@@ -222,25 +222,15 @@ test('a capa de cada álbum leva à Amazon, ao mesmo produto do botão da págin
 	}));
 });
 
-test('fora das páginas de álbum, a capa leva à página do álbum', () => {
-	const albums = JSON.parse(readFileSync(new URL('../src/data/albums.json', import.meta.url), 'utf8')).filter((album) => album.link);
-	const covers = new Map(albums.map(({ cover, link }) => [cover.replace(/^\/|\.\w+$/g, ''), link]));
-	// Fotos das capas usadas só no anúncio (components/SeasonalAd.astro)
-	for (const [file, link] of [['asce_ad', '/enya-amarantine/'], ['awc_ad', '/and-winter-came/'], ['dsy_ad', '/enya-dark-sky-island/'], ['tvboe_ad', '/very-best-enya/']]) covers.set(file, link);
-	const problems = [];
-	let count = 0;
-	for (const [path, { html }] of pages) {
-		if (html.includes('class="cover-buy"') || path === '/the-celts-documentary/') continue;
-		const linked = new Map([...html.matchAll(/(<a\s[^>]*>)((?:(?!<\/a>)[\s\S])*?<img[\s\S]*?)<\/a>/g)].flatMap(([, tag, inner]) => (inner.match(/<img[^>]*>/g) ?? []).map((img) => [img, attr(tag, 'href')])));
-		for (const img of html.match(/<img[^>]*>/g) ?? []) {
-			const link = covers.get((attr(img, 'src') ?? '').split('/').pop().split('.')[0]);
-			if (!link) continue;
-			count++;
-			if (linked.get(img) !== link) problems.push(`${path}: a capa de ${link} leva a ${linked.get(img) ?? 'lugar nenhum'}`);
-		}
-	}
-	assert.ok(count > 500, `só ${count} capas`);
-	none(problems);
+test('na lista de álbuns, a capa leva à mesma página que o título', () => {
+	const rows = pages.get('/enya-songs-albums/').html.match(/<li(?:\s[^>]*)?>\s*(?:<a\s[^>]*>\s*)?<img(?:(?!<\/li>)[\s\S])*?<\/h3>/g) ?? [];
+	assert.ok(rows.length > 15, `só ${rows.length} discos na lista`);
+	none(rows.flatMap((row) => {
+		const cover = row.match(/(<a\s[^>]*>)\s*<img/);
+		const title = row.match(/<h3[^>]*>\s*(<a\s[^>]*>)/);
+		const [from, to] = [cover, title].map((link) => link && attr(link[1], 'href'));
+		return from === to ? [] : [`a capa leva a ${from}, o título a ${to}`];
+	}));
 });
 
 test('as edições em CD e vinil têm link para a edição certa na Amazon', () => {

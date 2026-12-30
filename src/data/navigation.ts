@@ -178,9 +178,6 @@ export const songPages: Video[] = [
 	{ path: '/o-come-o-come-emmanuel/', title: 'O Come, O Come, Emmanuel', year: 2008, album: album('/and-winter-came/'), lyrics: '/and-winter-came/#OCOCE', release: 'Album track, 2008' },
 ];
 
-/** Páginas de disco, com a capa no alto. A da trilha sonora é montada como a de um álbum. */
-export const albumPages: string[] = [...albums.map((a) => a.path), '/the-lord-of-the-rings/'];
-
 export interface Sample extends Video {
 	artists: string[];
 }

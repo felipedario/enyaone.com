@@ -8,11 +8,13 @@
 // Exceção: a capa das páginas de álbum (AlbumCover.astro), que leva à Amazon em todos os modos.
 // No modo buy, os botões de álbum (.album-amazon) dizem "Buy" em vez de "See".
 // No localhost, ?visitor=buy (ou read, browse) mostra o modo pedido.
-import { albumPages, samplePages, songPages, videos } from '../data/navigation';
+import { albums, samplePages, songPages, videos } from '../data/navigation';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const MUSIC = ['/all-enya-songs/', '/enya-songs-albums/', '/enya-other/', '/enya-video/', ...[...videos, ...songPages, ...samplePages].map((song) => song.path)];
-const page = albumPages.includes(path) ? 'album' : MUSIC.includes(path) ? 'music' : 'other';
+// A página da trilha sonora é montada como a de um disco
+const ALBUMS = [...albums.map((album) => album.path), '/the-lord-of-the-rings/'];
+const page = ALBUMS.includes(path) ? 'album' : MUSIC.includes(path) ? 'music' : 'other';
 ---
 
 <script is:inline define:vars={{ page }}>

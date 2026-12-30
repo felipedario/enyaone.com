@@ -33,7 +33,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 ## Links da Amazon e anúncios
 
 - O objetivo é o clique de quem quer comprar, nunca o clique sem querer. Todo link para a Amazon diz "Amazon".
-- A capa no alto de cada página de álbum (`AlbumCover.astro`) sempre leva à Amazon, em todos os modos, com o botão "Buy on Amazon" visível. Fora dessas páginas, toda capa leva à página do álbum no site.
+- A capa no alto de cada página de álbum (`AlbumCover.astro`) sempre leva à Amazon, em todos os modos, com o botão "Buy on Amazon" visível. É a única foto que leva até lá.
 - `src/components/VisitorIntent.astro` decide quem vê Amazon e quem vê AdSense. Em `localhost`, `?visitor=buy`, `browse` ou `read` força um modo.
 
 ## Atualizar o conteúdo

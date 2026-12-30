@@ -25,10 +25,9 @@ const popular = [
 	["Caribbean Blue", "/shepherd-moons/#Caribbean_Blue"],
 ];
 
-/** Quando a foto é a capa de um disco, ela leva à página dele; o texto leva à seção. */
-const tasks: { href: string; image: ImageMetadata; label: string; text: string; cover?: { href: string; title: string } }[] = [
-	{ href: "/all-enya-songs/", image: lyricsImage, label: "All Enya songs", text: `${allSongs.length} titles, A&nbsp;to&nbsp;Z`, cover: { href: "/a-day-without-rain/", title: "A Day Without Rain" } },
-	{ href: "/enya-songs-albums/", image: albumsImage, label: "Albums", text: "In order, and where to start", cover: { href: "/watermark/", title: "Watermark" } },
+const tasks = [
+	{ href: "/all-enya-songs/", image: lyricsImage, label: "All Enya songs", text: `${allSongs.length} titles, A&nbsp;to&nbsp;Z` },
+	{ href: "/enya-songs-albums/", image: albumsImage, label: "Albums", text: "In order, and where to start" },
 	{ href: "/enya-video/", image: videosImage, label: "Singles and videos", text: "Hits, meanings and videos" },
 	{ href: "/enya-biography/", image: lifeImage, label: "Her life", text: "Age, family, castle and more" },
 ];
@@ -64,12 +63,10 @@ const schemaJson = homeSchema(title, description);
 	</nav>
 
 	<ul class="tasks">
-		{tasks.map(({ href, image, label, text, cover }) => (
+		{tasks.map(({ href, image, label, text }) => (
 			<li>
-				<a href={cover?.href ?? href} aria-label={cover?.title} tabindex={cover ? undefined : "-1"} aria-hidden={cover ? undefined : "true"}>
-					<Image src={image} alt="" width="300" loading="eager" />
-				</a>
 				<a href={href}>
+					<Image src={image} alt="" width="300" loading="eager" />
 					<strong>{label}</strong>
 					<span set:html={text} />
 				</a>
@@ -216,26 +213,21 @@ const schemaJson = homeSchema(title, description);
 	}
 
 	:global(#content) .tasks li {
-		display: flex;
-		flex-direction: column;
 		margin: 0;
-		overflow: hidden;
-		background: var(--bg-color);
-		border-radius: var(--radius-md);
 	}
 
 	:global(#content) .tasks a {
 		display: block;
+		height: 100%;
+		overflow: hidden;
 		line-height: 1.4;
 		color: var(--text-primary);
 		text-decoration: none;
+		background: var(--bg-color);
+		border-radius: var(--radius-md);
 	}
 
-	:global(#content) .tasks a:last-child {
-		flex: 1;
-	}
-
-	:global(#content) .tasks li:hover {
+	:global(#content) .tasks a:hover {
 		background: var(--bg-quote);
 	}
 

@@ -1,6 +1,5 @@
 ---
 // Anúncio de álbuns na Amazon, o ano todo: muda a cada estação e nas datas comerciais dos EUA, Canadá e Reino Unido.
-// O nome e a frase levam à Amazon. A capa também, nas páginas de álbum; nas outras, leva à página do álbum no site.
 // No localhost, ?season=christmas (ou outra chave de `seasons`) mostra a época pedida.
 import { Image } from 'astro:assets';
 import adwr from '../assets/adwr.jpg';
@@ -15,28 +14,25 @@ import tc from '../assets/tc.jpg';
 import tmot from '../assets/tmot.jpg';
 import vbe from '../assets/tvboe_ad.jpeg';
 import wm from '../assets/wm.jpg';
-import { albumPages } from '../data/navigation';
 
 // Com <a> direto dentro de <template>, o compilador do Astro repete a tag fora do laço e o build falha.
 const Link = 'a';
 
-const onAlbumPage = albumPages.includes(Astro.url.pathname.replace(/\/?$/, '/'));
-
 const amazon = (asin: string) => `https://www.amazon.com/dp/${asin}?tag=enylyrallenys-20`;
 
 const albums = [
-  { id: 'adwr', page: '/a-day-without-rain/', title: "A Day Without Rain", url: amazon('B000050XEI'), image: adwr },
-  { id: 'am', page: '/enya-amarantine/', title: "Amarantine", url: amazon('B000B8QEYC'), image: am },
-  { id: 'asce', page: '/enya-amarantine/', title: "Amarantine Christmas", url: amazon('B000JJSJYQ'), image: asce },
-  { id: 'awc', page: '/and-winter-came/', title: "And Winter Came...", url: amazon('B001GQ2TGA'), image: awc },
-  { id: 'dsi', page: '/enya-dark-sky-island/', title: "Dark Sky Island", url: amazon('B0168KQSYM'), image: dsi },
-  { id: 'ecs', page: '/christmas-secrets/', title: "Christmas Secrets", url: amazon('B081VPSK29'), image: ecs },
-  { id: 'ptsws', page: '/paint-the-sky-with-stars/', title: "Paint the Sky with Stars", url: amazon('B000002NJH'), image: ptsws },
-  { id: 'sm', page: '/shepherd-moons/', title: "Shepherd Moons", url: amazon('B000002LRT'), image: sm },
-  { id: 'tc', page: '/the-celts/', title: "The Celts", url: amazon('B000002MSM'), image: tc },
-  { id: 'tmot', page: '/the-memory-of-trees/', title: "The Memory of Trees", url: amazon('B000002N3N'), image: tmot },
-  { id: 'vbe', page: '/very-best-enya/', title: "The Very Best of Enya", url: amazon('B002RV01QI'), image: vbe },
-  { id: 'wm', page: '/watermark/', title: "Watermark", url: amazon('B000002LRR'), image: wm },
+  { id: 'adwr', title: "A Day Without Rain", url: amazon('B000050XEI'), image: adwr },
+  { id: 'am', title: "Amarantine", url: amazon('B000B8QEYC'), image: am },
+  { id: 'asce', title: "Amarantine Christmas", url: amazon('B000JJSJYQ'), image: asce },
+  { id: 'awc', title: "And Winter Came...", url: amazon('B001GQ2TGA'), image: awc },
+  { id: 'dsi', title: "Dark Sky Island", url: amazon('B0168KQSYM'), image: dsi },
+  { id: 'ecs', title: "Christmas Secrets", url: amazon('B081VPSK29'), image: ecs },
+  { id: 'ptsws', title: "Paint the Sky with Stars", url: amazon('B000002NJH'), image: ptsws },
+  { id: 'sm', title: "Shepherd Moons", url: amazon('B000002LRT'), image: sm },
+  { id: 'tc', title: "The Celts", url: amazon('B000002MSM'), image: tc },
+  { id: 'tmot', title: "The Memory of Trees", url: amazon('B000002N3N'), image: tmot },
+  { id: 'vbe', title: "The Very Best of Enya", url: amazon('B002RV01QI'), image: vbe },
+  { id: 'wm', title: "Watermark", url: amazon('B000002LRR'), image: wm },
 ];
 
 interface Season {
@@ -241,25 +237,19 @@ const seasons: Record<string, Season> = {
 
     <div class="ad-grid">
       {albums.map((album) => (
-        <div class="ad-item" data-album={album.id}>
-          <Link {...(onAlbumPage
-            ? { href: album.url, target: '_blank', rel: 'nofollow sponsored noopener', tabindex: '-1', 'aria-hidden': 'true', 'data-song': album.title, 'data-source': 'banner' }
-            : { href: album.page, 'aria-label': `${album.title}: songs and lyrics` })}>
-            <Image
-              src={album.image}
-              alt=""
-              widths={[80, 160]}
-              sizes="72px"
-              width="160"
-              height="160"
-              loading="eager"
-            />
-          </Link>
-          <Link href={album.url} class="ad-text" target="_blank" rel="nofollow sponsored noopener" data-song={album.title} data-source="banner">
-            <span class="ad-name">{album.title}</span>
-            <span class="ad-phrase"></span>
-          </Link>
-        </div>
+        <Link href={album.url} class="ad-item" target="_blank" rel="nofollow sponsored noopener" data-album={album.id} data-song={album.title} data-source="banner">
+          <Image
+            src={album.image}
+            alt=""
+            widths={[80, 160]}
+            sizes="72px"
+            width="160"
+            height="160"
+            loading="eager"
+          />
+          <span class="ad-name">{album.title}</span>
+          <span class="ad-phrase"></span>
+        </Link>
       ))}
     </div>
   </template>
@@ -313,7 +303,6 @@ const seasons: Record<string, Season> = {
   }
 
   .ad-item img {
-    display: block;
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
@@ -358,15 +347,22 @@ const seasons: Record<string, Season> = {
 
     .ad-item {
       grid-template-columns: 72px 1fr;
+      grid-template-rows: auto auto;
+      align-content: center;
+    }
+
+    .ad-item img {
+      grid-row: 1 / 3;
     }
 
     .ad-name {
-      display: block;
+      align-self: end;
       font-size: 1.05em;
     }
 
     .ad-phrase {
       display: block;
+      align-self: start;
       /* Sempre três linhas: a frase muda de página para página e não empurra o conteúdo. */
       height: 3lh;
       overflow: hidden;
