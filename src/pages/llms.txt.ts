@@ -1,6 +1,6 @@
 // Resumo do site para ferramentas de IA (https://llmstxt.org/), gerado no build.
 // As descrições vêm das próprias páginas.
-import { albums, videos } from '../data/navigation';
+import { albums, songPages, videos } from '../data/navigation';
 
 export const prerender = true;
 
@@ -50,6 +50,10 @@ ${link('Live performances', '/enya-live-video/')}
 ${link('Enya at the BBC (2025 clip show)', '/enya-at-the-bbc/')}
 ${link('Christmas Carols from Cork (2016)', '/enya-live-christmas/')}
 ${link('Interviews on video', '/enya-interviews/')}
+
+## Meaning of other songs
+
+${songPages.map((s) => link(`${s.title} (${s.year})`, s.path)).join('\n')}
 
 ## Optional
 

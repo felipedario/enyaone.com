@@ -1,5 +1,5 @@
 // Itens da busca do site (pages/search.astro).
-import { albums, videos } from './navigation';
+import { albums, songPages, videos } from './navigation';
 import allSongs from './all-songs.json';
 
 export interface SearchItem {
@@ -23,12 +23,12 @@ const articles: [string, string, string][] = [
 	['Roma and Nicky Ryan', '/roma-ryan-nicky/', 'lyricist producer Loxian Aigle collaborators'],
 	['Quotes by and about Enya', '/enya-quotes/', 'interviews'],
 	['Artists like Enya', '/new-age-music/', 'similar New Age Celtic ambient ethereal music Yanni Vangelis Loreena McKennitt Celtic Woman Enigma Secret Garden Adiemus Era Altan Capercaillie'],
-	['Enya and The Lord of the Rings', '/the-lord-of-the-rings/', 'Tolkien soundtrack Elvish Quenya Sindarin Oscar Fellowship of the Ring'],
+	['Enya and The Lord of the Rings', '/the-lord-of-the-rings/', 'Tolkien soundtrack May It Be Aníron lyrics Elvish Quenya Sindarin Oscar Fellowship of the Ring'],
 	['The Celts documentary', '/the-celts-documentary/', 'BBC series 1987 television'],
 	['Enya songs and albums', '/enya-songs-albums/', 'discography list order'],
 	['Film and TV soundtracks', '/enya-songs-albums/#esoundtrack', 'movies Far and Away Toys Green Card L.A. Story Sweet November'],
 	['B-sides, soundtrack songs and rarities', '/enya-other/', 'other songs The Frog Prince'],
-	['Christmas songs by Enya', '/enya-other/#Christmas_Secrets', 'holiday carols Silent Night Sounds of the Season'],
+	['Christmas songs by Enya', '/christmas-secrets/', 'holiday carols Silent Night Sounds of the Season'],
 	['Enya singles and videos', '/enya-video/', 'EnyaTube music videos hits charts number one list of singles'],
 	['Songs that sampled "Boadicea"', '/video-boadicea/#samples', 'sample Fugees Ready or Not Mario Winans I Don\'t Wanna Know Creepin The Weeknd Metro Boomin'],
 	['Enya live performances', '/enya-live-video/', 'concert live'],
@@ -43,6 +43,7 @@ export const searchItems: SearchItem[] = [
 	...articles.map(([title, href, info]): SearchItem => ({ title, href, type: 'Page', info })),
 	...albums.map((a): SearchItem => ({ title: a.title, href: a.path, type: 'Album', info: String(a.year) })),
 	...videos.map((v): SearchItem => ({ title: v.title, href: v.path, type: 'Video', info: String(v.year) })),
+	...songPages.map((s): SearchItem => ({ title: `${s.title}: meaning and story`, href: s.path, type: 'Page', info: String(s.year) })),
 	...(allSongs as { title: string; albumText: string; songLink?: string; aka?: string }[])
 		.filter((s) => s.songLink)
 		.map((s): SearchItem => ({ title: s.title, href: s.songLink!, type: 'Song', info: s.albumText, aka: s.aka })),

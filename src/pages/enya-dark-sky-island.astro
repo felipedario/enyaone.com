@@ -4,6 +4,7 @@ import dsi from '../assets/dsi.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumEditions from "../components/AlbumEditions.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 
 const title = "Dark Sky Island by Enya: \"Echoes in Rain\" lyrics | Enya One";
@@ -63,6 +64,7 @@ const schemaJson = albumSchema("/enya-dark-sky-island/", title, description);
 
 <div class="chips" id="videos">
     <a class="album-amazon" href="https://www.amazon.com/dp/B0168KQSYM?tag=enylyrallenys-20" data-amazon data-song="Dark Sky Island" data-source="album" target="_blank" rel="nofollow sponsored noopener">See this album on Amazon</a>
+    <a href="#editions">CD and vinyl editions</a>
     <a href="/enya-video/">All Enya singles and videos</a>
 </div>
 
@@ -74,7 +76,7 @@ const schemaJson = albumSchema("/enya-dark-sky-island/", title, description);
 
 <h3>Available Formats and Chart Performance</h3>
 
-<p><em>Dark Sky Island</em> was released in digital and physical formats. The record was offered in both standard<span data-amazon> (<a href="https://www.amazon.com/dp/B0169OWLBQ?tag=enylyrallenys-20" data-song="Dark Sky Island (standard)" target="_blank" rel="nofollow sponsored noopener">Amazon</a>)</span> and 14-track deluxe editions<span data-amazon> (<a href="https://www.amazon.com/dp/B016A3CR56?tag=enylyrallenys-20" data-song="Dark Sky Island (deluxe)" target="_blank" rel="nofollow sponsored noopener">Amazon</a>)</span>, as well as a 180-gram vinyl<span data-amazon> (<a href="https://www.amazon.com/dp/B0168KQT3C?tag=enylyrallenys-20" data-song="Dark Sky Island (vinyl)" target="_blank" rel="nofollow sponsored noopener">Amazon</a>)</span> press on 18 December 2015. It was Enya's first vinyl release since the 1992 <a href="/the-celts/">re-release of her first album</a>.</p>
+<p>The album came out on 20 November 2015 for download and on CD, in a standard edition and a deluxe one with three more songs, and on vinyl a month later. See <a href="#editions">what is on each edition</a>.</p>
 
 <p>Chart performance and sales:</p>
 <ul>
@@ -189,11 +191,7 @@ const schemaJson = albumSchema("/enya-dark-sky-island/", title, description);
 
 <p>The title track had a sad return in September 2025, when it was played at the funeral of <a href="/roma-ryan-nicky/">Nicky Ryan</a>. It is still Enya's latest studio album.</p>
 
-<h3 id="dates">Release dates</h3>
-<ul>
-  <li><strong>20 November 2015</strong> — CD and digital download</li>
-  <li><strong>18 December 2015</strong> — Vinyl LP</li>
-</ul>
+<AlbumEditions />
 
 <h2 id="complyrics">Lyrics</h2>
 

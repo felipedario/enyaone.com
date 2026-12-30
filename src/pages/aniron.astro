@@ -1,0 +1,69 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Aníron\" by Enya: meaning and translation | Enya One";
+const description = "\"Aníron\" means \"I desire\" in Sindarin, Tolkien's Elvish. What Enya sings for Aragorn and Arwen, where it plays in the film and the two versions.";
+const videoTitle = "Aníron by Enya (official audio)";
+const canonical = "https://www.enyaone.com/aniron/";
+const ogImage = videoThumbnail("/aniron/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/aniron/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Aníron: meaning and story <small>Enya, 2001</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="6Qgk_8fEQhs" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Aníron" mean?</h2>
+
+<p>It means <strong>"I desire"</strong> in Sindarin, one of the Elvish languages that J. R. R. Tolkien invented. The full title is "Aníron (Theme for Aragorn and Arwen)". It is a love song.</p>
+
+<h2>Where does it play in the film?</h2>
+
+<p>In <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001), when Aragorn and Arwen meet in Rivendell. Enya's other song in the film, <a href="/video-may-it-be/">"May It Be"</a>, is in the end credits.</p>
+
+<h2 id="translation">Who are Undómiel and Edhelharn?</h2>
+
+<p>They are the lovers, by their other names:</p>
+
+<ul>
+	<li><strong>Undómiel</strong>, "Evenstar", is Arwen.</li>
+	<li><strong>Edhelharn</strong>, "Elfstone", is Aragorn. The same name in Quenya, the other great Elvish language, is Elessar, which he takes as king.</li>
+</ul>
+
+<p>So "Ai! Aníron Undómiel" is "Ah! I desire Evenstar". The rest of the lyrics are about the night, dreams and a star that shines in the dark. Read the <a href="/the-lord-of-the-rings/#Aniron" data-song-action="lyrics" data-song="Aníron" data-source="song">complete lyrics and translation</a>.</p>
+
+<h2>Two versions of the song</h2>
+
+<ul>
+	<li><strong>On the soundtrack (2001)</strong>, it isn't a track of its own. It is inside "The Council of Elrond", the tenth track, with an orchestra conducted by Howard Shore. Some of the words are different too.</li>
+	<li><strong>On <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009)</strong>, it is a longer version, 2:45, that hadn't been released before. Enya plays all the instruments. This is the one that you can hear above.</li>
+</ul>
+
+<h2>Who wrote it?</h2>
+
+<p>Enya wrote the music and <a href="/roma-ryan-nicky/">Roma Ryan</a> the lyrics. Roma had to study Tolkien's languages first, and that led her to create one of her own, <a href="/roma-ryan-nicky/#Loxian">Loxian</a>.</p>
+
+<p>See how Enya joined the film, the track list and more in <a href="/the-lord-of-the-rings/">Enya and <em>The Lord of the Rings</em></a>.</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2001-11-20">20 November 2001</time>; longer version, <time datetime="2009-11-23">23 November 2009</time></dd>
+	<dt>Length</dt><dd>2:45 (2009 version)</dd>
+	<dt>Language</dt><dd>Sindarin</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan (2009 version)</dd>
+</dl>
+
+</Layout>

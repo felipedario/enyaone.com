@@ -1,10 +1,11 @@
 ---
-import { albums, allVideos, videos, related, type PageLink } from '../data/navigation';
+import { albums, allVideos, songPages, videos, related, type PageLink } from '../data/navigation';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 const albumIndex = albums.findIndex((a) => a.path === path);
 const videoIndex = videos.findIndex((v) => v.path === path);
+const songPage = songPages.find((s) => s.path === path);
 
 const list = albumIndex >= 0 ? albums : videoIndex >= 0 ? videos : [];
 const index = albumIndex >= 0 ? albumIndex : videoIndex;
@@ -13,8 +14,8 @@ const prev = index > 0 ? list[index - 1] : undefined;
 const next = index >= 0 ? list[index + 1] : undefined;
 
 let links: PageLink[] = related[path] ?? [];
-if (videoIndex >= 0) {
-	const current = videos[videoIndex];
+if (videoIndex >= 0 || songPage) {
+	const current = songPage ?? videos[videoIndex];
 	links = [
 		{ href: current.lyrics, label: current.lyricsLabel ?? `"${current.title}" lyrics` },
 		current.album,
@@ -22,6 +23,7 @@ if (videoIndex >= 0) {
 		...videos
 			.filter((v) => v.album.href === current.album.href && ![current, prev, next].includes(v))
 			.map((v) => ({ href: v.path, label: `"${v.title}": meaning, story and video` })),
+		...songPages.filter((s) => s !== current && (songPage || s.album.href === current.album.href)).map((s) => ({ href: s.path, label: `"${s.title}": meaning and story` })),
 		...links,
 		allVideos,
 	];

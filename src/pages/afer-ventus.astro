@@ -1,0 +1,99 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Afer Ventus\" by Enya: meaning and translation | Enya One";
+const description = "\"Afer Ventus\" is Latin for \"African wind\". What the song is about, the winds and moons it names, and the translation of its main lines.";
+const videoTitle = "Afer Ventus by Enya (official audio)";
+const canonical = "https://www.enyaone.com/afer-ventus/";
+const ogImage = videoThumbnail("/afer-ventus/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/afer-ventus/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Afer Ventus: meaning and story <small>Enya, 1991</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="BNTdxTV9cOY" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Afer Ventus" mean?</h2>
+
+<p>It is Latin for <strong>"African wind"</strong>. The song is about the rare moments when everything in life suddenly makes sense.</p>
+
+<p><a href="/roma-ryan-nicky/">Roma Ryan</a>, who wrote the words, compares them in the <a href="/shepherd-moons/#linernotes">album notes</a> with the "epiphanies" of James Joyce. They can seem trivial and they pass as fast as they come, but they show us something crucial.</p>
+
+<h2>Why a wind?</h2>
+
+<p>The title came from the music. When Roma listened to it, the melody lines kept "sweeping in between each other", and that sounded to her like the wind.</p>
+
+<h2 id="names">The winds, moons and stars in the lyrics</h2>
+
+<p>Much of the song is a list of names. These are the winds:</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Winds named in Afer Ventus">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Wind</th><th scope="col">Where it blows from</th></tr></thead>
+<tbody>
+<tr><td>Zephyrus</td><td>The west: the gentle one</td></tr>
+<tr><td>Eurus</td><td>The east or south-east</td></tr>
+<tr><td>Boreas</td><td>The north</td></tr>
+<tr><td>Africus</td><td>The south-west. The Romans named it after Africa</td></tr>
+<tr><td>Volturnus</td><td>Another Roman name for a south-easterly wind</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Then the song looks up:</p>
+
+<ul>
+	<li><strong>Mare Nubium, Mare Imbrium and Mare Undarum</strong> are "seas" on our Moon: of clouds, of showers and of waves.</li>
+	<li><strong>Umbriel and Ariel</strong> are moons of Uranus, and <strong>Io</strong> is a moon of Jupiter.</li>
+	<li><strong>Vela</strong>, "the sails", is a constellation.</li>
+</ul>
+
+<p>They fit an album called <em>Shepherd Moons</em>, after the small moons that keep the rings of Saturn in place.</p>
+
+<h2 id="translation">Some of the lines, translated</h2>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Latin lines in Afer Ventus">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Latin</th><th scope="col">In English</th></tr></thead>
+<tbody>
+<tr><td lang="la">Et itur ad astra</td><td>And so, one goes to the stars</td></tr>
+<tr><td lang="la">Mirabile dictu</td><td>Wonderful to speak of</td></tr>
+<tr><td lang="la">Mirabile visu</td><td>Wonderful to see</td></tr>
+<tr><td lang="la">Suum cuique</td><td>To each his own</td></tr>
+<tr><td lang="la">Memento, vita brevis</td><td>Remember, life is short</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>"Et itur ad astra" echoes a line by the Roman poet Virgil, "sic itur ad astra", from the <em>Aeneid</em>. Read the <a href="/shepherd-moons/#Afer_Ventus" data-song-action="lyrics" data-song="Afer Ventus" data-source="song">complete lyrics and translation</a>.</p>
+
+<h2>The link with "Caribbean Blue"</h2>
+
+<p>The same winds blow in <a href="/video-caribbean-blue/">"Caribbean Blue"</a>, the hit from the same album. "Afer Ventus" is one of the names that Enya sings there.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is on <a href="/shepherd-moons/"><em>Shepherd Moons</em></a>, on the <em>Clouds</em> disc of the box set <em>A Box of Dreams</em> (1997) and on the soundtrack album of the Japanese film <a href="/enya-other/"><em>Calmi Cuori Appassionati</em></a> (2001).</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1991-11-04">4 November 1991</time></dd>
+	<dt>Length</dt><dd>4:06</dd>
+	<dt>Language</dt><dd>Latin</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+</Layout>

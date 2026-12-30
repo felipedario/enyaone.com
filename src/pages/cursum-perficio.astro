@@ -1,0 +1,82 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { songSchema, videoThumbnail } from "../lib/schema";
+import SongBox from "../components/SongBox.astro";
+import YouTubeEmbed from "../components/YouTubeEmbed.astro";
+
+const title = "\"Cursum Perficio\" by Enya: meaning and translation | Enya One";
+const description = "\"Cursum Perficio\" means \"My journey ends here\". Enya found the Latin words in a film about Marilyn Monroe. Here are the story and every line explained.";
+const videoTitle = "Cursum Perficio by Enya (official audio)";
+const canonical = "https://www.enyaone.com/cursum-perficio/";
+const ogImage = videoThumbnail("/cursum-perficio/");
+const bodyClass = "";
+
+const schemaJson = songSchema("/cursum-perficio/", title, description, videoTitle);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+<h1>Cursum Perficio: meaning and story <small>Enya, 1988</small></h1>
+
+<div id="video-screen">
+
+<YouTubeEmbed id="Rc78j1yICps" title={videoTitle} />
+
+</div>
+
+<SongBox />
+
+<h2>What does "Cursum Perficio" mean?</h2>
+
+<p>It is Latin for <strong>"My journey ends here"</strong>. That is how Enya's lyricist, <a href="/roma-ryan-nicky/">Roma Ryan</a>, translates it in the album notes. Word for word, it is closer to "I complete my course": <em>cursum</em> is the course or the race, and <em>perficio</em> means "I finish".</p>
+
+<h2>The words at Marilyn Monroe's door</h2>
+
+<p>Enya and the Ryans saw the phrase in a documentary about Marilyn Monroe. It is on the tiles at the entrance of her last house, in Brentwood, Los Angeles. Monroe bought the house in February 1962 and died there six months later.</p>
+
+<p>"Those two words haunted me for weeks, and then I finally used them in a song", Enya said in Belgium in 1988.</p>
+
+<p>Did Monroe choose the motto? It is often said so, but it may have been there before her. A document presented to the city of Los Angeles in 2024 says that the tiles show the coat of arms of a family called Hunter.</p>
+
+<h2 id="translation">What do the other lines mean?</h2>
+
+<p><a href="/roma-ryan-nicky/">Roma Ryan</a> built the rest of the lyrics from short Latin sayings:</p>
+
+<div class="table-wrapper" tabindex="0" role="region" aria-label="Latin lines in Cursum Perficio">
+<table class="wikitable" style="width: 100%;">
+<thead><tr><th scope="col">Latin</th><th scope="col">In English</th></tr></thead>
+<tbody>
+<tr><td lang="la">Cursum perficio</td><td>My journey ends here</td></tr>
+<tr><td lang="la">Verbum sat sapienti</td><td>A word is enough for the wise</td></tr>
+<tr><td lang="la">Quo plus habent, eo plus cupiunt</td><td>The more they have, the more they want</td></tr>
+<tr><td lang="la">Post nubila, Phoebus</td><td>After the clouds, the sun</td></tr>
+<tr><td lang="la">In aeternum</td><td>For ever</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Phoebus is another name for Apollo, here as the god of the sun. So the song goes from wisdom and greed to hope, and ends in eternity. Follow it with the <a href="/watermark/#Cursum_Perficio" data-song-action="lyrics" data-song="Cursum Perficio" data-source="song">complete lyrics</a>.</p>
+
+<h2>Why is it in Latin?</h2>
+
+<p>Because of the sound. Enya wanted the voices "bold and up-front, as in a choral piece", and felt that neither English nor Irish would fit. "We knew it would work well with the Latin", she said in 1989. For her, the choir mattered more than the text.</p>
+
+<p>The song had another title at first, "Quo Plus", from its third saying.</p>
+
+<h2>Where to hear it</h2>
+
+<p>It is the second track of <a href="/watermark/"><em>Watermark</em></a>. It is also on the box set <em>A Box of Dreams</em> (1997) and, remastered, on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a> (2009).</p>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="1988-09-19">19 September 1988</time></dd>
+	<dt>Length</dt><dd>4:09</dd>
+	<dt>Language</dt><dd>Latin</dd>
+	<dt>Written by</dt><dd>Enya (music) and Roma Ryan (lyrics)</dd>
+	<dt>Producer</dt><dd>Nicky Ryan</dd>
+</dl>
+
+<h2>Other songs in Latin</h2>
+
+<p>Enya came back to Latin on her next albums, with <a href="/afer-ventus/">"Afer Ventus"</a> and <a href="/pax-deorum/">"Pax Deorum"</a>. See <a href="/all-enya-songs/">all her songs and their languages</a>.</p>
+
+</Layout>

@@ -2,30 +2,98 @@
 import { Image } from 'astro:assets';
 import lr_book from '../assets/lr-book.jpg';
 import lr_movie from '../assets/lr-movie.jpg';
+import soundtrack from '../assets/lotr-soundtrack.jpg';
 
 import Layout from "../layouts/Layout.astro";
-import { pageSchema } from "../lib/schema";
+import { soundtrackSchema } from "../lib/schema";
 
-const title = "Enya and The Lord of the Rings: \"May It Be\" | Enya One";
-const description = "Enya recorded \"May It Be\" and \"Aníron\" for The Lord of the Rings: The Fellowship of the Ring. How the songs were made, awards and lyrics.";
+const title = "Enya in The Lord of the Rings: songs and lyrics | Enya One";
+const description = "\"May It Be\" and \"Aníron\" by Enya, from The Lord of the Rings: The Fellowship of the Ring. Lyrics with translation, the soundtrack track list and the story.";
 const canonical = "https://www.enyaone.com/the-lord-of-the-rings/";
-const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const ogImage = new URL(soundtrack.src, "https://www.enyaone.com").href;
 const bodyClass = "";
 
-const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
+/** As faixas em que a Enya canta têm o nome da música. */
+const tracks: { name: string; length: string; song?: { title: string; href: string } }[] = [
+	{ name: "The Prophecy", length: "3:55" },
+	{ name: "Concerning Hobbits", length: "2:55" },
+	{ name: "The Shadow of the Past", length: "3:32" },
+	{ name: "The Treason of Isengard", length: "4:00" },
+	{ name: "The Black Rider", length: "2:48" },
+	{ name: "At the Sign of the Prancing Pony", length: "3:14" },
+	{ name: "A Knife in the Dark", length: "3:34" },
+	{ name: "Flight to the Ford", length: "4:14" },
+	{ name: "Many Meetings", length: "3:05" },
+	{ name: "The Council of Elrond", length: "3:49", song: { title: "Aníron", href: "#Aniron" } },
+	{ name: "The Ring Goes South", length: "2:03" },
+	{ name: "A Journey in the Dark", length: "4:20" },
+	{ name: "The Bridge of Khazad-dûm", length: "5:57" },
+	{ name: "Lothlórien", length: "4:33" },
+	{ name: "The Great River", length: "2:42" },
+	{ name: "Amon Hen", length: "5:02" },
+	{ name: "The Breaking of the Fellowship", length: "7:20" },
+	{ name: "May It Be", length: "4:19", song: { title: "May It Be", href: "#May_It_Be" } },
+];
+
+const schemaJson = soundtrackSchema("/the-lord-of-the-rings/", title, description, {
+	title: "The Lord of the Rings: The Fellowship of the Ring (Original Motion Picture Soundtrack)",
+	released: "2001-11-20",
+	image: soundtrack.src,
+	tracks: tracks.map((track) => track.name),
+});
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-<h1>Enya and <em>The Lord of the Rings</em></h1>
+<nav aria-label="Breadcrumb">
+	<ol id="breadcrumb">
+		<li><a href="/">Home</a> &rsaquo;</li>
+		<li><a href="/enya-songs-albums/">Enya Songs &amp; Albums</a> &rsaquo;</li>
+		<li><strong>The Lord of the Rings</strong></li>
+	</ol>
+</nav>
 
-<div class="new-amazon-album-link">
-<Image src={lr_movie} alt="" widths={[380, 763]} sizes="(min-width: 800px) 240px, 100vw" loading="eager" fetchpriority="high" />
-<em>The Lord of the Rings</em> film trilogy on Blu-ray.
-<span data-amazon><a href="https://www.amazon.com/dp/B08KQBYM1Y?tag=enylyrallenys-20" data-song="The Lord of the Rings film trilogy on Blu-ray." target="_blank" rel="nofollow sponsored noopener">See it on Amazon</a> (ad)</span>
+<h1>Enya and <em>The Lord of the Rings</em> (2001)</h1>
+
+<div class="new-amazon-album-link album-top">
+	<Image loading="eager" fetchpriority="high" src={soundtrack} alt="Cover of The Lord of the Rings: The Fellowship of the Ring soundtrack, with Gandalf" width="300" height="303" /></div>
+
+<p>Enya wrote and sang two songs for <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001), the first film of Peter Jackson's trilogy: "May It Be" and "Aníron". Both are on the soundtrack album, by the composer Howard Shore. "May It Be" was nominated for an Oscar, a Golden Globe and a Grammy.</p>
+
+<h2 id="lyrics">Enya's songs and lyrics</h2>
+
+<ul class="song-list">
+	<li><a href="#May_It_Be" data-song-action="lyrics" data-song="May It Be" data-source="album">May It Be</a> <a class="song-video" href="/video-may-it-be/" data-song-action="video" data-song="May It Be" data-source="album" aria-label="Video of May It Be">Video</a></li>
+	<li><a href="#Aniron" data-song-action="lyrics" data-song="Aníron" data-source="album">Aníron</a> <a class="song-video" href="/aniron/" data-song-action="about" data-song="Aníron" data-source="album" aria-label="Meaning of Aníron">Meaning</a></li>
+</ul>
+
+<div class="chips">
+	<a class="album-amazon" href="https://www.amazon.com/dp/B00005QZWI?tag=enylyrallenys-20" data-amazon data-song="The Fellowship of the Ring soundtrack" data-source="album" target="_blank" rel="nofollow sponsored noopener">See the soundtrack CD on Amazon</a>
+	<a href="#tracks">All 18 tracks</a>
 </div>
 
-<p>Enya wrote and sang two songs for <em>The Lord of the Rings: The Fellowship of the Ring</em> (2001), the first film of Peter Jackson's trilogy: <a href="/enya-other/#May_It_Be">"May It Be"</a> and <a href="/enya-other/#Aniron">"Aníron"</a>. "May It Be" was nominated for an Oscar, a Golden Globe and a Grammy.</p>
+<h2 id="about">About the soundtrack</h2>
+
+<dl class="album-facts">
+	<dt>Released</dt><dd><time datetime="2001-11-20">20 November 2001</time></dd>
+	<dt>Type</dt><dd>Film soundtrack, 18 tracks (71:29)</dd>
+	<dt>Label</dt><dd>Reprise Records</dd>
+	<dt>Music</dt><dd>Howard Shore; "May It Be" and "Aníron" by Enya</dd>
+	<dt>Enya's lyrics</dt><dd><a href="/roma-ryan-nicky/">Roma Ryan</a></dd>
+	<dt>Performers</dt><dd>London Philharmonic Orchestra, New Zealand Symphony Orchestra, London Voices, London Oratory School Schola and soloists</dd>
+	<dt>Chart peaks</dt><dd>No. 10 in the UK, No. 29 in the US</dd>
+	<dt>Awards</dt><dd>Oscar for Best Original Score and Grammy for Best Score Soundtrack Album, both to Howard Shore</dd>
+</dl>
+
+<h3 id="tracks">Track list</h3>
+
+<ol class="tracks">
+	{tracks.map(({ name, length, song }) => (
+		<li>{song && song.title === name ? <strong><a href={song.href}>{name}</a></strong> : name} <span>{length}</span>{song && <em class="sung">{song.title === name ? "sung by Enya" : <>with <a href={song.href}>"{song.title}"</a>, sung by Enya</>}</em>}</li>
+	))}
+</ol>
+
+<p>The singer in "Lothlórien" is Elizabeth Fraser, of the Cocteau Twins, not Enya. The album came out with several different covers, and in a limited edition with a red imitation-leather cover and the same tracks.</p>
 
 <p>She already knew the story well. She read J. R. R. Tolkien's novel as a teenager, it is one of her favourite books, and the character she likes best is Frodo.</p>
 
@@ -39,7 +107,7 @@ const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 
 <h2>"May It Be"</h2>
 
-<p>The song is heard in the end credits. It is in English, with two lines in Quenya, one of Tolkien's Elvish languages: <em>Mornië utúlië</em> ("Darkness has come") and <em>Mornië alantië</em> ("Darkness has fallen"). See the <a href="/enya-other/#May_It_Be">complete lyrics</a>.</p>
+<p>The song is heard in the end credits. It is in English, with two lines in Quenya, one of Tolkien's Elvish languages: <em>Mornië utúlië</em> ("Darkness has come") and <em>Mornië alantië</em> ("Darkness has fallen"). See the <a href="#May_It_Be">complete lyrics</a>.</p>
 
 <p>The single came out in Europe on 10 December 2001 and in the UK on 21 January 2002. It went straight to number 1 in Germany, as "Only Time" had done. The <a href="/video-may-it-be/">video</a>, directed by Peter Nydrle, mixes Enya with scenes from the film.</p>
 
@@ -56,7 +124,7 @@ const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 
 <p>"Aníron" is the theme for Aragorn and Arwen, and plays in their scene in Rivendell. The lyrics are entirely in Sindarin, the other great Elvish language of the books, and the title means "I desire".</p>
 
-<p>On the soundtrack it is part of the track "The Council of Elrond", not a track of its own. Enya's longer version waited until 2009, when it came out on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a>. See the <a href="/enya-other/#Aniron">lyrics</a>.</p>
+<p>On the soundtrack it is part of the track "The Council of Elrond", not a track of its own. Enya's longer version waited until 2009, when it came out on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a>. See the <a href="#Aniron">lyrics</a> and <a href="/aniron/">who Undómiel and Edhelharn are</a>.</p>
 
 <h2>Is Enya in the other films?</h2>
 
@@ -72,7 +140,80 @@ const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 
 <p>Roma Ryan had to study Quenya and Sindarin to write the two songs. The experience led her to create a language of her own, <a href="/roma-ryan-nicky/#Loxian">Loxian</a>, for Enya's next album, <a href="/enya-amarantine/"><em>Amarantine</em></a> (2005). It returned on <a href="/enya-dark-sky-island/"><em>Dark Sky Island</em></a> (2015).</p>
 
-<h2>About the book</h2>
+<h2 id="complyrics">Lyrics</h2>
+
+<h3 id="May_It_Be">May It Be lyrics</h3>
+
+<em>Roma Ryan</em><br />
+<br />
+May it be an evening star<br />
+Shines down upon you<br />
+May it be when darkness falls<br />
+Your heart will be true<br />
+You walk a lonely road<br />
+Oh! How far you are from home<br />
+<br />
+Morni&euml; utúli&euml; <em>(Darkness has
+come)</em><br />
+Believe and you will find your way<br />
+Morni&euml; alanti&euml; <em>(Darkness has fallen)</em><br />
+A promise lives within you now<br />
+<br />
+May it be the shadow's call<br />
+Will fly away<br />
+May it be your journey on<br />
+To light the day<br />
+When the night is overcome<br />
+You may rise to find the sun<br />
+<br />
+Morni&euml; utúli&euml; <em>(Darkness has
+come)</em><br />
+Believe and you will find your way<br />
+<br />
+Morni&euml; alanti&euml; <em>(Darkness has fallen)</em><br />
+A promise lives within you now<br />
+<br />
+A promise lives within you now<br />
+<br />
+
+<div class="btt"><a href="#">Back to top</a> | <a href="#lyrics">Song list</a></div>
+
+<h3 id="Aniron">Aníron lyrics</h3>
+
+<p>The verses in italics are not in the version on the soundtrack.</p>
+
+<em>
+Roma Ryan</em><br />
+<br />
+E mor henion i dhu:<br />
+Ely siriar, el sila.<br />
+Ai! Aniron Undomiel.<br /><br />
+<em>Tiriel arad 'ala mor<br />
+Minnon i dhu- sad oltha.<br />
+Ai! Aniron Edhelharn.<br /><br /></em>
+Alae! Ir el od elin!<br />
+I 'lir uin el luitha guren.<br />
+Ai! Aniron Undomiel.<br /><br />
+<em>I lacha en naur e-chun<br />
+Sila, eria, bronia.<br />
+Ai! Aniron Edhelharn<br /><br /></em>
+<em><strong>Translation</strong></em><br />
+Out of darkness I understand the night:<br />
+Dreams flow, a star shines.<br />
+Ah! I desire Evenstar.<br /><br />
+<em>Having watched the day grow dark<br />
+I go into night - a place to dream.<br />
+Ah! I desire Elfstone.<br /><br /></em>
+Behold! The star of stars!<br />
+The song of the star enchants my heart.<br />
+Ah! I desire Evenstar.<br /><br />
+<em>The flame of the fire of the heart<br />
+Shines, rises, endures.<br />
+Ah! I desire Elfstone.<br /></em>
+
+<div class="btt"><a href="#">Back to top</a> | <a href="#lyrics">Song list</a></div>
+
+<h2>The book and the films</h2>
 
 <div class="new-amazon-album-link">
 <Image src={lr_book} alt="" widths={[318, 636]} sizes="(min-width: 800px) 240px, 100vw" />
@@ -84,4 +225,27 @@ const schemaJson = pageSchema("/the-lord-of-the-rings/", title, description);
 
 <p>The story follows Frodo Baggins, a hobbit from the Shire who inherits the One Ring, made by the Dark Lord Sauron to rule all the others. To destroy it, he must take it to the place where it was forged. Tolkien, a professor of language, invented the Elvish tongues first, and the stories grew around them.</p>
 
+<div class="new-amazon-album-link">
+<Image src={lr_movie} alt="" widths={[380, 763]} sizes="(min-width: 800px) 240px, 100vw" />
+<em>The Lord of the Rings</em> film trilogy on Blu-ray.
+<span data-amazon><a href="https://www.amazon.com/dp/B08KQBYM1Y?tag=enylyrallenys-20" data-song="The Lord of the Rings film trilogy on Blu-ray." target="_blank" rel="nofollow sponsored noopener">See it on Amazon</a> (ad)</span>
+</div>
+
+<p>Peter Jackson filmed the three volumes as three films: <em>The Fellowship of the Ring</em> (2001), <em>The Two Towers</em> (2002) and <em>The Return of the King</em> (2003). Enya's songs are only in the first.</p>
+
 </Layout>
+
+<style>
+	#content .tracks li {
+		margin: 0;
+		padding: 0.3rem 0;
+	}
+
+	.tracks span {
+		color: var(--text-muted);
+	}
+
+	.tracks .sung {
+		display: block;
+	}
+</style>

@@ -1,6 +1,6 @@
 ---
 // Menu principal. Os álbuns e os vídeos vêm de data/navigation.ts: ao incluir um lá, ele aparece aqui.
-import { albums, videos } from '../data/navigation';
+import { albums, songPages, videos } from '../data/navigation';
 
 interface Link {
 	href: string;
@@ -32,7 +32,7 @@ const groups: Group[] = [
 		id: 'songs',
 		label: 'Songs',
 		href: '/all-enya-songs/',
-		items: [
+		main: [
 			{ href: '/all-enya-songs/', label: 'All songs and lyrics, A to Z' },
 			{ href: '/enya-other/', label: 'Other songs and rarities' },
 			{ href: '/enya-other/#b_sides', label: 'B-sides' },
@@ -41,6 +41,7 @@ const groups: Group[] = [
 			{ href: '/the-lord-of-the-rings/', label: 'Songs for <em>The Lord of the Rings</em>' },
 			{ href: '/enya-other/#wrong', label: 'Songs that are not by Enya' },
 		],
+		items: songPages.map((s) => ({ href: s.path, label: `"${s.title}": meaning` })),
 	},
 	{
 		id: 'videos',

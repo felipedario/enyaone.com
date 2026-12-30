@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import enya2023Adwr from '../assets/enya-2023-adwr.jpg';
 import enya2023Tmot from '../assets/enya-2023-tmot.jpg';
 import albumsData from '../data/albums.json';
-import { albums, videos, type Album } from '../data/navigation';
+import { albums, songPages, videos, type Album } from '../data/navigation';
 import type { TocItem } from '../lib/toc';
 
 interface Props {
@@ -21,7 +21,7 @@ const cover = (album: Album) => {
 };
 
 const index = albums.findIndex((a) => a.path === path);
-const video = videos.find((v) => v.path === path);
+const video = [...videos, ...songPages].find((v) => v.path === path);
 const find = (p: string) => albums.find((a) => a.path === p)!;
 const featured = [find('/a-day-without-rain/'), find('/the-memory-of-trees/')];
 

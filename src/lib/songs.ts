@@ -1,10 +1,12 @@
 // Dados das páginas de singles e vídeos: situação do lançamento e link da Amazon.
+import albumsData from '../data/albums.json';
 import allSongs from '../data/all-songs.json';
-import type { Video } from '../data/navigation';
+import { songPages, type Video } from '../data/navigation';
 
-/** O link da Amazon é o mesmo da lista de músicas (data/all-songs.json). */
+/** O link da Amazon é o mesmo da lista de músicas (data/all-songs.json). As músicas sem clipe usam o do álbum. */
 export const amazonLink = (path: string): string | undefined =>
-	(allSongs as { videoLink?: string; streamLink?: string }[]).find((s) => s.videoLink === path && s.streamLink)?.streamLink;
+	(allSongs as { videoLink?: string; streamLink?: string }[]).find((s) => s.videoLink === path && s.streamLink)?.streamLink
+	?? albumsData.find((a) => a.link === songPages.find((s) => s.path === path)?.album.href)?.buyLink;
 
 /** Ex.: "Single, 1988" ou "Album track, 1987". */
 export const releaseLabel = ({ single, release }: Video): string => (single ? `Single, ${single.year}` : release!);

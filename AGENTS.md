@@ -27,6 +27,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 - Só fatos com fonte. As fontes e a data de cada página ficam em `src/data/pages.ts`: mude a data quando mudar o conteúdo.
 - Nada de citações, usuários, votos ou avaliações inventados.
 - Títulos com até 70 caracteres; descrições, de 50 a 165.
+- Página nova de música sem clipe: entra em `songPages` (`src/data/navigation.ts`) e o áudio oficial, em `video-meta.json`. Edições em CD e vinil: `src/data/editions.ts`, com o formato de cada código da Amazon conferido.
 - Mudou o endereço de uma página? Crie o redirecionamento em `public/_redirects`. Nunca apague uma página sem isso.
 
 ## Links da Amazon e anúncios

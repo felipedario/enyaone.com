@@ -3,6 +3,7 @@ import wm from '../assets/wm.jpg';
 
 import Layout from "../layouts/Layout.astro";
 import { albumSchema, albumCover } from "../lib/schema";
+import AlbumEditions from "../components/AlbumEditions.astro";
 import AlbumFacts from "../components/AlbumFacts.astro";
 import { Image } from 'astro:assets';
 
@@ -45,7 +46,7 @@ const schemaJson = albumSchema("/watermark/", title, description);
 
 <ol class="song-list">
     <li id="Watermark">Watermark <em>(Instrumental)</em></li>
-    <li><a href="#Cursum_Perficio" data-song-action="lyrics" data-song="Cursum Perficio" data-source="album">Cursum Perficio</a></li>
+    <li><a href="#Cursum_Perficio" data-song-action="lyrics" data-song="Cursum Perficio" data-source="album">Cursum Perficio</a> <a class="song-video" href="/cursum-perficio/" data-song-action="about" data-song="Cursum Perficio" data-source="album" aria-label="Meaning of Cursum Perficio">Meaning</a></li>
     <li><a href="#On_Your_Shore" data-song-action="lyrics" data-song="On Your Shore" data-source="album">On Your Shore</a> <a class="song-video" href="/video-on-your-shore/" data-song-action="video" data-song="On Your Shore" data-source="album" aria-label="Video of On Your Shore">Video</a></li>
     <li><a href="#Storms_In_Africa" data-song-action="lyrics" data-song="Storms In Africa" data-source="album">Storms In Africa</a> <a class="song-video" href="/video-storms-in-africa-irish/" data-song-action="video" data-song="Storms In Africa" data-source="album" aria-label="Video of Storms In Africa">Video</a></li>
     <li><a href="#Exile" data-song-action="lyrics" data-song="Exile" data-source="album">Exile</a> <a class="song-video" href="/video-exile/" data-song-action="video" data-song="Exile" data-source="album" aria-label="Video of Exile">Video</a></li>
@@ -60,6 +61,7 @@ const schemaJson = albumSchema("/watermark/", title, description);
 <div class="chips" id="videos">
     <a class="album-amazon" href="https://www.amazon.com/dp/B000002LRR?tag=enylyrallenys-20" data-amazon data-song="Watermark" data-source="album" target="_blank" rel="nofollow sponsored noopener">See this album on Amazon</a>
     <a href="/video-storms-in-africa-english/">Video of "Storms in Africa II"</a>
+    <a href="#editions">CD and vinyl editions</a>
     <a href="/enya-video/">All Enya singles and videos</a>
 </div>
 
@@ -90,16 +92,13 @@ const schemaJson = albumSchema("/watermark/", title, description);
     <em>Enya</em>
 </blockquote>
 
-<h2>Album Editions and Special Tracks</h2>
+<AlbumEditions />
 
-<p>The original European release from WEA Records is eleven tracks long with a total running time of 40:05. Geffen Records released the album in the United States in January 1989. The 1989 and 1991 reissues add a twelfth track, <a href="/enya-other/#Storms_In_Africa_Part_II">"Storms in Africa (Part II)"</a>.</p>
-
-<h3>Track Version Highlights</h3>
+<h3>Two versions, and a last-minute song</h3>
 
 <ul>
     <li><strong>"Storms in Africa II"</strong>: A faster-tempo remix of <a href="#Storms_In_Africa">"Storms in Africa"</a> featuring English lyrics replacing the original Irish Gaelic.</li>
     <li><strong>"Orinoco Flow"</strong>: The final song composed for the album, built around customised pizzicato chords generated on a Roland D-50 synthesizer.</li>
-    <li><strong>2009 Japanese Reissue</strong>: Expanded the album to thirteen tracks by adding the bonus track "Morning Glory".</li>
 </ul>
 
 <h2>Singles and Film Soundtracks</h2>
@@ -121,7 +120,7 @@ const schemaJson = albumSchema("/watermark/", title, description);
 
 <ul>
     <li><strong>"Watermark"</strong>: the title comes from a poem by Roma Ryan. The poem was not used, and the piece stayed instrumental. Princess Diana told Enya that it was a favourite of hers.</li>
-    <li><strong><a href="#Cursum_Perficio">"Cursum Perficio"</a></strong>: a documentary about Marilyn Monroe showed this Latin phrase, "My journey ends here", on the tiles at her front door.</li>
+    <li><strong><a href="#Cursum_Perficio">"Cursum Perficio"</a></strong>: a documentary about Marilyn Monroe showed this Latin phrase, "My journey ends here", on the tiles at her front door. See <a href="/cursum-perficio/">what every line means</a>.</li>
     <li><strong><a href="#On_Your_Shore">"On Your Shore"</a></strong>: about Magheragallon Beach in Gweedore, where Enya's grandparents are buried. The clarinet solo was sung on the demo.</li>
     <li><strong><a href="#Storms_In_Africa">"Storms in Africa"</a></strong>: Nicky Ryan left Enya with a pulsing sound on the Juno-60. When he came back hours later, she had the chords of the song.</li>
     <li><strong><a href="#Exile">"Exile"</a></strong>: first recorded without words. Roma wrote the lyrics in a style inspired by the war poet Wilfred Owen. The earlier version came out as "As Baile", a B-side of "Book of Days".</li>

@@ -2,19 +2,19 @@
 // Caixa abaixo do vídeo: álbum, situação do single e botões da Amazon e da letra.
 import { Image } from 'astro:assets';
 import albumsData from '../data/albums.json';
-import { videos } from '../data/navigation';
+import { songPages, videos } from '../data/navigation';
 import { amazonLink, peaksLabel, releaseLabel } from '../lib/songs';
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
-const song = videos.find((v) => v.path === path)!;
+const song = [...videos, ...songPages].find((v) => v.path === path)!;
 const amazon = amazonLink(path);
 const peaks = peaksLabel(song);
 const hasLyrics = !song.lyricsLabel;
 
 // Duas músicas não são de um álbum de Enya.
 const other: Record<string, { intro: string; title: string; year: number; href: string; cover: string }> = {
-	'/video-may-it-be/': { intro: 'From the soundtrack of', title: 'The Fellowship of the Ring', year: 2001, href: '/the-lord-of-the-rings/', cover: '05_A05a.jpg' },
-	'/video-oiche-chiuin/': { intro: 'Also on the digital album', title: 'Christmas Secrets', year: 2019, href: '/enya-other/#Christmas_Secrets', cover: 'ecs.jpg' },
+	'/video-may-it-be/': { intro: 'From the soundtrack of', title: 'The Fellowship of the Ring', year: 2001, href: '/the-lord-of-the-rings/', cover: 'lotr-soundtrack.jpg' },
+	'/video-oiche-chiuin/': { intro: 'Also on the digital album', title: 'Christmas Secrets', year: 2019, href: '/christmas-secrets/', cover: 'ecs.jpg' },
 };
 const fromAlbum = () => {
 	const data = albumsData.find((a) => a.link === song.album.href)!;

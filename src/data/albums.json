@@ -4,8 +4,8 @@
     "year": "2019",
     "type": "compilation",
     "cover": "/ecs.jpg",
-    "link": "/enya-other/#Holiday_Releases",
-    "description": "Christmas and winter songs, for streaming only.",
+    "link": "/christmas-secrets/",
+    "description": "Christmas and winter songs from 1988 to 2008. Digital only.",
     "buyLink": "https://www.amazon.com/dp/B081VPSK29?tag=enylyrallenys-20"
   },
   {
@@ -221,7 +221,7 @@
       },
       {
         "title": "May It Be",
-        "link": "/enya-other/#May_It_Be"
+        "link": "/the-lord-of-the-rings/#May_It_Be"
       }
     ]
   },
@@ -278,9 +278,9 @@
     "title": "The Lord of the Rings: The Fellowship of the Ring",
     "year": "2001",
     "type": "soundtrack",
-    "cover": "/05_A05a.jpg",
+    "cover": "/lotr-soundtrack.jpg",
     "link": "/the-lord-of-the-rings/",
-    "description": "Includes \"May It Be\" (English/Quenya) and \"Aníron\" (Sindarin).",
+    "description": "Includes \"May It Be\" (English and Quenya) and \"Aníron\" (Sindarin). Track list, lyrics and story.",
     "buyLink": "https://www.amazon.com/Lord-Rings-Fellowship-Ring/dp/B00005QZWI?tag=enylyrallenys-20"
   }
 ]
