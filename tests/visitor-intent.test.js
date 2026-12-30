@@ -26,6 +26,8 @@ const CASES = [
 	// Álbum, vindo de outra página do site: parece querer comprar
 	['/watermark/', 'America/New_York', INSIDE, 'buy'], ['/watermark/', 'Europe/London', INSIDE, 'buy'],
 	['/watermark/', 'Australia/Sydney', INSIDE, 'buy'], ['/watermark/', 'America/Toronto', INSIDE, 'buy'],
+	...['Europe/Paris', 'Europe/Berlin', 'Europe/Rome', 'Europe/Amsterdam', 'Europe/Warsaw', 'Europe/Madrid', 'Atlantic/Canary', 'Europe/Stockholm', 'Europe/Lisbon', 'Atlantic/Madeira', 'Atlantic/Azores']
+		.map((zone) => ['/watermark/', zone, INSIDE, 'buy']),
 	// Álbum ou música, vindo de fora: ainda explora
 	['/watermark/', 'America/New_York', GOOGLE, 'browse'], ['/watermark/', 'America/New_York', '', 'browse'],
 	['/all-enya-songs/', 'America/Chicago', GOOGLE, 'browse'], ['/video-only-time/', 'Europe/Dublin', INSIDE, 'browse'],
@@ -34,7 +36,7 @@ const CASES = [
 	['/enya-biography/', 'America/New_York', GOOGLE, 'read'], ['/', 'Europe/London', '', 'read'],
 	// Fora dos países da lista
 	['/watermark/', 'Africa/Lagos', INSIDE, 'read'], ['/watermark/', 'Asia/Singapore', INSIDE, 'read'],
-	['/all-enya-songs/', 'America/Sao_Paulo', INSIDE, 'read'], ['/watermark/', '', INSIDE, 'read'],
+	['/watermark/', 'Europe/Vienna', INSIDE, 'read'], ['/all-enya-songs/', 'America/Sao_Paulo', INSIDE, 'read'], ['/watermark/', '', INSIDE, 'read'],
 	// Endereço parecido com o do site
 	['/watermark/', 'America/New_York', `${SITE}.example.org/`, 'browse'],
 ];

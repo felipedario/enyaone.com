@@ -389,7 +389,7 @@ const seasons: Record<string, Season> = {
       : zone === 'Europe/Dublin' ? 'ie'
       : /^(Canada\/|America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson))/.test(zone) ? 'ca'
       : /^(US\/|Pacific\/Honolulu|America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne))/.test(zone) ? 'us'
-      : '';
+      : { 'Europe/Paris': 'fr', 'Europe/Warsaw': 'pl', 'Europe/Stockholm': 'se', 'Europe/Madrid': 'es', 'Atlantic/Canary': 'es', 'Africa/Ceuta': 'es', 'Europe/Lisbon': 'pt', 'Atlantic/Madeira': 'pt', 'Atlantic/Azores': 'pt' }[zone] ?? '';
 
     /** Enésimo dia da semana do mês; month começa em 0, weekday 0 é domingo. */
     const nth = (n, weekday, month) =>
@@ -412,18 +412,29 @@ const seasons: Record<string, Season> = {
     const between = (start, end) => at >= start && at <= end;
     const thanksgiving = nth(4, 4, 10);
     const cyberMonday = new Date(year, 10, thanksgiving.getDate() + 4);
+    const lastSundayOfMay = new Date(year, 4, 31 - new Date(year, 4, 31).getDay());
+    const mothersDay = {
+      uk: easter(-21),
+      ie: easter(-21),
+      es: nth(1, 0, 4),
+      pt: nth(1, 0, 4),
+      pl: new Date(year, 4, 26),
+      se: lastSundayOfMay,
+      // Na França, passa para junho quando cai em Pentecostes
+      fr: +lastSundayOfMay === +easter(49) ? nth(1, 0, 5) : lastSundayOfMay,
+    }[country] ?? nth(2, 0, 4);
 
     // Vale a primeira que servir: datas comerciais antes das estações.
     let name =
       between(201, 214) ? 'valentine'
       // Na Irlanda, vem antes do Dia das Mães; no Reino Unido, depois.
       : country === 'ie' && between(308, 317) ? 'stpatrick'
-      // Reino Unido e Irlanda: três semanas antes da Páscoa; demais países: segundo domingo de maio
-      : before(country === 'uk' || country === 'ie' ? easter(-21) : nth(2, 0, 4)) ? 'mothersday'
-      : between(308, 317) ? 'stpatrick'
+      // Antes do Dia das Mães, que na França, na Polônia e na Suécia é no fim de maio
       : between(515, 521) ? 'birthday'
+      : before(mothersDay) ? 'mothersday'
+      : between(308, 317) ? 'stpatrick'
       // Terceiro domingo de junho; em outros países, como o Brasil, a data é outra.
-      : country && before(nth(3, 0, 5), 14) ? 'fathersday'
+      : ['us', 'ca', 'uk', 'ie', 'fr'].includes(country) && before(nth(3, 0, 5), 14) ? 'fathersday'
       // Canadá: segunda segunda-feira de outubro; EUA: de 1º de novembro à quarta quinta-feira do mês
       : country === 'ca' && before(nth(2, 1, 9)) ? 'thanksgiving'
       : between(1020, 1031) ? 'halloween'

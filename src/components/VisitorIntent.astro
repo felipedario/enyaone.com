@@ -19,11 +19,15 @@ const page = ALBUMS.includes(path) ? 'album' : MUSIC.includes(path) ? 'music' : 
 
 <script is:inline define:vars={{ page }}>
 	const zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-	// Países de língua inglesa em que comprar na Amazon é comum: EUA, Canadá, Reino Unido, Irlanda, Austrália e Nova Zelândia.
+	// EUA e os países do OneLink, que leva cada pessoa à Amazon do país dela: Canadá, Reino Unido, França, Alemanha, Itália,
+	// Países Baixos, Polônia, Espanha e Suécia. Irlanda, Portugal, Austrália e Nova Zelândia estão fora do OneLink do site.
 	const shopper = [
 		/^(US|Canada|Australia)\//,
 		/^Pacific\/(Honolulu|Auckland)$/,
 		/^Europe\/(London|Belfast|Jersey|Guernsey|Isle_of_Man|Dublin)$/,
+		/^Europe\/(Paris|Berlin|Busingen|Rome|Amsterdam|Warsaw|Madrid|Stockholm)$/,
+		/^(Atlantic\/Canary|Africa\/Ceuta)$/, // Espanha
+		/^(Europe\/Lisbon|Atlantic\/(Madeira|Azores))$/, // Portugal
 		/^America\/(New_York|Detroit|Chicago|Denver|Phoenix|Los_Angeles|Boise|Anchorage|Juneau|Sitka|Nome|Adak|Menominee|Metlakatla|Yakutat|Indiana|Kentucky|North_Dakota|Louisville|Fort_Wayne)/,
 		/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|St_Johns|Regina|Moncton|Glace_Bay|Goose_Bay|Whitehorse|Yellowknife|Iqaluit|Thunder_Bay|Swift_Current|Dawson)/,
 	].some((zones) => zones.test(zone));
