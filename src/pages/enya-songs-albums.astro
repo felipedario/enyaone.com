@@ -67,7 +67,7 @@ const schemaJson = discographySchema("/enya-songs-albums/", title, description);
     {start.map((album) => (
       <li>
         <a href={album.link}>
-          <Image src={covers[`../assets/${album.cover.replace(/^\//, "")}`].default} alt="" width="300" loading="eager" />
+          <Image src={covers[`../assets/${album.cover.replace(/^\//, "")}`].default} alt="" width="300" widths={[210, 300]} sizes="(min-width: 700px) 180px, 31vw" loading="eager" />
           <strong>{album.reason}</strong>
           <span><em>{album.title}</em>, {album.year}</span>
         </a>

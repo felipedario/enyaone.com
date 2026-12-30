@@ -68,6 +68,32 @@ test('a busca encontra músicas pelo título e por palavras da letra', async () 
 	}
 });
 
+test('na lista de músicas, os anúncios têm espaço reservado e não atrapalham a busca', async () => {
+	const tab = await browser.newTab();
+	const order = "[...document.querySelector('#song-list').children].map((el) => el.dataset.letter ?? 'anúncio').join(' ')";
+	const type = (text) => `(() => {
+		const input = document.querySelector('#song-search');
+		input.value = ${JSON.stringify(text)};
+		input.dispatchEvent(new Event('input', { bubbles: true }));
+	})()`;
+	for (const [width, height] of [[320, 250], [390, 280], [1280, 280]]) {
+		await tab.resize(width);
+		await tab.open(`${server.url}/all-enya-songs/`);
+		assert.deepEqual(await tab.run("[...document.querySelectorAll('.ad-slot ins')].map((ad) => ad.offsetHeight)"), [height, height], `em ${width} px`);
+		const small = await tab.run("[...document.querySelectorAll('.song-title, .song-album a')].filter((a) => a.offsetHeight < 24).map((a) => a.textContent)");
+		assert.deepEqual(small, [], `links baixos demais em ${width} px`);
+	}
+	const initial = await tab.run(order);
+	assert.match(initial, /D anúncio E/);
+	await tab.run("window.ad = document.querySelector('#song-list .ad-slot'); window.moved = 0; new MutationObserver((all) => all.forEach((m) => { if ([...m.removedNodes].includes(window.ad)) window.moved++; })).observe(document.querySelector('#song-list'), { childList: true })");
+	await tab.run(type('watermark'));
+	assert.equal(await tab.run('window.ad.offsetHeight'), 0, 'o anúncio continuou no meio dos resultados');
+	await tab.run(type(''));
+	assert.equal(await tab.run(order), initial, 'a ordem mudou depois da busca');
+	assert.ok(await tab.run('window.ad.offsetHeight > 0'), 'o anúncio não voltou');
+	assert.equal(await tab.run('window.moved'), 0, 'o anúncio saiu do lugar e recarregaria');
+});
+
 test('a busca avisa a estatística uma vez por pesquisa, e só com o aceite', async () => {
 	const type = (text) => `(() => {
 		const input = document.querySelector('#search-input');
