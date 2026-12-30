@@ -20,7 +20,9 @@ const facts = [info?.peaks, info?.grammy && `Grammy ${info.grammy}`].filter(Bool
 ---
 
 <li id={id}>
-	<Image src={image} alt="" width={Math.min(240, image.width)} />
+	{link
+		? <a href={link} tabindex="-1" aria-hidden="true"><Image src={image} alt="" width={Math.min(240, image.width)} /></a>
+		: <Image src={image} alt="" width={Math.min(240, image.width)} />}
 	<div>
 		<h3>{link ? <a href={link}>{title}</a> : title}{year && `, ${year}`}</h3>
 		{facts && <p class="facts">{facts}</p>}

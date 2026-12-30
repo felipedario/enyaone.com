@@ -222,6 +222,17 @@ test('a capa de cada álbum leva à Amazon, ao mesmo produto do botão da págin
 	}));
 });
 
+test('na lista de álbuns, a capa leva à mesma página que o título', () => {
+	const rows = pages.get('/enya-songs-albums/').html.match(/<li(?:\s[^>]*)?>\s*(?:<a\s[^>]*>\s*)?<img(?:(?!<\/li>)[\s\S])*?<\/h3>/g) ?? [];
+	assert.ok(rows.length > 15, `só ${rows.length} discos na lista`);
+	none(rows.flatMap((row) => {
+		const cover = row.match(/(<a\s[^>]*>)\s*<img/);
+		const title = row.match(/<h3[^>]*>\s*(<a\s[^>]*>)/);
+		const [from, to] = [cover, title].map((link) => link && attr(link[1], 'href'));
+		return from === to ? [] : [`a capa leva a ${from}, o título a ${to}`];
+	}));
+});
+
 test('as edições em CD e vinil têm link para a edição certa na Amazon', () => {
 	const albums = ['/watermark/', '/shepherd-moons/', '/the-memory-of-trees/', '/and-winter-came/', '/enya-dark-sky-island/'];
 	none(albums.flatMap((path) => {
