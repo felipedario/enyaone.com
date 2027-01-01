@@ -7,7 +7,7 @@ const items = crumbs(Astro.url.pathname.replace(/\/?$/, '/'));
 
 {items.length > 0 && (
 	<nav aria-label="Breadcrumb">
-		<ol id="breadcrumb">
+		<ol class="breadcrumb">
 			{items.map(({ name, path }, i) => (
 				<li>{i < items.length - 1 ? <a href={path}>{name}</a> : <strong aria-current="page">{name}</strong>}</li>
 			))}

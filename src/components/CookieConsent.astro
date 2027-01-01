@@ -96,7 +96,7 @@
 		saveChoice({ granted, ads, recordings: true });
 		banner.hidden = true;
 		// Pelo teclado (detail 0), o foco volta para onde estava, em vez de se perder
-		if (event.detail === 0) (previous ?? document.querySelector<HTMLElement>('#logo a'))?.focus();
+		if (event.detail === 0) (previous ?? document.querySelector<HTMLElement>('.logo'))?.focus();
 		if (granted) {
 			loadAnalytics();
 			loadClarity();

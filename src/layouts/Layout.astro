@@ -105,7 +105,6 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 <link rel="preload" href={lato400} as="font" type="font/woff2" crossorigin />
 <link rel="preload" href={lato700} as="font" type="font/woff2" crossorigin />
 
-	<meta http-equiv="x-ua-compatible" content="ie=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 
 	<title>{title}</title>
@@ -117,9 +116,6 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-	<meta itemprop="name" content={title}>
-	<meta itemprop="description" content={description}>
-	<meta itemprop="image" content={ogImage}>
 
 	{ogImageWidth && <meta property="og:image:width" content={String(ogImageWidth)}>}
 	{ogImageHeight && <meta property="og:image:height" content={String(ogImageHeight)}>}
@@ -147,9 +143,9 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	{/* No começo, para quem usa o teclado chegar logo a ele. Na tela, fica embaixo. */}
 	<CookieConsent />
 
-	<div id="wrap">
+	<div class="wrap">
 		<header>
-			<a id="logo" href="/"><img src="/logo.png" alt="Enya One, home" width="500" height="184"></a>
+			<a class="logo" href="/"><img src="/logo.png" alt="Enya One, home" width="500" height="184"></a>
 
 			<ThemeToggle />
 
@@ -159,7 +155,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		<SeasonalAd />
 
-		<section id="content">
+		<div class="content">
 
 		<main id="main">
 
@@ -186,7 +182,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		<Sidebar toc={toc} short={short} />
 
-			</section>
+		</div>
 
 		<footer>
 			<SiteNav />

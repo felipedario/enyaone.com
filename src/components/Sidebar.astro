@@ -44,7 +44,7 @@ if (index >= 0) {
 const large = list === featured && short;
 ---
 
-<aside id="sidebar" aria-label="Albums">
+<aside class="sidebar" aria-label="Albums">
 	{toc.length > 0 && (
 		<nav class:list={['toc', short && 'toc-short']} aria-labelledby="toc-title">
 			<h2 id="toc-title">On this page</h2>
@@ -88,7 +88,7 @@ const large = list === featured && short;
 	<script is:inline>
 		(function () {
 			// O HTML muda junto com a tela, para o teclado e o leitor de tela seguirem a mesma ordem
-			const sidebar = document.getElementById('sidebar');
+			const sidebar = document.querySelector('.sidebar');
 			const toc = sidebar.querySelector('.toc');
 			const wide = matchMedia('(min-width: 1400px)');
 			const place = () => (wide.matches ? sidebar.parentNode : sidebar).prepend(toc);

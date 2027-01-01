@@ -258,7 +258,7 @@ test('os cliques em links do site são contados pela parte da página', async ()
 	assert.ok(await tab.until("document.querySelector('script[src*=\"googletagmanager\"]')"));
 	await tab.run(`(() => {
 		addEventListener('click', (e) => e.preventDefault());
-		for (const selector of ['#logo', '#menu .panel a', '#breadcrumb a', '.toc a', '.side-albums a', '.prev-next a', '.page-nav li a', '.site-nav a', '.footer-links a', '#main p a[href^="/"]', '.album-amazon']) document.querySelector(selector).click();
+		for (const selector of ['.logo', '#menu .panel a', '.breadcrumb a', '.toc a', '.side-albums a', '.prev-next a', '.page-nav li a', '.site-nav a', '.footer-links a', '#main p a[href^="/"]', '.album-amazon']) document.querySelector(selector).click();
 	})()`);
 	const sent = await tab.run("dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'nav_click').map(([, , params]) => params.placement)");
 	assert.deepEqual(sent, ['logo', 'menu', 'breadcrumb', 'toc', 'sidebar', 'prev_next', 'see_also', 'browse', 'footer', 'content']);

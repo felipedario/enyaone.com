@@ -59,15 +59,10 @@
 img,
 picture,
 iframe {
-  max-width: 100%;
   display: block;
-  border: none;
-}
-
-img,
-picture,
-iframe {
+  max-width: 100%;
   height: auto;
+  border: none;
 }
 
 /* No modo escuro, sem isto, o navegador pinta de branco os anúncios transparentes. */
@@ -216,12 +211,12 @@ blockquote {
   font-weight: 300;
 }
 
-#content ul {
+:where(.content) ul {
   list-style-position: outside;
   margin: 0 0 1em 1em;
 }
 
-#content li {
+:where(.content) li {
   margin: .2em 0;
 }
 
@@ -255,7 +250,7 @@ abbr[title] {
 /* =========================================
    4. LAYOUT & COMPONENTS (MOBILE FIRST)
    ========================================= */
-#wrap {
+.wrap {
   width: 100%;
   padding: 0;
   margin: 0 auto;
@@ -263,18 +258,14 @@ abbr[title] {
 
 /* No celular, os álbuns da Amazon vêm depois do conteúdo (components/SeasonalAd.astro) */
 @media screen and (max-width: 799px) {
-  #wrap {
+  .wrap {
     display: flex;
     flex-direction: column;
   }
 
-  #wrap > .seasonal-ad,
-  #wrap > footer {
+  .wrap > .seasonal-ad,
+  .wrap > footer {
     order: 1;
-  }
-
-  #wrap > .seasonal-ad {
-    margin-top: 1.5rem;
   }
 }
 
@@ -288,7 +279,7 @@ header {
   padding: 0 15px;
 }
 
-#logo img {
+.logo img {
   width: 160px;
   height: auto;
   /* Contorno do "ONE", que é branco e sumia no bege */
@@ -492,26 +483,26 @@ header {
 }
 
 /* Main Content Area */
-#content {
+.content {
   display: flex;
   flex-direction: column;
   gap: 30px;
 }
 
-#main {
+main {
   background: var(--bg-color-alt);
   border-radius: var(--radius-lg);
   padding: 20px 15px;
 }
 
-#main p a,
-#main dd a,
-#main li a,
-#main td a,
-#main > a,
-#main blockquote a,
-#main .new-amazon-album-link span a,
-#main .video-s a,
+main p a,
+main dd a,
+main li a,
+main td a,
+main > a,
+main blockquote a,
+.new-amazon-album-link span a,
+.video-s a,
 footer p a {
   text-decoration: underline;
 }
@@ -528,44 +519,44 @@ main li a:has(img) {
   padding-block: 0;
 }
 
-#main ol,
-#main ul {
+main ol,
+main ul {
   margin: 0 0 1.5rem 1.25rem;
 }
 
 /* NOVO: Mais respiro entre os tópicos nas listas do conteúdo principal */
-#main ul li, 
-#main ol li {
+main ul li, 
+main ol li {
   margin-bottom: 0.85rem;
   line-height: 1.6;
 }
 
-#sidebar {
+.sidebar {
   width: 100%;
   padding: 1rem
 }
 
-#sidebar div img {
+.sidebar div img {
   border-radius: var(--radius-lg);
   margin-bottom: 10px;
 }
 
 /* Breadcrumbs */
-#main #breadcrumb {
+.breadcrumb {
   margin: 0 0 1.25rem;
 }
 
-#breadcrumb li {
+.breadcrumb li {
   display: inline;
 }
 
-#breadcrumb li + li::before {
+.breadcrumb li + li::before {
   content: "\203A";
   margin: 0 0.4em;
 }
 
 /* Avisa que o link abre outra aba. Para leitores de tela, o aviso está em layouts/Layout.astro. */
-#main a[target="_blank"]:not(.cover-buy)::after,
+main a[target="_blank"]:not(.cover-buy)::after,
 .cover-label::after,
 .ad-label::after {
   content: "";
@@ -587,26 +578,6 @@ main li a:has(img) {
 
 .new-amazon-album-link img {
   border-radius: var(--radius-lg);
-}
-
-.discography td {
-  display: block;
-  text-align: center;
-  padding: 15px 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.discography .desc {
-  margin-bottom: 20px;
-}
-
-.discography img {
-  border-radius: var(--radius-lg);
-  margin: 0 auto 10px;
-}
-
-.desc {
-  font-size: 1.25em;
 }
 
 .rounded {
@@ -698,24 +669,6 @@ footer p {
 }
 
 /* Utilities */
-.mobile {
-  display: block;
-}
-
-.desktop {
-  display: none;
-}
-
-.hid {
-  display: none;
-}
-
-.c {
-  clear: both;
-}
-
-/* Kept for legacy HTML compatibility */
-
 /* Palavras maiores que a tela, como em "Pax Deorum", quebram em vez de alargar a página */
 main {
   overflow-wrap: break-word;
@@ -757,7 +710,6 @@ th {
   background-color: var(--bg-inset);
 }
 
-/* Colunas fixas: a largura não muda quando as fontes carregam. */
 /* =========================================
    SEARCH BAR
    ========================================= */
@@ -825,14 +777,6 @@ th {
    ========================================= */
 @media screen and (min-width: 800px) {
 
-  .mobile {
-    display: none;
-  }
-
-  .desktop {
-    display: block;
-  }
-
   .feature-cards {
     grid-template-columns: 1fr 1fr; /* 2 colunas no desktop */
   }
@@ -851,12 +795,12 @@ th {
   }
 
   /* Linhas de até 80 letras, mesmo em telas largas */
-  #wrap {
+  .wrap {
     max-width: 1160px;
     padding: 20px 40px;
   }
 
-  #main {
+  main {
     border-radius: var(--radius-lg);
     /* Restaura as bordas arredondadas no desktop */
   }
@@ -867,19 +811,19 @@ th {
   }
 
   /* Main Layout */
-  #content {
+  .content {
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
   }
 
-  #main {
+  main {
     width: 65%;
     box-shadow: var(--shadow-main);
     padding: 30px 48px;
   }
 
-  #sidebar { 
+  .sidebar { 
     width: 30%;
     position: sticky;
     top: calc(20px + var(--covered-top, 0px));
@@ -894,11 +838,6 @@ th {
     float: left;
     /* Kept float for inline text wrapping if required by legacy HTML, otherwise use grid */
     margin: 0 30px 10px 0;
-  }
-
-  .right-amazon-album-link {
-    float: right;
-    margin: 0 0 10px 30px;
   }
 
   footer {
@@ -943,7 +882,7 @@ th {
     margin: 0 0 0 0.25rem;
   }
 
-  #logo img {
+  .logo img {
     width: 215px;
   }
 
@@ -1079,51 +1018,6 @@ th {
   }
 }
 
-/* Três colunas: índice, texto e álbuns. O texto fica com a mesma largura, para as linhas não passarem de 80 letras. */
-@media screen and (min-width: 1400px) {
-  #wrap {
-    max-width: 1400px;
-  }
-
-  #content {
-    display: grid;
-    grid-template-columns: 236px 702px minmax(0, 1fr);
-    gap: 42px;
-  }
-
-  /* Sem índice (busca e página de erro) */
-  #content:not(:has(.toc)) {
-    grid-template-columns: 702px 324px;
-    justify-content: center;
-  }
-
-  #content .toc {
-    display: block;
-  }
-
-  #content > .toc {
-    position: sticky;
-    top: calc(20px + var(--covered-top, 0px));
-    max-height: calc(100vh - 40px - var(--covered-top, 0px) - var(--covered-bottom, 0px));
-    margin: 0;
-    overflow-y: auto;
-  }
-
-  #main,
-  #sidebar {
-    width: auto;
-  }
-
-  /* Enquanto o índice ainda está na barra lateral, o texto já fica no lugar */
-  #content:has(.toc) > #main {
-    grid-column: 2;
-  }
-
-  .site-search {
-    width: 240px;
-  }
-}
-
 /* Abrir ao passar o mouse, só em aparelhos com mouse */
 @media screen and (min-width: 1080px) and (hover: hover) {
   .drop:hover:not(.dismissed) > .panel {
@@ -1186,7 +1080,7 @@ th {
 }
 
 /* Barra lateral e índice (components/Sidebar.astro) */
-#sidebar h2,
+.sidebar h2,
 .toc h2 {
   margin-top: 0;
   font-size: 1.3em;
@@ -1215,21 +1109,21 @@ th {
   cursor: pointer;
 }
 
-#main .toc-inline ol {
+.toc-inline ol {
   margin: 0 0 0.5rem;
 }
 
-#main .toc-inline li {
+.toc-inline li {
   margin: 0;
 }
 
-#main .toc-inline a {
+.toc-inline a {
   display: block;
   padding: 0.4rem 0;
   text-decoration: none;
 }
 
-#content .side-albums {
+.side-albums {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -1249,7 +1143,7 @@ th {
 }
 
 /* Resultados da busca (pages/search.astro) */
-#main .search-results {
+.search-results {
   margin: 0;
   list-style: none;
 }
@@ -1261,7 +1155,7 @@ th {
 }
 
 /* Lista de vídeos */
-#content .video-list {
+.video-list {
   list-style: none;
   margin: 0.75rem 0 2rem;
   padding: 0;
@@ -1269,7 +1163,7 @@ th {
   border-radius: 8px;
 }
 
-#content .video-list li {
+.video-list li {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -1277,7 +1171,7 @@ th {
   padding: 0.75rem;
 }
 
-#content .video-list li + li {
+.video-list li + li {
   border-top: 1px solid var(--border-color);
 }
 
@@ -1306,12 +1200,12 @@ th {
 
 /* Listas longas de links (mapa do site) */
 @media screen and (min-width: 600px) {
-  #content .link-columns {
+  .link-columns {
     columns: 2;
     column-gap: 2rem;
   }
 
-  #content .link-columns li {
+  .link-columns li {
     margin: 0;
     padding: 0.3rem 0;
     break-inside: avoid;
@@ -1380,7 +1274,7 @@ th {
     margin-bottom: 2rem;
   }
 
-  #content .toc li {
+  .toc li {
     margin: 0;
   }
 
@@ -1400,6 +1294,51 @@ th {
     font-weight: 700;
     color: var(--link-hover);
     border-color: var(--link-hover);
+  }
+}
+
+/* Três colunas: índice, texto e álbuns. O texto fica com a mesma largura, para as linhas não passarem de 80 letras. */
+@media screen and (min-width: 1400px) {
+  .wrap {
+    max-width: 1400px;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: 236px 702px minmax(0, 1fr);
+    gap: 42px;
+  }
+
+  /* Sem índice (busca e página de erro) */
+  .content:not(:has(.toc)) {
+    grid-template-columns: 702px 324px;
+    justify-content: center;
+  }
+
+  .toc {
+    display: block;
+  }
+
+  .content > .toc {
+    position: sticky;
+    top: calc(20px + var(--covered-top, 0px));
+    max-height: calc(100vh - 40px - var(--covered-top, 0px) - var(--covered-bottom, 0px));
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  main,
+  .sidebar {
+    width: auto;
+  }
+
+  /* Enquanto o índice ainda está na barra lateral, o texto já fica no lugar */
+  .content:has(.toc) > main {
+    grid-column: 2;
+  }
+
+  .site-search {
+    width: 240px;
   }
 }
 
@@ -1523,23 +1462,23 @@ th {
   clear: both;
 }
 
-#content .song-list {
+.song-list {
   margin: 0 0 1rem;
   padding-left: 1.75rem;
 }
 
-#content ul.song-list {
+.content ul.song-list {
   padding-left: 0;
   list-style: none;
 }
 
-#content .song-list li {
+.song-list li {
   margin: 0;
   padding: 0.45rem 0;
   break-inside: avoid;
 }
 
-#content .song-list .song-video {
+.song-list .song-video {
   display: inline-block;
   margin-left: 0.35rem;
   padding: 0 0.7rem;
@@ -1550,7 +1489,7 @@ th {
   border-radius: 50px;
 }
 
-#content .song-list .song-video:hover {
+.song-list .song-video:hover {
   border-color: var(--link-hover);
 }
 
@@ -1563,7 +1502,7 @@ th {
 }
 
 @media screen and (min-width: 800px) {
-  #content .song-list {
+  .song-list {
     columns: 2;
     column-gap: 3rem;
   }
@@ -1601,7 +1540,7 @@ th {
   margin-top: 0.5rem;
 }
 .song-box-actions a,
-.amazon-button {
+a.amazon-button {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1613,8 +1552,8 @@ th {
   border: 1px solid var(--link-color);
   border-radius: 50px;
 }
-#content .song-box-actions a,
-#content .amazon-button {
+.song-box-actions a,
+a.amazon-button {
   text-decoration: none;
 }
 
@@ -1629,26 +1568,28 @@ th {
   color: var(--link-hover);
   border-color: var(--link-hover);
 }
-#content .song-box-actions .amazon,
-#content .amazon-button {
+.song-box-actions .amazon,
+a.amazon-button {
   color: var(--btn-text);
   background: var(--btn-border);
   border-color: var(--btn-border);
 }
-#content .song-box-actions .amazon:hover,
-#content .amazon-button:hover {
+.song-box-actions .amazon:hover,
+a.amazon-button:hover {
+  color: var(--btn-text);
   background: var(--btn-border-hover);
   border-color: var(--btn-border-hover);
 }
 /* Quem parece decidido a comprar vê o botão em destaque (components/VisitorIntent.astro) */
-[data-visitor="buy"] #content .album-amazon {
+[data-visitor="buy"] .album-amazon {
   min-height: 44px;
   font-weight: 700;
   color: var(--btn-text);
   background: var(--btn-border);
   border-color: var(--btn-border);
 }
-[data-visitor="buy"] #content .album-amazon:hover {
+[data-visitor="buy"] .album-amazon:hover {
+  color: var(--btn-text);
   background: var(--btn-border-hover);
   border-color: var(--btn-border-hover);
 }
@@ -1700,18 +1641,18 @@ th {
    Link sozinho que nenhuma destas regras alcança recebe a classe "tap"; lista só de links, "link-list". */
 @media screen and (max-width: 799px) {
   .tap,
-  #main .link-list a,
-  #main .btt a,
-  #main #breadcrumb a,
-  #main .page-nav li a,
-  #main #search-results li a,
-  #main .song-list li > a:not(.song-video),
-  #main .song-title,
-  #main .song-album a,
-  #main .album-facts dd > a,
-  #main h3 a,
-  #sidebar h3 a,
-  #main table:not(.artists) td > a:only-child,
+  .link-list a,
+  main .btt a,
+  .breadcrumb a,
+  .page-nav li a,
+  #search-results li a,
+  .song-list li > a:not(.song-video),
+  .song-title,
+  .song-album a,
+  .album-facts dd > a,
+  main h3 a,
+  .sidebar h3 a,
+  main table:not(.artists) td > a:only-child,
   .footer-links :is(a, button) {
     display: inline-block;
     min-width: 44px;
@@ -1720,7 +1661,7 @@ th {
 
   .site-nav a,
   #menu .panel a,
-  #main .toc-inline a {
+  .toc-inline a {
     min-height: 44px;
     padding-block: calc((44px - 1lh) / 2);
   }
@@ -1734,27 +1675,27 @@ th {
   }
 
   /* O botão continua pequeno; só a área de toque cresce */
-  #content .song-list .song-video {
+  .song-list .song-video {
     position: relative;
     margin-block: 7px;
   }
 
-  #content .song-list .song-video::before {
+  .song-list .song-video::before {
     content: "";
     position: absolute;
     inset: -8px 0;
   }
 
   /* O espaço que os links ganharam sai das margens em volta */
-  #content .song-list li {
+  .song-list li {
     padding: 0;
   }
 
-  #content .song-list li:not(:has(a)) {
+  .song-list li:not(:has(a)) {
     padding-block: calc((44px - 1lh) / 2);
   }
 
-  #main #breadcrumb {
+  .breadcrumb {
     margin: -0.5rem 0 0.9rem;
   }
 
@@ -1763,9 +1704,9 @@ th {
     align-items: baseline;
   }
 
-  #main .link-list li,
-  #main .page-nav li,
-  #main #search-results li {
+  .link-list li,
+  .page-nav li,
+  #search-results li {
     margin-bottom: 0;
   }
 }
