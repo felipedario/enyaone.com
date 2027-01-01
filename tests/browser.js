@@ -111,6 +111,12 @@ export const launch = async () => {
 				if (exceptionDetails) throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
 				return result.value;
 			},
+			/** Aperta Tab ou Enter, como no teclado. */
+			async press(key, { shift = false } = {}) {
+				const event = { key, code: key, windowsVirtualKeyCode: key === 'Tab' ? 9 : 13, modifiers: shift ? 8 : 0 };
+				await command('Input.dispatchKeyEvent', { type: 'keyDown', ...event, ...(key === 'Enter' && { text: '\r' }) });
+				await command('Input.dispatchKeyEvent', { type: 'keyUp', ...event });
+			},
 			/** Espera a condição valer, por até 5 segundos. */
 			async until(expression) {
 				for (let i = 0; i < 50; i++) {

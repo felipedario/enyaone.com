@@ -21,6 +21,8 @@
   --link-hover: #c80612;
   --link-visited: #6a5a8c;
   --link-nav-visited: #156bb5;
+  --link-on-top: #0f5394; /* links sobre o degradê do alto da página */
+  --link-on-top-hover: #a0050e;
 
   --border-color: #e0ddd5;
   --field-border: #8f8a7c;
@@ -87,6 +89,18 @@ body {
   position: relative;
   min-height: 100vh;
   padding-top: 15px;
+  padding-bottom: var(--covered-bottom, 0px);
+}
+
+/* Quem usa o teclado precisa ver o item em foco: a página rola sem deixá-lo atrás do aviso de cookies.
+   O tamanho do aviso vem de components/CookieConsent.astro. */
+html {
+  scroll-padding: var(--covered-top, 0px) 0 var(--covered-bottom, 0px);
+}
+
+/* Só com o teclado, para a página não pular quando o aviso aparece em cima. */
+.by-keyboard body {
+  padding-top: calc(15px + var(--covered-top, 0px));
 }
 
 body::before {
@@ -195,6 +209,13 @@ blockquote {
 
 #content li {
   margin: .2em 0;
+}
+
+/* Estes ficam sobre o degradê, que é mais escuro que o resto da página */
+.sr,
+#theme-toggle {
+  --link-color: var(--link-on-top);
+  --link-hover: var(--link-on-top-hover);
 }
 
 /* Screen Reader Only */
@@ -430,9 +451,25 @@ header {
 #main p a,
 #main dd a,
 #main li a,
+#main td a,
+#main > a,
+#main blockquote a,
+#main .new-amazon-album-link span a,
 #main .video-s a,
 footer p a {
   text-decoration: underline;
+}
+
+/* Pelo menos 24px de altura para o toque, sem mudar o espaço entre as linhas */
+main li a,
+main td a,
+main dd a,
+main .btt a {
+  padding-block: 0.2em;
+}
+
+main li a:has(img) {
+  padding-block: 0;
 }
 
 #main ol,
@@ -842,6 +879,12 @@ th {
   .drop + li,
   .menu-groups > li + .drop {
     border: 0;
+  }
+
+  #menu .menu-groups > li > a,
+  .drop > button {
+    --link-color: var(--link-on-top);
+    --link-hover: var(--link-on-top-hover);
   }
 
   #menu .menu-groups > li > a {

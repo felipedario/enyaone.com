@@ -56,13 +56,19 @@ test('sem JavaScript, o modo escuro também segue o aparelho', async () => {
 	assert.equal(await tab.run(background), dark);
 });
 
-// Roda na página. Mede cada texto contra o fundo que aparece atrás dele.
+// Roda na página. Mede cada texto contra o fundo que aparece atrás dele, incluindo o degradê no alto (140 px).
 const audit = () => {
 	const parse = (color) => color.match(/[\d.]+/g).map(Number);
 	const light = (color) => {
 		const [r, g, b] = parse(color).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
 		return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 	};
+	const variable = (name) => {
+		document.body.style.outlineColor = `var(${name})`;
+		return parse(getComputedStyle(document.body).outlineColor);
+	};
+	const [top, page] = [variable('--bg-top'), variable('--bg-color')];
+	const gradient = (y) => `rgb(${top.map((v, i) => v + (page[i] - v) * Math.min(Math.max(y, 0) / 140, 1))})`;
 	const problems = new Set();
 	const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 	while (walker.nextNode()) {
@@ -70,7 +76,8 @@ const audit = () => {
 		if (!walker.currentNode.data.trim() || !el.checkVisibility({ visibilityProperty: true }) || el.closest('.sr, #logo, script, style, noscript')) continue;
 		let box = el;
 		while (box !== document.body && (parse(getComputedStyle(box).backgroundColor)[3] ?? 1) < 1) box = box.parentElement;
-		const [a, b] = [light(getComputedStyle(el).color), light(getComputedStyle(box).backgroundColor)].sort((x, y) => y - x);
+		const behind = box === document.body ? gradient(el.getBoundingClientRect().top + scrollY) : getComputedStyle(box).backgroundColor;
+		const [a, b] = [light(getComputedStyle(el).color), light(behind)].sort((x, y) => y - x);
 		const ratio = (a + 0.05) / (b + 0.05);
 		if (ratio < 4.5) problems.add(`${el.tagName.toLowerCase()}.${el.className} "${walker.currentNode.data.trim().slice(0, 30)}": ${ratio.toFixed(2)}`);
 	}
@@ -99,8 +106,9 @@ for (const mode of ['dark', 'light']) {
 test('as cores que dependem do estado também têm contraste, nos dois modos', async () => {
 	// Links visitados, efeitos do mouse e exemplos dos campos não aparecem na medição das páginas
 	const pairs = [
-		...['--bg-top', '--bg-color', '--bg-color-alt', '--bg-inset', '--bg-raised', '--bg-raised-hover', '--bg-quote'].flatMap((surface) =>
-			['--text-primary', '--link-color', '--link-hover'].map((text) => [text, surface, surface === '--bg-top' ? 3 : 4.5])),
+		...['--bg-color', '--bg-color-alt', '--bg-inset', '--bg-raised', '--bg-raised-hover', '--bg-quote'].flatMap((surface) =>
+			['--text-primary', '--link-color', '--link-hover'].map((text) => [text, surface, 4.5])),
+		...['--link-on-top', '--link-on-top-hover', '--text-primary'].map((text) => [text, '--bg-top', 4.5]),
 		['--text-muted', '--bg-color-alt', 4.5],
 		...['--bg-color', '--bg-color-alt', '--bg-inset'].map((surface) => ['--link-visited', surface, 4.5]),
 		['--btn-text', '--btn-border', 4.5], ['--btn-text', '--btn-border-hover', 4.5],

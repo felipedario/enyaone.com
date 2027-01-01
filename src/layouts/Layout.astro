@@ -135,6 +135,9 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 <body class={bodyClass}>
 	<a href="#main" class="sr">Jump to content</a>
 
+	{/* No começo, para quem usa o teclado chegar logo a ele. Na tela, fica embaixo. */}
+	<CookieConsent />
+
 	<div id="wrap">
 		<header>
 			<div id="logo"><a href="/" title="Enya Lyrics main page">Enya One: Enya songs, albums, biography, lyrics, and more!</a></div>
@@ -229,6 +232,5 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	</div>
 
 	<AmazonStore />
-	<CookieConsent />
 </body>
 </html>
