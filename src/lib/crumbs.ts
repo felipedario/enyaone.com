@@ -29,6 +29,7 @@ const pages: Record<string, [name: string, parent?: string]> = {
 	'/the-celts-documentary/': ['The Celts documentary', ABOUT],
 	'/new-age-music/': ['Artists like Enya'],
 	'/search/': ['Search'],
+	'/about/': ['About this site'],
 	'/sitemap/': ['Sitemap'],
 	'/pp/': ['Privacy policy'],
 	...Object.fromEntries([

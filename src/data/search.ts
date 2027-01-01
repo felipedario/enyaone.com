@@ -35,7 +35,8 @@ const articles: [string, string, string][] = [
 	['Enya interviews on video', '/enya-interviews/', 'interview documentary making of Dark Sky Island And Winter Came Roma Nicky Ryan This Morning'],
 	['Enya at the BBC, 2025', '/enya-at-the-bbc/', 'clip show compilation live Top of the Pops Wogan Pebble Mill Val Doonican Homeward Bound'],
 	['Christmas Carols from Cork, 2016', '/enya-live-christmas/', 'live RTÉ Honan Chapel'],
-	['About this site and contact', '/sitemap/#aboutus', 'Felipe Dário contact author'],
+	['About this site', '/about/', 'Felipe Dário author sources copyright licence ads'],
+	['Contact us', '/about/#contact', 'contact form message email Felipe Dário'],
 	['Privacy policy', '/pp/', 'cookies data ads AdSense Analytics Clarity Amazon GDPR'],
 ];
 

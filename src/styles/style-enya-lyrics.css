@@ -269,7 +269,6 @@ abbr[title] {
   }
 
   #wrap > .seasonal-ad,
-  #wrap > nav,
   #wrap > footer {
     order: 1;
   }
@@ -627,40 +626,71 @@ main li a:has(img) {
   margin: 0 auto 1.5rem;
 }
 
-/* Footer Navigation Grid */
-#mel19 {
+/* Rodapé (components/SiteNav.astro) */
+footer {
   padding: 20px 15px;
 }
 
-#mel19 h3 {
+footer p,
+.footer-links {
+  font-size: 0.9em;
+}
+
+.site-nav {
+  margin-bottom: 2.5rem;
+}
+
+.site-nav h2 {
   margin-top: 0;
 }
 
-#mel19 ul {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.25rem 1.5rem;
-  margin-bottom: 1.75rem;
+.site-nav h3 {
+  margin: 0 0 0.35rem;
+}
+
+.site-nav section {
+  margin-bottom: 1.5rem;
+}
+
+.site-nav ul,
+.footer-links {
   list-style: none;
 }
 
-#mel19 ul li a {
+.site-nav ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+
+.site-nav a {
   display: block;
-  padding: 0.35rem 0;
-  line-height: 1.45;
+  padding: 0.25rem 0;
+  font-size: 0.95em;
+  line-height: 1.4;
 }
 
-#mel19 ul li a span {
-  color: var(--text-primary);
-}
-
-#mel19 ul li a:visited {
+.site-nav a:visited {
   color: var(--link-nav-visited);
 }
 
-footer {
-  padding: 20px 15px;
-  font-size: 0.9em;
+.site-nav a:hover {
+  color: var(--link-hover);
+}
+
+.site-nav [aria-current] {
+  color: var(--text-primary);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-bottom: 1.5em;
+}
+
+.footer-links :is(a, button) {
+  text-decoration: underline;
 }
 
 /* Utilities */
@@ -867,23 +897,22 @@ th {
     margin: 0 0 10px 30px;
   }
 
-  /* Secondary Navigation Grid */
-  #mel19 {
-    margin: 20px 0 50px;
+  footer {
+    margin-top: 3rem;
     padding: 0;
   }
 
-  #mel19 ul {
-    grid-template-columns: repeat(5, 1fr);
+  .site-nav > div {
+    columns: 4;
+    column-gap: 1.5rem;
   }
 
-  #mel19 ul li a {
-    padding: 0.35rem 0;
+  .site-nav section {
+    break-inside: avoid;
   }
 
-  footer {
-    text-align: left;
-    padding: 1em 0 0.5em 0;
+  .site-nav ul {
+    display: block;
   }
 
   .width-33 {
@@ -1633,21 +1662,17 @@ th {
   #main h3 a,
   #sidebar h3 a,
   #main table:not(.artists) td > a:only-child,
-  footer p:first-child :is(a, button) {
+  .footer-links :is(a, button) {
     display: inline-block;
     min-width: 44px;
     padding-block: calc((44px - 1lh) / 2);
   }
 
-  #mel19 ul li a,
+  .site-nav a,
   #menu .panel a,
   #main .toc-inline a {
     min-height: 44px;
     padding-block: calc((44px - 1lh) / 2);
-  }
-
-  #mel19 ul {
-    row-gap: 0;
   }
 
   .chips a,

@@ -62,7 +62,8 @@ ${samplePages.map((s) => link(`${s.title}, by ${s.artists.join(', ')} (${s.year}
 ## Optional
 
 ${videos.map((v) => `- [${v.title} (${v.year})](${SITE}${v.path})`).join('\n')}
-- [Sitemap and contact](${SITE}/sitemap/)
+${link('About this site, sources and contact', '/about/')}
+- [Sitemap](${SITE}/sitemap/)
 `;
 
 	return new Response(text, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

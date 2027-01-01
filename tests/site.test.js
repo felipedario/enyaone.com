@@ -132,6 +132,13 @@ test('dados estruturados são válidos', () => {
 				const data = JSON.parse(json);
 				if (!data['@context']) problems.push(`${path}: sem @context`);
 				if (/undefined|\[object Object\]/.test(json)) problems.push(`${path}: valor vazio`);
+				// O Google não busca em outra página o que um { "@id": ... } sozinho indica
+				const [defined, used] = [new Set(), new Set()];
+				JSON.stringify(data, (_, value) => {
+					if (value?.['@id']) (Object.keys(value).length > 1 ? defined : used).add(value['@id']);
+					return value;
+				});
+				for (const id of used) if (!defined.has(id)) problems.push(`${path}: falta definir ${id}`);
 				// O Google pede um logo com pelo menos 112 px de lado
 				const logo = data['@graph']?.find((node) => node['@type'] === 'Organization')?.logo;
 				if (logo) {

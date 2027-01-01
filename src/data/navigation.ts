@@ -1,9 +1,11 @@
-// Dados usados por components/PageNav.astro (anterior/próximo e "See also").
+// Dados do menu (MainMenu.astro), do rodapé (SiteNav.astro), do mapa do site e de PageNav.astro (anterior/próximo e "See also").
 
 export interface PageLink {
 	href: string;
 	/** HTML permitido (títulos de álbuns em itálico). */
 	label: string;
+	/** Nome para leitores de tela, quando o texto repete o de outro link. */
+	name?: string;
 }
 
 export interface Album {
@@ -262,3 +264,34 @@ export const related: Record<string, PageLink[]> = {
 	],
 	'/the-celts-documentary/': [album('/enya-album/'), album('/the-celts/'), clannad],
 };
+
+// Listas do menu e do rodapé
+export const albumLinks: PageLink[] = albums.map(({ path }) => album(path));
+export const videoLink = (v: Video): PageLink => ({ href: v.path, label: v.title, name: `${v.title}, video` });
+
+export const songThemes: PageLink[] = [
+	{ href: '/enya-other/#Holiday_Releases', label: 'Christmas songs' },
+	{ href: '/the-lord-of-the-rings/', label: '<em>The Lord of the Rings</em>' },
+	{ href: '/enya-songs-albums/#esoundtrack', label: 'Films and series' },
+	{ href: '/enya-other/#b_sides', label: 'B-sides' },
+	{ href: '/enya-other/', label: 'Other songs and rarities' },
+	{ href: '/video-boadicea/#samples', label: 'Hits that sampled Enya' },
+	{ href: '/enya-other/#wrong', label: 'Songs that are not by Enya' },
+];
+
+export const watchLinks: PageLink[] = [
+	{ href: '/enya-video/', label: 'All singles and videos' },
+	{ href: '/enya-live-video/', label: 'Live performances' },
+	{ href: '/enya-at-the-bbc/', label: '<em>Enya at the BBC</em>' },
+	{ href: '/enya-live-christmas/', label: '<em>Christmas Carols from Cork</em>' },
+	{ href: '/enya-interviews/', label: 'Interviews' },
+];
+
+export const aboutLinks: PageLink[] = [
+	{ href: '/enya-biography/', label: 'Biography' },
+	{ href: '/enya-biography/#faq', label: 'FAQ' },
+	{ href: '/roma-ryan-nicky/', label: 'Roma and Nicky Ryan' },
+	{ href: '/enya-clannad/', label: 'Clannad, her family band' },
+	{ href: '/enya-quotes/', label: 'Quotes' },
+	{ href: '/the-celts-documentary/', label: '<em>The Celts</em> documentary' },
+];

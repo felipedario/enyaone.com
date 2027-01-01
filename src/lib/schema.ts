@@ -16,7 +16,7 @@ type Schema = Record<string, unknown>;
 
 const author: Schema = {
 	'@type': 'Person',
-	'@id': `${SITE}/sitemap/#aboutus`,
+	'@id': `${SITE}/about/#author`,
 	name: 'Felipe Dário',
 	url: 'https://felipedario.com/',
 	jobTitle: ['Web developer', 'Advertising professional'],
@@ -70,7 +70,16 @@ const breadcrumb = (path: string): Schema => ({
 	})),
 });
 
-const graph = (...nodes: Schema[]): Schema => ({ '@context': 'https://schema.org', '@graph': nodes });
+const website: Schema = {
+	'@type': 'WebSite',
+	'@id': `${SITE}/#website`,
+	name: 'Enya One',
+	url: `${SITE}/`,
+	inLanguage: 'en-GB',
+	publisher: { '@id': publisher['@id'] },
+};
+
+const graph = (...nodes: Schema[]): Schema => ({ '@context': 'https://schema.org', '@graph': [...nodes, website] });
 
 const webPage = (path: string, name: string, description: string, type = 'WebPage'): Schema => {
 	const updated = updatedOf(path);
@@ -96,18 +105,12 @@ export const pageSchema = (path: string, name: string, description: string, type
 
 export const homeSchema = (name: string, description: string) =>
 	graph(
-		{
-			'@type': 'WebSite',
-			'@id': `${SITE}/#website`,
-			name: 'Enya One',
-			url: `${SITE}/`,
-			description,
-			inLanguage: 'en-GB',
-			publisher: { '@id': publisher['@id'] },
-		},
 		{ ...webPage('/', name, description), about: enyaRef },
 		publisher,
 	);
+
+export const aboutSchema = (path: string, name: string, description: string) =>
+	graph({ ...webPage(path, name, description, 'AboutPage'), mainEntity: { '@id': publisher['@id'] } }, publisher);
 
 export const biographySchema = (path: string, name: string, description: string) =>
 	graph({ ...webPage(path, name, description, 'ProfilePage'), mainEntity: enya }, publisher);
