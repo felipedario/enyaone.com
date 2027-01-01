@@ -295,7 +295,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
   .letters a {
     flex: 1 0 auto;
-    min-width: 34px;
+    min-width: 44px;
     padding: 0.65rem 0;
     font-weight: 700;
     text-align: center;
@@ -303,7 +303,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
   }
 
   /* No computador, todas as letras cabem na coluna, sem barra de rolagem */
-  @media (min-width: 769px) {
+  @media screen and (min-width: 800px) {
     .letters a {
       min-width: 30px;
     }
@@ -380,9 +380,18 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     color: var(--text-muted);
   }
 
+  /* As áreas de toque de 44px já separam as linhas */
+  @media screen and (max-width: 799px) {
+    #song-list .songs li {
+      gap: 0;
+      padding: 0.35rem 0 0.6rem;
+    }
+  }
+
   @media screen and (max-width: 699px) {
     #song-filters {
       flex-wrap: nowrap;
+      padding-bottom: 0.5rem; /* lugar da barra de rolagem */
       overflow-x: auto;
     }
 

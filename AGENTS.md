@@ -30,6 +30,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 - Títulos com até 70 caracteres; descrições, de 50 a 165.
 - Página nova de música sem clipe: entra em `songPages` (`src/data/navigation.ts`) e o áudio oficial, em `video-meta.json`. Sucesso de outro artista com sample da Enya: `samplePages`, no mesmo arquivo. Edições em CD e vinil: `src/data/editions.ts`, com o formato de cada código da Amazon conferido.
 - Página nova precisa de nome e lugar no caminho do alto da página ("Home › ..."), em `src/lib/crumbs.ts`; sem isso, o build falha. Álbuns, vídeos e músicas de `navigation.ts` entram sozinhos.
+- No celular, link ou botão fora de uma frase tem pelo menos 44 px de toque. Os estilos comuns já cuidam disso; link sozinho novo recebe a classe `tap`, e lista só de links, `link-list`.
 - Link só abre em outra aba quando vai para a Amazon ou para o formulário de contato. O ícone e o aviso para leitores de tela entram sozinhos.
 - Mudou o endereço de uma página? Crie o redirecionamento em `public/_redirects`. Nunca apague uma página sem isso.
 
