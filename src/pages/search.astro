@@ -14,7 +14,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 		<input type="search" name="q" id="search-input" placeholder="Song, words from the lyrics, album or topic" aria-label="Search this site" autocomplete="off" />
 	</form>
 
-	<p id="search-status" role="status">All songs, albums, videos and pages:</p>
+	<p id="search-status" role="status" data-clarity-mask="true">All songs, albums, videos and pages:</p>
 
 	<ul class="search-results" id="search-results">
 		{searchItems.map((item) => (

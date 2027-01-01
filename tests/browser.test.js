@@ -135,7 +135,7 @@ test('a busca avisa a estatística uma vez por pesquisa, e só com o aceite', as
 
 test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async () => {
 	const shown = "!document.querySelector('#cookie-consent').hidden";
-	const tracking = "Boolean(document.querySelector('script[src*=\"googletagmanager\"]'))";
+	const tracking = "Boolean(document.querySelector('script[src*=\"googletagmanager\"], script[src*=\"clarity.ms\"]'))";
 	for (const [code, expected] of [['BR', true], ['GB', true], ['US', false]]) {
 		country.code = code;
 		const tab = await browser.newTab();
@@ -152,6 +152,47 @@ test('o aviso de cookies aparece só onde a lei pede e lembra a resposta', async
 		await new Promise((resolve) => setTimeout(resolve, 1500));
 		assert.equal(await tab.run(shown), false, `${code}: o aviso voltou depois da recusa`);
 		assert.equal(await tab.run(tracking), false, `${code}: o Analytics carregou depois da recusa`);
+	}
+});
+
+test('o Clarity só grava quem aceitou as gravações', async () => {
+	const shown = "!document.querySelector('#cookie-consent').hidden";
+	const analytics = "Boolean(document.querySelector('script[src*=\"googletagmanager\"]'))";
+	const clarity = "Boolean(document.querySelector('script[src*=\"clarity.ms\"]'))";
+	const answer = (value) => `localStorage.setItem('cookie-consent', JSON.stringify({ ...${JSON.stringify(value)}, at: Date.now() }))`;
+	const consent = "[...window.clarity.q].map((args) => [...args]).filter(([type]) => type === 'consentv2').map(([, value]) => value.analytics_Storage + ' ' + value.ad_Storage)";
+
+	country.code = 'US';
+	const free = await browser.newTab();
+	await free.open(`${server.url}/`);
+	assert.ok(await free.until(clarity), 'US: o Clarity devia carregar');
+
+	for (const code of ['BR', 'GB']) {
+		country.code = code;
+		const tab = await browser.newTab();
+		await tab.open(`${server.url}/`);
+		// Resposta de antes do Clarity: vale para o Analytics, não para as gravações
+		await tab.run(answer({ granted: true, ads: code === 'BR' }));
+		await tab.open(`${server.url}/`);
+		assert.ok(await tab.until(`${analytics} && ${shown}`), `${code}: devia perguntar de novo`);
+		assert.equal(await tab.run(clarity), false, `${code}: gravou sem o aceite`);
+		await tab.run("document.querySelector('[data-consent=granted]').click()");
+		assert.ok(await tab.run(clarity), `${code}: o Clarity não carregou depois do aceite`);
+		assert.deepEqual(await tab.run(consent), ['granted denied']);
+		await tab.open(`${server.url}/`);
+		assert.ok(await tab.until(clarity), `${code}: esqueceu o aceite`);
+		assert.equal(await tab.run(shown), false, `${code}: o aviso voltou depois do aceite`);
+
+		await tab.run("document.cookie = '_clck=x; path=/'; document.cookie = '_clsk=x; path=/'; document.querySelector('#cookie-settings').click(); document.querySelector('[data-consent=denied]').click()");
+		assert.ok(await tab.until(`document.readyState === 'complete' && !${clarity}`), `${code}: a página não recarregou`);
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+		assert.equal(await tab.run(clarity), false, `${code}: gravou depois da recusa`);
+		assert.doesNotMatch(await tab.run('document.cookie'), /_cl(ck|sk)/);
+
+		await tab.run(answer({ granted: false, ads: code === 'BR' }));
+		await tab.open(`${server.url}/`);
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+		assert.equal(await tab.run(`${shown} || ${clarity}`), false, `${code}: não respeitou a recusa antiga`);
 	}
 });
 

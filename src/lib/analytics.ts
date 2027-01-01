@@ -1,4 +1,4 @@
-// Google Analytics: carregamento e eventos. Usado por components/CookieConsent.astro.
+// Google Analytics e Microsoft Clarity (gravações e mapas de calor): carregamento e eventos. Usado por components/CookieConsent.astro.
 // Fica na thread principal: no Partytown, o tempo de leitura e os cliques de saída nunca eram enviados.
 // Eventos do site: song_action, song_filter, search, video_play, amazon_click e amazon_return.
 // Todos levam `visitor`, o modo da página (components/VisitorIntent.astro).
@@ -18,8 +18,32 @@ export const loadAnalytics = () => {
 	document.head.append(script);
 };
 
+type Clarity = { (...args: unknown[]): void; q?: unknown[] };
+const clarityWindow = window as unknown as { clarity?: Clarity };
+
+export const loadClarity = () => {
+	if (clarityWindow.clarity) return;
+	// Fila do código oficial: o script do Clarity lê `q` quando chega.
+	const clarity: Clarity = function () {
+		(clarity.q ??= []).push(arguments);
+	};
+	clarityWindow.clarity = clarity;
+	// Só chega aqui quem aceitou ou está onde o aceite não é exigido. Os cookies de publicidade da Microsoft ficam sempre fora.
+	clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+	clarity('set', 'visitor', document.documentElement.dataset.visitor);
+	const script = document.createElement('script');
+	script.async = true;
+	script.src = 'https://www.clarity.ms/tag/10209npj007';
+	document.head.append(script);
+};
+
+/** Chamado antes de apagar os cookies: sem isso, o Clarity os criaria de novo. */
+export const stopClarity = () => clarityWindow.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
+
 /** Sem aceite, o evento é descartado, para não ser enviado depois. */
 const send = (name: string, params: Params) => {
+	// No Clarity vai só o nome, para filtrar as gravações: os parâmetros incluem o texto das buscas.
+	clarityWindow.clarity?.('event', params.stay === 'under 10 s' ? `${name}_under_10s` : name);
 	if (loaded) (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', name, params);
 };
 
