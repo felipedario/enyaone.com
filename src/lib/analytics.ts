@@ -67,11 +67,11 @@ document.addEventListener('visibilitychange', () => {
 
 /** Partes da página, para comparar quanto cada uma é usada. Vale a primeira que contém o link. */
 const AREAS = {
-	'#logo': 'logo',
+	'.logo': 'logo',
 	'#menu': 'menu',
-	'#breadcrumb': 'breadcrumb',
+	'.breadcrumb': 'breadcrumb',
 	'.toc, .toc-inline': 'toc',
-	'#sidebar': 'sidebar',
+	'.sidebar': 'sidebar',
 	'.prev-next': 'prev_next',
 	'.page-nav': 'see_also',
 	'.site-nav': 'browse',

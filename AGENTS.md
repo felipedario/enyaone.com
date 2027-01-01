@@ -54,6 +54,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 
 ## Código
 
+- Estilo novo usa classe ou elemento, não id. Os ids ficam para scripts, âncoras e `aria-*` (os do menu e dos botões do cabeçalho ainda têm estilo); `id="main"` é o destino do "Jump to content".
 - Cores: sempre pelas variáveis de `style-enya-lyrics.css`. Cor nova entra também no modo escuro (`src/components/Theme.astro`).
 - Tabs, sem dependências novas quando o Node ou o Astro já resolvem.
 - Comentários só para o que o código não mostra.

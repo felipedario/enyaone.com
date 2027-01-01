@@ -258,7 +258,7 @@ const seasons: Record<string, Season> = {
 <style>
   .seasonal-ad {
     display: none;
-    margin: 0 15px 0.9rem;
+    margin: 1.5rem 15px 0.9rem;
   }
 
   .ad-title .long {
@@ -484,9 +484,9 @@ const seasons: Record<string, Season> = {
     // No celular, a faixa fica depois do conteúdo. O HTML acompanha, para o teclado e o leitor de tela seguirem a ordem da tela.
     const narrow = matchMedia('(max-width: 799px)');
     const place = () => {
-      const main = document.getElementById('content');
-      if (narrow.matches) main.after(wrapper);
-      else main.before(wrapper);
+      const content = document.querySelector('.content');
+      if (narrow.matches) content.after(wrapper);
+      else content.before(wrapper);
     };
     document.addEventListener('DOMContentLoaded', () => narrow.matches && place());
     narrow.addEventListener('change', place);

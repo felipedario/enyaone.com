@@ -73,7 +73,7 @@ const audit = () => {
 	const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
 	while (walker.nextNode()) {
 		const el = walker.currentNode.parentElement;
-		if (!walker.currentNode.data.trim() || !el.checkVisibility({ visibilityProperty: true }) || el.closest('.sr, #logo, script, style, noscript')) continue;
+		if (!walker.currentNode.data.trim() || !el.checkVisibility({ visibilityProperty: true }) || el.closest('.sr, .logo, script, style, noscript')) continue;
 		let box = el;
 		while (box !== document.body && (parse(getComputedStyle(box).backgroundColor)[3] ?? 1) < 1) box = box.parentElement;
 		const behind = box === document.body ? gradient(el.getBoundingClientRect().top + scrollY) : getComputedStyle(box).backgroundColor;

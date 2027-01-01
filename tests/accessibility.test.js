@@ -82,6 +82,16 @@ test('depois da resposta pelo teclado, o foco volta para onde estava', async () 
 	assert.equal(await tab.run('document.activeElement.id'), 'cookie-settings');
 });
 
+test('quem responde ao aviso de cookies logo ao chegar vai para o logo', async () => {
+	country.code = 'BR';
+	const tab = await browser.newTab();
+	await tab.open(`${server.url}/`);
+	assert.ok(await tab.until(shown));
+	await tab.run("document.querySelector('[data-consent=denied]').focus()");
+	await tab.press('Enter');
+	assert.equal(await tab.run('document.activeElement.className'), 'logo');
+});
+
 test('a barra de letras não esconde o item em foco', async () => {
 	country.code = 'US';
 	const tab = await browser.newTab();
@@ -252,12 +262,12 @@ test('em telas largas, o índice fica à esquerda do texto, na tela e no HTML', 
 	country.code = 'US';
 	const tab = await browser.newTab();
 	const measure = `(() => {
-		const parts = ['.toc', '#main', '#sidebar'].map((s) => document.querySelector(s));
+		const parts = ['.toc', '#main', '.sidebar'].map((s) => document.querySelector(s));
 		const shown = parts.filter((el) => el?.checkVisibility());
 		const left = (el) => el.getBoundingClientRect().left;
 		return {
-			screen: [...shown].sort((a, b) => left(a) - left(b)).map((el) => el.id || 'toc').join(' '),
-			html: parts.filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).map((el) => el.id || 'toc').join(' '),
+			screen: [...shown].sort((a, b) => left(a) - left(b)).map((el) => el.id || el.classList[0]).join(' '),
+			html: parts.filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).map((el) => el.id || el.classList[0]).join(' '),
 			text: Math.round(document.querySelector('#main').getBoundingClientRect().width),
 		};
 	})()`;
@@ -282,7 +292,7 @@ test('os painéis do menu cabem na tela e não cobrem o logo', async () => {
 		await tab.open(`${server.url}/`);
 		const problems = await tab.run(`(() => {
 			document.body.style.marginRight = innerWidth - document.documentElement.clientWidth ? '' : '15px'; // no Mac, a barra de rolagem não ocupa espaço
-			const logo = document.querySelector('#logo').getBoundingClientRect();
+			const logo = document.querySelector('.logo').getBoundingClientRect();
 			return [...document.querySelectorAll('.drop > button')].flatMap((button) => {
 				button.click();
 				const panel = button.nextElementSibling.getBoundingClientRect();

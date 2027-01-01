@@ -406,6 +406,14 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
       align-items: center;
     }
   }
+
+  /* 44 px de toque, como no resto do site (style-enya-lyrics.css) */
+  @media screen and (max-width: 799px) {
+    .song-title,
+    .song-album a {
+      padding-block: calc((44px - 1lh) / 2);
+    }
+  }
 </style>
 
 </Layout>

@@ -203,7 +203,7 @@ const schemaJson = homeSchema(title, description);
 		background: var(--btn-border-hover);
 	}
 
-	:global(#content) .tasks {
+	.tasks {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.75rem;
@@ -212,11 +212,11 @@ const schemaJson = homeSchema(title, description);
 		list-style: none;
 	}
 
-	:global(#content) .tasks li {
+	.tasks li {
 		margin: 0;
 	}
 
-	:global(#content) .tasks a {
+	.tasks a {
 		display: block;
 		height: 100%;
 		padding: 0;
@@ -228,7 +228,7 @@ const schemaJson = homeSchema(title, description);
 		border-radius: var(--radius-md);
 	}
 
-	:global(#content) .tasks a:hover {
+	.tasks a:hover {
 		background: var(--bg-quote);
 	}
 
@@ -259,7 +259,7 @@ const schemaJson = homeSchema(title, description);
 		font-size: 0.9em;
 	}
 
-	:global(#content) .topics {
+	.topics {
 		margin: 1.25rem 0 2rem;
 		padding: 0;
 		list-style: none;
@@ -268,15 +268,15 @@ const schemaJson = homeSchema(title, description);
 		overflow: hidden;
 	}
 
-	:global(#content) .topics li {
+	.topics li {
 		margin: 0;
 	}
 
-	:global(#content) .topics li + li {
+	.topics li + li {
 		border-top: 1px solid var(--border-color);
 	}
 
-	:global(#content) .topics a {
+	.topics a {
 		display: block;
 		padding: 0.85rem 1rem;
 		line-height: 1.45;
@@ -284,7 +284,7 @@ const schemaJson = homeSchema(title, description);
 		text-decoration: none;
 	}
 
-	:global(#content) .topics a:hover {
+	.topics a:hover {
 		background: var(--bg-quote);
 	}
 
@@ -299,7 +299,7 @@ const schemaJson = homeSchema(title, description);
 	}
 
 	@media screen and (min-width: 700px) {
-		:global(#content) .tasks {
+		.tasks {
 			grid-template-columns: repeat(4, 1fr);
 		}
 	}

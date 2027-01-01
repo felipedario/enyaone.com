@@ -24,7 +24,7 @@ const { src, alt, title, href, label = 'Buy on Amazon' } = Astro.props;
 </div>
 
 <style>
-	:global(#content) .cover-buy {
+	.cover-buy {
 		display: block;
 		text-align: center;
 		text-decoration: none;
@@ -55,7 +55,7 @@ const { src, alt, title, href, label = 'Buy on Amazon' } = Astro.props;
 	.cover-buy:hover .cover-label {
 		background: var(--btn-border-hover);
 	}
-	:global(#content) .cover-note {
+	.cover-note {
 		margin: 0.25rem 0 0;
 		font-size: 0.75rem;
 		line-height: 1.4;
