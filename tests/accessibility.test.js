@@ -253,12 +253,13 @@ test('os painéis do menu cabem na tela e não cobrem o logo', async () => {
 		await tab.resize(width);
 		await tab.open(`${server.url}/`);
 		const problems = await tab.run(`(() => {
+			document.body.style.marginRight = innerWidth - document.documentElement.clientWidth ? '' : '15px'; // no Mac, a barra de rolagem não ocupa espaço
 			const logo = document.querySelector('#logo').getBoundingClientRect();
 			return [...document.querySelectorAll('.drop > button')].flatMap((button) => {
 				button.click();
 				const panel = button.nextElementSibling.getBoundingClientRect();
 				const header = button.parentElement.getBoundingClientRect();
-				const found = [panel.left < logo.right && 'cobre o logo', panel.right > document.documentElement.clientWidth && 'sai da tela', panel.top > header.bottom + 1 && 'fecharia no caminho do mouse'];
+				const found = [panel.left < logo.right && 'cobre o logo', panel.right > document.body.getBoundingClientRect().right && 'sai da tela', panel.top > header.bottom + 1 && 'fecharia no caminho do mouse'];
 				return found.filter(Boolean).map((problem) => button.ariaLabel + ' ' + problem);
 			});
 		})()`);

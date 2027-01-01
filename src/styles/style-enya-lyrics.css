@@ -992,14 +992,17 @@ th {
     box-shadow: var(--shadow-menu);
   }
 
-  /* Painéis com muitos links: a posição conta a partir do menu inteiro, com a busca */
-  .menu-groups > .drop-wide {
+  /* Painéis largos ou perto da borda: a posição conta a partir do menu inteiro, com a busca */
+  .menu-groups > :is(.drop-wide, .drop-about) {
     position: static;
   }
 
-  .drop-wide .panel {
+  :is(.drop-wide, .drop-about) .panel {
     right: 0;
     left: auto;
+  }
+
+  .drop-wide .panel {
     width: min(790px, 100%);
   }
 
