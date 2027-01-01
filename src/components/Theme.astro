@@ -1,0 +1,71 @@
+---
+// Modo escuro: segue o aparelho, até a pessoa escolher no botão do cabeçalho (ThemeToggle.astro).
+// Cada cor é a do modo claro (styles/style-enya-lyrics.css) em outro tom da paleta do Material Design 3:
+// superfícies nos tons 6 a 24 (quanto mais alto o elemento, mais claro), texto e cores de destaque nos tons 80 e 90.
+// Fica embutido no <head>: numa folha de estilos à parte, a página piscaria em branco antes de escurecer.
+const dark = `
+	color-scheme: dark;
+	--bg-top: #2d2a20;
+	--bg-color: #16130b;
+	--bg-color-alt: #221f16;
+	--bg-inset: #2d2a20;
+	--bg-raised: #2d2a20;
+	--bg-raised-hover: #3d392f;
+	--bg-quote: #293237;
+	--text-primary: #e9e2d3;
+	--text-muted: #cdc6b8;
+	--brand-primary: #ffb4aa;
+	--brand-hover: #ffdad5;
+	--link-color: #a1c9ff;
+	--link-hover: #ffb4aa;
+	--link-visited: #d0bdf6;
+	--link-nav-visited: #a1c9ff;
+	--border-color: #4a463c;
+	--field-border: #969083;
+	--btn-border: #a9c7ff;
+	--btn-border-hover: #ffb4aa;
+	--btn-text: #001b3d;
+	--shadow-main: 0 1px 3px rgba(0, 0, 0, 0.3);
+	--shadow-menu: 0 8px 30px rgba(0, 0, 0, 0.5);
+`;
+// A segunda regra vale sem JavaScript. Na impressão, as cores são sempre as claras.
+const css = `
+@media screen { :root[data-theme="dark"] {${dark}} }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme]) {${dark}} }
+`;
+---
+
+<style is:inline set:html={css}></style>
+<meta name="theme-color" content="#d1cabc">
+
+<script is:inline>
+	(function () {
+		const root = document.documentElement;
+		const system = matchMedia('(prefers-color-scheme: dark)');
+		const systemTheme = () => (system.matches ? 'dark' : 'light');
+		let choice;
+		try { choice = localStorage.getItem('theme'); } catch {}
+
+		const apply = () => {
+			const theme = choice === 'dark' || choice === 'light' ? choice : systemTheme();
+			root.dataset.theme = theme;
+			document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#2d2a20' : '#d1cabc';
+			document.getElementById('theme-toggle')?.setAttribute('aria-pressed', String(theme === 'dark'));
+		};
+		apply();
+		system.addEventListener('change', apply);
+		document.addEventListener('DOMContentLoaded', apply);
+
+		document.addEventListener('click', (event) => {
+			if (!event.target.closest('#theme-toggle')) return;
+			const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+			// Escolher o mesmo modo do aparelho volta a acompanhar o aparelho
+			choice = theme === systemTheme() ? null : theme;
+			try {
+				if (choice) localStorage.setItem('theme', choice);
+				else localStorage.removeItem('theme');
+			} catch {}
+			apply();
+		});
+	})();
+</script>

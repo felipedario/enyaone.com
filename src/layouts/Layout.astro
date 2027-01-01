@@ -31,6 +31,8 @@ import lato700Italic from '@fontsource/lato/files/lato-latin-700-italic.woff2?ur
 import '../styles/style-enya-lyrics.css';
 
 import AmazonStore from '../components/AmazonStore.astro';
+import Theme from '../components/Theme.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import VisitorIntent from '../components/VisitorIntent.astro';
 import SeasonalAd from '../components/SeasonalAd.astro';
 import CookieConsent from '../components/CookieConsent.astro';
@@ -80,6 +82,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 <head>
 	<meta charset="utf-8">
 	<style is:inline set:html={fallbackFonts}></style>
+	<Theme />
 	<VisitorIntent />
 	{/* Só prepara a fila: nada é enviado e nenhum cookie é criado até o gtag.js carregar. */}
 	<script is:inline>
@@ -135,6 +138,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	<div id="wrap">
 		<header>
 			<div id="logo"><a href="/" title="Enya Lyrics main page">Enya One: Enya songs, albums, biography, lyrics, and more!</a></div>
+
+			<ThemeToggle />
 
 			<MainMenu />
 
