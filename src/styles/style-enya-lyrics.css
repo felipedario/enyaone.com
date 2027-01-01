@@ -25,6 +25,7 @@
   --link-on-top: #0a3966;
   --link-on-top-hover: #780309;
   --text-on-top: #3d3724;
+  --logo-edge: rgba(61, 55, 36, 0.55);
 
   --border-color: #e0ddd5;
   --field-border: #8f8a7c;
@@ -288,14 +289,11 @@ header {
   padding: 0 15px;
 }
 
-#logo a {
-  display: block;
-  overflow: hidden;
-  text-indent: -999em;
+#logo img {
   width: 160px;
-  height: 58px;
-  background: url("/logo.png") left center no-repeat;
-  background-size: contain;
+  height: auto;
+  /* Contorno do "ONE", que é branco e sumia no bege */
+  filter: drop-shadow(0 0 1px var(--logo-edge)) drop-shadow(0 1px 2px var(--logo-edge));
 }
 
 #menu-toggle {
@@ -419,7 +417,16 @@ header {
 
 .panel-main {
   margin-bottom: 0.5rem;
+}
+
+.panel-main li:first-child,
+.panel-sections p {
   font-weight: 700;
+}
+
+.panel-sections p {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--text-muted);
 }
 
 #menu [aria-current] {
@@ -453,7 +460,36 @@ header {
 }
 
 .site-search {
+  position: relative;
   margin-bottom: 0.5rem;
+}
+
+.site-search input {
+  padding-right: 44px;
+}
+
+.site-search button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  color: var(--link-color);
+  background: none;
+  border: 0;
+  border-radius: 50px;
+  cursor: pointer;
+}
+
+.site-search button:hover {
+  color: var(--link-hover);
+}
+
+.site-search svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
 /* Main Content Area */
@@ -874,15 +910,14 @@ th {
     margin: 0 0 0 0.25rem;
   }
 
-  #logo a {
+  #logo img {
     width: 215px;
-    height: 78px;
   }
 
   #menu {
+    position: relative;
     display: flex !important;
     flex: 1;
-    flex-direction: row-reverse;
     align-items: center;
     gap: 1rem;
     margin: 0 0 0 1.5rem;
@@ -891,16 +926,21 @@ th {
   }
 
   .site-search {
+    order: 1;
     width: clamp(118px, 100vw - 1085px, 135px); /* maior que isso, o menu quebra em duas linhas */
     margin: 0;
   }
 
   .site-search input {
     min-height: 40px;
+    padding: 0 36px 0 14px;
+  }
+
+  .site-search button {
+    width: 38px;
   }
 
   .menu-groups {
-    position: relative;
     display: flex;
     flex: 1;
     justify-content: flex-end;
@@ -952,25 +992,48 @@ th {
     box-shadow: var(--shadow-menu);
   }
 
-  /* São muitos vídeos: o painel usa a largura toda do menu */
-  .menu-groups > .drop-videos {
+  /* Painéis largos ou perto da borda: a posição conta a partir do menu inteiro, com a busca */
+  .menu-groups > :is(.drop-wide, .drop-about) {
     position: static;
   }
 
-  .drop-videos .panel {
+  :is(.drop-wide, .drop-about) .panel {
     right: 0;
     left: auto;
-    width: min(800px, 75vw);
   }
 
-  .drop-videos .panel ul {
-    grid-template-columns: repeat(3, 1fr);
+  .drop-wide .panel {
+    width: min(790px, 100%);
   }
 
-  .drop-videos ul.panel-main {
-    grid-template-columns: repeat(4, auto);
+  .drop-wide .panel-main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
+  }
+
+  .drop-wide .panel-main li + li {
+    margin-left: -0.5rem; /* para os cinco links dos vídeos caberem em uma linha */
+  }
+
+  .panel-sections {
+    columns: 3;
+    column-gap: 0.75rem;
+  }
+
+  .panel-sections > div {
+    break-inside: avoid;
+  }
+
+  .panel-sections ul {
+    display: block;
+  }
+
+  .panel-sections p {
+    margin: 0;
+    padding: 0.5rem 0.7rem 0.25rem;
   }
 
   #menu .panel a {

@@ -114,6 +114,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 	{canonical && <link rel="canonical" href={canonical} />}
 	{noindex && <meta name="robots" content="noindex" />}
 
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
 	<meta itemprop="name" content={title}>
 	<meta itemprop="description" content={description}>
 	<meta itemprop="image" content={ogImage}>
@@ -146,7 +148,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 	<div id="wrap">
 		<header>
-			<div id="logo"><a href="/" title="Enya Lyrics main page">Enya One: Enya songs, albums, biography, lyrics, and more!</a></div>
+			<a id="logo" href="/"><img src="/logo.png" alt="Enya One, home" width="500" height="184"></a>
 
 			<ThemeToggle />
 

@@ -39,7 +39,8 @@ const show = (country, year, month, day) => {
 	script.runInNewContext({
 		Date: FakeDate,
 		Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: ZONES[country] }) }) },
-		document: { getElementById: () => wrapper },
+		document: { getElementById: () => wrapper, addEventListener() {} },
+		matchMedia: () => ({ matches: false, addEventListener() {} }),
 		location: { hostname: 'www.enyaone.com', search: '' },
 		URLSearchParams,
 	});

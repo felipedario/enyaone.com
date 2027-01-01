@@ -243,6 +243,27 @@ test('no celular, os álbuns da Amazon vêm depois do conteúdo', async () => {
 	}
 });
 
+test('o botão da lupa no menu abre a busca', async () => {
+	const tab = await browser.newTab();
+	await tab.open(`${server.url}/`);
+	await tab.run("document.querySelector('.site-search input').value = 'orinoco'; document.querySelector('.site-search button').click()");
+	assert.ok(await tab.until("location.pathname === '/search/' && location.search === '?q=orinoco'"));
+});
+
+test('os cliques em links do site são contados pela parte da página', async () => {
+	country.code = 'US';
+	const tab = await browser.newTab();
+	await tab.resize(1280);
+	await tab.open(`${server.url}/watermark/?visitor=browse`);
+	assert.ok(await tab.until("document.querySelector('script[src*=\"googletagmanager\"]')"));
+	await tab.run(`(() => {
+		addEventListener('click', (e) => e.preventDefault());
+		for (const selector of ['#logo', '#menu .panel a', '#breadcrumb a', '.toc a', '.side-albums a', '.prev-next a', '.page-nav li a', '#mel19 a', 'footer a', '#main p a[href^="/"]', '.album-amazon']) document.querySelector(selector).click();
+	})()`);
+	const sent = await tab.run("dataLayer.map((args) => [...args]).filter(([type, name]) => type === 'event' && name === 'nav_click').map(([, , params]) => params.placement)");
+	assert.deepEqual(sent, ['logo', 'menu', 'breadcrumb', 'toc', 'sidebar', 'prev_next', 'see_also', 'browse', 'footer', 'content']);
+});
+
 test('a volta rápida da Amazon é contada', async () => {
 	country.code = 'US';
 	const tab = await browser.newTab();

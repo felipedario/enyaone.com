@@ -28,7 +28,7 @@ export const publisher: Schema = {
 	'@id': `${SITE}/#publisher`,
 	name: 'Enya One',
 	url: `${SITE}/`,
-	logo: `${SITE}/apple-icon.png`,
+	logo: `${SITE}/apple-touch-icon.png`,
 	foundingDate: '2007',
 	founder: author,
 };

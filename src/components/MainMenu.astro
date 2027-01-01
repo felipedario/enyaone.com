@@ -1,11 +1,13 @@
 ---
 // Menu principal. Os álbuns e os vídeos vêm de data/navigation.ts: ao incluir um lá, ele aparece aqui.
-import { albums, songPages, videos } from '../data/navigation';
+import { albums, popularSongs, songPages, videos, type Video } from '../data/navigation';
 
 interface Link {
 	href: string;
 	/** HTML permitido (títulos em itálico). */
 	label: string;
+	/** Nome para leitores de tela, quando o texto repete o de outro link. */
+	name?: string;
 }
 
 interface Group {
@@ -13,12 +15,17 @@ interface Group {
 	label: string;
 	/** Página principal da seção. */
 	href: string;
-	/** Páginas gerais, em destaque. */
+	/** Páginas gerais, no alto do painel. A primeira fica em destaque. */
 	main?: Link[];
-	items: Link[];
+	items?: Link[];
+	/** Painel largo, em colunas com título. */
+	sections?: { title: string; items: Link[] }[];
 }
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const video = (v: Video): Link => ({ href: v.path, label: v.title, name: `${v.title}, video` });
+const decades = [1980, 1990, 2000, 2010, 2020];
 
 const groups: Group[] = [
 	{
@@ -32,17 +39,23 @@ const groups: Group[] = [
 		id: 'songs',
 		label: 'Songs',
 		href: '/all-enya-songs/',
-		main: [
-			{ href: '/all-enya-songs/', label: 'All songs and lyrics, A to Z' },
-			{ href: '/enya-other/', label: 'Other songs and rarities' },
-			{ href: '/enya-other/#b_sides', label: 'B-sides' },
-			{ href: '/enya-other/#Holiday_Releases', label: 'Christmas songs' },
-			{ href: '/enya-songs-albums/#esoundtrack', label: 'Songs in films and series' },
-			{ href: '/the-lord-of-the-rings/', label: 'Songs for <em>The Lord of the Rings</em>' },
-			{ href: '/video-boadicea/#samples', label: 'Hits that sampled Enya' },
-			{ href: '/enya-other/#wrong', label: 'Songs that are not by Enya' },
+		main: [{ href: '/all-enya-songs/', label: 'All songs and lyrics, A to Z' }],
+		sections: [
+			{ title: 'Popular songs', items: popularSongs.map(video) },
+			{
+				title: 'Songs by theme',
+				items: [
+					{ href: '/enya-other/#Holiday_Releases', label: 'Christmas songs' },
+					{ href: '/the-lord-of-the-rings/', label: '<em>The Lord of the Rings</em>' },
+					{ href: '/enya-songs-albums/#esoundtrack', label: 'Films and series' },
+					{ href: '/enya-other/#b_sides', label: 'B-sides' },
+					{ href: '/enya-other/', label: 'Other songs and rarities' },
+					{ href: '/video-boadicea/#samples', label: 'Hits that sampled Enya' },
+					{ href: '/enya-other/#wrong', label: 'Songs that are not by Enya' },
+				],
+			},
+			{ title: 'More songs explained', items: songPages.map((s) => ({ href: s.path, label: s.title, name: `${s.title}, meaning` })) },
 		],
-		items: songPages.map((s) => ({ href: s.path, label: `"${s.title}": meaning` })),
 	},
 	{
 		id: 'videos',
@@ -55,7 +68,9 @@ const groups: Group[] = [
 			{ href: '/enya-live-christmas/', label: '<em>Christmas Carols from Cork</em>' },
 			{ href: '/enya-interviews/', label: 'Interviews' },
 		],
-		items: videos.map((v) => ({ href: v.path, label: v.title, name: `${v.title}, video` })).sort((a, b) => a.label.localeCompare(b.label, 'en')),
+		sections: decades
+			.map((decade) => ({ title: `${decade}s`, items: videos.filter((v) => Math.floor(v.year / 10) * 10 === decade).map(video) }))
+			.filter(({ items }) => items.length > 0),
 	},
 	{
 		id: 'about',
@@ -82,16 +97,29 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 <nav id="menu" aria-label="Main navigation">
 	<form action="/search/" method="get" role="search" aria-label="Site search" class="site-search">
 		<input type="search" name="q" placeholder="Search" aria-label="Search this site" />
+		<button type="submit" aria-label="Search">
+			<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>
+		</button>
 	</form>
 
 	<ul class="menu-groups">
-		{groups.map(({ id, label, href, main, items }) => (
-			<li class={`drop drop-${id}`}>
+		{groups.map(({ id, label, href, main, items, sections }) => (
+			<li class:list={['drop', `drop-${id}`, sections && 'drop-wide']}>
 				<a href={href} aria-current={current(href)}>{label}</a>
 				<button type="button" aria-expanded="false" aria-controls={`menu-${id}`} aria-label={`${label}: show pages`}></button>
 				<div class="panel" id={`menu-${id}`}>
 					{main && <ul class="panel-main">{main.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>}
-					<ul>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} aria-label={l.name} set:html={l.label} /></li>)}</ul>
+					{items && <ul>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>}
+					{sections && (
+						<div class="panel-sections">
+							{sections.map(({ title, items }, i) => (
+								<div>
+									<p id={`menu-${id}-${i}`}>{title}</p>
+									<ul aria-labelledby={`menu-${id}-${i}`}>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} aria-label={l.name} set:html={l.label} /></li>)}</ul>
+								</div>
+							))}
+						</div>
+					)}
 				</div>
 			</li>
 		))}
@@ -106,6 +134,23 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 		var toggle = document.getElementById('menu-toggle');
 		var menu = document.getElementById('menu');
 		var buttons = [].slice.call(menu.querySelectorAll('.drop > button'));
+
+		// A busca e o modo escuro vêm antes do menu no celular e depois dele no computador.
+		// O HTML acompanha, para o teclado e o leitor de tela seguirem a ordem da tela.
+		var wide = window.matchMedia('(min-width: 1080px)');
+		var search = menu.querySelector('.site-search');
+		var theme = document.getElementById('theme-toggle');
+		function place() {
+			if (wide.matches) {
+				menu.append(search);
+				menu.after(theme);
+			} else {
+				menu.prepend(search);
+				toggle.before(theme);
+			}
+		}
+		if (wide.matches) place();
+		wide.addEventListener('change', place);
 
 		function set(button, open) {
 			button.setAttribute('aria-expanded', String(open));
@@ -132,7 +177,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 				button.parentNode.classList.remove('dismissed');
 			});
 			button.parentNode.addEventListener('mouseenter', function () {
-				if (window.innerWidth >= 1080) closeAll(button);
+				if (wide.matches) closeAll(button);
 			});
 		});
 
@@ -150,7 +195,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 		});
 		// No computador, o painel fecha quando o foco do teclado sai dele
 		menu.addEventListener('focusout', function (event) {
-			if (window.innerWidth < 1080 || !event.relatedTarget) return;
+			if (!wide.matches || !event.relatedTarget) return;
 			buttons.forEach(function (b) { if (!b.parentNode.contains(event.relatedTarget)) set(b, false); });
 		});
 	})();
