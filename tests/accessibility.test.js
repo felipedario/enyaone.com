@@ -5,6 +5,8 @@ import { after, before, describe, test } from 'node:test';
 import { start } from './browser.js';
 
 const shown = "!document.querySelector('#cookie-consent').hidden";
+/** A página abre espaço para o aviso um quadro depois de mostrá-lo (ResizeObserver). */
+const reserved = "['--covered-top', '--covered-bottom'].some((name) => parseFloat(document.documentElement.style.getPropertyValue(name)) > 0)";
 
 /** O nome do item em foco, se o elemento indicado cobrir qualquer parte dele ou se ele estiver fora da tela. */
 const hiddenBehind = (selector) => `(() => {
@@ -31,6 +33,7 @@ describe('acessibilidade', { concurrency: 4 }, () => {
 			await tab.resize(width);
 			await tab.open(`${site.urls[code]}${path}`);
 			assert.ok(await tab.until(shown), `${code}: o aviso devia aparecer`);
+			assert.ok(await tab.until(reserved), `${code}: a página devia abrir espaço para o aviso`);
 			const problems = [];
 			let stops = 0;
 			for (; stops < 200; stops++) {
