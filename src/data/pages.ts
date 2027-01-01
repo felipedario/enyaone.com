@@ -28,6 +28,8 @@ const fandom = (article: string): Source => ({
 	href: `https://enya.fandom.com/wiki/${encodeURI(article.replace(/ /g, '_'))}`,
 });
 
+/** Blog em italiano. */
+const sailAway = (path: string, name: string): Source => ({ name: `Sail Away (in Italian): ${name}`, href: `https://enya-sailaway.blogspot.com/${path}.html` });
 const musicbrainz: Source = { name: 'MusicBrainz: Enya', href: 'https://musicbrainz.org/artist/4967c0a1-b9f3-465e-8440-4598fd9fc33c' };
 const topic = (id: string): Source => ({ name: 'YouTube: official audio and credits', href: `https://www.youtube.com/watch?v=${id}` });
 
@@ -38,7 +40,7 @@ const current = (...sources: Source[]): PageMeta => ({ updated: CURRENT, sources
 
 export const pages: Record<string, PageMeta> = {
 	'/': { ...current(), updated: '2026-12-29' },
-	'/enya-biography/': current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya')),
+	'/enya-biography/': { ...current(enya, wiki('Enya discography'), wiki('List of awards and nominations received by Enya'), wiki('Manderley Castle'), { name: "Enya's official website", href: 'https://enya.com' }, sk('enya/profile', 'Profile'), sk('enya/biography', 'Biography'), sk('enya/performances', 'Performances'), sk('faq', 'FAQ'), fandom('Enya'), { name: 'Irish Examiner: Enya on the 2016 rich list', href: 'https://www.irishexaminer.com/world/arid-20394248.html' }, { name: 'Federal Reserve: pound to dollar rates', href: 'https://www.federalreserve.gov/releases/h10/hist/dat00_uk.htm' }), updated: '2027-01-01' },
 	'/enya-clannad/': current(wiki('Clannad'), wiki('Moya Brennan'), wiki('Fuaim'), wiki("Theme from Harry's Game"), sk('enya/quotes', 'Quotes about Enya'), { name: 'Donegal Daily: Freedom of Donegal', href: 'https://www.donegaldaily.com/2024/05/17/clannad-thank-family-for-musical-and-artistic-playground-as-they-received-freedom-of-donegal' }),
 	'/roma-ryan-nicky/': latest(wiki('Roma Ryan'), wiki('Nicky Ryan'), wiki('Loxian'), sk('nicky-ryan', 'Nicky Ryan'), sk('roma-ryan', 'Roma Ryan'), sk('roma-ryan/loxian', 'Loxian'), sk('nicky-ryan-very-best-of-enya', 'Nicky Ryan for The Very Best of Enya')),
 	'/new-age-music/': latest(wiki('New-age music'), wiki('Celtic music'), wiki('Ambient music'), wiki('Ethereal wave'), wiki('Clannad'), wiki('Altan (band)'), wiki('Grammy Award for Best New Age, Ambient or Chant Album'), wiki('Titanic: Music from the Motion Picture')),
@@ -48,12 +50,12 @@ export const pages: Record<string, PageMeta> = {
 	'/watermark/': { ...current(wiki('Watermark (Enya album)'), wiki('Orinoco Flow'), sk('music/watermark', 'Watermark'), sk('faq', 'FAQ'), musicbrainz), updated: '2026-12-29' },
 	'/shepherd-moons/': { ...current(wiki('Shepherd Moons'), wiki('Book of Days (song)'), sk('music/shepherd-moons', 'Shepherd Moons'), sk('shepherd-moons-liner-notes', 'Shepherd Moons liner notes'), musicbrainz), updated: '2026-12-29' },
 	'/the-celts/': { ...current(wiki('Enya (album)'), wiki('The Celts (song)'), sk('music/enya-the-celts', 'ENYA/The Celts')), updated: '2027-01-01' },
-	'/the-memory-of-trees/': { ...current(wiki('The Memory of Trees'), wiki('On My Way Home (song)'), sk('music/the-memory-of-trees', 'The Memory of Trees'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes'), musicbrainz), updated: '2026-12-29' },
+	'/the-memory-of-trees/': { ...current(wiki('The Memory of Trees'), wiki('On My Way Home (song)'), sk('music/the-memory-of-trees', 'The Memory of Trees'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes'), musicbrainz, { name: "Billboard: Enya's Billboard 200 history", href: 'https://www.billboard.com/artist/enya/chart-history/TLP/' }), updated: '2026-12-29' },
 	'/paint-the-sky-with-stars/': { ...current(wiki('Paint the Sky with Stars'), wiki('Only If...'), sk('music/paint-the-sky-with-stars', 'Paint the Sky with Stars'), sk('only-time-liner-notes', 'Only Time: The Collection liner notes')), updated: '2027-01-01' },
 	'/a-day-without-rain/': { ...current(wiki('A Day Without Rain'), wiki('Only Time'), sk('music/day-without-rain', 'A Day Without Rain')), updated: '2027-01-01' },
-	'/enya-amarantine/': current(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds')),
-	'/and-winter-came/': { ...current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum'), musicbrainz), updated: '2027-01-01' },
-	'/very-best-enya/': current(wiki('The Very Best of Enya'), sk('music/the-very-best-of-enya', 'The Very Best of Enya'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), fandom('The Very Best Of Enya')),
+	'/enya-amarantine/': current(wiki('Amarantine (album)'), wiki('Loxian'), sk('music/amarantine', 'Amarantine'), fandom('The Comb Of The Winds'), sailAway('2009/06/amarantine-2005', 'Amarantine')),
+	'/and-winter-came/': { ...current(wiki('And Winter Came...'), sk('music/and-winter-came', 'And Winter Came...'), fandom('Miraculum'), musicbrainz, { name: 'Official Charts: UK albums, 16 November 2008', href: 'https://www.officialcharts.com/charts/albums-chart/20081116/7502/' }), updated: '2027-01-01' },
+	'/very-best-enya/': { ...current(wiki('The Very Best of Enya'), sk('music/the-very-best-of-enya', 'The Very Best of Enya'), sk('enya-the-very-best-of-enya', 'Enya for The Very Best of Enya'), fandom('The Very Best Of Enya'), sailAway('2010/01/the-very-best-of-enya-2009', 'The Very Best of Enya'), { name: 'Billboard: New Age Albums, 27 December 2025', href: 'https://www.billboard.com/charts/new-age-albums/2025-12-27/' }), updated: '2027-01-01' },
 	'/enya-dark-sky-island/': { ...current(wiki('Dark Sky Island'), sk('music/dark-sky-island', 'Dark Sky Island'), musicbrainz), updated: '2026-12-29' },
 	'/enya-other/': { ...current(wiki('May It Be'), wiki('The Frog Prince (1985 film)'), wiki('Sounds of the Season: The Enya Collection'), enya, sk('b-sides', 'B-sides'), sk('discography', 'Discography'), fandom('Eclipse'), fandom('Touch Travel')), updated: '2026-12-29' },
 	'/enya-songs-albums/': { ...current(wiki('Enya discography'), sk('discography', 'Discography'), sk('faq', 'FAQ'), fandom('The Video Collection'), fandom('A Box Of Dreams')), updated: '2026-12-29' },
