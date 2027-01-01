@@ -237,7 +237,7 @@ const seasons: Record<string, Season> = {
 
     <div class="ad-grid">
       {albums.map((album) => (
-        <Link href={album.url} class="ad-item" target="_blank" rel="nofollow sponsored noopener" data-album={album.id} data-song={album.title} data-source="banner">
+        <Link href={album.url} class="ad-item" target="_blank" aria-describedby="new-tab" rel="nofollow sponsored noopener" data-album={album.id} data-song={album.title} data-source="banner">
           <Image
             src={album.image}
             alt=""

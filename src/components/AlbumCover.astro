@@ -39,13 +39,18 @@ const { src, alt, title, href, label = 'Buy on Amazon' } = Astro.props;
 		justify-content: center;
 		min-height: 44px;
 		margin-top: 0.5rem;
-		padding: 0.35rem 0.6rem;
+		padding: 0.35rem;
 		font-size: 0.95rem;
 		font-weight: 700;
 		line-height: 1.25;
 		color: var(--btn-text);
 		background: var(--btn-border);
 		border-radius: 22px;
+	}
+	@media (max-width: 380px) {
+		.cover-label {
+			font-size: 0.875rem;
+		}
 	}
 	.cover-buy:hover .cover-label {
 		background: var(--btn-border-hover);

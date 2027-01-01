@@ -13,21 +13,23 @@
   --bg-raised-hover: #f3f1ec;
   --bg-quote: #e7f0f7;
   --text-primary: #554c33;
-  --text-muted: #6b6553;
+  --text-muted: #545040;
 
   --brand-primary: #c80612;
-  --brand-hover: #a0050e;
-  --link-color: #156bb5;
-  --link-hover: #c80612;
-  --link-visited: #6a5a8c;
-  --link-nav-visited: #156bb5;
-  --link-on-top: #0f5394; /* links sobre o degradê do alto da página */
-  --link-on-top-hover: #a0050e;
+  --brand-hover: #7d040b;
+  --link-color: #10518a;
+  --link-hover: #9c050d;
+  --link-visited: #54476f;
+  --link-nav-visited: #10518a;
+  /* Sobre o degradê do alto da página */
+  --link-on-top: #0a3966;
+  --link-on-top-hover: #780309;
+  --text-on-top: #3d3724;
 
   --border-color: #e0ddd5;
   --field-border: #8f8a7c;
-  --btn-border: #1565c0;
-  --btn-border-hover: #c80612;
+  --btn-border: #11559f;
+  --btn-border-hover: #9c050d;
   --btn-text: #ffffff;
 
   /* Typography. As fontes "Fallback" estão em src/lib/fallback-fonts.ts. */
@@ -163,6 +165,17 @@ p {
   margin: 0 0 1.5em 0;
 }
 
+/* O espaço entre parágrafos é 1,5 vez a distância entre as linhas */
+main p {
+  line-height: 1.6;
+  margin-bottom: 2.4em;
+}
+
+/* A frase que apresenta uma lista ou tabela fica perto dela */
+main p:has(+ :is(ul, ol, dl, table, .table-wrapper)) {
+  margin-bottom: 1.2em;
+}
+
 a:link {
   color: var(--link-color);
 }
@@ -215,6 +228,7 @@ blockquote {
 .sr,
 #theme-toggle {
   --link-color: var(--link-on-top);
+  --link-visited: var(--link-on-top);
   --link-hover: var(--link-on-top-hover);
 }
 
@@ -503,6 +517,26 @@ main li a:has(img) {
   display: inline;
 }
 
+#breadcrumb li + li::before {
+  content: "\203A";
+  margin: 0 0.4em;
+}
+
+/* Avisa que o link abre outra aba. Para leitores de tela, o aviso está em layouts/Layout.astro. */
+#main a[target="_blank"]:not(.cover-buy)::after,
+.cover-label::after,
+.ad-label::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.7em;
+  height: 0.7em;
+  margin-left: 0.35em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M4.5 2H1.5v8.5H10v-3M7 1.2h3.8V5M10.5 1.5 5.5 6.5'/%3E%3C/svg%3E") center / contain no-repeat;
+  forced-color-adjust: none;
+}
+
 .new-amazon-album-link {
   display: block;
   width: 100%;
@@ -695,7 +729,7 @@ th {
 
 .btn-primary {
   display: inline-block;
-  background-color: var(--brand-primary);
+  background-color: var(--link-hover);
   color: var(--bg-color-alt) !important;
   padding: 10px 25px;
   border-radius: 50px; /* Bordas arredondadas modernas */
@@ -739,7 +773,9 @@ th {
     padding: 15px 30px;
   }
 
+  /* Linhas de até 80 letras, mesmo em telas largas */
   #wrap {
+    max-width: 1160px;
     padding: 20px 40px;
   }
 
@@ -760,14 +796,10 @@ th {
     justify-content: space-between;
   }
 
-  #breadcrumb {
-    margin-bottom: 2rem !important;
-  }
-
   #main {
     width: 65%;
     box-shadow: var(--shadow-main);
-    padding: 30px 40px;
+    padding: 30px 48px;
   }
 
   #sidebar { 
@@ -852,7 +884,7 @@ th {
   }
 
   .site-search {
-    width: clamp(118px, 100vw - 1085px, 170px); /* encolhe antes de o menu quebrar em duas linhas */
+    width: clamp(118px, 100vw - 1085px, 135px); /* maior que isso, o menu quebra em duas linhas */
     margin: 0;
   }
 
@@ -885,6 +917,7 @@ th {
   .drop > button {
     --link-color: var(--link-on-top);
     --link-hover: var(--link-on-top-hover);
+    --text-primary: var(--text-on-top);
   }
 
   #menu .menu-groups > li > a {
@@ -1216,8 +1249,8 @@ th {
 
   .toc a[aria-current] {
     font-weight: 700;
-    color: var(--brand-primary);
-    border-color: var(--brand-primary);
+    color: var(--link-hover);
+    border-color: var(--link-hover);
   }
 }
 
@@ -1435,6 +1468,14 @@ th {
 #content .amazon-button {
   text-decoration: none;
 }
+
+@media (max-width: 480px) {
+  .song-box-actions a {
+    padding: 0 0.9rem;
+    font-size: 1rem;
+  }
+}
+
 .song-box-actions a:hover {
   color: var(--link-hover);
   border-color: var(--link-hover);

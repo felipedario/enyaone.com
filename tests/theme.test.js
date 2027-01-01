@@ -79,13 +79,15 @@ const audit = () => {
 		const behind = box === document.body ? gradient(el.getBoundingClientRect().top + scrollY) : getComputedStyle(box).backgroundColor;
 		const [a, b] = [light(getComputedStyle(el).color), light(behind)].sort((x, y) => y - x);
 		const ratio = (a + 0.05) / (b + 0.05);
-		if (ratio < 4.5) problems.add(`${el.tagName.toLowerCase()}.${el.className} "${walker.currentNode.data.trim().slice(0, 30)}": ${ratio.toFixed(2)}`);
+		const { fontSize, fontWeight } = getComputedStyle(el);
+		const large = parseFloat(fontSize) >= 24 || (parseFloat(fontSize) >= 18.66 && Number(fontWeight) >= 700);
+		if (ratio < (large ? 4.5 : 7)) problems.add(`${el.tagName.toLowerCase()}.${el.className} "${walker.currentNode.data.trim().slice(0, 30)}": ${ratio.toFixed(2)}`);
 	}
 	return [...problems];
 };
 
 for (const mode of ['dark', 'light']) {
-	test(`no modo ${mode === 'dark' ? 'escuro' : 'claro'}, todo texto tem contraste de pelo menos 4,5`, async () => {
+	test(`no modo ${mode === 'dark' ? 'escuro' : 'claro'}, o contraste é de pelo menos 7 (4,5 em letras grandes)`, async () => {
 		const queue = [...paths];
 		const problems = [];
 		await Promise.all(Array.from({ length: TABS }, async () => {
@@ -107,12 +109,13 @@ test('as cores que dependem do estado também têm contraste, nos dois modos', a
 	// Links visitados, efeitos do mouse e exemplos dos campos não aparecem na medição das páginas
 	const pairs = [
 		...['--bg-color', '--bg-color-alt', '--bg-inset', '--bg-raised', '--bg-raised-hover', '--bg-quote'].flatMap((surface) =>
-			['--text-primary', '--link-color', '--link-hover'].map((text) => [text, surface, 4.5])),
-		...['--link-on-top', '--link-on-top-hover', '--text-primary'].map((text) => [text, '--bg-top', 4.5]),
-		['--text-muted', '--bg-color-alt', 4.5],
-		...['--bg-color', '--bg-color-alt', '--bg-inset'].map((surface) => ['--link-visited', surface, 4.5]),
-		['--btn-text', '--btn-border', 4.5], ['--btn-text', '--btn-border-hover', 4.5],
-		['--bg-color-alt', '--brand-primary', 4.5], ['--bg-color-alt', '--brand-hover', 4.5],
+			['--text-primary', '--link-color', '--link-hover'].map((text) => [text, surface, 7])),
+		...['--link-on-top', '--link-on-top-hover', '--text-on-top'].map((text) => [text, '--bg-top', 7]),
+		['--text-muted', '--bg-color-alt', 7],
+		...['--bg-color', '--bg-color-alt', '--bg-inset'].map((surface) => ['--link-visited', surface, 7]),
+		['--btn-text', '--btn-border', 7], ['--btn-text', '--btn-border-hover', 7],
+		['--bg-color-alt', '--link-hover', 7], ['--bg-color-alt', '--brand-hover', 7],
+		['--brand-primary', '--bg-color-alt', 4.5], ['--brand-primary', '--bg-inset', 4.5],
 		['--field-border', '--bg-color-alt', 3],
 	];
 	const light = (hex) => {

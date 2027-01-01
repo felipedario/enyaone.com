@@ -1,4 +1,5 @@
-// Acessibilidade (WCAG 2.2 AA) no Chrome: foco do teclado, links, idioma das letras e tamanho dos alvos.
+// Acessibilidade (WCAG 2.2, AA e parte do AAA) no Chrome: foco do teclado, links, idioma das letras, tamanho dos alvos,
+// caminho no alto da página, aviso de nova aba e medidas do texto.
 // O contraste das cores é medido em theme.test.js.
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -122,6 +123,20 @@ const check = (foreign) => {
 			problems.push(`sem idioma: "${walker.currentNode.data.trim().slice(0, 50)}"`);
 		}
 	}
+	for (const link of document.querySelectorAll('a[target=_blank]')) {
+		if (document.getElementById(link.getAttribute('aria-describedby'))?.textContent !== 'Opens in a new tab') problems.push(`não avisa da nova aba: ${name(link)}`);
+		const icon = link.querySelector('.cover-label') ?? link;
+		if (!link.matches('.ad-item') && getComputedStyle(icon, '::after').maskImage === 'none') problems.push(`sem o ícone de nova aba: ${name(link)}`);
+		if (!/amazon\./.test(link.href) && !/new tab/.test(link.textContent)) problems.push(`nova aba sem necessidade: ${name(link)}`);
+	}
+	if (location.pathname !== '/' && !location.pathname.startsWith('/404')) {
+		const trail = [...document.querySelectorAll('nav[aria-label=Breadcrumb] li')].map((el) => el.textContent.trim());
+		if (trail.length < 2 || trail[0] !== 'Home' || !document.querySelector('nav[aria-label=Breadcrumb] li:last-child [aria-current=page]')) problems.push('sem o caminho até a página');
+		const data = [...document.querySelectorAll('script[type="application/ld+json"]')]
+			.flatMap((el) => JSON.parse(el.textContent)['@graph'] ?? [])
+			.find((item) => item.breadcrumb)?.breadcrumb.itemListElement.map((item) => item.name);
+		if (data && data.join() !== trail.join()) problems.push(`o caminho difere dos dados estruturados: ${data}`);
+	}
 	const unnamed = [...document.querySelectorAll('[role=search]')].filter((el) => !el.ariaLabel).length;
 	if (unnamed > 1) problems.push('duas buscas com o mesmo nome');
 	return problems;
@@ -140,4 +155,52 @@ test('links se distinguem do texto, têm altura para o toque e as letras têm id
 		}
 	}));
 	assert.deepEqual(problems, []);
+});
+
+const measure = () => {
+	const counts = [];
+	const tight = [];
+	for (const p of document.querySelectorAll('#main p')) {
+		if (p.textContent.length < 300) continue;
+		const { lineHeight, fontSize, marginBottom } = getComputedStyle(p);
+		if (parseFloat(lineHeight) < parseFloat(fontSize) * 1.5) tight.push(`linhas: ${p.textContent.slice(0, 40)}`);
+		if (p.nextElementSibling?.matches('p') && parseFloat(marginBottom) < parseFloat(lineHeight) * 1.49) tight.push(`parágrafos: ${p.textContent.slice(0, 40)}`);
+		const lines = new Map();
+		const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+		const range = document.createRange();
+		while (walker.nextNode()) {
+			for (let i = 0; i < walker.currentNode.length; i++) {
+				range.setStart(walker.currentNode, i);
+				range.setEnd(walker.currentNode, i + 1);
+				const line = Math.round((range.getBoundingClientRect().top - p.getBoundingClientRect().top) / parseFloat(lineHeight));
+				lines.set(line, (lines.get(line) ?? 0) + 1);
+			}
+		}
+		counts.push(...[...lines.values()].slice(0, -1)); // a última linha costuma ser curta
+	}
+	counts.sort((a, b) => a - b);
+	return { tight, lines: counts.length, most: counts[Math.floor(counts.length * 0.9)] };
+};
+
+test('o texto corrido tem linhas curtas e espaço entre os parágrafos', async () => {
+	country.code = 'US';
+	const tab = await browser.newTab();
+	for (const width of [1280, 2560]) {
+		await tab.resize(width);
+		await tab.open(`${server.url}/enya-biography/`);
+		const { tight, lines, most } = await tab.run(`(${measure})()`);
+		assert.ok(lines > 50, `só ${lines} linhas medidas`);
+		assert.ok(most <= 80, `em ${width} px, as linhas chegam a ${most} letras`);
+		assert.deepEqual(tight, []);
+	}
+});
+
+test('o menu do alto fica em uma linha', async () => {
+	const tab = await browser.newTab();
+	for (const width of [1160, 1220, 1280, 1920]) {
+		await tab.resize(width);
+		await tab.open(`${server.url}/`);
+		const heights = await tab.run("[...document.querySelectorAll('#menu .menu-groups > li > a')].map((el) => el.offsetHeight)");
+		assert.ok(heights.length > 3 && new Set(heights).size === 1, `em ${width} px: ${heights}`);
+	}
 });
