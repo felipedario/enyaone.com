@@ -4,7 +4,7 @@ import { readdirSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { launch, serve } from './browser.js';
 
-const WIDTHS = [320, 390, 1024, 1280];
+const WIDTHS = [320, 390, 1024, 1280, 1440];
 const TABS = 4;
 const paths = readdirSync('dist', { recursive: true })
 	.map((f) => f.replaceAll('\\', '/'))

@@ -636,6 +636,10 @@ footer p,
   font-size: 0.9em;
 }
 
+footer p {
+  max-width: 38em;
+}
+
 .site-nav {
   margin-bottom: 2.5rem;
 }
@@ -1075,6 +1079,51 @@ th {
   }
 }
 
+/* Três colunas: índice, texto e álbuns. O texto fica com a mesma largura, para as linhas não passarem de 80 letras. */
+@media screen and (min-width: 1400px) {
+  #wrap {
+    max-width: 1400px;
+  }
+
+  #content {
+    display: grid;
+    grid-template-columns: 236px 702px minmax(0, 1fr);
+    gap: 42px;
+  }
+
+  /* Sem índice (busca e página de erro) */
+  #content:not(:has(.toc)) {
+    grid-template-columns: 702px 324px;
+    justify-content: center;
+  }
+
+  #content .toc {
+    display: block;
+  }
+
+  #content > .toc {
+    position: sticky;
+    top: calc(20px + var(--covered-top, 0px));
+    max-height: calc(100vh - 40px - var(--covered-top, 0px) - var(--covered-bottom, 0px));
+    margin: 0;
+    overflow-y: auto;
+  }
+
+  #main,
+  #sidebar {
+    width: auto;
+  }
+
+  /* Enquanto o índice ainda está na barra lateral, o texto já fica no lugar */
+  #content:has(.toc) > #main {
+    grid-column: 2;
+  }
+
+  .site-search {
+    width: 240px;
+  }
+}
+
 /* Abrir ao passar o mouse, só em aparelhos com mouse */
 @media screen and (min-width: 1080px) and (hover: hover) {
   .drop:hover:not(.dismissed) > .panel {
@@ -1137,12 +1186,13 @@ th {
 }
 
 /* Barra lateral e índice (components/Sidebar.astro) */
-#sidebar h2 {
+#sidebar h2,
+.toc h2 {
   margin-top: 0;
   font-size: 1.3em;
 }
 
-#sidebar .toc {
+.toc {
   display: none;
 }
 
@@ -1325,7 +1375,7 @@ th {
     display: none;
   }
 
-  #sidebar .toc {
+  .toc:not(.toc-short) {
     display: block;
     margin-bottom: 2rem;
   }

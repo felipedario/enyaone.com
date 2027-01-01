@@ -4,6 +4,7 @@ export interface TocItem {
 	label: string;
 }
 
+/** Com menos seções que isto, o índice só aparece na coluna da esquerda das telas largas. */
 const MIN_HEADINGS = 5;
 
 const slug = (text: string) =>
@@ -13,7 +14,7 @@ const slug = (text: string) =>
 		.replace(/[^A-Za-z0-9]+/g, '_')
 		.replace(/^_|_$/g, '');
 
-export function buildToc(html: string): { html: string; toc: TocItem[] } {
+export function buildToc(html: string): { html: string; toc: TocItem[]; short: boolean } {
 	const used = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
 	const toc: TocItem[] = [];
 
@@ -32,5 +33,5 @@ export function buildToc(html: string): { html: string; toc: TocItem[] } {
 		return `<h2${attrs} id="${id}">${inner}</h2>`;
 	});
 
-	return { html: result, toc: toc.length >= MIN_HEADINGS ? toc : [] };
+	return { html: result, toc: toc.length > 1 ? toc : [], short: toc.length < MIN_HEADINGS };
 }

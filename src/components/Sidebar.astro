@@ -1,5 +1,5 @@
 ---
-// Barra lateral: índice da página (quando longa) e álbuns relacionados.
+// Barra lateral: índice da página e álbuns relacionados. Em telas largas, o índice vai para a esquerda do texto.
 import { Image } from 'astro:assets';
 import enya2023Adwr from '../assets/enya-2023-adwr.jpg';
 import enya2023Tmot from '../assets/enya-2023-tmot.jpg';
@@ -9,9 +9,11 @@ import type { TocItem } from '../lib/toc';
 
 interface Props {
 	toc: TocItem[];
+	/** Poucas seções: o índice só aparece em telas largas. */
+	short: boolean;
 }
 
-const { toc } = Astro.props;
+const { toc, short } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,png}', { eager: true });
@@ -39,12 +41,12 @@ if (index >= 0) {
 	}
 }
 // As fotos grandes ficam nas páginas gerais e curtas
-const large = list === featured && toc.length === 0;
+const large = list === featured && short;
 ---
 
-<aside id="sidebar" aria-label="Page contents and albums">
+<aside id="sidebar" aria-label="Albums">
 	{toc.length > 0 && (
-		<nav class="toc" aria-labelledby="toc-title">
+		<nav class:list={['toc', short && 'toc-short']} aria-labelledby="toc-title">
 			<h2 id="toc-title">On this page</h2>
 			<ol>
 				{toc.map((item) => <li><a href={`#${item.id}`} set:html={item.label} /></li>)}
@@ -82,10 +84,24 @@ const large = list === featured && toc.length === 0;
 	)}
 </aside>
 
+{toc.length > 0 && (
+	<script is:inline>
+		(function () {
+			// O HTML muda junto com a tela, para o teclado e o leitor de tela seguirem a mesma ordem
+			const sidebar = document.getElementById('sidebar');
+			const toc = sidebar.querySelector('.toc');
+			const wide = matchMedia('(min-width: 1400px)');
+			const place = () => (wide.matches ? sidebar.parentNode : sidebar).prepend(toc);
+			if (wide.matches) place();
+			wide.addEventListener('change', place);
+		})();
+	</script>
+)}
+
 <script>
 	// Destaca no índice a seção que está na tela
 	const links = new Map(
-		[...document.querySelectorAll<HTMLAnchorElement>('#sidebar .toc a')].map((a) => [
+		[...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [
 			decodeURIComponent(a.hash.slice(1)),
 			a,
 		]),
