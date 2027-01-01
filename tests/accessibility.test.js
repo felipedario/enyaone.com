@@ -40,6 +40,7 @@ test('o aviso de cookies nunca esconde o item em foco', async () => {
 	// No Brasil, o aviso fica embaixo; no Reino Unido, em cima, por causa dos anúncios fixos
 	// A página de álbum tem o índice lateral, que fica parado enquanto a página rola
 	const cases = [['BR', 390], ['BR', 1280], ['GB', 390], ['GB', 1280]].flatMap((place) => ['/', '/watermark/', '/all-enya-songs/'].map((path) => [...place, path]));
+	cases.push(['GB', 1440, '/watermark/']); // índice à esquerda
 	for (const [code, width, path] of cases) {
 		country.code = code;
 		const tab = await browser.newTab();
@@ -245,6 +246,33 @@ test('o teclado segue a ordem da tela no cabeçalho e, no celular, na página to
 		// A folga é para a capa do álbum, que fica ao lado do texto
 		assert.deepEqual(await tab.run(jumps('body', 300)), [], path);
 	}
+});
+
+test('em telas largas, o índice fica à esquerda do texto, na tela e no HTML', async () => {
+	country.code = 'US';
+	const tab = await browser.newTab();
+	const measure = `(() => {
+		const parts = ['.toc', '#main', '#sidebar'].map((s) => document.querySelector(s));
+		const shown = parts.filter((el) => el?.checkVisibility());
+		const left = (el) => el.getBoundingClientRect().left;
+		return {
+			screen: [...shown].sort((a, b) => left(a) - left(b)).map((el) => el.id || 'toc').join(' '),
+			html: parts.filter(Boolean).sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1)).map((el) => el.id || 'toc').join(' '),
+			text: Math.round(document.querySelector('#main').getBoundingClientRect().width),
+		};
+	})()`;
+	// /fairytale/ tem poucas seções: fora das telas largas, fica sem índice
+	for (const path of ['/watermark/', '/fairytale/', '/']) {
+		await tab.resize(1440);
+		await tab.open(`${server.url}${path}`);
+		assert.deepEqual(await tab.run(measure), { screen: 'toc main sidebar', html: 'toc main sidebar', text: 702 }, path);
+		await tab.resize(1280);
+		assert.ok(await tab.until(`(${measure}).html === 'main sidebar toc'`), `${path}: o índice não voltou para a barra lateral`);
+		assert.equal(await tab.run("document.querySelector('.toc').checkVisibility()"), path === '/watermark/', path);
+	}
+	await tab.resize(1440);
+	await tab.open(`${server.url}/search/`);
+	assert.deepEqual(await tab.run(measure), { screen: 'main sidebar', html: 'main sidebar', text: 702 });
 });
 
 test('os painéis do menu cabem na tela e não cobrem o logo', async () => {

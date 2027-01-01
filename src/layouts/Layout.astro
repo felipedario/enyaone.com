@@ -74,11 +74,11 @@ const {
 const currentYear = new Date().getFullYear();
 
 // O índice é montado no build, sem JavaScript. Na lista de músicas, a busca vem primeiro.
-const { html, toc } = buildToc(
+const { html, toc, short } = buildToc(
 	// Quem usa leitor de tela é avisado antes de ir para outra aba. O ícone está na folha de estilos.
 	markAbbreviations(nameLinks(await Astro.slots.render('default'), Astro.url.pathname.replace(/\/?$/, '/'))).replaceAll('target="_blank"', 'target="_blank" aria-describedby="new-tab"'),
 );
-const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/all-enya-songs/';
+const inlineToc = !short && Astro.url.pathname.replace(/\/?$/, '/') !== '/all-enya-songs/';
 const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
 
 const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [schemaJson]) : [];
@@ -184,7 +184,7 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		</main>
 
-		<Sidebar toc={toc} />
+		<Sidebar toc={toc} short={short} />
 
 			</section>
 
