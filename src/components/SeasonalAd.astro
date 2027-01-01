@@ -231,7 +231,7 @@ const seasons: Record<string, Season> = {
 <!-- The markup is in the HTML and the script right after it runs before the first
      paint, so the block doesn't push the page down. Images inside <template> are
      only downloaded for the four albums of the season. -->
-<div id="seasonal-ad" class="seasonal-ad" data-amazon>
+<section id="seasonal-ad" class="seasonal-ad" aria-label="Enya albums on Amazon" data-amazon>
   <template>
     <p class="ad-title"><span class="short"></span><span class="long"></span> <span class="ad-label">Ad · Amazon links</span></p>
 
@@ -253,7 +253,7 @@ const seasons: Record<string, Season> = {
       ))}
     </div>
   </template>
-</div>
+</section>
 
 <style>
   .seasonal-ad {

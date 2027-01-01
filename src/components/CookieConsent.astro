@@ -30,6 +30,26 @@
 	/** Quem parece querer comprar vê só os links da Amazon (components/VisitorIntent.astro). */
 	const buying = document.documentElement.dataset.visitor === 'buy';
 
+	const root = document.documentElement;
+	/** Espaço que o aviso cobre, usado na folha de estilos para o item em foco não ficar atrás dele. */
+	const reserveSpace = () => {
+		const space = banner.hidden ? 0 : banner.offsetHeight + 24;
+		const above = banner.classList.contains('above-ads');
+		root.style.setProperty('--covered-top', `${above ? space : 0}px`);
+		root.style.setProperty('--covered-bottom', `${above ? 0 : space}px`);
+	};
+	new ResizeObserver(reserveSpace).observe(banner);
+	document.addEventListener('keydown', (event) => {
+		if (event.key === 'Tab') root.classList.add('by-keyboard');
+	});
+
+	/** Onde a pessoa estava antes de entrar no aviso. */
+	let previous: HTMLElement | null = null;
+	banner.addEventListener('focusin', (event) => {
+		const from = event.relatedTarget as HTMLElement | null;
+		if (from && !banner.contains(from)) previous = from;
+	});
+
 	const loadAds = () => {
 		if (adsLoaded || buying) return;
 		adsLoaded = true;
@@ -75,6 +95,8 @@
 		const ads = region === 'consent';
 		saveChoice({ granted, ads, recordings: true });
 		banner.hidden = true;
+		// Pelo teclado (detail 0), o foco volta para onde estava, em vez de se perder
+		if (event.detail === 0) (previous ?? document.querySelector<HTMLElement>('#logo a'))?.focus();
 		if (granted) {
 			loadAnalytics();
 			loadClarity();

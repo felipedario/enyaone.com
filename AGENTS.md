@@ -25,6 +25,7 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 
 - Em inglês britânico. Comentários do código, commits e pull requests, em português.
 - Só fatos com fonte. As fontes e a data de cada página ficam em `src/data/pages.ts`: mude a data quando mudar o conteúdo.
+- Letra ou frase em outra língua leva `lang` (`<div lang="ga">`), para o leitor de tela pronunciar certo. Loxiano fica sem.
 - Nada de citações, usuários, votos ou avaliações inventados.
 - Títulos com até 70 caracteres; descrições, de 50 a 165.
 - Página nova de música sem clipe: entra em `songPages` (`src/data/navigation.ts`) e o áudio oficial, em `video-meta.json`. Sucesso de outro artista com sample da Enya: `samplePages`, no mesmo arquivo. Edições em CD e vinil: `src/data/editions.ts`, com o formato de cada código da Amazon conferido.

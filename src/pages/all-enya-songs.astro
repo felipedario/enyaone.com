@@ -282,9 +282,14 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     border-color: var(--btn-border);
   }
 
+  /* A barra de letras fica presa no alto e cobriria o item em foco ou a letra escolhida */
+  :global(html) {
+    scroll-padding-top: calc(var(--covered-top, 0px) + 54px);
+  }
+
   .letters {
     position: sticky;
-    top: 0;
+    top: var(--covered-top, 0px);
     z-index: 10;
     display: flex;
     margin: 1rem 0 0;
@@ -314,7 +319,6 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
   #song-list h3 {
     margin: 0;
     padding: 1.25rem 0 0.25rem;
-    scroll-margin-top: 45px;
   }
 
   #song-list ul.songs {

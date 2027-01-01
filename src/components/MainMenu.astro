@@ -80,7 +80,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 <button type="button" id="menu-toggle" aria-expanded="false" aria-controls="menu">Menu</button>
 
 <nav id="menu" aria-label="Main navigation">
-	<form action="/search/" method="get" role="search" class="site-search">
+	<form action="/search/" method="get" role="search" aria-label="Site search" class="site-search">
 		<input type="search" name="q" placeholder="Search" aria-label="Search this site" />
 	</form>
 
