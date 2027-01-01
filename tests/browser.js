@@ -45,6 +45,11 @@ const CHROME = [
 	'/usr/bin/chromium',
 ].find((path) => path && existsSync(path));
 
+/** O quanto o Chrome pode demorar para responder a um comando. */
+const ANSWER = 30_000;
+/** E para abrir. */
+const OPEN = 20_000;
+
 const launch = async () => {
 	if (!CHROME) throw new Error('Chrome não encontrado. Indique o caminho na variável CHROME_PATH.');
 	const profile = mkdtempSync(join(tmpdir(), 'enyaone-test-'));
@@ -65,7 +70,12 @@ const launch = async () => {
 
 	const endpoint = await new Promise((resolve, reject) => {
 		let log = '';
-		const timer = setTimeout(() => { chrome.kill(); reject(new Error(`O Chrome não abriu:\n${log}`)); }, 20000);
+		const timer = setTimeout(() => {
+			chrome.kill('SIGKILL');
+			chrome.stderr.destroy();
+			rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+			reject(new Error(`O Chrome não abriu em ${OPEN / 1000} s:\n${log}`));
+		}, OPEN);
 		chrome.stderr.on('data', (chunk) => {
 			log += chunk;
 			const found = log.match(/DevTools listening on (ws:\S+)/);
@@ -81,14 +91,24 @@ const launch = async () => {
 	socket.onmessage = ({ data }) => {
 		const message = JSON.parse(data);
 		if (!message.id) return listeners.forEach((listener) => listener(message));
-		const { resolve, reject } = pending.get(message.id);
-		pending.delete(message.id);
-		if (message.error) reject(new Error(message.error.message));
-		else resolve(message.result);
+		const command = pending.get(message.id);
+		if (!command) return; // respondeu depois do prazo
+		if (message.error) command.reject(new Error(message.error.message));
+		else command.resolve(message.result);
+	};
+	// Se o Chrome cair ou parar de responder, o teste falha em vez de esperar para sempre
+	let closed = false;
+	socket.onclose = () => {
+		closed = true;
+		for (const { reject } of pending.values()) reject(new Error('O Chrome fechou no meio do teste'));
 	};
 	const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
-		pending.set(++id, { resolve, reject });
-		socket.send(JSON.stringify({ id, method, params, sessionId }));
+		if (closed) return reject(new Error('O Chrome já fechou'));
+		const own = ++id;
+		const settle = (finish) => (value) => { clearTimeout(timer); pending.delete(own); finish(value); };
+		const timer = setTimeout(() => pending.get(own).reject(new Error(`O Chrome não respondeu a ${method} em ${ANSWER / 1000} s`)), ANSWER);
+		pending.set(own, { resolve: settle(resolve), reject: settle(reject) });
+		socket.send(JSON.stringify({ id: own, method, params, sessionId }));
 	});
 
 	/** Uma aba com cookies próprios. `errors` guarda os erros de JavaScript da página aberta. */
@@ -152,7 +172,9 @@ const launch = async () => {
 
 	const close = async () => {
 		await send('Browser.close').catch(() => {});
+		const force = setTimeout(() => chrome.kill('SIGKILL'), 5000);
 		await exited;
+		clearTimeout(force);
 		// O atualizador que o Chrome abre herda esta saída e prenderia o Node por minutos
 		chrome.stderr.destroy();
 		rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
@@ -162,8 +184,9 @@ const launch = async () => {
 
 /** Abre o Chrome e um servidor para cada país: `urls.BR` é o site visto do Brasil. */
 export const start = async (...countries) => {
+	// Nas máquinas do GitHub, o Chrome às vezes não abre de primeira. Os servidores vêm depois: um que sobrasse prenderia o Node.
+	const browser = await launch().catch(launch);
 	const servers = await Promise.all(countries.map(serve));
-	const browser = await launch();
 	return {
 		newTab: browser.newTab,
 		urls: Object.fromEntries(countries.map((country, i) => [country, servers[i].url])),
