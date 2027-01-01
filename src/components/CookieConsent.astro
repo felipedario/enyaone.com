@@ -1,5 +1,5 @@
 ---
-// Aviso de cookies: bloqueia o Google Analytics e o AdSense até o aceite, só onde a lei exige.
+// Aviso de cookies: bloqueia o Google Analytics, o Microsoft Clarity e o AdSense até o aceite, só onde a lei exige.
 // Na Europa e no Reino Unido, a mensagem do próprio AdSense cuida dos anúncios.
 // Os países e as regras ficam em src/lib/consent.ts.
 ---
@@ -10,7 +10,8 @@
 		{/* Parágrafos curtos: um bloco grande viraria o maior elemento da tela (LCP). */}
 		<p data-ads>Google ads help to pay for this site.</p>
 		<p>Google Analytics shows us which pages people read, so we can improve them.</p>
-		<p>We only turn <span data-ads>these services</span><span data-no-ads>it</span> on if you accept.</p>
+		<p>Microsoft Clarity records clicks, scrolling and mouse movements, so we can see what is hard to use.</p>
+		<p>We only turn these services on if you accept.</p>
 		<p>You can change your mind in "Cookie settings", at the end of every page. <a href="/pp/#cookies">Privacy policy</a></p>
 	</div>
 	<div class="cookie-consent-buttons">
@@ -20,7 +21,7 @@
 </section>
 
 <script>
-	import { analyticsLoaded, loadAnalytics } from '../lib/analytics';
+	import { analyticsLoaded, loadAnalytics, loadClarity, stopClarity } from '../lib/analytics';
 	import { clearCookies, getRegion, readChoice, saveChoice, type Region } from '../lib/consent';
 
 	const banner = document.getElementById('cookie-consent')!;
@@ -44,7 +45,6 @@
 	const showBanner = () => {
 		const asksAds = region === 'consent';
 		banner.querySelectorAll<HTMLElement>('[data-ads]').forEach((el) => (el.hidden = !asksAds));
-		banner.querySelectorAll<HTMLElement>('[data-no-ads]').forEach((el) => (el.hidden = asksAds));
 		banner.classList.toggle('above-ads', adsLoaded);
 		banner.hidden = false;
 	};
@@ -58,10 +58,13 @@
 		// Global Privacy Control: o navegador já diz "não" pelo visitante.
 		const gpc = Boolean((navigator as { globalPrivacyControl?: boolean }).globalPrivacyControl);
 
-		if (choice ? choice.granted : region === 'free' && !gpc) loadAnalytics();
+		const automatic = region === 'free' && !gpc;
+		if (choice ? choice.granted : automatic) loadAnalytics();
+		if (choice ? choice.granted && choice.recordings : automatic) loadClarity();
 		if (region !== 'consent' || (choice?.ads && choice.granted)) loadAds();
 
-		const answered = choice && (choice.ads || region === 'google');
+		// Quem aceitou antes do Clarity não aceitou as gravações: perguntamos de novo. A recusa continua valendo.
+		const answered = choice && (choice.ads || region === 'google') && (choice.recordings || !choice.granted);
 		if (region !== 'free' && !answered && !gpc) showBanner();
 	};
 
@@ -70,13 +73,15 @@
 		if (!answer) return;
 		const granted = answer === 'granted';
 		const ads = region === 'consent';
-		saveChoice({ granted, ads });
+		saveChoice({ granted, ads, recordings: true });
 		banner.hidden = true;
 		if (granted) {
 			loadAnalytics();
+			loadClarity();
 			if (ads) loadAds();
 			return;
 		}
+		stopClarity();
 		clearCookies(ads);
 		// Só recarregar interrompe o que já está rodando.
 		if (analyticsLoaded() || (ads && adsLoaded)) location.reload();

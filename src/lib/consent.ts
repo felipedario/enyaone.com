@@ -1,4 +1,4 @@
-// Aceite de cookies do Google Analytics e do AdSense (components/CookieConsent.astro).
+// Aceite de cookies do Google Analytics, do Microsoft Clarity e do AdSense (components/CookieConsent.astro).
 
 /**
  * Espaço Econômico Europeu, Reino Unido e Suíça: a mensagem do próprio AdSense, certificada
@@ -34,12 +34,14 @@ export interface Choice {
 	granted: boolean;
 	/** Se a pergunta também incluía os anúncios. */
 	ads: boolean;
+	/** Se a pergunta também incluía as gravações do Clarity. Falta nas respostas de antes de janeiro de 2027. */
+	recordings: boolean;
 }
 
 export const readChoice = (): Choice | undefined => {
 	try {
-		const { granted, ads, at } = JSON.parse(localStorage.getItem(KEY) ?? '{}');
-		if (typeof granted === 'boolean' && Date.now() - at < MAX_AGE) return { granted, ads: ads === true };
+		const { granted, ads, recordings, at } = JSON.parse(localStorage.getItem(KEY) ?? '{}');
+		if (typeof granted === 'boolean' && Date.now() - at < MAX_AGE) return { granted, ads: ads === true, recordings: recordings === true };
 	} catch {}
 };
 
@@ -61,9 +63,9 @@ export const getRegion = async (): Promise<Region> => {
 	}
 };
 
-/** Apaga os cookies que o Analytics e, se pedido, o AdSense criaram neste domínio. */
+/** Apaga os cookies que o Analytics, o Clarity e, se pedido, o AdSense criaram neste domínio. */
 export const clearCookies = (ads: boolean) => {
-	const pattern = ads ? /^(_ga(_|$)|__gads$|__gpi$|__eoi$)/ : /^_ga(_|$)/;
+	const pattern = ads ? /^(_ga(_|$)|_clck$|_clsk$|__gads$|__gpi$|__eoi$)/ : /^(_ga(_|$)|_clck$|_clsk$)/;
 	const domain = location.hostname.replace(/^www\./, '');
 	for (const cookie of document.cookie.split('; ')) {
 		const name = cookie.split('=')[0];
