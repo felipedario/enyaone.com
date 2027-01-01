@@ -70,7 +70,8 @@ test('depois da resposta pelo teclado, o foco volta para onde estava', async () 
 	await tab.press('Enter');
 	assert.equal(await tab.run(shown), false);
 	assert.equal(await tab.run('document.activeElement.textContent'), 'Jump to content');
-	assert.equal(await tab.run("getComputedStyle(document.body).paddingBottom"), '0px', 'sobrou o espaço do aviso');
+	// O espaço some no quadro seguinte (ResizeObserver)
+	assert.ok(await tab.until("getComputedStyle(document.body).paddingBottom === '0px'"), 'sobrou o espaço do aviso');
 
 	await tab.run("document.querySelector('#cookie-settings').focus()");
 	await tab.press('Enter');
