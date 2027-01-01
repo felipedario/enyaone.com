@@ -87,6 +87,7 @@ export const launch = async () => {
 		const tab = {
 			errors: [],
 			resize: (width) => command('Emulation.setDeviceMetricsOverride', { width, height: 844, deviceScaleFactor: 1, mobile: width < 800 }),
+			colorScheme: (value) => command('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }),
 			timezone: (timezoneId) => command('Emulation.setTimezoneOverride', { timezoneId }),
 			async open(url) {
 				tab.errors = [];
@@ -133,6 +134,8 @@ export const launch = async () => {
 	const close = async () => {
 		await send('Browser.close').catch(() => {});
 		await exited;
+		// O atualizador que o Chrome abre herda esta saída e prenderia o Node por minutos
+		chrome.stderr.destroy();
 		rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 	};
 	return { newTab, close };

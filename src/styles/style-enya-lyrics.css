@@ -2,22 +2,31 @@
    1. CSS VARIABLES (THEME CONFIGURATION)
    ========================================= */
 :root {
-  /* Colors */
-  --bg-color: #f3f1ec;
-  --bg-color-alt: #ffffff;
+  color-scheme: light;
+
+  /* Cores do modo claro. As do escuro estão em components/Theme.astro: toda cor nova entra nos dois. */
+  --bg-top: #d1cabc; /* começo do degradê no alto da página */
+  --bg-color: #f3f1ec; /* página */
+  --bg-color-alt: #ffffff; /* conteúdo */
+  --bg-inset: #f3f1ec; /* caixas dentro do conteúdo */
+  --bg-raised: #ffffff; /* menus e avisos, por cima de tudo */
+  --bg-raised-hover: #f3f1ec;
   --bg-quote: #e7f0f7;
   --text-primary: #554c33;
   --text-muted: #6b6553;
 
   --brand-primary: #c80612;
+  --brand-hover: #a0050e;
   --link-color: #156bb5;
   --link-hover: #c80612;
   --link-visited: #6a5a8c;
   --link-nav-visited: #156bb5;
 
   --border-color: #e0ddd5;
+  --field-border: #8f8a7c;
   --btn-border: #1565c0;
   --btn-border-hover: #c80612;
+  --btn-text: #ffffff;
 
   /* Typography. As fontes "Fallback" estão em src/lib/fallback-fonts.ts. */
   --font-body: 'Lato', 'Lato Fallback', 'Lato Fallback Android', sans-serif;
@@ -56,6 +65,11 @@ iframe {
   height: auto;
 }
 
+/* No modo escuro, sem isto, o navegador pinta de branco os anúncios transparentes. */
+iframe {
+  color-scheme: light;
+}
+
 a {
   text-decoration: none;
   transition: color 0.2s ease;
@@ -82,7 +96,7 @@ body::before {
   height: 140px;
   left: 0;
   top: 0;
-  background: linear-gradient(180deg, rgba(209, 202, 188, 1) 0%, rgba(209, 202, 188, 0) 100%);
+  background: linear-gradient(180deg, var(--bg-top), transparent);
   z-index: -1;
 }
 
@@ -253,6 +267,36 @@ header {
   cursor: pointer;
 }
 
+#theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0.5rem 0 auto;
+  color: var(--link-color);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#theme-toggle:hover {
+  color: var(--link-hover);
+}
+
+#theme-toggle svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#theme-toggle[aria-pressed="true"] .moon,
+#theme-toggle[aria-pressed="false"] .sun {
+  display: none;
+}
+
 #menu {
   display: none;
   flex-basis: 100%;
@@ -357,8 +401,13 @@ header {
   font-size: 16px; /* Evita zoom automático no iOS Safari */
   color: var(--text-primary);
   background-color: var(--bg-color-alt);
-  border: 1px solid #8f8a7c;
+  border: 1px solid var(--field-border);
   border-radius: 50px;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 .site-search {
@@ -557,7 +606,7 @@ tr:last-of-type td {
 }
 
 th {
-  background-color: var(--bg-color);
+  background-color: var(--bg-inset);
 }
 
 /* Colunas fixas: a largura não muda quando as fontes carregam. */
@@ -586,7 +635,7 @@ th {
 }
 
 .feature-cards li {
-  background: var(--bg-color);
+  background: var(--bg-inset);
   border-radius: var(--radius-md);
   transition: background-color 0.2s ease;
   margin: 0 !important;
@@ -620,7 +669,7 @@ th {
 }
 
 .btn-primary:hover {
-  background-color: #a0050e; /* Vermelho um pouco mais escuro */
+  background-color: var(--brand-hover);
 }
 
 /* =========================================
@@ -744,6 +793,11 @@ th {
     display: none;
   }
 
+  #theme-toggle {
+    order: 1;
+    margin: 0 0 0 0.25rem;
+  }
+
   #logo a {
     width: 215px;
     height: 78px;
@@ -761,7 +815,7 @@ th {
   }
 
   .site-search {
-    width: 170px;
+    width: clamp(118px, 100vw - 1085px, 170px); /* encolhe antes de o menu quebrar em duas linhas */
     margin: 0;
   }
 
@@ -810,7 +864,7 @@ th {
     z-index: 9999;
     width: 460px;
     padding: 0.75rem;
-    background: var(--bg-color-alt);
+    background: var(--bg-raised);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-menu);
   }
@@ -842,7 +896,7 @@ th {
   }
 
   .panel a:hover {
-    background: var(--bg-color);
+    background: var(--bg-raised-hover);
   }
 }
 
@@ -925,7 +979,7 @@ th {
 .toc-inline {
   margin: 0 0 1.5rem;
   padding: 0.25rem 1rem;
-  background: var(--bg-color);
+  background: var(--bg-inset);
   border-radius: var(--radius-md);
 }
 
@@ -1147,7 +1201,7 @@ th {
   overflow-y: auto;
   font-size: 0.95rem;
   line-height: 1.5;
-  background-color: var(--bg-color-alt);
+  background-color: var(--bg-raised);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-menu);
@@ -1182,7 +1236,7 @@ th {
   padding: 0.5rem 1rem;
   font: inherit;
   font-weight: 700;
-  color: #fff;
+  color: var(--btn-text);
   background-color: var(--btn-border);
   border: none;
   border-radius: var(--radius-sm);
@@ -1297,7 +1351,7 @@ th {
   gap: 1rem;
   margin: 1rem 0 1.75rem;
   padding: 0.75rem;
-  background: var(--bg-color);
+  background: var(--bg-inset);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
 }
@@ -1344,7 +1398,7 @@ th {
 }
 #content .song-box-actions .amazon,
 #content .amazon-button {
-  color: #fff;
+  color: var(--btn-text);
   background: var(--btn-border);
   border-color: var(--btn-border);
 }
@@ -1357,7 +1411,7 @@ th {
 [data-visitor="buy"] #content .album-amazon {
   min-height: 44px;
   font-weight: 700;
-  color: #fff;
+  color: var(--btn-text);
   background: var(--btn-border);
   border-color: var(--btn-border);
 }
