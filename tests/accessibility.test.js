@@ -84,6 +84,7 @@ test('a barra de letras não esconde o item em foco', async () => {
 	for (const width of [390, 1280]) {
 		await tab.resize(width);
 		await tab.open(`${server.url}/all-enya-songs/`);
+		if (width > 768) assert.ok(await tab.run("document.querySelector('.letters').scrollWidth <= document.querySelector('.letters').clientWidth"), 'as letras não cabem na barra');
 		await tab.run("document.querySelector('footer a').focus()");
 		const problems = [];
 		for (let i = 0; i < 150; i++) {

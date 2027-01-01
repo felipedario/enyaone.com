@@ -302,6 +302,13 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     text-decoration: none;
   }
 
+  /* No computador, todas as letras cabem na coluna, sem barra de rolagem */
+  @media (min-width: 769px) {
+    .letters a {
+      min-width: 30px;
+    }
+  }
+
   #song-count:empty {
     display: none;
   }
