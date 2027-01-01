@@ -193,6 +193,12 @@ export const samplePages: Sample[] = [
 	sample('creepin', "Creepin'", 2022, 'Metro Boomin', 'The Weeknd', '21 Savage'),
 ];
 
+/** As mais vistas no Google (Search Console, 2026). Aparecem no menu "Songs". */
+export const popularSongs: Video[] = [
+	'only-time', 'orinoco-flow-sail-away', 'may-it-be', 'storms-in-africa-english', 'echoes-rain',
+	'the-humming', 'book-of-days', 'caribbean-blue', 'so-i-could-find-my-way', 'exile',
+].map((slug) => videos.find((v) => v.path === `/video-${slug}/`)!);
+
 /** Singles em ordem de lançamento. */
 export const singles = videos
 	.filter((v): v is Video & { single: Single } => Boolean(v.single))

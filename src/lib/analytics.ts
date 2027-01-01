@@ -1,6 +1,6 @@
 // Google Analytics e Microsoft Clarity (gravações e mapas de calor): carregamento e eventos. Usado por components/CookieConsent.astro.
 // Fica na thread principal: no Partytown, o tempo de leitura e os cliques de saída nunca eram enviados.
-// Eventos do site: song_action, song_filter, search, video_play, amazon_click e amazon_return.
+// Eventos do site: song_action, song_filter, search, video_play, amazon_click, amazon_return e nav_click.
 // Todos levam `visitor`, o modo da página (components/VisitorIntent.astro).
 
 type Params = Record<string, string | number>;
@@ -43,7 +43,8 @@ export const stopClarity = () => clarityWindow.clarity?.('consentv2', { ad_Stora
 /** Sem aceite, o evento é descartado, para não ser enviado depois. */
 const send = (name: string, params: Params) => {
 	// No Clarity vai só o nome, para filtrar as gravações: os parâmetros incluem o texto das buscas.
-	clarityWindow.clarity?.('event', params.stay === 'under 10 s' ? `${name}_under_10s` : name);
+	// Ele já grava os cliques: nav_click só encheria a lista.
+	if (name !== 'nav_click') clarityWindow.clarity?.('event', params.stay === 'under 10 s' ? `${name}_under_10s` : name);
 	if (loaded) (window as unknown as { gtag: (...args: unknown[]) => void }).gtag('event', name, params);
 };
 
@@ -64,12 +65,30 @@ document.addEventListener('visibilitychange', () => {
 	clicked = undefined;
 });
 
+/** Partes da página, para comparar quanto cada uma é usada. Vale a primeira que contém o link. */
+const AREAS = {
+	'#logo': 'logo',
+	'#menu': 'menu',
+	'#breadcrumb': 'breadcrumb',
+	'.toc, .toc-inline': 'toc',
+	'#sidebar': 'sidebar',
+	'.prev-next': 'prev_next',
+	'.page-nav': 'see_also',
+	'#mel19': 'browse',
+	footer: 'footer',
+	main: 'content',
+};
+
 // O lugar do clique (data-source) vai como `placement`: no Analytics, `source` é a origem do tráfego.
 document.addEventListener('click', (event) => {
 	const link = (event.target as Element).closest<HTMLAnchorElement>('a[href]');
 	if (!link) return;
 	const { songAction: action, song = '', source } = link.dataset;
 	if (action) send('song_action', { action, song, placement: source ?? 'list' });
+	if (link.origin === location.origin) {
+		const area = Object.entries(AREAS).find(([selector]) => link.closest(selector))?.[1];
+		if (area) send('nav_click', { item: link.pathname + link.hash, placement: area });
+	}
 	if (/(^|\.)(amazon\.[a-z.]+|link\.amazon|amzn\.to)$/.test(link.hostname)) {
 		const params = { item: (song || link.getAttribute('aria-label') || link.textContent || '').trim().slice(0, 100), placement: source ?? 'page' };
 		send('amazon_click', params);

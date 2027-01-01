@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 // Ícones que os sistemas só aceitam em PNG.
-const SKIP = /(^|\/)(apple-icon|favicon)/i;
+const SKIP = /(^|\/)(apple-|favicon)/i;
 
 const list = async (dir) =>
 	(await readdir(dir, { recursive: true, withFileTypes: true }))

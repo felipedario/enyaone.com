@@ -480,5 +480,15 @@ const seasons: Record<string, Season> = {
 
     wrapper.append(content);
     wrapper.style.display = 'block';
+
+    // No celular, a faixa fica depois do conteúdo. O HTML acompanha, para o teclado e o leitor de tela seguirem a ordem da tela.
+    const narrow = matchMedia('(max-width: 799px)');
+    const place = () => {
+      const main = document.getElementById('content');
+      if (narrow.matches) main.after(wrapper);
+      else main.before(wrapper);
+    };
+    document.addEventListener('DOMContentLoaded', () => narrow.matches && place());
+    narrow.addEventListener('change', place);
   })();
 </script>

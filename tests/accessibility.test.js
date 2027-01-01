@@ -219,6 +219,53 @@ test('o texto corrido tem linhas curtas e espaço entre os parágrafos', async (
 	}
 });
 
+test('o teclado segue a ordem da tela no cabeçalho e, no celular, na página toda', async () => {
+	country.code = 'US';
+	const tab = await browser.newTab();
+	// Cada salto para cima, ou para a esquerda na mesma linha, é um item fora de ordem
+	const jumps = (area, slack) => `(() => {
+		const items = [...document.querySelectorAll('${area} :is(a[href], button, input, summary)')].filter((el) => el.checkVisibility() && !el.closest('.sr, .cookie-consent, .ad-grid'));
+		const boxes = items.map((el) => el.getBoundingClientRect());
+		return items.slice(1).filter((el, i) => {
+			const [a, b] = [boxes[i], boxes[i + 1]];
+			return b.bottom < a.top - ${slack} || ('${area}' === 'header' && b.top < a.bottom && b.bottom > a.top && b.left < a.left);
+		}).map((el) => el.getAttribute('aria-label') ?? el.textContent.trim().slice(0, 30));
+	})()`;
+	for (const width of [1280, 390, 1280]) { // a ordem também muda com a janela aberta
+		await tab.resize(width);
+		if (width === 1280) await tab.open(`${server.url}/watermark/?visitor=browse`);
+		else await tab.run("document.querySelector('#menu-toggle').click()");
+		assert.ok(await tab.until(`(${jumps('header', 0)}).length === 0`), `em ${width} px: ${await tab.run(jumps('header', 0))}`);
+		const below = "Boolean(document.querySelector('#main').compareDocumentPosition(document.querySelector('#seasonal-ad')) & Node.DOCUMENT_POSITION_FOLLOWING)";
+		assert.equal(await tab.run(below), width === 390, `em ${width} px: a faixa da Amazon está fora da ordem`);
+	}
+	await tab.resize(390);
+	for (const path of ['/', '/watermark/', '/enya-songs-albums/', '/video-only-time/', '/all-enya-songs/']) {
+		await tab.open(`${server.url}${path}?visitor=browse`);
+		// A folga é para a capa do álbum, que fica ao lado do texto
+		assert.deepEqual(await tab.run(jumps('body', 300)), [], path);
+	}
+});
+
+test('os painéis do menu cabem na tela e não cobrem o logo', async () => {
+	const tab = await browser.newTab();
+	for (const width of [1080, 1280, 1920]) {
+		await tab.resize(width);
+		await tab.open(`${server.url}/`);
+		const problems = await tab.run(`(() => {
+			const logo = document.querySelector('#logo').getBoundingClientRect();
+			return [...document.querySelectorAll('.drop > button')].flatMap((button) => {
+				button.click();
+				const panel = button.nextElementSibling.getBoundingClientRect();
+				const header = button.parentElement.getBoundingClientRect();
+				const found = [panel.left < logo.right && 'cobre o logo', panel.right > document.documentElement.clientWidth && 'sai da tela', panel.top > header.bottom + 1 && 'fecharia no caminho do mouse'];
+				return found.filter(Boolean).map((problem) => button.ariaLabel + ' ' + problem);
+			});
+		})()`);
+		assert.deepEqual(problems, [], `em ${width} px`);
+	}
+});
+
 test('o menu do alto fica em uma linha', async () => {
 	const tab = await browser.newTab();
 	for (const width of [1160, 1220, 1280, 1920]) {

@@ -132,6 +132,12 @@ test('dados estruturados são válidos', () => {
 				const data = JSON.parse(json);
 				if (!data['@context']) problems.push(`${path}: sem @context`);
 				if (/undefined|\[object Object\]/.test(json)) problems.push(`${path}: valor vazio`);
+				// O Google pede um logo com pelo menos 112 px de lado
+				const logo = data['@graph']?.find((node) => node['@type'] === 'Organization')?.logo;
+				if (logo) {
+					const png = readFileSync(join('dist', new URL(logo).pathname));
+					if (png.readUInt32BE(16) < 112 || png.readUInt32BE(20) < 112) problems.push(`${path}: logo pequeno demais`);
+				}
 			} catch (error) {
 				problems.push(`${path}: ${error.message}`);
 			}
