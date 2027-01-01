@@ -1,0 +1,33 @@
+---
+// Navegação do rodapé. As listas vêm de data/navigation.ts, as mesmas do menu.
+import { aboutLinks, albumLinks, popularSongs, samplePages, songThemes, videoLink, watchLinks, type PageLink } from '../data/navigation';
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+
+const groups: { title: string; links: PageLink[] }[] = [
+	{ title: 'Albums', links: [{ href: '/enya-songs-albums/', label: 'All albums, in order' }, ...albumLinks] },
+	{ title: 'Popular songs', links: popularSongs.map(videoLink) },
+	{
+		title: 'Songs by theme',
+		links: [
+			{ href: '/all-enya-songs/', label: 'All songs and lyrics, A to Z' },
+			...songThemes,
+			...samplePages.map((s) => ({ href: s.path, label: `${s.title}, ${s.artists[0]}` })),
+		],
+	},
+	{ title: 'Videos', links: watchLinks },
+	{ title: 'About Enya', links: [...aboutLinks, { href: '/new-age-music/', label: 'Artists like Enya' }] },
+];
+---
+
+<nav class="site-nav" aria-labelledby="site-nav-title">
+	<h2 id="site-nav-title">Browse Enya One</h2>
+	<div>
+		{groups.map(({ title, links }) => (
+			<section>
+				<h3>{title}</h3>
+				<ul>{links.map((l) => <li><a href={l.href} aria-current={l.href === path ? 'page' : undefined} aria-label={l.name} set:html={l.label} /></li>)}</ul>
+			</section>
+		))}
+	</div>
+</nav>

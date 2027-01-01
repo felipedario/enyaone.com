@@ -74,7 +74,7 @@ const AREAS = {
 	'#sidebar': 'sidebar',
 	'.prev-next': 'prev_next',
 	'.page-nav': 'see_also',
-	'#mel19': 'browse',
+	'.site-nav': 'browse',
 	footer: 'footer',
 	main: 'content',
 };

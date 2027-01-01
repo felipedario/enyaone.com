@@ -3,8 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import { pageSchema } from "../lib/schema";
 import { albums, samplePages, songPages, videos } from "../data/navigation";
 
-const title = "Sitemap, about this site and contact | Enya One";
-const description = "All sections of Enya One: albums, lyrics, videos, biography and articles. Also find out who runs this fan site and how to contact us.";
+const title = "Sitemap: every page of Enya One, and other fan sites";
+const description = "Every page of Enya One in one place: albums, lyrics, songs explained, videos, biography and articles, plus other Enya fan sites and communities.";
 const canonical = "https://www.enyaone.com/sitemap/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "";
@@ -14,9 +14,9 @@ const schemaJson = pageSchema("/sitemap/", title, description);
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-      <h1>Sitemap and about Enya One</h1>
+      <h1>Sitemap</h1>
 
-<p>Every page of Enya One, in one place. Looking for a song? Try the <a href="/search/">search</a>, which also finds words from the lyrics. You can also read <a href="#aboutus">about this site</a> or <a href="#contact">contact us</a>.</p>
+<p>Every page of Enya One, in one place. Looking for a song? Try the <a href="/search/">search</a>, which also finds words from the lyrics. You can also read <a href="/about/">about this site</a>.</p>
 
 <h2 id="about-enya">Pages about Enya</h2>
 
@@ -72,35 +72,15 @@ const schemaJson = pageSchema("/sitemap/", title, description);
   {samplePages.map((song) => <li><a href={song.path}>{song.title}</a>, {song.artists.join(', ')}, {song.year}</li>)}
 </ul>
 
-<h2 id="aboutus">About this site</h2>
+<h2 id="aboutus">This site</h2>
 
-<p>I'm <a href="https://felipedario.com/" rel="author noopener" aria-label="Felipe Dário, personal site">Felipe Dário</a>, a Brazilian Enya superfan since 2001. I'm a web developer and advertising professional, and I've been working on this site since 2007.</p>
-
-<p><strong><a href="/">Enya One</a> is an independent fan site and a tribute to a great artist.</strong> It isn't connected with Enya, her management or her record label. Her official website is <a href="https://enya.com" rel="noopener">enya.com</a>.</p>
-
-<h3>Ads and Amazon links</h3>
-
-<p>Google AdSense ads and Amazon affiliate links help to cover the running costs. Profit isn't our goal. As an Amazon Associate I earn from qualifying purchases. If you have anything to say about our ads, please <a href="#contact">contact us</a>, and see our <a href="/pp/">privacy policy</a> to learn how cookies are used.</p>
-
-<h3>Our sources</h3>
-
-<p>Most articles list their sources and the date of the last update at the end. The main ones are:</p>
-
+{/* Os ids são dos endereços antigos destas seções, que mudaram para /about/ */}
 <ul>
-  <li><a href="https://en.wikipedia.org/wiki/Enya" rel="noopener">Wikipedia</a>, whose text we have adapted on some pages. You can help it by <a href="https://donate.wikimedia.org/" rel="noopener">donating to the Wikimedia Foundation</a>.</li>
-  <li><a href="http://enya.sk/" rel="noopener">Enya.sk</a>, a fan site with interviews, liner notes and a detailed discography.</li>
-  <li><a href="https://enya.fandom.com/wiki/Enya_Wiki" rel="noopener">Enya Wiki</a>, on Fandom.</li>
+  <li><a href="/about/">About Enya One</a>: who runs it, our sources and <a id="copyright" href="/about/#copyright">copyright</a>.</li>
+  <li><a class="tap" id="contact" href="/about/#contact">Contact us</a>.</li>
+  <li><a class="tap" href="/search/">Search</a>.</li>
+  <li><a href="/pp/">Privacy policy</a>: cookies, ads and your data.</li>
 </ul>
-
-<p>Found a mistake? <a href="#contact">Tell us</a> and we'll check it.</p>
-
-<h3 id="copyright">Copyright</h3>
-
-<p>The text and images we created ourselves are available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">Creative Commons BY-SA 4.0 licence</a>, the same as Wikipedia: in short, you can copy and adapt them for any use, without needing to pay us, if you credit Enya One and share the result under the same licence.</p>
-
-<p>That licence doesn't cover Enya's lyrics, photos, album covers, videos and logo, which belong to Enya, Warner Music and their other owners. Quotations and material from other sites belong to their authors.</p>
-
-<p>Until December 2026 we used the GNU Free Documentation License 1.2. If you copied something under those terms, they still apply to your copy.</p>
 
 <h2 id="fan-sites">Other Enya fan sites and communities</h2>
 
@@ -114,14 +94,6 @@ const schemaJson = pageSchema("/sitemap/", title, description);
   <li><a href="https://enyanow.tumblr.com/" rel="noopener">All Things Enya</a>: a fan blog on Tumblr.</li>
 </ul>
 
-<p>Do you run an Enya fan site? <a href="#contact">Tell us about it</a>.</p>
-
-<h2 id="contact">Contact us</h2>
-
-<p><strong>We are not Enya, and unfortunately we can't pass your message on to her.</strong> But we'd love to hear corrections, suggestions and questions about the site.</p>
-
-<iframe class="contact-form" title="Contact form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSeTOymxSxjxL3qZdEoloBX3bEJNo0DoftJ0pLU31Mn1lYYZ5g/viewform?embedded=true" width="600" height="900">Loading...</iframe>
-
-<p>Is the form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTOymxSxjxL3qZdEoloBX3bEJNo0DoftJ0pLU31Mn1lYYZ5g/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+<p>Do you run an Enya fan site? <a href="/about/#contact">Tell us about it</a>.</p>
 
 </Layout>

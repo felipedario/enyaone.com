@@ -1,0 +1,54 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { aboutSchema } from "../lib/schema";
+
+const title = "About Enya One: who runs it, sources and contact";
+const description = "Enya One is an independent Enya fan site, run by Felipe Dário since 2007. Who writes it, where the facts come from, how it is funded and how to contact us.";
+const canonical = "https://www.enyaone.com/about/";
+const ogImage = "https://www.enyaone.com/enya-promo.jpg";
+const bodyClass = "";
+
+const schemaJson = aboutSchema("/about/", title, description);
+---
+
+<Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
+
+      <h1>About Enya One</h1>
+
+<p>I'm <a href="https://felipedario.com/" rel="author noopener" aria-label="Felipe Dário, personal site">Felipe Dário</a>, a Brazilian Enya superfan since 2001. I'm a web developer and advertising professional, and I've been working on this site since 2007.</p>
+
+<p><strong><a href="/">Enya One</a> is an independent fan site and a tribute to a great artist.</strong> It isn't connected with Enya, her management or her record label. Her official website is <a href="https://enya.com" rel="noopener">enya.com</a>.</p>
+
+<h2 id="ads">Ads and Amazon links</h2>
+
+<p>Google AdSense ads and Amazon affiliate links help to cover the running costs. Profit isn't our goal. As an Amazon Associate I earn from qualifying purchases. If you have anything to say about our ads, please <a href="#contact">contact us</a>, and see our <a href="/pp/">privacy policy</a> to learn how cookies are used.</p>
+
+<h2 id="sources">Our sources</h2>
+
+<p>Most articles list their sources and the date of the last update at the end. The main ones are:</p>
+
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/Enya" rel="noopener">Wikipedia</a>, whose text we have adapted on some pages. You can help it by <a href="https://donate.wikimedia.org/" rel="noopener">donating to the Wikimedia Foundation</a>.</li>
+  <li><a href="http://enya.sk/" rel="noopener">Enya.sk</a>, a fan site with interviews, liner notes and a detailed discography.</li>
+  <li><a href="https://enya.fandom.com/wiki/Enya_Wiki" rel="noopener">Enya Wiki</a>, on Fandom.</li>
+</ul>
+
+<p>Found a mistake? <a href="#contact">Tell us</a> and we'll check it.</p>
+
+<h2 id="copyright">Copyright</h2>
+
+<p>The text and images we created ourselves are available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">Creative Commons BY-SA 4.0 licence</a>, the same as Wikipedia: in short, you can copy and adapt them for any use, without needing to pay us, if you credit Enya One and share the result under the same licence.</p>
+
+<p>That licence doesn't cover Enya's lyrics, photos, album covers, videos and logo, which belong to Enya, Warner Music and their other owners. Quotations and material from other sites belong to their authors.</p>
+
+<p>Until December 2026 we used the GNU Free Documentation License 1.2. If you copied something under those terms, they still apply to your copy.</p>
+
+<h2 id="contact">Contact us</h2>
+
+<p><strong>We are not Enya, and unfortunately we can't pass your message on to her.</strong> But we'd love to hear corrections, suggestions and questions about the site.</p>
+
+<iframe class="contact-form" title="Contact form" loading="lazy" src="https://docs.google.com/forms/d/e/1FAIpQLSeTOymxSxjxL3qZdEoloBX3bEJNo0DoftJ0pLU31Mn1lYYZ5g/viewform?embedded=true" width="600" height="900">Loading...</iframe>
+
+<p>Is the form not loading? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeTOymxSxjxL3qZdEoloBX3bEJNo0DoftJ0pLU31Mn1lYYZ5g/viewform" target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+
+</Layout>
