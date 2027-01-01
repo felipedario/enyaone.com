@@ -26,23 +26,25 @@ after(async () => {
 
 const shown = "!document.querySelector('#cookie-consent').hidden";
 
-/** O nome do item em foco, se ele estiver inteiro atrás do elemento indicado ou fora da tela. */
+/** O nome do item em foco, se o elemento indicado cobrir qualquer parte dele ou se ele estiver fora da tela. */
 const hiddenBehind = (selector) => `(() => {
 	const el = document.activeElement;
 	const cover = document.querySelector('${selector}');
 	if (el === document.body || cover.contains(el)) return '';
 	const [a, b] = [el.getBoundingClientRect(), cover.getBoundingClientRect()];
-	const behind = b.height && a.top >= b.top - 1 && a.bottom <= b.bottom + 1 && a.left >= b.left - 1 && a.right <= b.right + 1;
+	const behind = b.height && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1;
 	return behind || a.bottom <= 0 || a.top >= innerHeight ? el.textContent.trim().slice(0, 40) || el.id : '';
 })()`;
 
 test('o aviso de cookies nunca esconde o item em foco', async () => {
 	// No Brasil, o aviso fica embaixo; no Reino Unido, em cima, por causa dos anúncios fixos
-	for (const [code, width] of [['BR', 390], ['BR', 1280], ['GB', 390], ['GB', 1280]]) {
+	// A página de álbum tem o índice lateral, que fica parado enquanto a página rola
+	const cases = [['BR', 390], ['BR', 1280], ['GB', 390], ['GB', 1280]].flatMap((place) => ['/', '/watermark/', '/all-enya-songs/'].map((path) => [...place, path]));
+	for (const [code, width, path] of cases) {
 		country.code = code;
 		const tab = await browser.newTab();
 		await tab.resize(width);
-		await tab.open(`${server.url}/`);
+		await tab.open(`${server.url}${path}`);
 		assert.ok(await tab.until(shown), `${code}: o aviso devia aparecer`);
 		const problems = [];
 		let stops = 0;
@@ -54,7 +56,7 @@ test('o aviso de cookies nunca esconde o item em foco', async () => {
 			if (name) problems.push(name);
 		}
 		assert.ok(stops > 50, `só ${stops} itens`);
-		assert.deepEqual(problems, [], `${code} em ${width} px`);
+		assert.deepEqual(problems, [], `${code} em ${width} px, ${path}`);
 	}
 });
 
@@ -138,12 +140,32 @@ const check = (foreign) => {
 			.find((item) => item.breadcrumb)?.breadcrumb.itemListElement.map((item) => item.name);
 		if (data && data.join() !== trail.join()) problems.push(`o caminho difere dos dados estruturados: ${data}`);
 	}
+	const names = new Map();
+	for (const link of document.querySelectorAll('a[href]:not([aria-hidden=true])')) {
+		const label = (link.ariaLabel ?? (link.textContent.trim() || (link.querySelector('img')?.alt ?? ''))).replace(/\s+/g, ' ').trim().toLowerCase();
+		const visible = link.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+		if (!label) problems.push(`link sem nome: ${link.href}`);
+		const href = link.href.replace(location.search, '');
+		if (names.has(label) && names.get(label) !== href) problems.push(`"${label}" leva a ${names.get(label)} e a ${href}`);
+		names.set(label, href);
+		if (link.closest('main p, main td') && !label.replace(/["“”]/g, '').includes(visible.replace(/["“”]/g, ''))) problems.push(`o nome não tem o texto visível: ${label} / ${visible}`);
+	}
+	for (const abbr of ['WEA', 'RTÉ', 'EP', 'LP', 'BMI']) {
+		const words = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+		const whole = new RegExp(`(?<![\\p{L}\\p{N}])${abbr}(?![\\p{L}\\p{N}])`, 'u');
+		while (words.nextNode()) {
+			const el = words.currentNode.parentElement;
+			if (!whole.test(words.currentNode.data) || el.closest('a, h1, h2, h3, h4, script, style, button, summary, noscript')) continue;
+			if (!el.closest('abbr[title]')) problems.push(`sigla sem explicação: ${abbr}`);
+			break;
+		}
+	}
 	const unnamed = [...document.querySelectorAll('[role=search]')].filter((el) => !el.ariaLabel).length;
 	if (unnamed > 1) problems.push('duas buscas com o mesmo nome');
 	return problems;
 };
 
-test('links se distinguem do texto, têm altura para o toque e as letras têm idioma', async () => {
+test('links se distinguem do texto e entre si, têm altura para o toque, e letras e siglas estão marcadas', async () => {
 	country.code = 'US';
 	const queue = [...paths];
 	const problems = [];

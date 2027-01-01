@@ -41,6 +41,8 @@ import MainMenu from '../components/MainMenu.astro';
 import PageNav from '../components/PageNav.astro';
 import PageInfo from '../components/PageInfo.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { markAbbreviations } from '../lib/abbreviations';
+import { nameLinks } from '../lib/link-names';
 import { buildToc } from '../lib/toc';
 import { fallbackFonts } from '../lib/fallback-fonts';
 
@@ -73,7 +75,7 @@ const currentYear = new Date().getFullYear();
 // O índice é montado no build, sem JavaScript. Na lista de músicas, a busca vem primeiro.
 const { html, toc } = buildToc(
 	// Quem usa leitor de tela é avisado antes de ir para outra aba. O ícone está na folha de estilos.
-	(await Astro.slots.render('default')).replaceAll('target="_blank"', 'target="_blank" aria-describedby="new-tab"'),
+	markAbbreviations(nameLinks(await Astro.slots.render('default'), Astro.url.pathname.replace(/\/?$/, '/'))).replaceAll('target="_blank"', 'target="_blank" aria-describedby="new-tab"'),
 );
 const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/all-enya-songs/';
 const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
