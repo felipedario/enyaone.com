@@ -29,6 +29,8 @@ Fã-site da Enya em Astro 4, estático, publicado na Cloudflare (Workers). O mer
 - Nada de citações, usuários, votos ou avaliações inventados.
 - Títulos com até 70 caracteres; descrições, de 50 a 165.
 - Página nova de música sem clipe: entra em `songPages` (`src/data/navigation.ts`) e o áudio oficial, em `video-meta.json`. Sucesso de outro artista com sample da Enya: `samplePages`, no mesmo arquivo. Edições em CD e vinil: `src/data/editions.ts`, com o formato de cada código da Amazon conferido.
+- Página nova precisa de nome e lugar no caminho do alto da página ("Home › ..."), em `src/lib/crumbs.ts`; sem isso, o build falha. Álbuns, vídeos e músicas de `navigation.ts` entram sozinhos.
+- Link só abre em outra aba quando vai para a Amazon ou para o formulário de contato. O ícone e o aviso para leitores de tela entram sozinhos.
 - Mudou o endereço de uma página? Crie o redirecionamento em `public/_redirects`. Nunca apague uma página sem isso.
 
 ## Links da Amazon e anúncios

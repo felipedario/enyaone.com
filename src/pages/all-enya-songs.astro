@@ -46,16 +46,11 @@ const canonical = "https://www.enyaone.com/all-enya-songs/";
 const ogImage = "https://www.enyaone.com/enya-promo.jpg";
 const bodyClass = "all-songs-page";
 
-const schemaJson = pageSchema("/all-enya-songs/", title, description, "CollectionPage", [["Home", "/"], ["Enya songs and albums", "/enya-songs-albums/"], ["All Enya songs", "/all-enya-songs/"]]);
+const schemaJson = pageSchema("/all-enya-songs/", title, description, "CollectionPage");
 ---
 
 <Layout {title} {description} {canonical} {ogImage} {bodyClass} {schemaJson}>
 
-    <nav aria-label="Breadcrumb"><ol id="breadcrumb">
-      <li><a href="/">Home</a> &rsaquo;</li>
-      <li><a href="/enya-songs-albums/">Enya Songs &amp; Albums</a> &rsaquo;</li>
-      <li><strong>All Enya songs</strong></li>
-    </ol></nav>
 
 
       <h1>All Enya songs, A to Z</h1>
@@ -305,6 +300,13 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     font-weight: 700;
     text-align: center;
     text-decoration: none;
+  }
+
+  /* No computador, todas as letras cabem na coluna, sem barra de rolagem */
+  @media (min-width: 769px) {
+    .letters a {
+      min-width: 30px;
+    }
   }
 
   #song-count:empty {

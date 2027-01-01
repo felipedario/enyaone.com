@@ -2,6 +2,7 @@
 import { interviews } from '../data/interviews';
 import { albums, samplePages, songPages, videos } from '../data/navigation';
 import { updatedOf } from '../data/pages';
+import { crumbs } from './crumbs';
 import albumsData from '../data/albums.json';
 import tracksData from '../data/tracks.json';
 import videoMeta from '../data/video-meta.json';
@@ -59,9 +60,9 @@ const enya: Schema = {
 	],
 };
 
-const breadcrumb = (...items: [string, string][]): Schema => ({
+const breadcrumb = (path: string): Schema => ({
 	'@type': 'BreadcrumbList',
-	itemListElement: items.map(([name, path], i) => ({
+	itemListElement: crumbs(path).map(({ name, path }, i) => ({
 		'@type': 'ListItem',
 		position: i + 1,
 		name,
@@ -83,14 +84,15 @@ const webPage = (path: string, name: string, description: string, type = 'WebPag
 		isPartOf: { '@id': `${SITE}/#website` },
 		author: { '@id': author['@id'] },
 		publisher: { '@id': publisher['@id'] },
+		...(path !== '/' && { breadcrumb: breadcrumb(path) }),
 		// O Google exige data, hora e fuso no ProfilePage; só a data gera aviso.
 		...(updated && { dateModified: `${updated}T00:00:00+00:00` }),
 	};
 };
 
 /** Página comum sobre a Enya. */
-export const pageSchema = (path: string, name: string, description: string, type?: string, crumbs?: [string, string][]) =>
-	graph({ ...webPage(path, name, description, type), about: enyaRef, ...(crumbs && { breadcrumb: breadcrumb(...crumbs) }) }, publisher);
+export const pageSchema = (path: string, name: string, description: string, type?: string) =>
+	graph({ ...webPage(path, name, description, type), about: enyaRef }, publisher);
 
 export const homeSchema = (name: string, description: string) =>
 	graph(
@@ -159,7 +161,6 @@ export const videoSchema = (path: string, name: string, description: string, vid
 		{
 			...webPage(path, name, description),
 			mainEntity: { '@id': `${abs(path)}#video` },
-			breadcrumb: breadcrumb(['Home', '/'], ['Enya singles and videos', '/enya-video/'], [video?.title ?? label, path]),
 		},
 		{
 			'@type': 'VideoObject',
@@ -184,7 +185,6 @@ export const songSchema = (path: string, name: string, description: string, vide
 		{
 			...webPage(path, name, description),
 			mainEntity: { '@id': `${abs(path)}#song` },
-			breadcrumb: breadcrumb(['Home', '/'], ['All Enya songs', '/all-enya-songs/'], [song.title, path]),
 		},
 		{
 			'@type': 'MusicRecording',
@@ -219,7 +219,6 @@ export const sampleSchema = (path: string, name: string, description: string, vi
 			...webPage(path, name, description),
 			about: enyaRef,
 			mainEntity: { '@id': `${abs(path)}#song` },
-			breadcrumb: breadcrumb(['Home', '/'], ['"Boadicea" by Enya', '/video-boadicea/'], [song.title, path]),
 		},
 		{
 			'@type': 'MusicRecording',
@@ -250,7 +249,6 @@ export const soundtrackSchema = (path: string, name: string, description: string
 			...webPage(path, name, description),
 			about: enyaRef,
 			mainEntity: { '@id': `${abs(path)}#album` },
-			breadcrumb: breadcrumb(['Home', '/'], ['Enya songs and albums', '/enya-songs-albums/'], ['The Lord of the Rings', path]),
 		},
 		{
 			'@type': 'MusicAlbum',
@@ -273,7 +271,6 @@ export const interviewsSchema = (path: string, name: string, description: string
 		{
 			...webPage(path, name, description, 'CollectionPage'),
 			about: enyaRef,
-			breadcrumb: breadcrumb(['Home', '/'], ['Enya singles and videos', '/enya-video/'], ['Interviews', path]),
 			mainEntity: {
 				'@type': 'ItemList',
 				numberOfItems: interviews.length,

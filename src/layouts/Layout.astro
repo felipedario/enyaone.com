@@ -35,6 +35,7 @@ import Theme from '../components/Theme.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import VisitorIntent from '../components/VisitorIntent.astro';
 import SeasonalAd from '../components/SeasonalAd.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import MainMenu from '../components/MainMenu.astro';
 import PageNav from '../components/PageNav.astro';
@@ -70,7 +71,10 @@ const {
 const currentYear = new Date().getFullYear();
 
 // O índice é montado no build, sem JavaScript. Na lista de músicas, a busca vem primeiro.
-const { html, toc } = buildToc(await Astro.slots.render('default'));
+const { html, toc } = buildToc(
+	// Quem usa leitor de tela é avisado antes de ir para outra aba. O ícone está na folha de estilos.
+	(await Astro.slots.render('default')).replaceAll('target="_blank"', 'target="_blank" aria-describedby="new-tab"'),
+);
 const inlineToc = toc.length > 0 && Astro.url.pathname.replace(/\/?$/, '/') !== '/all-enya-songs/';
 const headingEnd = html.indexOf('</h1>') + '</h1>'.length;
 
@@ -154,6 +158,8 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 
 		<main id="main">
 
+		<Breadcrumbs />
+
 		{inlineToc ? (
 			<>
 				<Fragment set:html={html.slice(0, headingEnd)} />
@@ -223,13 +229,15 @@ const schemasToRender = schemaJson ? (Array.isArray(schemaJson) ? schemaJson : [
 		</nav>
 
 		<footer>
-			<p><strong><a href="/">Enya One</a></strong>, 2007&ndash;{currentYear} &middot; <a href="/sitemap/#aboutus">About us</a> &middot; <a href="/pp/">Privacy Policy</a> &middot; <button type="button" id="cookie-settings" class="link-button">Cookie settings</button> &middot; <a href="/sitemap/#contact">Contact us</a> &middot; <a href="https://felipedario.com/" target="_blank" rel="noopener">Design and web development by Felipe D&aacute;rio</a>.</p>
+			<p><strong><a href="/">Enya One</a></strong>, 2007&ndash;{currentYear} &middot; <a href="/sitemap/#aboutus">About us</a> &middot; <a href="/pp/">Privacy Policy</a> &middot; <button type="button" id="cookie-settings" class="link-button">Cookie settings</button> &middot; <a href="/sitemap/#contact">Contact us</a> &middot; <a href="https://felipedario.com/" rel="noopener">Design and web development by Felipe D&aacute;rio</a>.</p>
 
-			<p>Our original content is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">Creative Commons BY-SA 4.0 licence</a>. That excludes lyrics, photos, album covers, videos and the Enya logo, which are TM &amp; &copy; Enya/Warner Music and their other owners.</p>
+			<p>Our original content is available under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener">Creative Commons BY-SA 4.0 licence</a>. That excludes lyrics, photos, album covers, videos and the Enya logo, which are TM &amp; &copy; Enya/Warner Music and their other owners.</p>
 
 			<p>As an Amazon Associate I earn from qualifying purchases.</p>
 		</footer>
 	</div>
+
+	<span id="new-tab" hidden>Opens in a new tab</span>
 
 	<AmazonStore />
 </body>
