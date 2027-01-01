@@ -77,6 +77,22 @@ test('imagens, scripts e estilos do site existem', () => {
 	none(problems);
 });
 
+test('os ícones do site e do manifesto existem e têm o tamanho declarado', () => {
+	const { html } = pages.get('/');
+	const links = (html.match(/<link [^>]*rel="(?:icon|apple-touch-icon|manifest)"[^>]*>/g) ?? []).map((tag) => ({ src: attr(tag, 'href'), sizes: attr(tag, 'sizes') }));
+	assert.equal(links.length, 5);
+	const { name, icons } = JSON.parse(readFileSync(join(DIST, 'site.webmanifest'), 'utf8'));
+	assert.equal(name, 'Enya One');
+	const problems = [];
+	for (const { src, sizes } of [...links, ...icons]) {
+		if (!existsSync(join(DIST, src))) { problems.push(`${src} não existe`); continue; }
+		if (!src.endsWith('.png')) continue;
+		const png = readFileSync(join(DIST, src));
+		if (`${png.readUInt32BE(16)}x${png.readUInt32BE(20)}` !== sizes) problems.push(`${src} não tem ${sizes}`);
+	}
+	none(problems);
+});
+
 test('redirecionamentos levam a páginas que existem', () => {
 	const rules = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n')
 		.filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.trim().split(/\s+/));
