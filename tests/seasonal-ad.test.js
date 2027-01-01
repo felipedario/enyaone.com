@@ -11,6 +11,8 @@ const seasons = JSON.parse(code.match(/const seasons = (\{.*?\});\n/s)[1]);
 const names = Object.fromEntries(Object.entries(seasons).map(([name, s]) => [s.short, name]));
 const albums = [...html.matchAll(/\sdata-album="([^"]+)"/g)].map((m) => m[1]);
 const script = new vm.Script(code);
+// Um só para todos os dias: criar um contexto é a parte demorada
+const context = vm.createContext({});
 
 const ZONES = { us: 'America/New_York', ca: 'America/Toronto', uk: 'Europe/London', ie: 'Europe/Dublin', br: 'America/Sao_Paulo', fr: 'Europe/Paris', de: 'Europe/Berlin', es: 'Europe/Madrid', pl: 'Europe/Warsaw', se: 'Europe/Stockholm', pt: 'Europe/Lisbon', au: 'Australia/Sydney' };
 
@@ -36,7 +38,7 @@ const show = (country, year, month, day) => {
 		append() {},
 		querySelector: () => ({ content: { cloneNode: () => ({ querySelector: (s) => parts[s] }) } }),
 	};
-	script.runInNewContext({
+	Object.assign(context, {
 		Date: FakeDate,
 		Intl: { DateTimeFormat: () => ({ resolvedOptions: () => ({ timeZone: ZONES[country] }) }) },
 		document: { getElementById: () => wrapper, addEventListener() {} },
@@ -44,6 +46,7 @@ const show = (country, year, month, day) => {
 		location: { hostname: 'www.enyaone.com', search: '' },
 		URLSearchParams,
 	});
+	script.runInContext(context);
 	return { season: names[short.textContent], items: grid.filter((i) => i.phrase.textContent).length, visible: wrapper.style.display === 'block' };
 };
 

@@ -1,5 +1,5 @@
 // Confere os links oficiais da Enya e todos os vídeos do YouTube que estão no
-// site montado (dist/). Roda no fim de cada `npm run build`.
+// site montado (dist/). O GitHub roda em cada pull request; o vigia do Mac, todo dia.
 //
 //   npm run links             só avisa
 //   npm run links -- --strict sai com erro se algum link morreu (GitHub)
@@ -7,8 +7,6 @@
 //
 // O enya.com só muda quando há um anúncio importante. Por isso, a checagem
 // também o compara com scripts/enya-com.json e avisa se mudou.
-//
-// O build só avisa: um vídeo fora do ar não pode impedir a publicação do site.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
@@ -18,7 +16,7 @@ const SNAPSHOT = new URL('./enya-com.json', import.meta.url);
 const OFFICIAL_HOSTS = ['enya.com', 'warnermusic.ie', 'open.spotify.com'];
 const AT_ONCE = 6;
 const TIMEOUT = 8_000;
-// Se a rede estiver ruim, o build não fica preso.
+// Se a rede estiver ruim, a checagem não fica presa.
 const TOTAL_TIMEOUT = 30_000;
 
 const VIDEO =

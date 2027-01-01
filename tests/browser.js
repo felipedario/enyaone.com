@@ -1,6 +1,6 @@
-// Servidor de dist/ e Chrome sem janela, só com o que o Node já traz (usado por browser.test.js).
+// Servidor de dist/ e Chrome sem janela, só com o que o Node já traz (usado pelos testes que abrem páginas).
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { tmpdir } from 'node:os';
@@ -11,15 +11,25 @@ const TYPES = {
 	'.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2',
 };
 
-/** O país é o que a Cloudflare informaria em /cdn-cgi/trace: country.code pode mudar durante o teste. */
-export const serve = async (country) => {
+/** Todas as páginas de dist/. */
+export const paths = readdirSync('dist', { recursive: true })
+	.map((f) => f.replaceAll('\\', '/'))
+	.filter((f) => f.endsWith('.html'))
+	.map((f) => `/${f.replace(/index\.html$/, '')}`);
+
+/** O país é o que a Cloudflare informaria em /cdn-cgi/trace. Um servidor para cada um: assim, os testes rodam juntos. */
+const serve = async (country) => {
 	const server = createServer(async (request, response) => {
 		const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-		if (path === '/cdn-cgi/trace') return response.end(`loc=${country.code}\n`);
+		if (path === '/cdn-cgi/trace') return response.end(`loc=${country}\n`);
 		try {
 			const file = join('dist', path.endsWith('/') ? `${path}index.html` : path);
 			const body = await readFile(file);
-			response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
+			response.writeHead(200, {
+				'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
+				// As páginas dividem fontes, imagens e scripts
+				...(!file.endsWith('.html') && { 'cache-control': 'max-age=3600' }),
+			}).end(body);
 		} catch {
 			response.writeHead(404).end();
 		}
@@ -35,11 +45,14 @@ const CHROME = [
 	'/usr/bin/chromium',
 ].find((path) => path && existsSync(path));
 
-export const launch = async () => {
+const launch = async () => {
 	if (!CHROME) throw new Error('Chrome não encontrado. Indique o caminho na variável CHROME_PATH.');
 	const profile = mkdtempSync(join(tmpdir(), 'enyaone-test-'));
 	const chrome = spawn(CHROME, [
 		'--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
+		// Abas em segundo plano na mesma velocidade, e nada do Chrome além das páginas
+		'--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+		'--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-sync',
 		// Nada sai do computador: sem YouTube, anúncios ou Analytics
 		'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
 		// Nas máquinas do GitHub, a sandbox do Chrome nem sempre está disponível. Só abrimos as nossas páginas.
@@ -145,4 +158,18 @@ export const launch = async () => {
 		rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
 	};
 	return { newTab, close };
+};
+
+/** Abre o Chrome e um servidor para cada país: `urls.BR` é o site visto do Brasil. */
+export const start = async (...countries) => {
+	const servers = await Promise.all(countries.map(serve));
+	const browser = await launch();
+	return {
+		newTab: browser.newTab,
+		urls: Object.fromEntries(countries.map((country, i) => [country, servers[i].url])),
+		async close() {
+			await browser.close();
+			for (const server of servers) server.close();
+		},
+	};
 };

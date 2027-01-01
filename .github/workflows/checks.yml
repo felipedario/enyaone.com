@@ -28,8 +28,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci --no-audit --no-fund
-      # Sem `npm run build`, para conferir os links uma vez só, no último passo.
-      - run: npx astro build
+      - run: npm run build
       - run: npm test
       # Falha se um link oficial ou vídeo morreu e avisa se o enya.com mudou.
       - run: npm run links -- --strict

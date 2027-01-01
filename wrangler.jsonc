@@ -2,6 +2,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "enyaone-com",
   "compatibility_date": "2026-08-28",
+  // Roda antes de cada publicação: se um teste rápido falhar, o site no ar continua como estava.
+  "build": {
+    "command": "npm run test:fast"
+  },
   "assets": {
     "directory": "dist",
     "not_found_handling": "404-page"
