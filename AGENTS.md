@@ -20,6 +20,7 @@ Nunca grave no repositório, que é público, senhas, tokens, dados de receita, 
 | `npm run test:fast` | testes sem navegador; a Cloudflare também os roda e não publica se falharem (`wrangler.jsonc`) |
 | `npm test` | todos os testes; rode o build antes |
 | `npm run live` | confere o site publicado, ou uma prévia |
+| `npm run facts` | confere datas e números do site com a cópia local das fontes; `-- --update` atualiza a cópia, `-- --seen` marca o resto como visto |
 | `npm run links` | confere vídeos e links oficiais e compara o enya.com; `-- --save` guarda a versão nova |
 | `npm run compare` | compara com os sites de `scripts/references.json`; `-- --seen` marca como visto |
 | `npm run video -- <antigo> <novo>` | troca um vídeo do YouTube em todo o site |
@@ -37,6 +38,8 @@ Nunca grave no repositório, que é público, senhas, tokens, dados de receita, 
 
 - Em inglês britânico. Comentários do código, commits e pull requests, em português.
 - Só fatos com fonte. As fontes e a data de cada página ficam em `src/data/pages.ts`: mude a data quando mudar o conteúdo.
+- Para pesquisar, comece pela cópia local, em `~/Library/Application Support/enyaone-library`: um arquivo de texto por artigo da Wikipedia, página do enya.sk, post do Sail Away e edição do MusicBrainz, com o endereço na primeira linha.
+- Mudou texto com data ou número? Rode o build e `npm run facts`. O que ele mostra não tem confirmação na cópia: procure a fonte original. Ele não entende frases, só vê se o dado existe na fonte.
 - A Wikipedia também erra. Se duas páginas discordam, procure a fonte original antes de mudar o site.
 - Nada de citações, usuários, votos ou avaliações inventados.
 - Letra ou frase em outra língua leva `lang` (`<div lang="ga">`), para o leitor de tela pronunciar certo. Loxiano fica sem.
