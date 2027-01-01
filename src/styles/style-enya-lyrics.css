@@ -1546,3 +1546,81 @@ th {
 .album-listen h3 {
   margin: 0;
 }
+
+/* No celular, os alvos de toque têm pelo menos 44px. Links no meio de frases ficam como estão.
+   Link sozinho que nenhuma destas regras alcança recebe a classe "tap"; lista só de links, "link-list". */
+@media screen and (max-width: 799px) {
+  .tap,
+  #main .link-list a,
+  #main .btt a,
+  #main #breadcrumb a,
+  #main .page-nav li a,
+  #main #search-results li a,
+  #main .song-list li > a:not(.song-video),
+  #main .song-title,
+  #main .song-album a,
+  #main .album-facts dd > a,
+  #main h3 a,
+  #sidebar h3 a,
+  #main table:not(.artists) td > a:only-child,
+  footer p:first-child :is(a, button) {
+    display: inline-block;
+    min-width: 44px;
+    padding-block: calc((44px - 1lh) / 2);
+  }
+
+  #mel19 ul li a,
+  #menu .panel a,
+  #main .toc-inline a {
+    min-height: 44px;
+    padding-block: calc((44px - 1lh) / 2);
+  }
+
+  #mel19 ul {
+    row-gap: 0;
+  }
+
+  .chips a,
+  .chips button,
+  .song-actions a {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  /* O botão continua pequeno; só a área de toque cresce */
+  #content .song-list .song-video {
+    position: relative;
+    margin-block: 7px;
+  }
+
+  #content .song-list .song-video::before {
+    content: "";
+    position: absolute;
+    inset: -8px 0;
+  }
+
+  /* O espaço que os links ganharam sai das margens em volta */
+  #content .song-list li {
+    padding: 0;
+  }
+
+  #content .song-list li:not(:has(a)) {
+    padding-block: calc((44px - 1lh) / 2);
+  }
+
+  #main #breadcrumb {
+    margin: -0.5rem 0 0.9rem;
+  }
+
+  .album-facts {
+    row-gap: 0;
+    align-items: baseline;
+  }
+
+  #main .link-list li,
+  #main .page-nav li,
+  #main #search-results li {
+    margin-bottom: 0;
+  }
+}

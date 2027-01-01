@@ -179,7 +179,7 @@ const live = [
 		<li>
 			<a href={item.path} tabindex="-1" aria-hidden="true"><Image src={item.thumb} alt="" width={Math.min(item.thumb.width, 300)} /></a>
 			<div>
-				<p><a href={item.path} set:html={item.title} /></p>
+				<p><a class="tap" href={item.path} set:html={item.title} /></p>
 				<p class="video-note">{item.text}</p>
 			</div>
 		</li>

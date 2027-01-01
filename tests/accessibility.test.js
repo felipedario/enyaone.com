@@ -1,5 +1,5 @@
 // Acessibilidade (WCAG 2.2, AA e parte do AAA) no Chrome: foco do teclado, links, idioma das letras, tamanho dos alvos,
-// caminho no alto da página, aviso de nova aba e medidas do texto.
+// inclusive os 44 px no celular, caminho no alto da página, aviso de nova aba e medidas do texto.
 // O contraste das cores é medido em theme.test.js.
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
@@ -203,5 +203,57 @@ test('o menu do alto fica em uma linha', async () => {
 		await tab.open(`${server.url}/`);
 		const heights = await tab.run("[...document.querySelectorAll('#menu .menu-groups > li > a')].map((el) => el.offsetHeight)");
 		assert.ok(heights.length > 3 && new Set(heights).size === 1, `em ${width} px: ${heights}`);
+	}
+});
+
+/** Alvos com menos de 44 px ou cobertos por outro. O meio de uma frase é exceção da WCAG (2.5.5). */
+const smallTargets = () => {
+	document.documentElement.style.scrollBehavior = 'auto';
+	document.querySelector('#menu-toggle').click();
+	for (const button of document.querySelectorAll('.drop > button[aria-expanded=false]')) button.click();
+	for (const details of document.querySelectorAll('details')) details.open = true;
+	const inSentence = (el) => {
+		if (getComputedStyle(el).display !== 'inline' || el.querySelector('img')) return false;
+		let block = el.parentElement;
+		while (getComputedStyle(block).display === 'inline') block = block.parentElement;
+		const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+		while (walker.nextNode()) {
+			if (!walker.currentNode.parentElement.closest('a, script, style') && /[\p{L}\p{N}]/u.test(walker.currentNode.data)) return true;
+		}
+		return false;
+	};
+	const problems = [];
+	let count = 0;
+	for (const el of document.querySelectorAll('a[href], button, input:not([type=hidden]), select, summary, textarea')) {
+		if (!el.checkVisibility({ visibilityProperty: true }) || el.matches('.sr') || inSentence(el)) continue;
+		count++;
+		el.scrollIntoView({ block: 'center', inline: 'center' });
+		const { left, top, width, height } = el.getBoundingClientRect();
+		const area = getComputedStyle(el, '::before'); // a área de toque pode ser maior que o desenho
+		const tall = area.position === 'absolute' ? Math.max(height, parseFloat(area.height)) : height;
+		const covered = [[-20, 0], [20, 0], [0, -20], [0, 20]].some(([x, y]) => !el.contains(document.elementFromPoint(left + width / 2 + x, top + height / 2 + y)));
+		if (width < 43.5 || tall < 43.5 || covered) problems.push(`${el.tagName.toLowerCase()} "${el.textContent.trim().slice(0, 30)}" ${Math.round(width)}x${Math.round(tall)}${covered ? ', coberto' : ''}`);
+	}
+	return { count, problems };
+};
+
+test('no celular, todo alvo de toque fora de frases tem 44 px', async () => {
+	country.code = 'US';
+	for (const [width, mode] of [[360, 'buy'], [799, 'read']]) {
+		const queue = [...paths];
+		const problems = [];
+		let total = 0;
+		await Promise.all(Array.from({ length: TABS }, async () => {
+			const tab = await browser.newTab();
+			await tab.resize(width);
+			for (let path = queue.shift(); path; path = queue.shift()) {
+				await tab.open(`${server.url}${path}?visitor=${mode}`);
+				const found = await tab.run(`(${smallTargets})()`);
+				total += found.count;
+				problems.push(...found.problems.map((problem) => `${path}: ${problem}`));
+			}
+		}));
+		assert.ok(total > 3000, `só ${total} alvos medidos`);
+		assert.deepEqual(problems, [], `em ${width} px`);
 	}
 });
