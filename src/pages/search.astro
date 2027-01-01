@@ -19,7 +19,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 	<ul class="search-results" id="search-results">
 		{searchItems.map((item) => (
 			<li data-info={`${item.info} ${item.aka ?? ''}`}>
-				<a href={item.href}>{item.title}</a>
+				<a href={item.href} aria-label={item.type === 'Page' ? undefined : `${item.title}, ${item.type.toLowerCase()}`}>{item.title}</a>
 				<span>{item.type === 'Page' ? 'Article' : `${item.type} · ${item.info}`}</span>
 			</li>
 		))}
@@ -38,7 +38,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 		const li = el as HTMLElement;
 		const title = fold(li.querySelector('a')!.textContent!);
 		const label = li.querySelector('span')!;
-		return { li, order, title, label, info: label.textContent!, href: li.querySelector('a')!.getAttribute('href')!, lyrics: [] as string[], pairs: new Set<string>(), text: `${title} ${fold(li.querySelector('span')!.textContent!)} ${fold(li.dataset.info ?? '')}` };
+		return { li, order, title, label, info: label.innerHTML, href: li.querySelector('a')!.getAttribute('href')!, lyrics: [] as string[], pairs: new Set<string>(), text: `${title} ${fold(li.querySelector('span')!.textContent!)} ${fold(li.dataset.info ?? '')}` };
 	});
 
 	// Palavras das letras: baixadas só na primeira pesquisa. Se falhar, a busca por títulos continua valendo.
@@ -76,7 +76,7 @@ const description = "Search Enya songs, lyrics, albums, videos and articles on E
 			.map((item) => {
 				const byText = words.every((w) => item.text.includes(w));
 				const byLyrics = !byText && words.every((w, i) => item.text.includes(w) || inLyrics(item.lyrics, w, i));
-				item.label.textContent = byLyrics ? `${item.info} · Words found in the lyrics` : item.info;
+				item.label.innerHTML = byLyrics ? `${item.info} · Words found in the lyrics` : item.info;
 				return { ...item, rank: byText ? (phrase ? score(item.title) : 0) : byLyrics ? 5 - pairs.filter((pair) => item.pairs.has(pair)).length / (pairs.length || 1) : -1 };
 			})
 			.filter((item) => item.rank >= 0)

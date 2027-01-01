@@ -55,7 +55,7 @@ const groups: Group[] = [
 			{ href: '/enya-live-christmas/', label: '<em>Christmas Carols from Cork</em>' },
 			{ href: '/enya-interviews/', label: 'Interviews' },
 		],
-		items: videos.map((v) => ({ href: v.path, label: v.title })).sort((a, b) => a.label.localeCompare(b.label, 'en')),
+		items: videos.map((v) => ({ href: v.path, label: v.title, name: `${v.title}, video` })).sort((a, b) => a.label.localeCompare(b.label, 'en')),
 	},
 	{
 		id: 'about',
@@ -91,7 +91,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 				<button type="button" aria-expanded="false" aria-controls={`menu-${id}`} aria-label={`${label}: show pages`}></button>
 				<div class="panel" id={`menu-${id}`}>
 					{main && <ul class="panel-main">{main.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>}
-					<ul>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} set:html={l.label} /></li>)}</ul>
+					<ul>{items.map((l) => <li><a href={l.href} aria-current={current(l.href)} aria-label={l.name} set:html={l.label} /></li>)}</ul>
 				</div>
 			</li>
 		))}

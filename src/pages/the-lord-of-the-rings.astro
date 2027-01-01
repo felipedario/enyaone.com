@@ -82,7 +82,7 @@ const schemaJson = soundtrackSchema("/the-lord-of-the-rings/", title, descriptio
 
 <ol class="tracks">
 	{tracks.map(({ name, length, song }) => (
-		<li>{song && song.title === name ? <strong><a href={song.href}>{name}</a></strong> : name} <span>{length}</span>{song && <em class="sung">{song.title === name ? "sung by Enya" : <>with <a href={song.href}>"{song.title}"</a>, sung by Enya</>}</em>}</li>
+		<li>{song && song.title === name ? <strong><a href={song.href}>{name}</a></strong> : name} <span>{length}</span>{song && <em class="sung">{song.title === name ? "sung by Enya" : <>with <a href={song.href} aria-label={`"${song.title}", lyrics`}>"{song.title}"</a>, sung by Enya</>}</em>}</li>
 	))}
 </ol>
 
@@ -117,7 +117,7 @@ const schemaJson = soundtrackSchema("/the-lord-of-the-rings/", title, descriptio
 
 <p>"Aníron" is the theme for Aragorn and Arwen, and plays in their scene in Rivendell. The lyrics are entirely in Sindarin, the other great Elvish language of the books, and the title means "I desire".</p>
 
-<p>On the soundtrack it is part of the track "The Council of Elrond", not a track of its own. Enya's longer version waited until 2009, when it came out on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a>. See the <a href="#Aniron">lyrics</a> and <a href="/aniron/">who Undómiel and Edhelharn are</a>.</p>
+<p>On the soundtrack it is part of the track "The Council of Elrond", not a track of its own. Enya's longer version waited until 2009, when it came out on <a href="/very-best-enya/"><em>The Very Best of Enya</em></a>. See the <a href="#Aniron" aria-label="lyrics of Aníron">lyrics</a> and <a href="/aniron/">who Undómiel and Edhelharn are</a>.</p>
 
 <h2>Is Enya in the other films?</h2>
 

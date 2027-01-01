@@ -92,7 +92,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
             <div>
               <a class="song-title" href={songLink} data-song-action={hasLyrics ? "lyrics" : "about"} data-song={title}>{title}</a>
               <span class="song-album">
-                {albumLinks.length > 0 ? albumLinks.map((album, i) => <>{i > 0 && ", "}<a href={album.href}>{album.title}</a></>) : albumText}
+                {albumLinks.length > 0 ? albumLinks.map((album, i) => <>{i > 0 && ", "}<a href={album.href} aria-label={`${album.title}, album`}>{album.title}</a></>) : albumText}
                 {tags.includes("instrumental") && " · Instrumental"}
               </span>
             </div>
@@ -126,7 +126,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     <tr><td><a href="/watermark/#Orinoco_Flow">Orinoco Flow</a></td><td>1988</td><td>No. 1 in the UK for three weeks, No. 24 in the US</td></tr>
     <tr><td><a href="/watermark/#Evening_Falls...">Evening Falls...</a></td><td>1988</td><td>No. 3 in Ireland, No. 20 in the UK</td></tr>
     <tr><td><a href="/shepherd-moons/#Caribbean_Blue">Caribbean Blue</a></td><td>1991</td><td>No. 13 in the UK</td></tr>
-    <tr><td><a href="/enya-other/#Book_Of_Days_English_Lyric">Book of Days</a></td><td>1992</td><td>No. 10 in the UK</td></tr>
+    <tr><td><a href="/enya-other/#Book_Of_Days_English_Lyric" aria-label="Book of Days, English lyrics">Book of Days</a></td><td>1992</td><td>No. 10 in the UK</td></tr>
     <tr><td><a href="/the-memory-of-trees/#Anywhere_Is">Anywhere Is</a></td><td>1995</td><td>No. 7 in the UK</td></tr>
     <tr><td><a href="/a-day-without-rain/#Only_Time">Only Time</a></td><td>2000</td><td>No. 1 in Germany, No. 10 in the US</td></tr>
     <tr><td><a href="/the-lord-of-the-rings/#May_It_Be">May It Be</a></td><td>2002</td><td>No. 1 in Germany</td></tr>

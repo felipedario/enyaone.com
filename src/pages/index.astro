@@ -59,7 +59,7 @@ const schemaJson = homeSchema(title, description);
 	<nav class="chips" aria-labelledby="popular">
 		<span id="popular">Popular:</span>
 		{popular.map(([song, href]) => <a href={href} data-song-action="lyrics" data-song={song} data-source="home">{song}</a>)}
-		<a href="/christmas-secrets/">Christmas songs</a>
+		<a href="/christmas-secrets/" aria-label="Christmas songs, album">Christmas songs</a>
 	</nav>
 
 	<ul class="tasks">

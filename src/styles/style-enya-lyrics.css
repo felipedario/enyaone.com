@@ -232,6 +232,13 @@ blockquote {
   --link-hover: var(--link-on-top-hover);
 }
 
+/* Sigla com o nome por extenso (lib/abbreviations.ts) */
+abbr[title] {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.2em;
+  cursor: help;
+}
+
 /* Screen Reader Only */
 .sr:not(:focus) {
   position: absolute !important;
@@ -805,8 +812,8 @@ th {
   #sidebar { 
     width: 30%;
     position: sticky;
-    top: 20px;
-    max-height: calc(100vh - 40px);
+    top: calc(20px + var(--covered-top, 0px));
+    max-height: calc(100vh - 40px - var(--covered-top, 0px) - var(--covered-bottom, 0px));
     overflow-y: auto;
     padding: 0;
   }
