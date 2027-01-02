@@ -194,6 +194,19 @@ describe('comportamento', { concurrency: 5 }, () => {
 		}
 	});
 
+	test('o índice marca a seção certa também depois de um salto', async () => {
+		const tab = await site.newTab();
+		await tab.resize(1440);
+		await tab.open(`${site.urls.US}/a-day-without-rain/`);
+		const marked = "[...document.querySelectorAll('.toc [aria-current]')].map((a) => a.textContent).join()";
+		const jump = (to) => tab.run(`scrollTo({ top: ${to}, behavior: 'instant' })`);
+		const pilgrim = "document.getElementById('Pilgrim').getBoundingClientRect().top + scrollY";
+		for (const [place, to, expected] of [['na letra', pilgrim, 'Lyrics'], ['no fim', 'document.body.scrollHeight', 'Credits'], ['no alto', 0, '']]) {
+			await jump(to);
+			assert.ok(await tab.until(`${marked} === '${expected}'`), `${place}, marcou "${await tab.run(marked)}"`);
+		}
+	});
+
 	test('o botão da lupa no menu abre a busca', async () => {
 		const tab = await site.newTab();
 		await tab.open(`${site.urls.US}/`);

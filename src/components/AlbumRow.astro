@@ -10,7 +10,7 @@ interface Props {
 	open?: string;
 }
 
-const { album, open = 'Songs and lyrics' } = Astro.props;
+const { album, open = 'Songs' } = Astro.props;
 const { title, year, cover, link, description, buyLink, buyText, featuredSongs = [], id } = album;
 const covers = import.meta.glob<{ default: ImageMetadata }>('../assets/*', { eager: true });
 const image = covers[`../assets/${cover.replace(/^\//, '')}`].default;
@@ -80,6 +80,13 @@ const facts = [info?.peaks, info?.grammy && `Grammy ${info.grammy}`].filter(Bool
 
 	.chips a {
 		text-decoration: none;
+	}
+
+	/* Os dois botões cabem na mesma linha a partir de 360px */
+	@media screen and (max-width: 699px) {
+		.chips a {
+			padding-inline: 0.7rem;
+		}
 	}
 
 	@media screen and (min-width: 700px) {
