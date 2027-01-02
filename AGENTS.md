@@ -37,6 +37,7 @@ Nunca grave no repositório, que é público, senhas, tokens, dados de receita, 
 ## Textos do site
 
 - Em inglês britânico. Comentários do código, commits e pull requests, em português.
+- O site fala na primeira pessoa do plural: "We have a video of…", não "Enya One has…". A frase "As an Amazon Associate I earn…" é exigida pela Amazon e fica assim.
 - Só fatos com fonte. As fontes e a data de cada página ficam em `src/data/pages.ts`: mude a data quando mudar o conteúdo.
 - Para pesquisar, comece pela cópia local, em `~/Library/Application Support/enyaone-library`: um arquivo de texto por artigo da Wikipedia, página do enya.sk, post do Sail Away e edição do MusicBrainz, com o endereço na primeira linha.
 - Mudou texto com data ou número? Rode o build e `npm run facts`. O que ele mostra não tem confirmação na cópia: procure a fonte original. Ele não entende frases, só vê se o dado existe na fonte.
