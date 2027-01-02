@@ -43,6 +43,7 @@ Nunca grave no repositório, que é público, senhas, tokens, dados de receita, 
 - Mudou texto com data ou número? Rode o build e `npm run facts`. O que ele mostra não tem confirmação na cópia: procure a fonte original. Ele não entende frases, só vê se o dado existe na fonte.
 - A Wikipedia também erra. Se duas páginas discordam, procure a fonte original antes de mudar o site.
 - Nada de citações, usuários, votos ou avaliações inventados.
+- A língua se chama "Irish", não "Gaelic", fora de citações.
 - Letra ou frase em outra língua leva `lang` (`<div lang="ga">`), para o leitor de tela pronunciar certo. Loxiano fica sem.
 - Títulos com até 70 caracteres; descrições, de 50 a 165.
 - Sigla pouco conhecida entra em `src/lib/abbreviations.ts`, que mostra o nome por extenso na primeira vez em cada página.
@@ -53,6 +54,7 @@ Nunca grave no repositório, que é público, senhas, tokens, dados de receita, 
 
 - Página nova precisa de nome e lugar no caminho do alto da página ("Home › ..."), em `src/lib/crumbs.ts`; sem isso, o build falha. Álbuns, vídeos e músicas de `navigation.ts` entram sozinhos.
 - Música sem clipe: a página entra em `songPages` (`src/data/navigation.ts`), e o áudio oficial, em `video-meta.json`. Sucesso de outro artista com sample da Enya: `samplePages`, no mesmo arquivo. Edições em CD e vinil: `src/data/editions.ts`, com o formato de cada código da Amazon conferido.
+- Nos álbuns, o botão "Lyrics" da lista e o "Next: ..." no fim de cada letra entram sozinhos (`src/lib/lyrics-links.ts`): basta o link da letra na lista e, depois de cada letra, o `<div class="btt">`.
 - Mudou o endereço de uma página? Crie o redirecionamento em `public/_redirects`. Nunca apague uma página sem isso.
 - Dois links da mesma página com o mesmo texto e destinos diferentes precisam de nomes diferentes. `src/lib/link-names.ts` resolve os casos comuns (letra, vídeo, álbum, Amazon); nos outros, use `aria-label` começando pelo texto visível.
 - Link só abre em outra aba quando vai para a Amazon ou para o formulário de contato. O ícone e o aviso para leitores de tela entram sozinhos.

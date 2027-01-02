@@ -277,6 +277,28 @@ test('as edições em CD e vinil têm link para a edição certa na Amazon', () 
 	}));
 });
 
+test('nos álbuns, cada música com letra tem o botão "Lyrics", e cada letra leva à próxima', () => {
+	const problems = [];
+	let buttons = 0;
+	let nexts = 0;
+	for (const [path, { main }] of pages) {
+		for (const [list] of main.matchAll(/<([ou])l class="song-list"[\s\S]*?<\/\1l>/g)) {
+			for (const [item] of list.matchAll(/<li\b[\s\S]*?<\/li>/g)) {
+				const targets = (item.match(/<a [^>]*data-song-action="lyrics"[^>]*>/g) ?? []).map((tag) => attr(tag, 'href'));
+				if (!targets.length) continue;
+				buttons++;
+				if (targets.length !== 2 || targets[0] !== targets[1]) problems.push(`${path}: ${item.replace(/<[^>]+>/g, '').trim()}`);
+			}
+		}
+		const lyrics = all(main, /<h3[^>]*\sid="([^"]+)"[^>]*>(?:(?!<\/h3>)[\s\S])*\blyrics\b/g);
+		const links = all(main, /<a href="#([^"]+)"[^>]*>Next: /g);
+		nexts += links.length;
+		if (main.includes('class="btt"') && links.join() !== lyrics.slice(1).join()) problems.push(`${path}: "Next" leva a ${links.join(', ')}`);
+	}
+	assert.ok(buttons > 100 && nexts > 80, `só ${buttons} botões e ${nexts} links`);
+	none(problems);
+});
+
 test('o texto não tem sobras de código', () => {
 	none([...pages].flatMap(([path, { main }]) => {
 		const text = main.replace(/<[^>]+>/g, ' ');

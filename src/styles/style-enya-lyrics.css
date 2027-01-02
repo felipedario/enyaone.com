@@ -1489,6 +1489,10 @@ th {
   border-radius: 50px;
 }
 
+.song-links {
+  white-space: nowrap;
+}
+
 .song-list .song-video:hover {
   border-color: var(--link-hover);
 }
@@ -1649,14 +1653,23 @@ a.amazon-button:hover {
   .song-list li > a:not(.song-video),
   .song-title,
   .song-album a,
-  .album-facts dd > a,
-  main h3 a,
   .sidebar h3 a,
   main table:not(.artists) td > a:only-child,
   .footer-links :is(a, button) {
     display: inline-block;
     min-width: 44px;
     padding-block: calc((44px - 1lh) / 2);
+  }
+
+  /* Seguidos de texto na mesma linha: em bloco, o texto cairia sozinho para a linha de baixo */
+  .album-facts dd:has(> a),
+  main h3:has(> a) {
+    padding-block: calc((44px - 1lh) / 2);
+  }
+
+  .album-facts dd > a,
+  main h3 > a {
+    padding-block: calc((44px - 1.2em) / 2);
   }
 
   .site-nav a,
@@ -1677,7 +1690,8 @@ a.amazon-button:hover {
   /* O botão continua pequeno; só a área de toque cresce */
   .song-list .song-video {
     position: relative;
-    margin-block: 7px;
+    margin: 7px 0 7px 0.2rem;
+    padding-inline: 0.6rem;
   }
 
   .song-list .song-video::before {

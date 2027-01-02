@@ -110,16 +110,22 @@ const large = list === featured && short;
 		.map((id) => document.getElementById(id))
 		.filter((el): el is HTMLElement => el !== null);
 
-	const observer = new IntersectionObserver(
-		() => {
-			const passed = headings.filter((h) => h.getBoundingClientRect().top < window.innerHeight * 0.3);
-			const current = passed[passed.length - 1];
-			links.forEach((a, id) => {
-				if (id === current?.id) a.setAttribute('aria-current', 'true');
-				else a.removeAttribute('aria-current');
-			});
-		},
-		{ rootMargin: '0px 0px -70% 0px' },
-	);
-	headings.forEach((h) => observer.observe(h));
+	// A cada rolagem, e não só quando um título entra na tela: quem pula de um ponto a outro não passa por eles
+	let waiting = false;
+	const mark = () => {
+		waiting = false;
+		const passed = headings.filter((h) => h.getBoundingClientRect().top < window.innerHeight * 0.3);
+		const current = passed[passed.length - 1];
+		links.forEach((a, id) => {
+			if (id === current?.id) a.setAttribute('aria-current', 'true');
+			else a.removeAttribute('aria-current');
+		});
+	};
+	const schedule = () => {
+		if (!waiting) requestAnimationFrame(mark);
+		waiting = true;
+	};
+	addEventListener('scroll', schedule, { passive: true });
+	addEventListener('resize', schedule);
+	schedule();
 </script>
