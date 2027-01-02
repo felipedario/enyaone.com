@@ -221,6 +221,25 @@ describe('comportamento', { concurrency: 5 }, () => {
 		assert.ok(await tab.until(`${marked} === ''`), 'no alto da página, nenhuma letra devia estar marcada');
 	});
 
+	test('na home, "Christmas songs" só aparece na época do Natal', async () => {
+		const tab = await site.newTab();
+		const shown = "document.querySelector('#christmas-songs').offsetHeight > 0";
+		for (const [season, expected] of [['christmas', true], ['summer', false]]) {
+			await tab.open(`${site.urls.US}/?season=${season}`);
+			assert.equal(await tab.run(shown), expected, season);
+		}
+	});
+
+	test('na biografia, o link de uma pergunta abre a resposta, e dela se volta ao alto', async () => {
+		const tab = await site.newTab();
+		await tab.resize(390);
+		await tab.open(`${site.urls.US}/enya-biography/`);
+		await tab.run("document.querySelector('.chips a[href=\"#husband\"]').click()");
+		assert.ok(await tab.until("document.querySelector('#husband').open && Math.abs(document.querySelector('#husband').getBoundingClientRect().top) < 60"), 'a resposta não abriu na tela');
+		await tab.run("document.querySelector('#husband .btt a').click()");
+		assert.ok(await tab.until('scrollY === 0'), 'não voltou ao alto');
+	});
+
 	test('o botão da lupa no menu abre a busca', async () => {
 		const tab = await site.newTab();
 		await tab.open(`${site.urls.US}/`);

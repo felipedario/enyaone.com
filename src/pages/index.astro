@@ -59,8 +59,18 @@ const schemaJson = homeSchema(title, description);
 	<nav class="chips" aria-labelledby="popular">
 		<span id="popular">Popular:</span>
 		{popular.map(([song, href]) => <a href={href} data-song-action="lyrics" data-song={song} data-source="home">{song}</a>)}
-		<a href="/christmas-secrets/" aria-label="Christmas songs, album">Christmas songs</a>
+		<a href="/christmas-secrets/" id="christmas-songs" aria-label="Christmas songs, album" hidden>Christmas songs</a>
 	</nav>
+
+	{/* De 1º de novembro a 6 de janeiro, antes de a página aparecer. No localhost, ?season=christmas ou summer */}
+	<script is:inline>
+		(function () {
+			const now = new Date();
+			const day = (now.getMonth() + 1) * 100 + now.getDate();
+			const asked = ['localhost', '127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).get('season');
+			document.getElementById('christmas-songs').hidden = asked ? asked !== 'christmas' : day > 106 && day < 1101;
+		})();
+	</script>
 
 	<ul class="tasks">
 		{tasks.map(({ href, image, label, text }) => (
@@ -107,13 +117,13 @@ const schemaJson = homeSchema(title, description);
 	</nav>
 
 		<a href="/enya-biography/" class="btn-primary"
-			><strong>More about Enya &raquo;</strong></a
+			><strong>Read her biography &raquo;</strong></a
 		>
 
 	</div>
 
 
-	<h2>More about Enya</h2>
+	<h2>People, films and interviews</h2>
 
 	<ul class="feature-cards">
 		<li>
@@ -177,6 +187,10 @@ const schemaJson = homeSchema(title, description);
 </Layout>
 
 <style>
+	.chips [hidden] {
+		display: none;
+	}
+
 	.home-search {
 		display: flex;
 		gap: 0.5rem;
