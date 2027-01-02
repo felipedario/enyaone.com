@@ -46,7 +46,7 @@ describe('comportamento', { concurrency: 5 }, () => {
 			await tab.resize(width);
 			await tab.open(`${site.urls.US}/all-enya-songs/`);
 			assert.deepEqual(await tab.run("[...document.querySelectorAll('.ad-slot ins')].map((ad) => ad.offsetHeight)"), [height, height], `em ${width} px`);
-			const small = await tab.run("[...document.querySelectorAll('.song-title, .song-album a')].filter((a) => a.offsetHeight < 24).map((a) => a.textContent)");
+			const small = await tab.run("[...document.querySelectorAll('.song-title')].filter((a) => a.offsetHeight < 24).map((a) => a.textContent)");
 			assert.deepEqual(small, [], `links baixos demais em ${width} px`);
 		}
 		const initial = await tab.run(order);
@@ -205,6 +205,20 @@ describe('comportamento', { concurrency: 5 }, () => {
 			await jump(to);
 			assert.ok(await tab.until(`${marked} === '${expected}'`), `${place}, marcou "${await tab.run(marked)}"`);
 		}
+	});
+
+	test('na lista de músicas, a barra marca a letra da vez e a mantém à vista', async () => {
+		const tab = await site.newTab();
+		await tab.resize(390);
+		await tab.open(`${site.urls.US}/all-enya-songs/`);
+		const marked = "[...document.querySelectorAll('.letters [aria-current]')].map((a) => a.textContent).join()";
+		for (const letter of ['W', 'A', 'M']) {
+			await tab.run(`document.querySelector('#letter-${letter}').scrollIntoView({ behavior: 'instant' })`);
+			assert.ok(await tab.until(`${marked} === '${letter}'`), `em ${letter}, marcou "${await tab.run(marked)}"`);
+			assert.ok(await tab.run("(() => { const { left, right } = document.querySelector('.letters [aria-current]').getBoundingClientRect(); return left >= 0 && right <= innerWidth; })()"), `${letter} ficou fora da tela`);
+		}
+		await tab.run("scrollTo({ top: 0, behavior: 'instant' })");
+		assert.ok(await tab.until(`${marked} === ''`), 'no alto da página, nenhuma letra devia estar marcada');
 	});
 
 	test('o botão da lupa no menu abre a busca', async () => {

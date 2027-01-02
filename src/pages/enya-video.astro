@@ -118,7 +118,40 @@ const live = [
 
 <p><strong>Enya has released {singles.length} singles as a solo artist, from "I Want Tomorrow" (1987) to "Echoes in Rain" (2015).</strong> The biggest hits are <a href="/video-orinoco-flow-sail-away/">"Orinoco Flow"</a>, number one in the United Kingdom, and <a href="/video-only-time/">"Only Time"</a>, a top ten hit in the United States.</p>
 
-<p>Choose a song to read what it means, learn its story and watch the video. There are {videos.length} pages, because other songs also have videos. You can go straight to the <a href="#music_videos">videos by album</a>, the <a href="#live">live performances and interviews</a> or <a href="#making">how the videos were made</a>.</p>
+<p>Choose a song to read what it means, learn its story and watch the video. There are {videos.length} pages, because other songs also have videos.</p>
+
+<nav class="chips" aria-label="Sections of this page">
+	<a href="#music_videos">Videos by album</a>
+	<a href="#singles">Singles and chart positions</a>
+	<a href="#live">Live and interviews</a>
+	<a href="#making">How they were made</a>
+</nav>
+
+<h2 id="music_videos">Videos by album</h2>
+
+<p>From the newest to the oldest.<span data-amazon> The buttons open Amazon. As an Amazon Associate I earn from qualifying purchases.</span></p>
+
+{groups.map((group) => (
+	<h3><a href={group.href} set:html={group.label} /></h3>
+	<ul class="video-list">
+		{group.items.map((video) => {
+			const { thumb, credit, note } = details[video.path];
+			return (
+				<li>
+					<a href={video.path} tabindex="-1" aria-hidden="true"><Image src={thumb} alt="" width={Math.min(thumb.width, 300)} /></a>
+					<div>
+						<p><a href={video.path}>{video.title}</a>, {video.year}</p>
+						<p class="video-note">{releaseLabel(video)}</p>
+						{credit && <p>{credit}</p>}
+						{note && <p class="video-note" set:html={note} />}
+						<p class="video-note">{duration(video.path)}</p>
+					</div>
+				</li>
+			);
+		})}
+	</ul>
+	<p class="chips" data-amazon><a href={amazonLink(group.items[0].path)} data-song={plain(group.label)} data-source="singles" target="_blank" rel="nofollow sponsored noopener" aria-label={`See the album on Amazon: ${plain(group.label)}`}>See the album on Amazon</a></p>
+))}
 
 <h2 id="singles">Enya's singles in order</h2>
 
@@ -141,34 +174,6 @@ const live = [
 </div>
 
 <p>"Marble Halls", "Trains and Winter Rains" and "Echoes in Rain" didn't enter these three charts, and neither did "I Want Tomorrow". Some lists also count <a href="/video-oiche-chiuin/">"Oíche Chiúin"</a>, the Irish "Silent Night", which was a B-side and came out on a Christmas EP. Enya was also a featured artist on <a href="/i-dont-wanna-know/">"I Don't Wanna Know"</a> (2004), by Mario Winans, a British number one that <a href="/video-boadicea/#samples">samples "Boadicea"</a>.</p>
-
-<h2 id="music_videos">Videos by album</h2>
-
-<p>From the newest to the oldest. The buttons open Amazon. As an Amazon Associate I earn from qualifying purchases.</p>
-
-{groups.map((group) => (
-	<div class="album-listen">
-		<h3><a href={group.href} set:html={group.label} /></h3>
-		<a class="amazon-button" href={amazonLink(group.items[0].path)} data-song={plain(group.label)} data-amazon data-source="singles" target="_blank" rel="nofollow sponsored noopener" aria-label={`See the album on Amazon: ${plain(group.label)}`}>See the album on Amazon</a>
-	</div>
-	<ul class="video-list">
-		{group.items.map((video) => {
-			const { thumb, credit, note } = details[video.path];
-			return (
-				<li>
-					<a href={video.path} tabindex="-1" aria-hidden="true"><Image src={thumb} alt="" width={Math.min(thumb.width, 300)} /></a>
-					<div>
-						<p><a href={video.path}>{video.title}</a>, {video.year}</p>
-						<p class="video-note">{releaseLabel(video)}</p>
-						{credit && <p>{credit}</p>}
-						{note && <p class="video-note" set:html={note} />}
-						<p class="video-note">{duration(video.path)}</p>
-					</div>
-				</li>
-			);
-		})}
-	</ul>
-))}
 
 <h2 id="live">Live performances and interviews</h2>
 
