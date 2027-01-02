@@ -55,7 +55,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
 
       <h1>All Enya songs, A to Z</h1>
 
-<p class="intro">Find any Enya song to read the lyrics or watch the video<span data-amazon>, or find the album on Amazon</span>.</p>
+<p class="intro">Find any Enya song to read the lyrics or watch the video.<span data-amazon> To listen or download, use "Album on Amazon": CD, vinyl or MP3, where available.</span></p>
 
 <div class="search-container">
   <input type="search" id="song-search" placeholder="Search for a song or album..." aria-label="Search for a song or album" aria-controls="song-list" autocomplete="off" />
@@ -92,7 +92,8 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
             <div>
               <a class="song-title" href={songLink} data-song-action={hasLyrics ? "lyrics" : "about"} data-song={title}>{title}</a>
               <span class="song-album">
-                {albumLinks.length > 0 ? albumLinks.map((album, i) => <>{i > 0 && ", "}<a href={album.href} aria-label={`${album.title}, album`}>{album.title}</a></>) : albumText}
+                {/* Sem link: o nome da música já leva à página do álbum */}
+                {albumLinks.length > 0 ? albumLinks.map((album) => album.title).join(", ") : albumText}
                 {tags.includes("instrumental") && " · Instrumental"}
               </span>
             </div>
@@ -192,6 +193,29 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     })),
   }));
 
+  // A letra em que a pessoa está, também quando a barra, que no celular não cabe na tela, precisa rolar até ela
+  let waiting = false;
+  const markLetter = () => {
+    waiting = false;
+    const { top, bottom } = letters.getBoundingClientRect();
+    const edge = bottom + 20;
+    // Antes de a barra chegar ao alto, a pessoa ainda não está na lista (ao escolher "A", ela para a poucos pixels)
+    const inList = top <= parseFloat(getComputedStyle(letters).top) + 10 && list.getBoundingClientRect().bottom > edge;
+    const seen = sections.filter(({ section }) => !section.hidden && section.getBoundingClientRect().top < edge);
+    const current = inList ? seen.at(-1)?.link : undefined;
+    for (const { link } of sections) {
+      if (link === current) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+    if (current) letters.scrollLeft = current.offsetLeft - (letters.clientWidth - current.offsetWidth) / 2;
+  };
+  const scheduleLetter = () => {
+    if (!waiting) requestAnimationFrame(markLetter);
+    waiting = true;
+  };
+  addEventListener('scroll', scheduleLetter, { passive: true });
+  addEventListener('resize', scheduleLetter);
+
   let filter = '';
   const update = () => {
     const typed = input.value.trim();
@@ -226,6 +250,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     // Quem só lembra um trecho da letra continua na busca do site.
     lyrics.hidden = typed.length < 3;
     lyrics.querySelector('a')!.href = `/search/?q=${encodeURIComponent(typed)}`;
+    scheduleLetter();
     return shown;
   };
 
@@ -254,6 +279,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
   // Busca vinda de outra página (/all-enya-songs/?q=termo) ou guardada pelo navegador ao voltar
   input.value = new URLSearchParams(location.search).get('q') ?? input.value;
   if (input.value) update();
+  scheduleLetter();
 </script>
 
 <noscript><style>.search-container, #song-filters { display: none; }</style></noscript>
@@ -302,6 +328,12 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     text-decoration: none;
   }
 
+  .letters a[aria-current] {
+    color: var(--btn-text);
+    background: var(--btn-border);
+    border-radius: var(--radius-sm);
+  }
+
   /* No computador, todas as letras cabem na coluna, sem barra de rolagem */
   @media screen and (min-width: 800px) {
     .letters a {
@@ -338,8 +370,7 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
   }
 
   /* Links com pelo menos 24px de altura, para o dedo não errar. */
-  .song-title,
-  .song-album a {
+  .song-title {
     display: inline-block;
     padding: 0.15rem 0;
   }
@@ -358,10 +389,6 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     font-size: 0.9em;
     line-height: 1.5;
     color: var(--text-muted);
-  }
-
-  .song-album a {
-    color: inherit;
   }
 
   .song-actions {
@@ -407,11 +434,21 @@ const schemaJson = pageSchema("/all-enya-songs/", title, description, "Collectio
     }
   }
 
-  /* 44 px de toque, como no resto do site (style-enya-lyrics.css) */
+  /* 44 px de toque, como no resto do site (style-enya-lyrics.css): a área cobre também o nome do álbum */
   @media screen and (max-width: 799px) {
-    .song-title,
-    .song-album a {
-      padding-block: calc((44px - 1lh) / 2);
+    .songs li > div:first-child {
+      position: relative;
+      min-height: 52px;
+    }
+
+    #song-list .song-title {
+      padding-block: 0;
+    }
+
+    .song-title::before {
+      content: "";
+      position: absolute;
+      inset: -8px 0 0;
     }
   }
 </style>

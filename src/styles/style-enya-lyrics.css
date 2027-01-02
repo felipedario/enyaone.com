@@ -1543,8 +1543,7 @@ th {
   gap: 0.5rem;
   margin-top: 0.5rem;
 }
-.song-box-actions a,
-a.amazon-button {
+.song-box-actions a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -1556,8 +1555,7 @@ a.amazon-button {
   border: 1px solid var(--link-color);
   border-radius: 50px;
 }
-.song-box-actions a,
-a.amazon-button {
+.song-box-actions a {
   text-decoration: none;
 }
 
@@ -1572,14 +1570,12 @@ a.amazon-button {
   color: var(--link-hover);
   border-color: var(--link-hover);
 }
-.song-box-actions .amazon,
-a.amazon-button {
+.song-box-actions .amazon {
   color: var(--btn-text);
   background: var(--btn-border);
   border-color: var(--btn-border);
 }
-.song-box-actions .amazon:hover,
-a.amazon-button:hover {
+.song-box-actions .amazon:hover {
   color: var(--btn-text);
   background: var(--btn-border-hover);
   border-color: var(--btn-border-hover);
@@ -1630,15 +1626,9 @@ a.amazon-button:hover {
   display: block;
   color: var(--text-muted);
 }
-.album-listen {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1rem;
-}
-.album-listen h3 {
-  margin: 0;
+/* O botão da Amazon vem depois dos vídeos do álbum */
+.video-list + .chips {
+  margin: -1.25rem 0 2rem;
 }
 
 /* No celular, os alvos de toque têm pelo menos 44px. Links no meio de frases ficam como estão.
@@ -1652,7 +1642,6 @@ a.amazon-button:hover {
   #search-results li a,
   .song-list li > a:not(.song-video),
   .song-title,
-  .song-album a,
   .sidebar h3 a,
   main table:not(.artists) td > a:only-child,
   .footer-links :is(a, button) {
