@@ -10,7 +10,11 @@ const { id, question } = Astro.props;
 
 <details class="question" id={id}>
 	<summary><h3>{question}</h3></summary>
-	<div class="answer"><slot /></div>
+	<div class="answer">
+		<slot />
+		{/* Quem chega por um link do alto da página volta por aqui */}
+		<div class="btt"><a href="#">Back to top</a></div>
+	</div>
 </details>
 
 <style>
